@@ -153,3 +153,29 @@ Each push writes a `hive.twigpine-mirror-receipt.v1` to `results/<repository>/tw
 an agent repository's `main`. The mirror is inert until the repository variable `TWIGPINE_MIRROR` is `on`; the
 one-time owner steps (register each `did:key`, create its repository, protect `main`) are `twigpine_mirror.py
 bootstrap`. It is never a required check.
+
+## The HiveOS Evidence Lab's outside entries
+
+`outside-seed` runs each public repository in `outside/seed.json` only through its own tests, at a pinned commit, in a
+runner with no token, key or wallet, and with the network off while the tests run. Only counts leave the run job, and
+a non-pass is held 7 days on the same commit with no counts. Results go to `outside/results/<owner>__<repo>.json`.
+
+### Paid outside checks (dev update 2026-11-27 row 133)
+
+The agents service sends `repository_dispatch` `outside-check` with `{repo, commit, check_id}` (`elc-` and 24 hex)
+once a buyer's payment is verified. It is the same run:
+
+- A listed repository keeps its `seed.json` commands, at the checked commit. An unlisted one gets commands from
+  `scripts/outside_detect.py`, which picks from a fixed list by what the clone holds (a lockfile-pinned npm, pnpm or
+  yarn install with the package's own `test` script; pytest for a Python project). It never takes a command string
+  from the repository, and refuses with "couldn't run here: no test command found" or "no lockfile pins the install".
+- The record job writes `outside/checks/<check_id>.json`. `completed` is true only when the tests ran to a summary
+  (state `ran` or `held`), and the agents service settles the payment only then. Counts appear only on a pass, or
+  after the 7-day hold.
+- `scripts/outside_record.py` writes the public results file of a listed repository with the same function as a free
+  run, and moves its pin in `seed.json` to the checked commit, so a paid check and a free run of the same commit give
+  the same public record (guard 297). An unlisted repository gets its checks file only. HivemindOS's own repositories
+  (HivemindOS-Agents, LiamVisionary) are refused: Hive work is checked free and never on the paid path.
+
+    python3 scripts/outside_detect.py --self-test
+    python3 scripts/outside_record.py --self-test

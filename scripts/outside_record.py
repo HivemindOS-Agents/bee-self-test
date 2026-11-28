@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""The one record of an outside run, free or paid (dev update 2026-11-27 rows 133 and 134, guards 297, 298 and 310).
+
+outside-seed.yml's record job calls this after a run, with the run job's counts in its environment. The same function
+writes the public results file whether the run was the Monday seed rerun or a paid outside check, so a paid check of
+the same commit and the same result produces the same public record as a free one, by construction (guard 297).
+
+  - A free run (the seed, or a new entry of the weekly batch): outside/results/<owner>__<repo>.json, as before.
+  - A paid check (repository_dispatch outside-check, check_id elc-<24 hex>): outside/checks/<check_id>.json, which the
+    agents service reads to settle or release the payment: `completed` is true only when the tests ran to a summary
+    (state ran or held). When the repository is a seed entry, its results file is written by the same function and the
+    entry's pinned commit in seed.json moves to the checked commit; an unlisted repository gets its checks file only.
+  - A non-pass is held 7 days on the same commit with no counts (the hold), in both files.
+  - A check of HivemindOS's own work (owner HivemindOS-Agents or LiamVisionary) is refused: Hive work is checked free
+    and never reaches the paid path. A withdrawn repository (outside/withdrawn.json) never gets a results file again.
+
+  outside_record.py write        reads WANT, CHECK_ID, COMMIT, STATE, PASSED, FAILED, TOTAL, RUNNER, REASON, LOCK, RUN,
+                                 TEST_COMMAND from the environment; writes under the current directory
+  outside_record.py --self-test  paid and free give identical results files (but run and ran_at), and the other rules
+
+Runs no outside code."""
+import copy, datetime, hashlib, json, os, pathlib, re, sys, tempfile
+
+HIVE_OWNERS = {"hivemindos-agents", "liamvisionary"}
+REPO = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$")
+SHA = re.compile(r"^[0-9a-f]{40}$")
+CHECK_ID = re.compile(r"^elc-[0-9a-f]{24}$")
+HOLD_DAYS = 7
+REFUSED_HIVE = "refused: HivemindOS's own work is checked free and never on the paid path"
+
+
+def stamp_of(now):
+    return now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse(stamp):
+    return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def is_hive(repo):
+    return repo.split("/")[0].lower() in HIVE_OWNERS
+
+
+def withdrawn_hash(repo):
+    """The only thing outside/withdrawn.json says of a withdrawn repository: never its name."""
+    return hashlib.sha256(f"hiveos-evidence-lab-withdrawn:{repo.lower()}".encode()).hexdigest()
+
+
+def claim_nonce(repo):
+    """The claim nonce, as core evidence-lab-outside.ts evidenceLabOutsideNonce makes it."""
+    return "hiveos-claim-" + hashlib.sha256(f"hiveos-evidence-lab-claim:{repo.lower()}".encode()).hexdigest()[:16]
+
+
+def load_withdrawn(root):
+    try:
+        data = json.loads((pathlib.Path(root) / "outside" / "withdrawn.json").read_text())
+        return {e["repo_sha256"] for e in data.get("entries", []) if isinstance(e, dict) and isinstance(e.get("repo_sha256"), str)}
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
+def results_record(entry, outcome, before, now, run):
+    """The public record of one run of `entry` (repo, name, commit, dir, test, added). `outcome`: state ("ran" or
+    "couldn't run"), passed, failed, total, runner, reason, lock. `before`: the previous record for the same file."""
+    stamp = stamp_of(now)
+    rec = {"v": 1, "kind": "outside-seed", "repo": entry["repo"], "name": entry.get("name") or entry["repo"], "commit": entry["commit"],
+           "dir": entry.get("dir") or ".", "command": entry.get("test") or "", "lockfile_sha256": outcome.get("lock") or None,
+           "ran_at": stamp, "run": run, "listing_source": "listed_by_hiveos", "network": "off while the tests ran", "keys": "none"}
+    if entry.get("added"):
+        rec["listed_at"] = entry["added"]
+    state = outcome.get("state") if outcome.get("state") in ("ran", "couldn't run") else "couldn't run"
+    if state == "ran":
+        p, f, t = int(outcome.get("passed") or 0), int(outcome.get("failed") or 0), int(outcome.get("total") or 0)
+        counts = {"passed": p, "failed": f, "total": t, "runner": re.sub(r"[^A-Za-z -]", "", str(outcome.get("runner") or ""))[:24]}
+        if f == 0:
+            rec.update(state="ran", **counts)
+        else:
+            held_at = before.get("held_at") if before.get("state") == "held" and before.get("commit") == entry["commit"] and before.get("held_at") else stamp
+            if (now - parse(held_at)).days >= HOLD_DAYS:
+                rec.update(state="ran", held_from=held_at, **counts)
+            else:
+                rec.update(state="held", held_at=held_at, held_until=stamp_of(parse(held_at) + datetime.timedelta(days=HOLD_DAYS)))
+    else:
+        rec.update(state="couldn't run", reason=outcome.get("reason") or "couldn't run here")
+    return rec
+
+
+def check_record(check_id, rec):
+    """The paid check's own file, from the same public record: settle only when `completed`."""
+    out = {"v": 1, "kind": "outside-check", "check_id": check_id, "repo": rec["repo"], "commit": rec["commit"], "ran_at": rec["ran_at"],
+           "run": rec["run"], "completed": rec["state"] in ("ran", "held"), "state": rec["state"]}
+    if rec["state"] == "ran":
+        out.update({k: rec[k] for k in ("passed", "failed", "total", "runner")})
+    elif rec["state"] == "held":
+        out["held_until"] = rec["held_until"]
+    else:
+        out["reason"] = rec.get("reason") or "couldn't run here"
+    return out
+
+
+def _dump(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def _read(path):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def write(env, root=".", now=None):
+    """The record job's step. Returns the list of files written (relative paths)."""
+    root = pathlib.Path(root)
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    seed_path = root / "outside" / "seed.json"
+    seed = json.loads(seed_path.read_text())
+    want = env.get("WANT", "")
+    check_id = env.get("CHECK_ID", "")
+    outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK")}
+    run = env.get("RUN", "")
+    entry = next((e for e in seed["entries"] if e["repo"] == want), None)
+    written = []
+    if not check_id:
+        if not entry or withdrawn_hash(entry["repo"]) in load_withdrawn(root):
+            return written
+        path = root / "outside" / "results" / f"{entry['repo'].replace('/', '__')}.json"
+        _dump(path, results_record(entry, outcome, _read(path), now, run))
+        return [str(path.relative_to(root))]
+    commit = env.get("COMMIT", "")
+    if not CHECK_ID.match(check_id) or not REPO.match(want) or not SHA.match(commit):
+        return written
+    check_path = root / "outside" / "checks" / f"{check_id}.json"
+    if is_hive(want):
+        rec = results_record({"repo": want, "commit": commit, "test": ""}, {"state": "couldn't run", "reason": REFUSED_HIVE}, {}, now, run)
+        _dump(check_path, check_record(check_id, rec))
+        return [str(check_path.relative_to(root))]
+    if entry and withdrawn_hash(want) not in load_withdrawn(root):
+        listed = dict(entry, commit=commit)
+        path = root / "outside" / "results" / f"{want.replace('/', '__')}.json"
+        rec = results_record(listed, outcome, _read(path), now, run)
+        _dump(path, rec)
+        entry["commit"] = commit
+        seed_path.write_text(json.dumps(seed, indent=2) + "\n")
+        written += [str(path.relative_to(root)), str(seed_path.relative_to(root))]
+    else:
+        # Unlisted: the hold reads the newest earlier check of the same repository at the same commit.
+        before = {}
+        for p in sorted((root / "outside" / "checks").glob("elc-*.json")):
+            prior = _read(p)
+            if prior.get("repo") == want and prior.get("commit") == commit and prior.get("state") == "held":
+                before = {"state": "held", "commit": commit, "held_at": stamp_of(parse(prior["held_until"]) - datetime.timedelta(days=HOLD_DAYS))}
+        rec = results_record({"repo": want, "commit": commit, "test": env.get("TEST_COMMAND", "")}, outcome, before, now, run)
+    _dump(check_path, check_record(check_id, rec))
+    return written + [str(check_path.relative_to(root))]
+
+
+def self_test():
+    bad, seen = [], [0]
+
+    def ok(cond, what):
+        seen[0] += 1
+        if not cond:
+            bad.append(what)
+    seed = {"v": 1, "entries": [{"repo": "acme/tool", "name": "Acme tool", "commit": "a" * 40, "dir": ".", "install": "npm ci", "test": "npm test", "added": "2026-11-27", "batch": 0}]}
+    t0 = datetime.datetime(2026, 12, 1, 9, 0, tzinfo=datetime.timezone.utc)
+    passed = {"STATE": "ran", "PASSED": "12", "FAILED": "0", "TOTAL": "12", "RUNNER": "jest", "LOCK": "b" * 64}
+    failing = {"STATE": "ran", "PASSED": "10", "FAILED": "2", "TOTAL": "12", "RUNNER": "jest", "LOCK": "b" * 64}
+    # Two runs at the same moment: a first hold is dated from the run itself, so only the run link may differ.
+    strip = lambda d: {k: v for k, v in d.items() if k not in ("run", "ran_at")}
+
+    def fresh(extra_files=None):
+        d = pathlib.Path(tempfile.mkdtemp(prefix="outside-record-"))
+        _dump(d / "outside" / "seed.json", copy.deepcopy(seed))
+        for rel, data in (extra_files or {}).items():
+            _dump(d / rel, data)
+        return d
+    res = "outside/results/acme__tool.json"
+    for name, outcome in (("a pass", passed), ("a non-pass", failing)):
+        free, paid = fresh(), fresh()
+        write(dict(outcome, WANT="acme/tool", RUN="https://x/free"), free, t0)
+        write(dict(outcome, WANT="acme/tool", RUN="https://x/paid", CHECK_ID="elc-" + "1" * 24, COMMIT="a" * 40), paid, t0)
+        a, b = _read(free / res), _read(paid / res)
+        ok(a and strip(a) == strip(b), f"{name}: paid and free results differ: {a} {b}")
+        ok(a.get("listed_at") == "2026-11-27", f"{name}: listed_at not copied")
+        chk = _read(paid / "outside" / "checks" / ("elc-" + "1" * 24 + ".json"))
+        ok(chk.get("completed") is True, f"{name}: a run to a summary is completed")
+        if outcome is failing:
+            ok(a["state"] == "held" and "passed" not in chk and chk["state"] == "held", f"{name}: a non-pass is held with no counts")
+        else:
+            ok(chk.get("passed") == 12 and chk.get("total") == 12, f"{name}: counts on a pass")
+    # The same non-pass a week later on the same commit: counts, paid or free alike.
+    held = {"v": 1, "kind": "outside-seed", "repo": "acme/tool", "commit": "a" * 40, "state": "held", "held_at": stamp_of(t0), "held_until": stamp_of(t0 + datetime.timedelta(days=7))}
+    later = t0 + datetime.timedelta(days=7, hours=1)
+    free, paid = fresh({res: held}), fresh({res: held})
+    write(dict(failing, WANT="acme/tool", RUN="r1"), free, later)
+    write(dict(failing, WANT="acme/tool", RUN="r2", CHECK_ID="elc-" + "2" * 24, COMMIT="a" * 40), paid, later)
+    ok(strip(_read(free / res)) == strip(_read(paid / res)) and _read(free / res)["state"] == "ran", "after the hold: same counts paid or free")
+    # A paid check of a new commit moves the seed's pin.
+    d = fresh()
+    write(dict(passed, WANT="acme/tool", RUN="r", CHECK_ID="elc-" + "3" * 24, COMMIT="c" * 40), d, t0)
+    ok(_read(d / "outside" / "seed.json")["entries"][0]["commit"] == "c" * 40 and _read(d / res)["commit"] == "c" * 40, "the pin moves to the checked commit")
+    # Incomplete: not completed, never settled.
+    d = fresh()
+    write({"STATE": "couldn't run", "REASON": "couldn't run here: the install did not complete (exit 1)", "WANT": "acme/tool", "RUN": "r", "CHECK_ID": "elc-" + "4" * 24, "COMMIT": "a" * 40}, d, t0)
+    chk = _read(d / "outside" / "checks" / ("elc-" + "4" * 24 + ".json"))
+    ok(chk.get("completed") is False and chk.get("reason", "").startswith("couldn't run here"), "an incomplete check is not completed")
+    # Unlisted: the checks file only.
+    d = fresh()
+    files = write(dict(passed, WANT="other/thing", RUN="r", CHECK_ID="elc-" + "5" * 24, COMMIT="d" * 40, TEST_COMMAND="npm test"), d, t0)
+    ok(files == ["outside/checks/elc-" + "5" * 24 + ".json"] and not (d / "outside" / "results").exists(), f"an unlisted check writes its checks file only: {files}")
+    # Hive work: refused, not completed, no results.
+    d = fresh()
+    write(dict(passed, WANT="HivemindOS-Agents/hivepunk-547", RUN="r", CHECK_ID="elc-" + "6" * 24, COMMIT="d" * 40), d, t0)
+    chk = _read(d / "outside" / "checks" / ("elc-" + "6" * 24 + ".json"))
+    ok(chk.get("completed") is False and chk.get("reason") == REFUSED_HIVE, "a Hive repository is refused on the paid path")
+    # Withdrawn: no results file again from the seed run.
+    d = fresh({"outside/withdrawn.json": {"v": 1, "entries": [{"repo_sha256": withdrawn_hash("acme/tool"), "withdrawn_at": stamp_of(t0), "issue": "https://github.com/x/y/issues/1"}]}})
+    ok(write(dict(passed, WANT="acme/tool", RUN="r"), d, t0) == [], "a withdrawn repository is not recorded")
+    ok(claim_nonce("Acme/Tool") == claim_nonce("acme/tool") and len(claim_nonce("a/b")) == len("hiveos-claim-") + 16, "the claim nonce")
+    for b in bad:
+        print("FAIL", b)
+    print(f"outside_record self-test: {seen[0] - len(bad)} of {seen[0]}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--self-test"]:
+        sys.exit(self_test())
+    if sys.argv[1:2] == ["write"]:
+        for f in write(dict(os.environ)):
+            print(f)
+        sys.exit(0)
+    print(__doc__, file=sys.stderr)
+    sys.exit(2)

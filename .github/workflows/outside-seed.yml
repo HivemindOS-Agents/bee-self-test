@@ -8,8 +8,17 @@
 # output goes to a file, and only counts leave the job. The record job runs no outside code. A non-pass is written as
 # "held" with no counts until a run at least 7 days later on the same commit (the 7-day hold); a run that could not
 # finish says why in a few words. No line of anyone's output is published, and nothing here is a score.
+#
+# A paid outside check (row 133, guard 310) comes as repository_dispatch "outside-check" from the agents service, with
+# {repo, commit, check_id}. It is the same run: a listed repository keeps its seed.json commands (at the checked
+# commit), an unlisted one gets commands from scripts/outside_detect.py's fixed list, chosen inside the run job. The
+# record job writes outside/checks/<check_id>.json with `completed`, which is all the agents service settles on, and
+# scripts/outside_record.py writes the public results file for a listed repository with the same function as a free
+# run, so paying never changes the public record (guard 297). HivemindOS's own repositories are refused here.
 name: outside-seed
 on:
+  repository_dispatch:
+    types: [outside-check]
   workflow_dispatch:
     inputs:
       repo:
@@ -19,7 +28,7 @@ on:
     - cron: "0 9 * * 1"
   push:
     branches: [main]
-    paths: ["scripts/outside_counts.py", ".github/workflows/outside-seed.yml"]
+    paths: ["scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
 permissions: {}
 jobs:
   selftest:
@@ -32,6 +41,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/outside_counts.py --self-test
+      - run: python3 scripts/outside_detect.py --self-test
+      - run: python3 scripts/outside_record.py --self-test
   plan:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -51,7 +62,7 @@ jobs:
             sleep 2
           done
   run:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions: {}
@@ -63,6 +74,7 @@ jobs:
       runner: ${{ steps.result.outputs.runner }}
       reason: ${{ steps.result.outputs.reason }}
       lock: ${{ steps.result.outputs.lock }}
+      test_command: ${{ steps.result.outputs.test_command }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -73,38 +85,64 @@ jobs:
       - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
         with:
           python-version: "3.12"
-      - name: The entry, from outside/seed.json only
+      - name: The entry, from outside/seed.json, or a paid check's repository and commit
         env:
-          WANT: ${{ github.event.inputs.repo }}
+          WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
+          CHECK_ID: ${{ github.event.client_payload.check_id }}
+          COMMIT: ${{ github.event.client_payload.commit }}
         run: |
           python3 - <<'PY'
           import json, os, re
-          want = os.environ["WANT"]
+          want, check, commit = os.environ["WANT"] or "", os.environ.get("CHECK_ID") or "", os.environ.get("COMMIT") or ""
+          tmp = os.environ["RUNNER_TEMP"]
+          open(os.path.join(tmp, "r.env"), "w").write("state=\n")
           entry = next((e for e in json.load(open("outside/seed.json"))["entries"] if e["repo"] == want), None)
-          if not entry or not re.fullmatch(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}", entry["repo"]) or not re.fullmatch(r"[0-9a-f]{40}", entry["commit"]):
+          env = open(os.environ["GITHUB_ENV"], "a")
+          if check:
+              if not re.fullmatch(r"elc-[0-9a-f]{24}", check) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}", want) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                  raise SystemExit("not a check: repo, commit and check_id are required")
+              if want.split("/")[0].lower() in ("hivemindos-agents", "liamvisionary"):
+                  open(os.path.join(tmp, "r.env"), "a").write("reason=refused: HivemindOS's own work is checked free and never on the paid path\n")
+                  env.write("SEED_SKIP=1\n")
+                  raise SystemExit(0)
+              entry = dict(entry, commit=commit) if entry else {"repo": want, "commit": commit, "dir": ".", "install": None, "test": None}
+          elif not entry:
+              raise SystemExit("not an entry of outside/seed.json")
+          if not re.fullmatch(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}", entry["repo"]) or not re.fullmatch(r"[0-9a-f]{40}", entry["commit"]):
               raise SystemExit("not an entry of outside/seed.json")
           if not re.fullmatch(r"[A-Za-z0-9._/-]{1,100}", entry["dir"]) or ".." in entry["dir"]:
               raise SystemExit("bad dir")
-          with open(os.environ["GITHUB_ENV"], "a") as env:
-              for k in ("repo", "commit", "dir"):
-                  env.write(f"SEED_{k.upper()}={entry[k]}\n")
-          open(os.path.join(os.environ["RUNNER_TEMP"], "install.sh"), "w").write(entry["install"] + "\n")
-          open(os.path.join(os.environ["RUNNER_TEMP"], "test.sh"), "w").write(entry["test"] + "\n")
+          for k in ("repo", "commit", "dir"):
+              env.write(f"SEED_{k.upper()}={entry[k]}\n")
+          if entry["install"] is None:
+              env.write("SEED_DETECT=1\n")
+          else:
+              open(os.path.join(tmp, "install.sh"), "w").write(entry["install"] + "\n")
+              open(os.path.join(tmp, "test.sh"), "w").write(entry["test"] + "\n")
           PY
       - name: Clone at the pinned commit
+        if: env.SEED_SKIP != '1'
         run: |
           set -eu
           mkdir "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
           git init -q && git remote add origin "https://github.com/${SEED_REPO}.git"
           git -c protocol.version=2 fetch -q --depth 1 origin "$SEED_COMMIT" && git checkout -q FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$SEED_COMMIT"
+      - name: Commands for an unlisted repository, from the fixed list only
+        if: env.SEED_SKIP != '1' && env.SEED_DETECT == '1'
+        run: |
+          cd "$RUNNER_TEMP/t"
+          # -I: nothing in the clone is on the import path; the detector only reads files.
+          python3 -I "$GITHUB_WORKSPACE/scripts/outside_detect.py" . --out-dir "$RUNNER_TEMP" > "$RUNNER_TEMP/detect.json"
+          python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print('reason=' + d['reason']) if 'reason' in d else None" "$RUNNER_TEMP/detect.json" >> "$RUNNER_TEMP/r.env"
       - name: Install, then the repository's own tests with the network off
+        if: env.SEED_SKIP != '1'
         shell: bash
         run: |
           # Not -e: a failed install or test is a result to record, not a stop.
           set +e -u
           cd "$RUNNER_TEMP/t"
-          echo "state=" > "$RUNNER_TEMP/r.env"
+          if grep -q '^reason=' "$RUNNER_TEMP/r.env"; then exit 0; fi
           if find . -path ./.git -prune -o -type f \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.so' -o -iname '*.dylib' \) -print | grep -q .; then
             echo "reason=refused: the repository ships native binaries (rule 24)" >> "$RUNNER_TEMP/r.env"; exit 0
           fi
@@ -142,21 +180,29 @@ jobs:
           else:
               state, reason = "couldn't run", f"couldn't run here: no test summary was found (exit {re.sub(r'[^0-9]', '', r.get('code', '')) or 'unknown'})"
           print(f"state={state}\nreason={reason}\nlock={lock}")
+          try:
+              test = open(os.path.join(os.environ["RUNNER_TEMP"], "test.sh")).read().strip()
+          except OSError:
+              test = ""
+          # Only a command of the fixed list or seed.json's own reaches the record (the detector writes only those).
+          print("test_command=" + re.sub(r"[^A-Za-z0-9 ._/@&|()'=-]", "", test)[:200])
           if state == "ran":
               print(f"passed={int(c['passed'])}\nfailed={int(c['failed'])}\ntotal={int(c['total'])}\nrunner={c['runner']}")
           PY
   record:
     needs: run
-    if: always() && github.event_name == 'workflow_dispatch'
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Record the run, holding a non-pass for 7 days
+      - name: Record the run, holding a non-pass for 7 days (scripts/outside_record.py, the same for a free run and a paid check)
         env:
-          WANT: ${{ github.event.inputs.repo }}
+          WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
+          CHECK_ID: ${{ github.event.client_payload.check_id }}
+          COMMIT: ${{ github.event.client_payload.commit }}
           STATE: ${{ needs.run.outputs.state }}
           PASSED: ${{ needs.run.outputs.passed }}
           FAILED: ${{ needs.run.outputs.failed }}
@@ -164,46 +210,19 @@ jobs:
           RUNNER: ${{ needs.run.outputs.runner }}
           REASON: ${{ needs.run.outputs.reason }}
           LOCK: ${{ needs.run.outputs.lock }}
+          TEST_COMMAND: ${{ needs.run.outputs.test_command }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
-          python3 - <<'PY'
-          import json, os, re, datetime
-          entry = next((e for e in json.load(open("outside/seed.json"))["entries"] if e["repo"] == os.environ["WANT"]), None)
-          if not entry:
-              raise SystemExit(0)
-          now = datetime.datetime.now(datetime.timezone.utc)
-          stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-          path = f"outside/results/{entry['repo'].replace('/', '__')}.json"
-          os.makedirs("outside/results", exist_ok=True)
-          try:
-              before = json.load(open(path))
-          except Exception:
-              before = {}
-          rec = {"v": 1, "kind": "outside-seed", "repo": entry["repo"], "name": entry["name"], "commit": entry["commit"], "dir": entry["dir"],
-                 "command": entry["test"], "lockfile_sha256": os.environ["LOCK"] or None, "ran_at": stamp, "run": os.environ["RUN"],
-                 "listing_source": "listed_by_hiveos", "network": "off while the tests ran", "keys": "none"}
-          state = os.environ["STATE"] if os.environ["STATE"] in ("ran", "couldn't run") else "couldn't run"
-          if state == "ran":
-              p, f, t = int(os.environ["PASSED"] or 0), int(os.environ["FAILED"] or 0), int(os.environ["TOTAL"] or 0)
-              counts = {"passed": p, "failed": f, "total": t, "runner": re.sub(r"[^A-Za-z -]", "", os.environ["RUNNER"])[:24]}
-              if f == 0:
-                  rec.update(state="ran", **counts)
-              else:
-                  held_at = before.get("held_at") if before.get("state") == "held" and before.get("commit") == entry["commit"] else stamp
-                  if (now - datetime.datetime.fromisoformat(held_at.replace("Z", "+00:00"))).days >= 7:
-                      rec.update(state="ran", held_from=held_at, **counts)
-                  else:
-                      until = (datetime.datetime.fromisoformat(held_at.replace("Z", "+00:00")) + datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
-                      rec.update(state="held", held_at=held_at, held_until=until)
-          else:
-              rec.update(state="couldn't run", reason=os.environ["REASON"] or "couldn't run here")
-          json.dump(rec, open(path, "w"), indent=2)
-          PY
+          # A paid check whose run job never reported (cancelled, refused input) is recorded as not completed.
+          if [ -n "${CHECK_ID:-}" ] && [ -z "${STATE:-}" ] && [ -z "${REASON:-}" ]; then export REASON="couldn't run here: the run did not finish"; fi
+          python3 scripts/outside_record.py write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add outside/results
+          mkdir -p outside/results outside/checks
+          git add outside/results outside/checks outside/seed.json
           git diff --cached --quiet && exit 0
-          git commit -q -m "outside-seed: ${WANT} at its pinned commit"
+          if [ -n "${CHECK_ID:-}" ]; then msg="outside-check: ${CHECK_ID} ${WANT}"; else msg="outside-seed: ${WANT} at its pinned commit"; fi
+          git commit -q -m "$msg"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
           exit 1
