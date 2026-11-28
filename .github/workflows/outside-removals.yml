@@ -1,0 +1,51 @@
+# "Remove this listing", honoured at the source within hours (dev update 2026-11-27 row 134, §70.8 D, guards 298 and
+# 311). Every 6 hours scripts/outside_removals.py reads the bee-scouts removal issues; one from the repository's owner,
+# a public member of its organisation, or with the claim file in place takes the entry out of outside/seed.json,
+# deletes its results file and appends a dated withdrawal (a hash, never the name) to outside/withdrawn.json. The Lab
+# reads outside/results at its build, and the monorepo's evidence-lab-removals workflow publishes the site when a
+# withdrawn entry is still live, so the 48 hours hold without waiting on anyone's publish. No outside code runs here.
+name: outside-removals
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/outside_removals.py", "fixtures/outside-removals/**", ".github/workflows/outside-removals.yml"]
+permissions: {}
+concurrency:
+  group: outside-removals
+  cancel-in-progress: false
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/outside_removals.py --self-test
+  removals:
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Honour removal requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/outside_removals.py run
+      - name: Commit the withdrawals
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A outside/seed.json outside/withdrawn.json outside/results
+          git diff --cached --quiet && exit 0
+          git commit -q -m "outside-removals: a listing withdrawn at its operator's request"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1

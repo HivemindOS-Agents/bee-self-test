@@ -57,7 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -c "import json; [print(e['repo']) for e in json.load(open('outside/seed.json'))['entries']]" | while read -r repo; do
+          python3 -c "import sys; sys.path.insert(0, 'scripts'); import json, outside_record as r; w = r.load_withdrawn('.'); [print(e['repo']) for e in json.load(open('outside/seed.json'))['entries'] if r.withdrawn_hash(e['repo']) not in w]" | while read -r repo; do
             gh workflow run outside-seed.yml --repo "$GITHUB_REPOSITORY" -f repo="$repo"
             sleep 2
           done

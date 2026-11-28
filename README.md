@@ -194,3 +194,17 @@ added. Each run writes one line to `outside/batches.jsonl` with what it consider
 then dispatches `outside-seed` for each new entry. Results files carry the entry's `added` as `listed_at`.
 
     python3 scripts/outside_batch.py --self-test
+
+### Remove this listing, at the source (row 134)
+
+`outside-removals` runs every 6 hours. `scripts/outside_removals.py` reads the bee-scouts issues titled exactly
+"HiveOS Evidence Lab removal: owner/repo" and honours one from the repository's owner, a public member of its
+organisation, or with the entry's claim nonce in `.well-known/hiveos-claim.txt` on its default branch (the rule of
+core `evidence-lab-outside.ts`). The entry leaves `outside/seed.json`, its results file is deleted (git keeps the
+history; no published line is edited, the listing is withdrawn), and `outside/withdrawn.json` gets a dated
+withdrawal: the repository's hash (`sha256("hiveos-evidence-lab-withdrawn:" + owner/repo lower-case)`), when it was
+asked, when it was withdrawn, the issue and on what grounds. Never the name. A withdrawn repository comes back only
+through a new claim: the batch, the Monday plan and the record job refuse its hash, and listing it again means
+removing its withdrawal entry on purpose in the same commit that re-adds it.
+
+    python3 scripts/outside_removals.py --self-test

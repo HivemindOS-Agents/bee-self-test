@@ -1,0 +1,66 @@
+{
+ "https://api.github.com/orgs/member-asks/public_members/alice": {
+  "body": "",
+  "status": 204
+ },
+ "https://api.github.com/search/issues?q=repo%3AHivemindOS-Agents/bee-scouts%20in%3Atitle%20%22HiveOS%20Evidence%20Lab%20removal%22&per_page=100": {
+  "body": {
+   "items": [
+    {
+     "created_at": "2026-11-30T00:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/20",
+     "title": "HiveOS Evidence Lab removal: owner-asks/tool",
+     "user": {
+      "login": "owner-asks"
+     }
+    },
+    {
+     "created_at": "2026-11-30T01:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/21",
+     "title": "HiveOS Evidence Lab removal: member-asks/tool",
+     "user": {
+      "login": "alice"
+     }
+    },
+    {
+     "created_at": "2026-11-30T02:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/22",
+     "title": "HiveOS Evidence Lab removal: claim-asks/tool",
+     "user": {
+      "login": "bob"
+     }
+    },
+    {
+     "created_at": "2026-11-30T03:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/23",
+     "title": "HiveOS Evidence Lab removal: stranger-asks/tool",
+     "user": {
+      "login": "mallory"
+     }
+    },
+    {
+     "created_at": "2026-11-30T04:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/24",
+     "title": "HiveOS Evidence Lab removal: wrong-title/tool please",
+     "user": {
+      "login": "wrong-title"
+     }
+    },
+    {
+     "created_at": "2026-11-30T05:00:00Z",
+     "html_url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/25",
+     "title": "HiveOS Evidence Lab removal: already/withdrawn",
+     "user": {
+      "login": "already"
+     }
+    }
+   ]
+  }
+ },
+ "https://raw.githubusercontent.com/claim-asks/tool/HEAD/.well-known/hiveos-claim.txt": {
+  "body": "hello\nhiveos-claim-b7ebdcf02678c2c1\n"
+ },
+ "https://raw.githubusercontent.com/stranger-asks/tool/HEAD/.well-known/hiveos-claim.txt": {
+  "body": "hiveos-claim-0000000000000000\n"
+ }
+}
