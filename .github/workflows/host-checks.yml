@@ -62,6 +62,12 @@
 #                                  keyed on its bundle id; live, every rescore recorded here is in its bundle
 #   scripts/launch_fix_guards.py   HB-087 (23 Nov v5 section 2): the launch fixes' public guards, M1, M2, M3, M4, M6, M9 and
 #                                  HB-076, each failing first on a seeded bad fixture
+#   scripts/holder_wording.py      guard 305 (27 Nov 2026 update, section 74 item 4) with guard 313's wording: no
+#                                  "Holder-directed" and no holder step before ordinary work in bee-scouts' MONITOR.md and
+#                                  templates, or in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files
+#   scripts/readme_files.py        guard 307 (section 74 item 6): a guarded tool (readme_guard.json, 547's restored
+#                                  uniswap-v4-upgrade-watch) keeps every file its README names, and its newest self-test
+#                                  passed on its current files
 #   scripts/security_hygiene.py    HB-071 B, C and D: the headers and security.txt on three hivemindos.app pages, main's
 #                                  ruleset on these repositories, and no internal host or home path in the agents' trees
 #   scripts/commit_gates.py        B-08r1 (the 15 Nov self-watchdog pack, S11): D1 a path the tool's files name is not in
@@ -98,7 +104,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/readme_files.py", "readme_guard.json"]
 permissions: {}
 jobs:
   fixtures:
@@ -152,6 +158,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_claim_watch_read_cap.py'
           python3 scripts/rescore_writeback.py --self-test
           python3 scripts/launch_fix_guards.py --self-test
+          python3 scripts/holder_wording.py --self-test
+          python3 scripts/readme_files.py --self-test
           python3 scripts/security_hygiene.py --self-test
           python3 scripts/live_gate.py --self-test
           python3 scripts/commit_gates.py --self-test
@@ -260,6 +268,15 @@ jobs:
               || python3 scripts/live_gate.py unread "HB-071 security_hygiene" "hivepunk-${n}"
           done
           python3 scripts/live_gate.py run "HB-071 security_hygiene" -- python3 scripts/security_hygiene.py --repos "${GITHUB_REPOSITORY_OWNER}/bee-self-test" "${GITHUB_REPOSITORY_OWNER}/bee-scouts" --trees "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: Live, guard 305 no holder step in bee-scouts' MONITOR.md and templates (enforced), nor in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files (report-only until its decide-by date)
+        run: |
+          { git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-wording" \
+              && git -C "$RUNNER_TEMP/scouts-wording" sparse-checkout set templates; } || python3 scripts/live_gate.py unread "guard 305 holder_wording templates" "bee-scouts"
+          python3 scripts/live_gate.py run "guard 305 holder_wording templates" -- python3 scripts/holder_wording.py --scouts "$RUNNER_TEMP/scouts-wording"
+          python3 scripts/live_gate.py run "guard 305 holder_wording agent files" -- python3 scripts/holder_wording.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: Live, guard 307 a guarded tool keeps every file its README names and is self-tested on its current files (enforced)
+        run: |
+          python3 scripts/live_gate.py run "guard 307 readme_files" -- python3 scripts/readme_files.py --live --guard readme_guard.json --results results
       - name: Live, B-43r every outside LEDGER row's body carries its agent's disclosure and no promotion (enforced)
         env:
           GH_TOKEN: ${{ github.token }}

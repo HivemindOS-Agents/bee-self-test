@@ -6,7 +6,9 @@ opportunities_48h.py and opportunities_hb060.py.
   spotted(block)        it carries a valid `- Spotted:` record: a line with an address (http or https) and a commit
                         SHA (7 to 64 hex, at least one letter), as `<url>@<sha>`, `<url> @ <sha>`, `(commit <sha>)`,
                         `sha <sha>` or a /commit/, /blob/ or /tree/ address that names one (25 Nov 2026 update, rows
-                        82 and 84, guard 241). The host does not write Spotted lines yet; when it does, they are read.
+                        82 and 84, guard 241). The host writes one for an item whose signal score reached GO
+                        (hivemindos 8e7866eb1a and 13a3be3ea6, 25 Nov rows 81 to 87; row 132 host fix 5 of 27 Nov);
+                        an item under GO carries a "- Spotted score:" line instead, which is not a record.
   status(block)         its Status word (Candidate, Picked, Building, Shipped, Expired, ...)
   tier(block)           its Tier word, or None
   ask_urls(block)       the addresses of its quoted asks, in order

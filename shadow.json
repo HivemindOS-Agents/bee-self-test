@@ -332,7 +332,13 @@
         "check": "M1, M2, M3, M4, M6, M9 and HB-076 on the live public files",
         "metric": "launch-fix regressions per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-11-29",
+          "by": "agent, on Liam's 28 Nov 'do it ALL' (27 Nov update, section 74 item 3: make HB-087 and HB-076 failing-first in CI). Its six fixtures fail first already; the one live miss on 29 Nov, #115's missing health file, is fixed host-side (the 06:00 sweep writes a health file for every coin-holding agent, hivemindos hivepunkz-agents index.ts runAutonomyHealth), so from the first sweep after that release a miss is a host bug"
+        }
+      ]
     },
     {
       "id": "HB-071 security_hygiene",
@@ -378,6 +384,19 @@
           "by": "agent, on Liam's 27 Nov 'YOU DECIDE'; the host's preflight already refuses both, so a failing row is a host bug"
         }
       ]
+    },
+    {
+      "id": "guard 305 holder_wording agent files",
+      "script": "scripts/holder_wording.py --trees",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-29",
+        "decideBy": "2026-12-06",
+        "check": "no Holder-directed line and no holder step before ordinary work in each agent repository's AUTONOMY.md, PLAYBOOK.md, GOAL.md and SKILL.md files (agent-written goals included)",
+        "metric": "sentences found per run (0 on 29 Nov across 547, 632, 667, 1071 and 86)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

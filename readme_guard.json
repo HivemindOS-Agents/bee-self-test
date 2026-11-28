@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "about": "Tools whose README-named files and self-test are guarded on every change (scripts/readme_files.py; guard 307 of the 27 Nov 2026 dev update, section 74 item 6). A fix counts as done only with its guard.",
+  "tools": [
+    {
+      "repo": "hivepunk-547",
+      "tool": "uniswap-v4-upgrade-watch",
+      "since": "2026-11-29",
+      "why": "step 10's files were restored by the host on 26 Nov 2026 (cea9b70 to aa5cf45) and its runner passed at 09:33:56 UTC (run 45793099066); nothing guarded the restore"
+    }
+  ],
+  "records": ["SELFTEST_OUTPUT.md", "POST_UPLOAD_CHECK.md"]
+}
