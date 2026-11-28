@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The HiveOS Evidence Lab's weekly outside batch: +10 entries every 7 days, never past the criteria (dev update
-2026-11-27 row 134, guard 298). Day 1 was Thursday 27 Nov 2026 (batch 0, the nine seed entries); each Thursday adds
-batch n+1.
+2026-11-27 row 134, guard 298). Day 1 was Thursday 27 Nov 2026 (batch 0, the nine seed entries); each Wednesday (Days 7,
+14, 21, 28 ...) adds batch n+1.
 
 Read-only, keyless sources (each one that does not answer is recorded "not read"; the batch stops only when none do):
   - MCP Registry   https://registry.modelcontextprotocol.io/v0/servers?search=x402  (repository.url)
@@ -170,9 +170,29 @@ def screen(reader, repo, hit, hive_wallets, now):
                   "test": got["test"], "source": f"{' + '.join(hit['sources'])} screen, {now.strftime('%Y-%m-%d')}", "_tests": len(tests), "_sources": len(hit["sources"])}
 
 
-def run(reader, root=".", now=None):
+def ran_this_week(root, now):
+    """A batch that read at least one source in the last 6 days: the schedule and the agents service's Wednesday dispatch
+    both start one, and only the first counts (pace never doubles)."""
+    try:
+        lines = (pathlib.Path(root) / "outside" / "batches.jsonl").read_text().splitlines()
+    except OSError:
+        return False
+    for l in lines:
+        try:
+            r = json.loads(l)
+            at = outside_record.parse(r["at"])
+        except (ValueError, KeyError, TypeError):
+            continue
+        if (now - at).total_seconds() < 6 * 86400 and any(v == "read" for v in (r.get("sources") or {}).values()):
+            return True
+    return False
+
+
+def run(reader, root=".", now=None, force=False):
     root = pathlib.Path(root)
     now = now or datetime.datetime.now(datetime.timezone.utc)
+    if not force and ran_this_week(root, now):
+        return {"at": outside_record.stamp_of(now), "skipped": "a batch already ran in the last 6 days", "sources": {}}, []
     seed_path = root / "outside" / "seed.json"
     seed = json.loads(seed_path.read_text())
     listed = {e["repo"].lower() for e in seed["entries"]}
@@ -271,6 +291,11 @@ def self_test():
     shutil.copy(base / "seed.json", d3 / "outside" / "seed.json")
     line3, new3 = run(Reader({}), d3, now)
     ok(new3 == [] and all(v != "read" for v in line3["sources"].values()), "no source read: nothing added")
+    # Twice in one week (the schedule and the agents service's dispatch): the second adds nothing.
+    line4, new4 = run(Reader(fixtures), d, now + datetime.timedelta(hours=3))
+    ok(new4 == [] and line4.get("skipped"), f"a second batch in the same week adds nothing: {line4}")
+    line5, _ = run(Reader(fixtures), d, now + datetime.timedelta(days=7))
+    ok(not line5.get("skipped") and line5["batch"] == 2, f"the next week's batch runs: {line5.get('batch')}")
     for path in (d, d2, d3):
         shutil.rmtree(path, ignore_errors=True)
     for b in bad:
@@ -285,10 +310,12 @@ def main(argv):
     if argv[:1] != ["run"]:
         print(__doc__, file=sys.stderr)
         return 2
-    line, new = run(Reader(token=os.environ.get("GITHUB_TOKEN")))
+    line, new = run(Reader(token=os.environ.get("GITHUB_TOKEN")), force="--force" in argv)
     print(json.dumps(line, sort_keys=True))
     if "--out-new" in argv:
         pathlib.Path(argv[argv.index("--out-new") + 1]).write_text("".join(f"{r}\n" for r in new))
+    if line.get("skipped"):
+        return 0
     return 0 if any(v == "read" for v in line["sources"].values()) else 1
 
 

@@ -1,5 +1,6 @@
 # The HiveOS Evidence Lab's weekly outside batch (dev update 2026-11-27 row 134, guard 298): +10 entries every 7 days,
-# never past the selection criteria. Day 1 was Thursday 27 Nov 2026, so the batch runs on Thursdays; the agents service
+# never past the selection criteria. Day 1 was Thursday 27 Nov 2026, so the batches land on Days 7, 14, 21, 28 ...:
+# Wednesdays (the first on 3 Dec), which puts ~50 entries up by Day 28 as row 134 says; the agents service
 # can also send repository_dispatch "outside-batch". scripts/outside_batch.py reads the public catalogs and GitHub's
 # public API only (no outside code runs here), appends at most 10 passing repositories to outside/seed.json pinned at
 # their default branch's head, writes a line to outside/batches.jsonl, and the new entries are then run by
@@ -7,7 +8,7 @@
 name: outside-batch
 on:
   schedule:
-    - cron: "0 9 * * 4"
+    - cron: "0 9 * * 3"
   repository_dispatch:
     types: [outside-batch]
   workflow_dispatch:

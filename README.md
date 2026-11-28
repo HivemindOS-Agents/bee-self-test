@@ -182,7 +182,7 @@ once a buyer's payment is verified. It is the same run:
 
 ### The weekly batch: +10 every 7 days (row 134)
 
-`outside-batch` runs on Thursdays (Day 1 was Thursday 27 Nov 2026), on `repository_dispatch` `outside-batch` and by
+`outside-batch` runs on Wednesdays, Days 7, 14, 21, 28 ... (Day 1 was Thursday 27 Nov 2026), on `repository_dispatch` `outside-batch` and by
 hand. `scripts/outside_batch.py` reads the MCP Registry (x402 search, every page), Agentic.Market, Autonomo and the
 Bazaar discovery list, keyless and read-only; x402scan is never read, because its reads are paid. Each repository
 linked from them is read on GitHub's public API and must pass every selection criterion: Base, a public catalog, a
