@@ -1,0 +1,37 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "opendesign-9552-repro-checklist",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "0568a3402ddd3c002e9a2d778e7af589e9d0aa2d",
+  "tree": "e007c70cba8042f555bae084fa6792ed49b9f0e0",
+  "check_sha256": "a695485c77c850fe54ffad7e152daa0452e23370ffd924927313bb00f995ea25",
+  "at": "2026-11-28T19:01:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46178910976",
+  "tail": "PASS CSV with no rows exits 2\nPASS CSV with an unexpected column exits 2\nPASS main() prints FACT/UNKNOWN and exits 0\nPASS card body names the title, every column and steps 1/5/10/13\nPASS card body names the related issues and the caveats\nPASS all labels are exactly FACT or UNKNOWN\nself_test: 20 check(s), 0 failed\nEXIT=0",
+  "gates": {
+    "v": 1,
+    "commit": "0568a3402ddd3c002e9a2d778e7af589e9d0aa2d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46178910976",
+    "tested_sha": "0568a3402ddd3c002e9a2d778e7af589e9d0aa2d",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "a695485c77c850fe54ffad7e152daa0452e23370ffd924927313bb00f995ea25",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  }
+}
