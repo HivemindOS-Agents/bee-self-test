@@ -1,40 +1,35 @@
 {
   "repo": "hivepunk-632",
   "tool": "hf-issue-comment-draft",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "c232f87dd079f75e25408ea65a9e8735f7676f3f",
-  "tree": "d867b2b5863f3492954d512a9875e82f3b955a5f",
+  "sha": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
+  "tree": "f64f5f88953146db6ee6e3a11c4a938b805a60e5",
   "check_sha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
-  "at": "2026-11-28T15:16:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46158942629",
-  "tail": "PASS CSV with a missing column exits 2\nPASS CSV with no rows exits 2\nPASS FACT row with an empty value is rejected (exit 1)\nPASS UNKNOWN row carrying 0 is rejected\nPASS DERIVED label is rejected\nFAIL lower-case fact label is rejected (AssertionError([]))\nself_test: 12 check(s), 1 failed\nEXIT=1",
+  "at": "2026-11-28T15:48:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46161781329",
+  "tail": "PASS CSV with a missing column exits 2\nPASS CSV with no rows exits 2\nPASS FACT row with an empty value is rejected (exit 1)\nPASS UNKNOWN row carrying 0 is rejected\nPASS DERIVED label is rejected\nPASS lower-case fact label is rejected\nself_test: 12 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "c232f87dd079f75e25408ea65a9e8735f7676f3f",
+    "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46158942629",
-    "tested_sha": "c232f87dd079f75e25408ea65a9e8735f7676f3f",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46161781329",
+    "tested_sha": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
+    "check_from": "base",
     "base_sha": "2fb5192c8da98518bb41025cc3a9934b1280dce7",
     "check_sha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
     "check_edited": false,
-    "base_check": "not-run",
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "failed",
-  "verdict_at": "2026-11-28T15:31:36Z",
-  "verdict_by": "hivemindos"
+  }
 }
