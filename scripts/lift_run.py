@@ -778,6 +778,30 @@ def lift_block(ts, results, model, run_at, report, skill_sha, stopped=None, held
     }
 
 
+def rescore_run(record, ts, skill_sha, source):
+    """B-23r: a run made on a task set that was reviewed after it. The review changes nothing the run was scored on (the
+    tasks, the skill and its pin: tasksetSha256 and skillSha256 must both be the run's), so the run's own results give its
+    lift block again with the review counted. Only the tune counts, state, lift and reviewer change; the held-out,
+    calibration and gap blocks are the run's. Returns (record, None) or (None, why)."""
+    lift = record.get("lift") if isinstance(record.get("lift"), dict) else None
+    if not lift or not isinstance(record.get("results"), dict):
+        return None, "not a recorded run"
+    if lift.get("tasksetSha256") != taskset_sha256(ts) or ts.get("tasksetSha256") != taskset_sha256(ts):
+        return None, "the task set is not the one the run was scored on"
+    if lift.get("skillSha256") != skill_sha:
+        return None, "the skill file is not the one the run used"
+    if review_problem(ts):
+        return None, f"the task set's review does not count: {review_problem(ts)}"
+    if lift.get("stoppedBecause"):
+        return None, "an incomplete run stays incomplete"
+    fresh = lift_block(ts, record["results"], lift.get("model"), lift.get("runAt"), lift.get("report"), skill_sha)
+    kept = {k: lift[k] for k in ("heldOut", "gap", "previousSkillSha256", "calibration") if k in lift}
+    out = dict(record)
+    out["lift"] = {**fresh, **kept}
+    out["rescored"] = {"from": source, "why": "the task set was reviewed after the run; same tasksetSha256 and skillSha256", "reviewedAt": ts.get("reviewedAt")}
+    return out, None
+
+
 def lift_block_problems(lift, current_skill_sha, ts=None):
     """The CI checks on a published lift block (HB-036): a skill file that changed is marked stale, a partial or
     incomplete run is never shown as lift, and a reviewer with the writer's or publisher's owner never counts."""
@@ -918,6 +942,7 @@ def parser():
     p.add_argument("--verify-held-out", metavar="HELD_OUT_JSON", help="pick again from the chain and compare, against --taskset")
     p.add_argument("--check-promotion", metavar="LIFT_JSON", help="whether a lift block is a promote test (HB-036 +)")
     p.add_argument("--audit", nargs="+", metavar="RUN_JSON", help="report-only: what each recorded run lacks")
+    p.add_argument("--rescore", metavar="RUN_JSON", help="B-23r: a recorded run's lift block again, from its own results, against --taskset once it is reviewed (same tasksetSha256 and skill); no model is called, into --out")
     p.add_argument("--held-out", metavar="HELD_OUT_JSON", help="a run: also run these held-out tasks")
     p.add_argument("--calibration", metavar="CALIBRATION_JSON", help="a run: the proxy-vs-runtime record for this task set and model")
     p.add_argument("--previous-skill-file", help="a run of a rewritten skill: the version before it, run on the held-out tasks")
@@ -1000,6 +1025,18 @@ def main(argv=None):
         problems = verify_held_out(held, ts, rpc) + verify_tasks(held, rpc)
         print(json.dumps({"verified": not problems, "tasks": len(held.get("tasks") or []), "review": review_problem(held) or "counts", "problems": problems}, indent=1))
         return 1 if problems else 0
+    if a.rescore:
+        if not a.taskset or not a.skill_file or not a.out:
+            p.error("--rescore needs --taskset, --skill-file and --out")
+        record, ts = load_json(a.rescore), load_json(a.taskset)
+        out, why = rescore_run(record, ts, sha256_bytes(open(a.skill_file, "rb").read()), a.rescore)
+        if why:
+            return refused(why)
+        with open(a.out, "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")
+        print(json.dumps({"state": out["lift"]["state"], "lift": out["lift"]["lift"], "reviewedBy": out["lift"]["reviewedBy"]}, indent=1))
+        return 0
     if a.check_promotion:
         record = load_json(a.check_promotion)
         problems = promotion_problems(record.get("lift") if isinstance(record.get("lift"), dict) else record)

@@ -573,3 +573,38 @@ class HeldOut(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Rescore(unittest.TestCase):
+    """B-23r: a run made before its task set was reviewed is scored again from its own results once the review counts."""
+
+    def recorded(self):
+        ts = taskset(reviewed=False)
+        results = {t["id"]: {"with": {"outcome": "pass"}, "without": {"outcome": "pass" if i else "fail"}} for i, t in enumerate(ts["tasks"])}
+        lift = lr.lift_block(ts, results, "m", "2026-11-27T13:04:01Z", "local", SKILL_SHA)
+        lift["heldOut"] = {"state": "partial", "kept": True}
+        return {"lift": lift, "results": results}
+
+    def test_unreviewed_run_becomes_complete_after_review(self):
+        rec = self.recorded()
+        self.assertEqual(rec["lift"]["state"], "unreviewed")
+        self.assertIsNone(rec["lift"]["lift"])
+        out, why = lr.rescore_run(rec, taskset(reviewed=True), SKILL_SHA, "runs/x.json")
+        self.assertIsNone(why)
+        self.assertEqual(out["lift"]["state"], "complete")
+        self.assertEqual(out["lift"]["lift"], 1)
+        self.assertEqual(out["lift"]["reviewedBy"], "632")
+        self.assertEqual(out["lift"]["heldOut"], {"state": "partial", "kept": True}, "the run's held-out block is kept")
+        self.assertEqual(out["rescored"]["from"], "runs/x.json")
+
+    def test_refusals(self):
+        rec = self.recorded()
+        self.assertIn("review does not count", lr.rescore_run(rec, taskset(reviewed=False), SKILL_SHA, "x")[1])
+        self.assertIn("skill file", lr.rescore_run(rec, taskset(reviewed=True), "0" * 64, "x")[1])
+        changed = taskset(reviewed=True)
+        changed["tasks"] = changed["tasks"][:-1]
+        changed["tasksetSha256"] = lr.taskset_sha256(changed)
+        self.assertIn("not the one the run was scored on", lr.rescore_run(rec, changed, SKILL_SHA, "x")[1])
+        stopped = self.recorded()
+        stopped["lift"]["stoppedBecause"] = "cap"
+        self.assertIn("incomplete", lr.rescore_run(stopped, taskset(reviewed=True), SKILL_SHA, "x")[1])
