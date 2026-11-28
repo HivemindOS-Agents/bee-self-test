@@ -1,0 +1,37 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "x-tracking-stripper",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "a1b6bcfc77740507bf93f3124fd7ac70590a5ea0",
+  "tree": "8d81a26285bbaafbace99889ef6b279b9e22ad29",
+  "check_sha256": "728c503e78a5adf588536b1fea00e0568a42d108cb52661349cb984f3bfd44d4",
+  "at": "2026-11-28T14:48:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46156553846",
+  "tail": "ok: non-string input raises TypeError\nusage: python3 stripper.py URLS.txt [--out FILE]\nURLS.txt: one URL per line; cleaned lines are written out.\nremoved: utm_*, s, t, ref_src, ref_url (X/Twitter hosts only)\nok: CLI requires an input path\nerror: [Errno 2] No such file or directory: '/tmp/tmpjiw3lbfc/missing.txt'\nok: CLI exits 1 on a missing file\n\nResults: 26/26 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "a1b6bcfc77740507bf93f3124fd7ac70590a5ea0",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46156553846",
+    "tested_sha": "a1b6bcfc77740507bf93f3124fd7ac70590a5ea0",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "728c503e78a5adf588536b1fea00e0568a42d108cb52661349cb984f3bfd44d4",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  }
+}
