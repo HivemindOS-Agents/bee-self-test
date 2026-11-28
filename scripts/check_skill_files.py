@@ -48,7 +48,8 @@ def r24_unhashed(text: str) -> bool:
 
 def sha_enforced(today: str | None = None) -> bool:
     import datetime
-    return (today or datetime.date.today().isoformat()) >= R24_SHA_ENFORCED_FROM
+    # The switch is a UTC date: a runner's local clock (a Hetzner box, a laptop) must not move it by a day.
+    return (today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()) >= R24_SHA_ENFORCED_FROM
 
 def problem(text: str) -> str | None:
     match = FRONT.match(text)
