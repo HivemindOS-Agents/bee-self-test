@@ -1,0 +1,37 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "hf-issue-comment-draft",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "2fb5192c8da98518bb41025cc3a9934b1280dce7",
+  "tree": "bfebb7e47801b1192ecfc9055273cc61b317ac4b",
+  "check_sha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
+  "at": "2026-11-28T14:44:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46156145019",
+  "tail": "PASS DERIVED label is rejected\nPASS lower-case fact label is rejected\nFAIL committed checklist.csv loads and passes labelling rule (AssertionError([\"row 2 (observed): UNKNOWN must be empty, got 'Configuration details not captured in the issue.' (never 0 or safe)\", \"row \nFAIL main() prints the comment and exits 0 (AssertionError('expected 0, got 1'))\nFAIL --out writes the comment to a file (AssertionError('expected 0, got 1'))\nFAIL FACT row with an empty value is rejected (exit 1) (ValueError('dict contains fields not in fieldnames: None'))\nself_test: 12 check(s), 4 failed\nEXIT=1",
+  "gates": {
+    "v": 1,
+    "commit": "2fb5192c8da98518bb41025cc3a9934b1280dce7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46156145019",
+    "tested_sha": "2fb5192c8da98518bb41025cc3a9934b1280dce7",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  }
+}
