@@ -125,6 +125,10 @@ def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
     try:
         repo, path, commit, sha256, tool = pinned(bundle)
         out["scorerCommit"] = commit
+        # Guard 280 (row 116): the eval set's hash and when it was sealed, both from the bundle written before any re-run.
+        out["setSha256"] = sha256
+        if isinstance(bundle.get("at"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", bundle["at"]):
+            out["sealedAt"] = bundle["at"]
         want = expected(bundle)
         if root is None:
             with tempfile.TemporaryDirectory(prefix="verify-claims-") as work:

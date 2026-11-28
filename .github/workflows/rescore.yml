@@ -15,7 +15,7 @@ on:
     types: [rescore]
   push:
     branches: [main]
-    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", ".github/workflows/rescore.yml"]
+    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", "rescores/**", ".github/workflows/rescore.yml"]
 permissions: {}
 jobs:
   test:
@@ -29,12 +29,18 @@ jobs:
       result: ${{ steps.verify.outputs.result }}
       observed: ${{ steps.verify.outputs.observed }}
       commit: ${{ steps.verify.outputs.commit }}
+      set_sha256: ${{ steps.verify.outputs.set_sha256 }}
+      sealed_at: ${{ steps.verify.outputs.sealed_at }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: The regression cases
         run: python3 scripts/verify_claims.py --fixtures fixtures/verify-claims
+      - name: Guard 280, every re-run sealed before it ran, graded mechanically, with its spend
+        run: |
+          python3 scripts/eval_seal.py --self-test
+          python3 scripts/eval_seal.py --check rescores lift
       - id: verify
         name: Re-run the claim
         if: github.event_name == 'repository_dispatch'
@@ -54,6 +60,9 @@ jobs:
           observed = re.sub(r"[^A-Za-z0-9 ,./:()'-]", "", str(out.get("observed") or "no result was written"))[:200]
           commit = out.get("scorerCommit") if re.fullmatch(r"[0-9a-f]{40}", str(out.get("scorerCommit"))) else ""
           print(f"result={result}\nobserved={observed}\ncommit={commit}")
+          seal = out.get("setSha256") if re.fullmatch(r"[0-9a-f]{64}", str(out.get("setSha256"))) else ""
+          sealed = out.get("sealedAt") if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", str(out.get("sealedAt"))) else ""
+          print(f"set_sha256={seal}\nsealed_at={sealed}")
           PY
   record:
     needs: test
@@ -73,6 +82,8 @@ jobs:
           RESULT: ${{ needs.test.outputs.result }}
           OBSERVED: ${{ needs.test.outputs.observed }}
           COMMIT: ${{ needs.test.outputs.commit }}
+          SET_SHA256: ${{ needs.test.outputs.set_sha256 }}
+          SEALED_AT: ${{ needs.test.outputs.sealed_at }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
@@ -85,7 +96,11 @@ jobs:
           record = {"v": 1, "kind": "claim-rescore", "repo": os.environ["REPO"], "bundle": os.environ["BUNDLE"], "result": result,
                     "observed": os.environ["OBSERVED"] or ("the run did not finish" if result == "UNABLE" else ""),
                     "scorerCommit": os.environ["COMMIT"] or None, "peer": os.environ["PEER"], "peer_owner": os.environ["PEER_OWNER"],
-                    "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "run": os.environ["RUN"]}
+                    "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "run": os.environ["RUN"],
+                    # Guard 280 (row 116): the eval set sealed before the run, graded mechanically, its spend published.
+                    "set_sha256": os.environ.get("SET_SHA256") or None, "sealed_at": os.environ.get("SEALED_AT") or None,
+                    "grader": "exit code and count", "judge": "none", "ran": result != "UNABLE",
+                    "spend": {"usd": 0, "basis": "no model or paid call: a public GitHub runner"}}
           with open(f"rescores/{record['repo']}/{record['bundle']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")

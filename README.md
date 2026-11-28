@@ -223,3 +223,17 @@ DIFFERENT or UNABLE the same way as a REPRODUCED. It is kept apart from `rescore
 Hive peer. Hive re-running outside repositories is `outside-seed` itself.
 
     python3 scripts/cross_rerun_intake.py --self-test
+
+## Guard 280: an eval is sealed before it runs, graded mechanically, and its spend is published (row 116)
+
+A re-run's eval set is the tool's self-test file; its seal is the proof bundle, written before any re-run, which pins
+the file's sha256 at a commit. The files are public in the agents' repositories, so a time-lock to a future drand
+round would hide nothing, and the hash commitment is the seal. `verify_claims.py --json` now also says `setSha256` and
+`sealedAt` (the bundle's own time), and from 29 Nov 2026 `rescore` records `set_sha256`, `sealed_at`, `grader`
+("exit code and count"), `judge` ("none"), `ran` (false for UNABLE) and `spend` (0 USD: no model or paid call, a
+public GitHub runner). `scripts/eval_seal.py --check rescores lift` fails a record dated 2026-11-30 or later with no
+set hash, no seal before its run, a REPRODUCED not graded mechanically, no spend, or a result stored for a check that
+was not run; skill-lift runs need their task set hash and spend, and a lift that used a model judge fails. Older
+records are reported, never failed. It runs on every rescore and in the daily host checks.
+
+    python3 scripts/eval_seal.py --self-test

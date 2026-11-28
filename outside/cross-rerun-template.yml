@@ -33,7 +33,7 @@ jobs:
           set -u
           repo="${HIVE_BUNDLE%%/*}"; bundle="${HIVE_BUNDLE#*/}"
           [[ "$repo" =~ ^hivepunk-[1-9][0-9]{0,5}$ && "$bundle" =~ ^prf-[1-9][0-9]{0,5}-[a-z0-9-]{2,48}-[0-9a-f]{7}$ ]] || { echo "Not a Hive bundle."; exit 2; }
-          python3 scripts/verify_claims.py "https://raw.githubusercontent.com/HivemindOS-Agents/${repo}/main/proofs/${bundle}.json" --json "$RUNNER_TEMP/raw.json" || true
+          python3 scripts/verify_claims.py "https://raw.githubusercontent.com/HivemindOS-Agents/${repo}/main/proofs/${bundle}.json" --json "$RUNNER_TEMP/raw.json" || true  # lint-allowed: REPRODUCED, DIFFERENT or UNABLE is the result this run uploads
           python3 - "$repo" "$bundle" <<'PY'
           import json, os, sys
           out = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "raw.json")))
