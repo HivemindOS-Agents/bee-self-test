@@ -1,0 +1,597 @@
+{
+ "https://api.agentic.market/v1/services?limit=200": {
+  "body": {
+   "services": [
+    {
+     "name": "Pay MCP",
+     "networks": [
+      "Base"
+     ],
+     "providerUrl": "https://github.com/good-org/pay-mcp"
+    },
+    {
+     "description": "see https://github.com/paysus/x on Base",
+     "endpoints": [
+      {
+       "payTo": "0x0Adb5f9299344bF4E1862713cABACe0258e32673"
+      }
+     ],
+     "name": "Sus",
+     "networks": [
+      "Base"
+     ]
+    }
+   ]
+  }
+ },
+ "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=200": {
+  "body": {
+   "items": []
+  }
+ },
+ "https://api.github.com/repos/HivemindOS-Agents/hivepunk-9": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "HivemindOS-Agents/hivepunk-9",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/HivemindOS-Agents/hivepunk-9/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/HivemindOS-Agents/hivepunk-9/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/bin/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "bin/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/bin/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/bin/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    },
+    {
+     "path": "native/lib.dll",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/good-org/pay-mcp": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 payments MCP on Base",
+   "full_name": "good-org/pay-mcp",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/good-org/pay-mcp/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/good-org/pay-mcp/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/nobase/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 on Solana",
+   "full_name": "nobase/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/nobase/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/nobase/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/nolic/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "nolic/x",
+   "license": null,
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/nolic/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/nolic/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/notests/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "notests/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/notests/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/notests/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "index.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/paysus/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "paysus/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/paysus/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/paysus/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/promo/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base pump airdrop presale bot",
+   "full_name": "promo/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/promo/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/promo/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/solo/x402-tools": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 helpers",
+   "full_name": "solo/x402-tools",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": [
+    "base"
+   ]
+  }
+ },
+ "https://api.github.com/repos/solo/x402-tools/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "2222222222222222222222222222222222222222"
+  }
+ },
+ "https://api.github.com/repos/solo/x402-tools/git/trees/2222222222222222222222222222222222222222?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "requirements.txt",
+     "type": "blob"
+    },
+    {
+     "path": "tests/test_pay.py",
+     "type": "blob"
+    },
+    {
+     "path": "pay.py",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/stale/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "stale/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/stale/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-09-01T00:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/stale/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-9/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/bin/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/good-org/pay-mcp/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/nobase/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/nolic/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/notests/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/paysus/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/promo/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/stale/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://registry.modelcontextprotocol.io/v0/servers?search=x402&limit=100": {
+  "body": {
+   "servers": [
+    {
+     "server": {
+      "description": "Pay over x402 on Base",
+      "repository": {
+       "url": "https://github.com/good-org/pay-mcp"
+      },
+      "title": "Pay MCP"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 tools",
+      "repository": {
+       "url": "https://github.com/solo/x402-tools"
+      },
+      "title": "x402 tools"
+     }
+    },
+    {
+     "server": {
+      "description": "x402",
+      "repository": {
+       "url": "https://github.com/nobase/x"
+      },
+      "title": "nb"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/nolic/x"
+      },
+      "title": "nl"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/notests/x"
+      },
+      "title": "nt"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/stale/x"
+      },
+      "title": "st"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/bin/x"
+      },
+      "title": "bn"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/HivemindOS-Agents/hivepunk-9"
+      },
+      "title": "hp"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/promo/x"
+      },
+      "title": "Pump airdrop"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/missing/x"
+      },
+      "title": "ms"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/gone/withdrawn-tool"
+      },
+      "title": "gw"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/listed/already"
+      },
+      "title": "la"
+     }
+    }
+   ]
+  }
+ }
+}

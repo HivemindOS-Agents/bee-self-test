@@ -9,7 +9,9 @@
       "dir": "typescript",
       "install": "corepack enable && pnpm install --frozen-lockfile",
       "test": "pnpm --filter @coinbase/agentkit test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "coinbase/x402",
@@ -18,7 +20,9 @@
       "dir": "typescript",
       "install": "corepack enable && pnpm install --frozen-lockfile",
       "test": "pnpm --filter @x402/core test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "valory-xyz/mech",
@@ -27,7 +31,9 @@
       "dir": ".",
       "install": "pip install uv && uv sync --frozen",
       "test": "uv run --frozen --offline pytest -q -m 'not integration and not e2e'",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "whiteknightonhorse/APIbase",
@@ -36,7 +42,9 @@
       "dir": ".",
       "install": "npm ci",
       "test": "npm test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "base-buzz/paystage",
@@ -45,7 +53,9 @@
       "dir": ".",
       "install": "npm ci",
       "test": "npm test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "epistemedeus/x402-url-extractor",
@@ -54,7 +64,9 @@
       "dir": ".",
       "install": "npm ci",
       "test": "npm test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "ausrine-labs/x402-atlas",
@@ -63,7 +75,9 @@
       "dir": ".",
       "install": "pip install pytest",
       "test": "python -m pytest -q",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "RipperMercs/tensorfeed-x402-base-mcp",
@@ -72,7 +86,9 @@
       "dir": ".",
       "install": "npm ci",
       "test": "npm test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     },
     {
       "repo": "easynodexyz/mcp-x402",
@@ -81,7 +97,9 @@
       "dir": ".",
       "install": "corepack enable && (test -f pnpm-lock.yaml && pnpm install --frozen-lockfile || npm ci)",
       "test": "npm test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27"
+      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "added": "2026-11-27",
+      "batch": 0
     }
   ]
 }

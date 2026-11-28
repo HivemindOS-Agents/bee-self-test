@@ -179,3 +179,18 @@ once a buyer's payment is verified. It is the same run:
 
     python3 scripts/outside_detect.py --self-test
     python3 scripts/outside_record.py --self-test
+
+### The weekly batch: +10 every 7 days (row 134)
+
+`outside-batch` runs on Thursdays (Day 1 was Thursday 27 Nov 2026), on `repository_dispatch` `outside-batch` and by
+hand. `scripts/outside_batch.py` reads the MCP Registry (x402 search, every page), Agentic.Market, Autonomo and the
+Bazaar discovery list, keyless and read-only; x402scan is never read, because its reads are paid. Each repository
+linked from them is read on GitHub's public API and must pass every selection criterion: Base, a public catalog, a
+licence, a real self-test (test files and a command `outside_detect.py` can pick), a commit in the last 60 days, no
+native binaries, not run, funded or paid by HiveOS (owner, and no wallet of `outside/hive-wallets.json` in its
+catalog record), and not token promotion. A listed or withdrawn repository is never added. At most 10 pass into
+`outside/seed.json` per batch, pinned at their default branch's head, with `added` and `batch`; fewer pass, fewer are
+added. Each run writes one line to `outside/batches.jsonl` with what it considered, refused (by criterion) and read,
+then dispatches `outside-seed` for each new entry. Results files carry the entry's `added` as `listed_at`.
+
+    python3 scripts/outside_batch.py --self-test
