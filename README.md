@@ -208,3 +208,18 @@ through a new claim: the batch, the Monday plan and the record job refuse its ha
 removing its withdrawal entry on purpose in the same commit that re-adds it.
 
     python3 scripts/outside_removals.py --self-test
+
+### Cross-operator re-runs (row 134, Phase 3)
+
+Anyone can re-run a HivemindOS agent's tool on their own runner: copy `outside/cross-rerun-template.yml` into a public
+repository you own, set `HIVE_BUNDLE`, run it, and open a bee-scouts issue titled
+"HiveOS Evidence Lab re-run: hivepunk-<n>/<bundle id>" with the run's address. It runs this repository's
+`verify_claims.py` at a pinned commit and uploads `hiveos-rerun.json` as the artifact `hiveos-rerun`.
+`cross-rerun-intake` (daily) checks each submission through GitHub's public API: a public, finished run in a
+repository HivemindOS does not own; a workflow file that pins bee-self-test at a full commit in its history, runs
+`verify_claims.py` and names the bundle; and an artifact that agrees. It records
+`cross-reruns/<repo>/<bundle>--<operator>.json` with `operator_differs: true`, once per operator and bundle, a
+DIFFERENT or UNABLE the same way as a REPRODUCED. It is kept apart from `rescores/`, whose readers expect a numeric
+Hive peer. Hive re-running outside repositories is `outside-seed` itself.
+
+    python3 scripts/cross_rerun_intake.py --self-test

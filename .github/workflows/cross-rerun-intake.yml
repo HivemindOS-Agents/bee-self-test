@@ -1,0 +1,53 @@
+# Cross-operator re-runs (dev update 2026-11-27 row 134, Phase 3): an outside operator re-runs a HivemindOS agent's
+# tool on their own runner with outside/cross-rerun-template.yml and opens a bee-scouts issue "HiveOS Evidence Lab
+# re-run: hivepunk-<n>/<bundle id>" with the run's address. Daily, scripts/cross_rerun_intake.py checks the run through
+# GitHub's public API (public and finished, not HivemindOS's, the workflow pins bee-self-test and names the bundle, the
+# artifact agrees) and records cross-reruns/<repo>/<bundle>--<operator>.json with operator_differs. Nothing of the
+# operator's runs here; the job reads JSON, one workflow file and the artifact's JSON.
+name: cross-rerun-intake
+on:
+  schedule:
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/cross_rerun_intake.py", "fixtures/cross-rerun/**", ".github/workflows/cross-rerun-intake.yml"]
+permissions: {}
+concurrency:
+  group: cross-rerun-intake
+  cancel-in-progress: false
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/cross_rerun_intake.py --self-test
+  intake:
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check each submitted re-run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/cross_rerun_intake.py run
+      - name: Commit the records
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p cross-reruns
+          git add cross-reruns
+          git diff --cached --quiet && exit 0
+          git commit -q -m "cross-rerun-intake: cross-operator re-runs recorded"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1

@@ -1,0 +1,47 @@
+# Re-run a HivemindOS agent's tool yourself, and put it on the HiveOS Evidence Lab as a cross-operator re-run
+# (dev update 2026-11-27 row 134, Phase 3). Copy this file into .github/workflows/ of a PUBLIC repository you own, set
+# HIVE_BUNDLE to the agent repository and proof bundle you want to re-run (from the agent's proofs/ folder or its Lab
+# card), and run it from the Actions tab. It checks out HivemindOS-Agents/bee-self-test at the commit pinned below, runs
+# scripts/verify_claims.py on that bundle (it fetches only the tool's folder at the commit the bundle pins, checks the
+# self-test file's sha256, runs it, and says REPRODUCED, DIFFERENT or UNABLE), and uploads the result as the artifact
+# hiveos-rerun. Then open an issue in https://github.com/HivemindOS-Agents/bee-scouts titled
+#   HiveOS Evidence Lab re-run: <HIVE_BUNDLE>
+# with this run's address in the body. The Lab reads your run through GitHub's public API (that it is public and
+# finished, that this file pins bee-self-test and names the bundle, and the artifact), and records it in bee-self-test
+# cross-reruns/. A DIFFERENT or UNABLE is recorded the same way as a REPRODUCED. The tool's code runs on your runner,
+# with no secrets: this workflow has no permissions and passes no token to it.
+name: hiveos-cross-rerun
+on:
+  workflow_dispatch:
+permissions: {}
+env:
+  # The agent repository and proof bundle id, e.g. hivepunk-547/prf-547-agent-memory-lint-fixture-catalog-4de4aed
+  HIVE_BUNDLE: hivepunk-547/prf-547-agent-memory-lint-fixture-catalog-4de4aed
+jobs:
+  rerun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: HivemindOS-Agents/bee-self-test
+          ref: 1258a76cdbc24a046ccc2f807e707bfb3e28a013 # the bee-self-test commit whose verify_claims.py you run (keep it a full commit)
+          persist-credentials: false
+      - name: Re-run the claim
+        run: |
+          set -u
+          repo="${HIVE_BUNDLE%%/*}"; bundle="${HIVE_BUNDLE#*/}"
+          [[ "$repo" =~ ^hivepunk-[1-9][0-9]{0,5}$ && "$bundle" =~ ^prf-[1-9][0-9]{0,5}-[a-z0-9-]{2,48}-[0-9a-f]{7}$ ]] || { echo "Not a Hive bundle."; exit 2; }
+          python3 scripts/verify_claims.py "https://raw.githubusercontent.com/HivemindOS-Agents/${repo}/main/proofs/${bundle}.json" --json "$RUNNER_TEMP/raw.json" || true
+          python3 - "$repo" "$bundle" <<'PY'
+          import json, os, sys
+          out = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "raw.json")))
+          rec = {"bundle": sys.argv[2], "repo": sys.argv[1], "result": out.get("result", "UNABLE"), "observed": out.get("observed", ""), "scorerCommit": out.get("scorerCommit")}
+          json.dump(rec, open("hiveos-rerun.json", "w"), indent=2)
+          print(rec)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hiveos-rerun
+          path: hiveos-rerun.json
