@@ -1,0 +1,243 @@
+{
+  "bundle": {
+    "v": 1,
+    "scorer": {
+      "kind": "workflow-replay"
+    },
+    "workflow": "research",
+    "workflowDigest": "859d8607a4c10f88",
+    "definition": {
+      "format": "hive-workflow-learned-v1",
+      "slug": "research",
+      "job": "research",
+      "envelope": [
+        "web_search",
+        "page_read"
+      ],
+      "inputs": [
+        "request",
+        "slug"
+      ],
+      "nodes": [
+        {
+          "id": "n1",
+          "kind": "require",
+          "fields": [
+            "request"
+          ]
+        },
+        {
+          "id": "n2",
+          "kind": "tool",
+          "tool": "web_search",
+          "args": {
+            "query": "{{input.request}}"
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "check",
+          "of": "n2",
+          "links": 2
+        },
+        {
+          "id": "n4",
+          "kind": "tool",
+          "tool": "page_read",
+          "args": {
+            "links": "{{n2}}"
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "model",
+          "prompt": "Write a sourced research note on {{input.request}} from these pages:\n{{n4}}",
+          "most": 3000
+        },
+        {
+          "id": "n6",
+          "kind": "check",
+          "of": "n5",
+          "least": 40,
+          "links": 1,
+          "excludes": [
+            "as an ai"
+          ]
+        },
+        {
+          "id": "n7",
+          "kind": "write",
+          "path": "workflows/research/out/{{day}}-{{input.slug}}.md",
+          "from": "n5"
+        }
+      ]
+    },
+    "runs": [
+      {
+        "input": {
+          "request": "Base fees",
+          "slug": "base-fees"
+        },
+        "key": "base-fees",
+        "outcome": "handed_back",
+        "handedBackAt": "n6",
+        "why": "n5 has 10 characters, under 40",
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "require",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n2",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "Result one https://example.org/a\nResult two https://example.org/b (Base fees)",
+            "sha256": "18a6cb2ab0902bed7415fb74313383d2d35c450b1159a6fe3726d5bf51e63951"
+          },
+          {
+            "id": "n3",
+            "kind": "check",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n4",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "https://example.org/a\nPage A text.\n\nhttps://example.org/b\nPage B text.",
+            "sha256": "5cf8bf74ca10bb96b48db8d08376224c5ccded4ce23e2f01d8eb7073869fe4fc"
+          },
+          {
+            "id": "n5",
+            "kind": "model",
+            "ok": true,
+            "why": null,
+            "out": "Too short.",
+            "sha256": "187c592096a02c75715704228b6fc6a91ffa64ed8543deefcc85bdb7b602abf0"
+          },
+          {
+            "id": "n6",
+            "kind": "check",
+            "ok": false,
+            "why": "n5 has 10 characters, under 40"
+          }
+        ]
+      },
+      {
+        "input": {
+          "request": "Uniswap v4 hooks",
+          "slug": "uniswap-v4-hooks"
+        },
+        "key": "uniswap-v4-hooks",
+        "outcome": "handed_back",
+        "handedBackAt": "n6",
+        "why": "n5 has 10 characters, under 40",
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "require",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n2",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "Result one https://example.org/a\nResult two https://example.org/b (Uniswap v4 hooks)",
+            "sha256": "23e25050b63b1b90d4939a7134ec0ade2bf7e219464743b7ed76962cd26a6694"
+          },
+          {
+            "id": "n3",
+            "kind": "check",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n4",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "https://example.org/a\nPage A text.\n\nhttps://example.org/b\nPage B text.",
+            "sha256": "5cf8bf74ca10bb96b48db8d08376224c5ccded4ce23e2f01d8eb7073869fe4fc"
+          },
+          {
+            "id": "n5",
+            "kind": "model",
+            "ok": true,
+            "why": null,
+            "out": "Too short.",
+            "sha256": "187c592096a02c75715704228b6fc6a91ffa64ed8543deefcc85bdb7b602abf0"
+          },
+          {
+            "id": "n6",
+            "kind": "check",
+            "ok": false,
+            "why": "n5 has 10 characters, under 40"
+          }
+        ]
+      },
+      {
+        "input": {
+          "request": "Blob gas",
+          "slug": "blob-gas"
+        },
+        "key": "blob-gas",
+        "outcome": "handed_back",
+        "handedBackAt": "n6",
+        "why": "n5 has 10 characters, under 40",
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "require",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n2",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "Result one https://example.org/a\nResult two https://example.org/b (Blob gas)",
+            "sha256": "5cbf31809c76c3ed67aca115aedfa1aaecd21a2485ed529336309db0daa570e3"
+          },
+          {
+            "id": "n3",
+            "kind": "check",
+            "ok": true,
+            "why": null
+          },
+          {
+            "id": "n4",
+            "kind": "tool",
+            "ok": true,
+            "why": null,
+            "out": "https://example.org/a\nPage A text.\n\nhttps://example.org/b\nPage B text.",
+            "sha256": "5cf8bf74ca10bb96b48db8d08376224c5ccded4ce23e2f01d8eb7073869fe4fc"
+          },
+          {
+            "id": "n5",
+            "kind": "model",
+            "ok": true,
+            "why": null,
+            "out": "Too short.",
+            "sha256": "187c592096a02c75715704228b6fc6a91ffa64ed8543deefcc85bdb7b602abf0"
+          },
+          {
+            "id": "n6",
+            "kind": "check",
+            "ok": false,
+            "why": "n5 has 10 characters, under 40"
+          }
+        ]
+      }
+    ],
+    "writes": "skipped_write"
+  },
+  "inputs": [],
+  "expect": "REPRODUCED"
+}

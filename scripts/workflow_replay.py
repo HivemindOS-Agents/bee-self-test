@@ -21,14 +21,148 @@ agentWorkflowReferenced, agentWorkflowRunOn); fixtures/workflow-replay holds cas
 Result: REPRODUCED when every input's outcome matches the bundle's, DIFFERENT when one does not, UNABLE when the bundle
 or an input could not be read.
 
+A learned workflow (B-27 stage 6, core agent-workflow-learned.ts) carries its definition in the bundle, format
+"hive-workflow-learned-v1", and its runs with every node's recorded output and sha256. A model never answers twice the
+same, so its re-run is from the bundle alone: the definition must hash to the bundle's digest, each recorded output to
+its sha256, and every require and check, run again on those outputs, must come to the same outcome at the same node
+(core agentWorkflowLearnedReproduce). An adopted copy of the first workflow is the first workflow, read in the
+adopter's repository.
+
+The one copy of this script is hivemind-os/scripts/workflows/workflow_replay.py in the HivemindOS monorepo, which
+hivemind-os/src/shared/hive/tests/agent-workflow-learned.test.ts runs beside the core on the same fixtures; the
+self-test runner (bee-self-test scripts/workflow_replay.py) carries it as it is.
+
   python3 scripts/workflow_replay.py <bundle raw URL> --repo <repo> [--json out.json]
   python3 scripts/workflow_replay.py --fixtures fixtures/workflow-replay
+  python3 scripts/workflow_replay.py --bundle <bundle.json>     (a learned bundle from a file, for the parity test)
 """
+import hashlib
 import json
 import os
 import re
 import sys
 import urllib.request
+
+LEARNED_FORMAT = "hive-workflow-learned-v1"
+# JavaScript's String.prototype.trim and \s, so a check counts what the service counts.
+JS_SPACE = "\t\n\v\f\r                  　﻿"
+LINKS = re.compile("https://[^" + re.escape(JS_SPACE) + r")\]>\"']+")
+
+
+def js_trim(text):
+    return (text or "").strip(JS_SPACE)
+
+
+def js_len(text):
+    """String length as JavaScript counts it (UTF-16 code units)."""
+    return len((text or "").encode("utf-16-le")) // 2
+
+
+def sha256(text):
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+
+
+def js_json(value):
+    """JSON.stringify's bytes for the plain values a definition holds."""
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+
+
+def canonical_learned(w):
+    """core agentWorkflowLearnedCanonical: fixed key order, tool arguments sorted."""
+    def node(n):
+        kind = n.get("kind")
+        if kind == "require":
+            return {"id": n.get("id"), "kind": kind, "fields": list(n.get("fields") or [])}
+        if kind == "tool":
+            args = n.get("args") or {}
+            return {"id": n.get("id"), "kind": kind, "tool": n.get("tool"), "args": {k: args[k] for k in sorted(args)}}
+        if kind == "model":
+            out = {"id": n.get("id"), "kind": kind, "prompt": n.get("prompt")}
+            if n.get("most"):
+                out["most"] = n["most"]
+            return out
+        if kind == "check":
+            out = {"id": n.get("id"), "kind": kind, "of": n.get("of")}
+            for key in ("least", "most", "links"):
+                if n.get(key) is not None:
+                    out[key] = n[key]
+            for key in ("includes", "excludes"):
+                if n.get(key):
+                    out[key] = list(n[key])
+            return out
+        return {"id": n.get("id"), "kind": kind, "path": n.get("path"), "from": n.get("from")}
+    return js_json({"format": w.get("format"), "slug": w.get("slug"), "job": w.get("job"), "envelope": list(w.get("envelope") or []),
+                    "inputs": list(w.get("inputs") or []), "nodes": [node(n) for n in (w.get("nodes") or [])]})
+
+
+def check_text(n, text):
+    """core agentWorkflowLearnedCheckText: None when it holds, else why not."""
+    t = text or ""
+    if n.get("least") is not None and js_len(js_trim(t)) < n["least"]:
+        return "%s has %d characters, under %d" % (n.get("of"), js_len(js_trim(t)), n["least"])
+    if n.get("most") is not None and js_len(t) > n["most"]:
+        return "%s has %d characters, over %d" % (n.get("of"), js_len(t), n["most"])
+    if n.get("links") is not None:
+        links = len(set(LINKS.findall(t)))
+        if links < n["links"]:
+            return "%s has %d links, under %d" % (n.get("of"), links, n["links"])
+    lower = t.lower()
+    for word in n.get("includes") or []:
+        if word.lower() not in lower:
+            return '%s does not say "%s"' % (n.get("of"), word)
+    for word in n.get("excludes") or []:
+        if word.lower() in lower:
+            return '%s says "%s"' % (n.get("of"), word)
+    return None
+
+
+def run_learned(w, inp, recorded):
+    """core agentWorkflowLearnedRun with writes stopped, each tool and model node answering its recorded output:
+    (outcome, the node it handed back at or None)."""
+    outputs = {}
+    for n in w.get("nodes") or []:
+        kind, nid = n.get("kind"), n.get("id")
+        if kind == "require":
+            if any(not js_trim(str(inp.get(f) or "")) for f in n.get("fields") or []):
+                return "handed_back", nid
+        elif kind in ("tool", "model"):
+            out = (recorded.get(nid) or {}).get("out")
+            out = out if isinstance(out, str) else ""
+            if not js_trim(out):
+                return "handed_back", nid
+            outputs[nid] = out
+        elif kind == "check":
+            if check_text(n, outputs.get(n.get("of"), "")):
+                return "handed_back", nid
+    return "answered", None
+
+
+def reproduce_learned(bundle):
+    """REPRODUCED / DIFFERENT / UNABLE for a learned bundle, from the bundle alone."""
+    w = (bundle or {}).get("definition") or {}
+    if w.get("format") != LEARNED_FORMAT:
+        return "UNABLE", "the bundle carries no learned definition"
+    if bundle.get("workflowDigest") != sha256(canonical_learned(w))[:16]:
+        return "UNABLE", "the bundle is for another digest"
+    runs = bundle.get("runs") or []
+    if not runs:
+        return "UNABLE", "the bundle names no runs"
+    differ = []
+    for r in runs:
+        recorded = {n.get("id"): n for n in (r.get("nodes") or [])}
+        for n in recorded.values():
+            if isinstance(n.get("out"), str) and sha256(n["out"]) != n.get("sha256"):
+                return "DIFFERENT", "%s: %s's recorded output does not hash to its sha256" % (r.get("key"), n.get("id"))
+        outcome, at = run_learned(w, r.get("input") or {}, recorded)
+        if outcome != r.get("outcome") or at != r.get("handedBackAt"):
+            differ.append("%s: %s at %s, the bundle says %s at %s" % (r.get("key"), outcome, at or "the end", r.get("outcome"), r.get("handedBackAt") or "the end"))
+    if differ:
+        return "DIFFERENT", "; ".join(differ)[:200]
+    return "REPRODUCED", "%d of %d inputs agree" % (len(runs), len(runs))
+
+
+def is_learned(bundle):
+    return ((bundle or {}).get("definition") or {}).get("format") == LEARNED_FORMAT
 
 ORG = os.environ.get("GITHUB_REPOSITORY_OWNER", "HivemindOS-Agents")
 FRONT = re.compile(r"^---\r?\n([\s\S]*?)\r?\n---")
@@ -141,7 +275,7 @@ def fixtures(folder):
         if not name.endswith(".json"):
             continue
         case = json.load(open(os.path.join(folder, name)))
-        got, _ = compare(case["bundle"], case["inputs"])
+        got, _ = reproduce_learned(case["bundle"]) if is_learned(case["bundle"]) else compare(case["bundle"], case["inputs"])
         assert got == case["expect"], "%s: %s, expected %s" % (name, got, case["expect"])
         n += 1
     # The ported checks, one by one (each fails if agent-workflow.ts and this drift apart).
@@ -161,12 +295,16 @@ def main(argv):
     if argv[:1] == ["--fixtures"]:
         fixtures(argv[1])
         return 0
+    if argv[:1] == ["--bundle"]:
+        result, observed = reproduce_learned(json.load(open(argv[1])))
+        print(json.dumps({"result": result, "observed": observed}))
+        return 0
     url = argv[0]
     repo = argv[argv.index("--repo") + 1] if "--repo" in argv else ""
     out_path = argv[argv.index("--json") + 1] if "--json" in argv else None
     try:
         bundle = json.loads(get(url))
-        result, observed = compare(bundle, read_inputs(repo, bundle))
+        result, observed = reproduce_learned(bundle) if is_learned(bundle) else compare(bundle, read_inputs(repo, bundle))
     except Exception as e:
         result, observed = "UNABLE", "could not read: %s" % str(e)[:120]
     out = {"result": result, "observed": observed}
