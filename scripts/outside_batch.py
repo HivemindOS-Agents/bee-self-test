@@ -11,7 +11,8 @@ Read-only, keyless sources (each one that does not answer is recorded "not read"
   - x402scan is never read: its reads are paid, and nothing here pays.
 Each candidate repository is then read on GitHub's public API (repository, default branch head, git tree, package.json
 at that commit) and must pass every selection criterion of §70.6:
-  1. Base: the catalog record names Base (eip155:8453, "base"), or the repository's description or topics do.
+  1. Base: the catalog record names Base (its CAIP-2 id from scripts/chains.py, or "base"), or the repository's
+     description or topics do.
   2. Found in a public catalog (every candidate comes from one).
   3. A licence (GitHub's license field).
   4. A real self-test: test files in the tree and a test command scripts/outside_detect.py can pick.
@@ -34,6 +35,7 @@ Runs no outside code."""
 import datetime, json, os, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chains  # noqa: E402
 import outside_detect  # noqa: E402
 import outside_record  # noqa: E402
 
@@ -50,7 +52,7 @@ SOURCES = {
 }
 NOT_READ = {"x402scan": "not read: its reads are paid"}
 GITHUB_LINK = re.compile(r"https?://(?:www\.)?github\.com/([A-Za-z0-9-]{1,39})/([A-Za-z0-9._-]{1,100}?)(?:\.git)?(?=[/#?\s\"'<>)\]]|$)")
-BASE = re.compile(r"eip155:8453\b|\bbase\b", re.I)
+BASE = re.compile(re.escape(chains.caip2(chains.BASE)) + r"\b|\bbase\b", re.I)
 PROMO = re.compile(r"\b(pump|airdrops?|memecoins?|presale|moon(?:shot)?|1000x|degen)\b", re.I)
 BINARY = re.compile(r"\.(exe|dll|so|dylib)$", re.I)
 TEST_FILE = re.compile(r"(^|/)(tests?|__tests__|spec)/|(\.|_)(test|spec)\.[cm]?[jt]sx?$|(^|/)test_[^/]+\.py$|_test\.(py|go)$")
