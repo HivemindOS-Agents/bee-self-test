@@ -211,11 +211,16 @@ jobs:
           REASON: ${{ needs.run.outputs.reason }}
           LOCK: ${{ needs.run.outputs.lock }}
           TEST_COMMAND: ${{ needs.run.outputs.test_command }}
+          GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
           # A paid check whose run job never reported (cancelled, refused input) is recorded as not completed.
           if [ -n "${CHECK_ID:-}" ] && [ -z "${STATE:-}" ] && [ -z "${REASON:-}" ]; then export REASON="couldn't run here: the run did not finish"; fi
+          # A paid check moves a listed card only to the repository's current head (scripts/outside_record.py).
+          if [ -n "${CHECK_ID:-}" ] && printf '%s' "$WANT" | grep -Eq '^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$'; then
+            export HEAD_COMMIT="$(curl -fsS -m 15 -H "authorization: Bearer ${GH_TOKEN}" -H "accept: application/vnd.github+json" "https://api.github.com/repos/${WANT}/commits/HEAD" | python3 -I -c "import json,re,sys; s=json.load(sys.stdin).get('sha',''); print(s if re.fullmatch('[0-9a-f]{40}', s) else '')" || true)"
+          fi
           python3 scripts/outside_record.py write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

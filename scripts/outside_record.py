@@ -136,7 +136,10 @@ def write(env, root=".", now=None):
         rec = results_record({"repo": want, "commit": commit, "test": ""}, {"state": "couldn't run", "reason": REFUSED_HIVE}, {}, now, run)
         _dump(check_path, check_record(check_id, rec))
         return [str(check_path.relative_to(root))]
-    if entry and withdrawn_hash(want) not in load_withdrawn(root):
+    # A listed entry's public record moves only to its pinned commit again or to the repository's current head
+    # (HEAD_COMMIT, read by the record job): a buyer can never pin someone's card to an older commit of their choosing.
+    moves = entry is not None and commit in (entry["commit"], env.get("HEAD_COMMIT", ""))
+    if entry and moves and withdrawn_hash(want) not in load_withdrawn(root):
         listed = dict(entry, commit=commit)
         path = root / "outside" / "results" / f"{want.replace('/', '__')}.json"
         rec = results_record(listed, outcome, _read(path), now, run)
@@ -197,10 +200,14 @@ def self_test():
     write(dict(failing, WANT="acme/tool", RUN="r1"), free, later)
     write(dict(failing, WANT="acme/tool", RUN="r2", CHECK_ID="elc-" + "2" * 24, COMMIT="a" * 40), paid, later)
     ok(strip(_read(free / res)) == strip(_read(paid / res)) and _read(free / res)["state"] == "ran", "after the hold: same counts paid or free")
-    # A paid check of a new commit moves the seed's pin.
+    # A paid check of the repository's current head moves the seed's pin.
     d = fresh()
-    write(dict(passed, WANT="acme/tool", RUN="r", CHECK_ID="elc-" + "3" * 24, COMMIT="c" * 40), d, t0)
-    ok(_read(d / "outside" / "seed.json")["entries"][0]["commit"] == "c" * 40 and _read(d / res)["commit"] == "c" * 40, "the pin moves to the checked commit")
+    write(dict(passed, WANT="acme/tool", RUN="r", CHECK_ID="elc-" + "3" * 24, COMMIT="c" * 40, HEAD_COMMIT="c" * 40), d, t0)
+    ok(_read(d / "outside" / "seed.json")["entries"][0]["commit"] == "c" * 40 and _read(d / res)["commit"] == "c" * 40, "the pin moves to the checked head")
+    # Any other commit (an older one a buyer picked): its checks file only; the card and the pin stay.
+    d = fresh()
+    files = write(dict(passed, WANT="acme/tool", RUN="r", CHECK_ID="elc-" + "6" * 24, COMMIT="d" * 40, HEAD_COMMIT="c" * 40), d, t0)
+    ok(files == ["outside/checks/elc-" + "6" * 24 + ".json"] and _read(d / "outside" / "seed.json")["entries"][0]["commit"] == "a" * 40, f"a commit that is neither the pin nor the head moves nothing: {files}")
     # Incomplete: not completed, never settled.
     d = fresh()
     write({"STATE": "couldn't run", "REASON": "couldn't run here: the install did not complete (exit 1)", "WANT": "acme/tool", "RUN": "r", "CHECK_ID": "elc-" + "4" * 24, "COMMIT": "a" * 40}, d, t0)
