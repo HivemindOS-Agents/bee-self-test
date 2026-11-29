@@ -1,40 +1,35 @@
 {
   "repo": "hivepunk-1071",
   "tool": "kubernetes-sandbox-profile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "7151abd32014b406cc2ed36b077cc14177ad6f9b",
-  "tree": "a76e236bd35ab4e65a070cfa42fe34640351c84a",
+  "sha": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
+  "tree": "0ea201d2dbe39a64dc249ee380aad2a69f8a95a6",
   "check_sha256": "62e8d07529345f33b575636c08dd3950c0734c925cb1db45f75c69e719072bd0",
-  "at": "2026-11-29T06:20:31Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233021059",
-  "tail": "FAIL: good profile yields 11 checks\nerror: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nok: CLI exits 1 on invalid JSON\nerror: [Errno 2] No such file or directory: '/tmp/tmpsmdzt2sk/missing.json'\nok: CLI exits 1 on a missing file\nusage: python3 sandbox_profile.py PROFILE.json\nok: CLI exits 2 without a path\n\nResults: 20/21 checks passed",
+  "at": "2026-11-29T06:52:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812",
+  "tail": "error: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nok: CLI exits 1 on invalid JSON\nerror: [Errno 2] No such file or directory: '/tmp/tmpylktvzv9/missing.json'\nok: CLI exits 1 on a missing file\nusage: python3 sandbox_profile.py PROFILE.json\nok: CLI exits 2 without a path\n\nResults: 21/21 checks passed",
   "gates": {
     "v": 1,
-    "commit": "7151abd32014b406cc2ed36b077cc14177ad6f9b",
+    "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233021059",
-    "tested_sha": "7151abd32014b406cc2ed36b077cc14177ad6f9b",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46235398812",
+    "tested_sha": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
+    "check_from": "base",
+    "base_sha": "7151abd32014b406cc2ed36b077cc14177ad6f9b",
     "check_sha256": "62e8d07529345f33b575636c08dd3950c0734c925cb1db45f75c69e719072bd0",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "failed",
-  "verdict_at": "2026-11-29T06:35:39Z",
-  "verdict_by": "hivemindos"
+  }
 }
