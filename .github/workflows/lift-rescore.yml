@@ -1,0 +1,55 @@
+# B-23r round 2 (29 Nov 2026): once a lift task set is reviewed, every run recorded on it while it was unreviewed is
+# scored again from its own results (scripts/lift_rescore.py over lift_run.py --rescore). No model is called and no
+# key is held: the job reads the repository, fetches the skill file each task set pins (checked against its sha256 by
+# the rescore), writes lift/<skill>/runs/<run>.rescored.json beside each run and commits them. Nothing is overwritten.
+#
+# It starts by itself: the agents service reviews a task set with its reviewer agent, copies the passing review into
+# lift/<skill>/tasks.json (that push starts this) and dispatches `lift-rescore` too (lift-review.ts liftReviewAutoRun).
+# A second start finds nothing due and commits nothing.
+name: lift-rescore
+on:
+  repository_dispatch:
+    types: [lift-rescore]
+  push:
+    branches: [main]
+    paths: ["lift/*/tasks.json", "scripts/lift_rescore.py", "scripts/lift_run.py", "tests/test_lift_rescore.py", ".github/workflows/lift-rescore.yml"]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: lift-rescore
+  cancel-in-progress: false
+jobs:
+  rescore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p 'test_lift_rescore.py' -v
+      - name: Score every unreviewed run again on each reviewed task set
+        run: |
+          set -eu
+          python3 scripts/lift_rescore.py --plan | tee "$RUNNER_TEMP/plan.json"
+          status=0
+          for skill in $(python3 -c 'import json,sys; print(" ".join(p["skill"] for p in json.load(open(sys.argv[1])) if p["due"]))' "$RUNNER_TEMP/plan.json"); do
+            [[ "$skill" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Not a skill slug: $skill"; exit 2; }
+            url=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["skillUrl"])' "lift/$skill/tasks.json")
+            [[ "$url" =~ ^https://raw\.githubusercontent\.com/[A-Za-z0-9._/-]+$ ]] || { echo "$skill: skillUrl is not a pinned raw file."; status=1; continue; }
+            curl -fsS -m 20 "$url" -o "$RUNNER_TEMP/$skill.SKILL.md" || { echo "$skill: the skill file could not be read."; status=1; continue; }
+            python3 scripts/lift_rescore.py --skill "$skill" --skill-file "$RUNNER_TEMP/$skill.SKILL.md" || status=1
+          done
+          echo "status=$status" >> "$GITHUB_ENV"
+      - name: Commit the rescores
+        run: |
+          set -eu
+          git add lift/*/runs/*.rescored.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing to commit."; else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "lift: unreviewed runs scored again on the reviewed task set (B-23r)"
+            git pull --rebase --quiet
+            git push --quiet
+          fi
+          exit "${status:-0}"

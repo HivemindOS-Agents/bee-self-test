@@ -131,8 +131,15 @@ read-only Base RPC and a stubbed `notify`; no secret reaches them. Model spend i
 `--max-cost-usd` (which needs `--price-file`) and `--max-judge-calls`, never an agent's wallet.
 
 `lift/tx-explain/tasks.json` is the first task set: five public Base transactions (a USDC transfer, a plain ETH
-transfer, a reverted call, an unlimited approval and a router swap). Its different-owner review is pending, and no run
-has been made yet.
+transfer, a reverted call, an unlimited approval and a router swap).
+
+The review and the rescore run by themselves (B-23r). The agents service has its reviewer agent (#86, whose holder is
+neither HivemindOS's nor the publisher's) review a task set with no reviewer, once, from the chain's own facts; a
+passing review is copied into `tasks.json` (`reviewedBy`, `reviewedAt`: the task set's hash does not cover them, so it
+and every recorded run still match). That push, and the service's `lift-rescore` dispatch, start `lift-rescore`:
+`scripts/lift_rescore.py` scores each run recorded while the set was unreviewed again from its own results
+(`lift_run.py --rescore`, no model) and writes `runs/<run>.rescored.json` beside it. A failed review leaves the set
+unreviewed and is never retried until the task set changes.
 
 ## Twigpine mirror
 
