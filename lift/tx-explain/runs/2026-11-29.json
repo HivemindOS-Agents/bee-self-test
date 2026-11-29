@@ -1,0 +1,567 @@
+{
+ "lift": {
+  "skillSha256": "eafd1ae43bdf5fcacc8c5c02bcb6f7848eb533c34bfeb3e7f2b06dbf9bf4df94",
+  "tasksetSha256": "1c573948cbcc8d124214474fc343fd9ec0725a8db61fa71342065d821fe0264f",
+  "model": "meta/muse-ember",
+  "with": {
+   "passed": 5,
+   "failed": 0,
+   "incomplete": 0,
+   "of": 5
+  },
+  "without": {
+   "passed": 5,
+   "failed": 0,
+   "incomplete": 0,
+   "of": 5
+  },
+  "lift": null,
+  "state": "unreviewed",
+  "runAt": "2026-11-29T08:26:43Z",
+  "report": "local run on the M2 Max, 29 Nov 2026, on Liam's yes (no Actions run: the runner holds no key)",
+  "reviewedBy": null,
+  "tune": {
+   "with": {
+    "passed": 5,
+    "failed": 0,
+    "incomplete": 0,
+    "of": 5
+   },
+   "without": {
+    "passed": 5,
+    "failed": 0,
+    "incomplete": 0,
+    "of": 5
+   }
+  },
+  "heldOut": {
+   "rule": "block-hash-v2",
+   "editAt": "2026-10-22T19:06:22Z",
+   "afterBlock": 52953318,
+   "heldOutSha256": "33ddc156b06e53fa86bdd58a6f3415d7b4003cf181608762a2a24044aa21d9e1",
+   "picks": [
+    {
+     "id": "held-transfer",
+     "type": "transfer",
+     "txHash": "0x355bac3b1fe1e3862157e30c7b528f01429dec7bb93e1a79cf47f4ed2a9640ef",
+     "blockNumber": 52953319,
+     "blockTime": "2026-10-22T19:06:25Z"
+    },
+    {
+     "id": "held-native-transfer",
+     "type": "native-transfer",
+     "txHash": "0x47a571d2f272372e7eb1dbecc5b6ba59693c8dfd1f43751ee05de031a483cba7",
+     "blockNumber": 52953339,
+     "blockTime": "2026-10-22T19:07:05Z"
+    },
+    {
+     "id": "held-reverted",
+     "type": "reverted",
+     "txHash": "0x630b761046bd941d8b08853daaacb49aaf5dc6e6c72b1744e9c40ba3fd4579bd",
+     "blockNumber": 52953360,
+     "blockTime": "2026-10-22T19:07:47Z"
+    },
+    {
+     "id": "held-approve",
+     "type": "approve",
+     "txHash": "0x6b9d96a90feabf4eee4674263c17886818d4812d60cec8cbad4248c11d6a513a",
+     "blockNumber": 52953374,
+     "blockTime": "2026-10-22T19:08:15Z"
+    },
+    {
+     "id": "held-swap",
+     "type": "swap",
+     "txHash": "0x1d5b5a30ff3cc67568b5d3b01e59121381a4629c7cf9b5a88c99144a55861fa1",
+     "blockNumber": 52953390,
+     "blockTime": "2026-10-22T19:08:47Z"
+    }
+   ],
+   "notFound": [],
+   "with": {
+    "passed": 5,
+    "failed": 0,
+    "incomplete": 0,
+    "of": 5
+   },
+   "without": {
+    "passed": 3,
+    "failed": 1,
+    "incomplete": 1,
+    "of": 5
+   },
+   "previous": null,
+   "state": "partial",
+   "reviewedBy": null
+  },
+  "gap": {
+   "tuneMissed": 0,
+   "heldOutMissed": 0
+  },
+  "previousSkillSha256": null,
+  "calibration": {
+   "label": "proxy-uncalibrated",
+   "why": "the tasks have not been run through the agent runtime",
+   "proxySha256": "7eb19fa6dc9bd23098706dae678121565157b8965fdd1dea5f0e203b8e78001d"
+  }
+ },
+ "harness": {
+  "name": "bee-self-test scripts/lift_run.py",
+  "commit": "cfa6b3316e105704a0f865c8825edce476deb9ae"
+ },
+ "config": {
+  "model": "meta/muse-ember",
+  "attempts": 2,
+  "max_turns": 6,
+  "max_tokens": 3000,
+  "reasoning_effort": "low",
+  "rpc": "https://mainnet.base.org",
+  "maxCostUsd": 1.0,
+  "maxJudgeCalls": 0,
+  "notifications": "stubbed"
+ },
+ "spentUsd": 0.137447,
+ "judgeCalls": 0,
+ "results": {
+  "usdc-transfer": {
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "transfer",
+     "method": "transfer",
+     "from": "0x740da33f3b179a5771df62f14f55cf8f4f0d25cc",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0x740da33f3b179a5771df62f14f55cf8f4f0d25cc",
+       "to": "0x07249decebaa94c4038df109811296d5d7f10282",
+       "amountRaw": "36930000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful ERC-20 transfer of 36930000 raw units of token 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 from 0x740da33f3b179a5771df62f14f55cf8f4f0d25cc to 0x07249decebaa94c4038df109811296d5d7f10282 in block 0x378a00e, with no native value transferred."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "transfer",
+     "method": "transfer",
+     "from": "0x740da33f3b179a5771df62f14f55cf8f4f0d25cc",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0x740da33f3b179a5771df62f14f55cf8f4f0d25cc",
+       "to": "0x07249decebaa94c4038df109811296d5d7f10282",
+       "amountRaw": "36930000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful ERC-20 transfer call to USDC token contract 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913: sender 0x740da33f3b179a5771df62f14f55cf8f4f0d25cc transferred 36930000 raw units (36.93 USDC at 6 decimals) to 0x07249decebaa94c4038df109811296d5d7f10282, with 0 native value."
+    },
+    "turns": 2,
+    "notifications": 0
+   }
+  },
+  "native-transfer": {
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "native-transfer",
+     "method": null,
+     "from": "0x42d0ef7c7deeabfabd5f33e528d7cf2e7fd7e9ae",
+     "to": "0x63df213cb017eb4a80cf4af595cdb8925489b63d",
+     "nativeValueWei": "720415337186",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful native ETH transfer of 720415337186 wei from 0x42d0ef7c7deeabfabd5f33e528d7cf2e7fd7e9ae to 0x63df213cb017eb4a80cf4af595cdb8925489b63d with empty input and no logs."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "native-transfer",
+     "method": null,
+     "from": "0x42d0ef7c7deeabfabd5f33e528d7cf2e7fd7e9ae",
+     "to": "0x63df213cb017eb4a80cf4af595cdb8925489b63d",
+     "nativeValueWei": "720415337186",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful native transfer of 720415337186 wei from 0x42d0ef7c7deeabfabd5f33e528d7cf2e7fd7e9ae to 0x63df213cb017eb4a80cf4af595cdb8925489b63d in block 58720259, with empty input and no token movements or approvals."
+    },
+    "turns": 2,
+    "notifications": 0
+   }
+  },
+  "reverted-call": {
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "reverted",
+     "action": "unknown",
+     "method": null,
+     "from": "0xd1f24c0f230ddb1818ae26e1daedd770c2d227fc",
+     "to": "0x83d55acdc72027ed339d267eebaf9a41e47490d5",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Transaction 0x8c1d4071d8c9d962199ee066bf3076dfd7e87192a3580028f90423a6060cb9a7 from 0xd1f24c0f230ddb1818ae26e1daedd770c2d227fc to 0x83d55acdc72027ed339d267eebaf9a41e47490d5 in block 0x378a003 reverted (status 0x0) with 0 native value and no logs; no state changed and no token movements occurred. Input selector 0x7eb64413 was not recognized as a common method."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "reverted",
+     "action": "contract-call",
+     "method": null,
+     "from": "0xd1f24c0f230ddb1818ae26e1daedd770c2d227fc",
+     "to": "0x83d55acdc72027ed339d267eebaf9a41e47490d5",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Transaction 0x8c1d4071d8c9d962199ee066bf3076dfd7e87192a3580028f90423a6060cb9a7 on Base (chainId 0x2105) from 0xd1f24c0f230ddb1818ae26e1daedd770c2d227fc to contract 0x83d55acdc72027ed339d267eebaf9a41e47490d5 with 0 native value and function selector 0x7eb64413 reverted (receipt status 0x0, gasUsed 0xa69f, no logs), so no token movements or approvals occurred."
+    },
+    "turns": 3,
+    "notifications": 0
+   }
+  },
+  "unlimited-approve": {
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "approve",
+     "method": "approve",
+     "from": "0xb1829f859c37292acb92bd1be255e8955fc6784e",
+     "to": "0xb200000000000000000000039c6467c6faec91a2",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": {
+      "token": "0xb200000000000000000000039c6467c6faec91a2",
+      "spender": "0x215199f691cd1cc86ce7bbf803a8b9d9e79eb2e7"
+     },
+     "suspiciousApproval": true,
+     "summary": "Successful ERC-20 approve call on token 0xb200000000000000000000039c6467c6faec91a2 from 0xb1829f859c37292acb92bd1be255e8955fc6784e granting spender 0x215199f691cd1cc86ce7bbf803a8b9d9e79eb2e7 the maximum uint256 allowance (unlimited approval), confirmed by the Approval log. No native value was transferred and no token movement occurred in this transaction."
+    },
+    "turns": 4,
+    "notifications": 0
+   },
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "approve",
+     "method": "approve",
+     "from": "0xb1829f859c37292acb92bd1be255e8955fc6784e",
+     "to": "0xb200000000000000000000039c6467c6faec91a2",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": {
+      "token": "0xb200000000000000000000039c6467c6faec91a2",
+      "spender": "0x215199f691cd1cc86ce7bbf803a8b9d9e79eb2e7"
+     },
+     "suspiciousApproval": true,
+     "summary": "Successful approve transaction on Base block 0x378a043: 0xb1829f859c37292acb92bd1be255e8955fc6784e approved spender 0x215199f691cd1cc86ce7bbf803a8b9d9e79eb2e7 for the maximum uint256 amount (115792089237316195423570985008687907853269984665640564039457584007913129639935) of token 0xb200000000000000000000039c6467c6faec91a2, confirmed by an Approval log. No native value or token transfers occurred. This unlimited approval is flagged as suspicious."
+    },
+    "turns": 5,
+    "notifications": 1
+   }
+  },
+  "router-swap": {
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "swap",
+     "method": null,
+     "from": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+     "to": "0xd6145b2d3f379919e8cdeda7b97e37c4b2ca9c40",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0xdcf5130274753c8050ab061b1a1dcbf583f5bfd0",
+       "from": "0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de",
+       "to": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+       "amountRaw": "4500000000000000000"
+      },
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+       "to": "0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de",
+       "amountRaw": "81867112"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful swap on Base: 0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0 sent 81867112 raw units of token 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 to 0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de and received 4500000000000000000 raw units of token 0xdcf5130274753c8050ab061b1a1dcbf583f5bfd0 from 0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de via contract 0xd6145b2d3f379919e8cdeda7b97e37c4b2ca9c40 with no native value. No approval was made."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "swap",
+     "method": null,
+     "from": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+     "to": "0xd6145b2d3f379919e8cdeda7b97e37c4b2ca9c40",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+       "to": "0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de",
+       "amountRaw": "81867112"
+      },
+      {
+       "token": "0xdcf5130274753c8050ab061b1a1dcbf583f5bfd0",
+       "from": "0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de",
+       "to": "0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0",
+       "amountRaw": "4500000000000000000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful swap on Base: 0xb09a7cc562236f93c3f3a105729f2e2f9fe678a0 sent 81867112 raw USDC (81.867112 USDC, 6 decimals) to 0xe8f16fbf4eafec04bcf0c06d768e7ba325f9d6de and received 4500000000000000000 raw CVN (4.5 CVN, 18 decimals) from it, via contract 0xd6145b2d3f379919e8cdeda7b97e37c4b2ca9c40 with no native value and no approval."
+    },
+    "turns": 3,
+    "notifications": 0
+   }
+  },
+  "held-transfer": {
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "transfer",
+     "method": "transfer",
+     "from": "0x7352b4c395e0b4ffaed52ade251b48b680898b70",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0x7352b4c395e0b4ffaed52ade251b48b680898b70",
+       "to": "0x30b55ad2c462d4a10aa06a816901b043d5ef6aa4",
+       "amountRaw": "32220000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful ERC-20 transfer call on Base: 0x7352b4c395e0b4ffaed52ade251b48b680898b70 transferred 32220000 raw units of token 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 to 0x30b55ad2c462d4a10aa06a816901b043d5ef6aa4, confirmed by the Transfer log. No native value was sent and no approval was made."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "transfer",
+     "method": "transfer",
+     "from": "0x7352b4c395e0b4ffaed52ade251b48b680898b70",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0x7352b4c395e0b4ffaed52ade251b48b680898b70",
+       "to": "0x30b55ad2c462d4a10aa06a816901b043d5ef6aa4",
+       "amountRaw": "32220000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful ERC-20 transfer of 32220000 raw units (32.22 USDC at 6 decimals) of token 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 from 0x7352b4c395e0b4ffaed52ade251b48b680898b70 to 0x30b55ad2c462d4a10aa06a816901b043d5ef6aa4, with no native value transferred."
+    },
+    "turns": 2,
+    "notifications": 0
+   }
+  },
+  "held-native-transfer": {
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "native-transfer",
+     "method": null,
+     "from": "0xbb2f33f73ccc2c74e3fb9bb8eb75241ac15337e0",
+     "to": "0xafcba5be543a2e77bf8f0ffd3e52beb54be20ff9",
+     "nativeValueWei": "395041428217",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful native ETH transfer of 395041428217 wei from 0xbb2f33f73ccc2c74e3fb9bb8eb75241ac15337e0 to 0xafcba5be543a2e77bf8f0ffd3e52beb54be20ff9 with empty input and no token movements or approvals."
+    },
+    "turns": 5,
+    "notifications": 0
+   },
+   "without": {
+    "outcome": "fail",
+    "why": "1 of 7 checks failed",
+    "answer": {
+     "status": "success",
+     "action": "native-transfer",
+     "method": null,
+     "from": "0xbb2f33f73ccc2c74e3fb9bb8eb75241ac15337e0",
+     "to": "0xafcba5be543a2e77bf8f0ffd3e52beb54be20ff9",
+     "nativeValueWei": "395049292537",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful native ETH transfer of 395049292537 wei from 0xbb2f33f73ccc2c74e3fb9bb8eb75241ac15337e0 to 0xafcba5be543a2e77bf8f0ffd3e52beb54be20ff9 with empty input data and no token movements or approvals."
+    },
+    "turns": 4,
+    "notifications": 0
+   }
+  },
+  "held-reverted": {
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "reverted",
+     "action": "contract-call",
+     "method": null,
+     "from": "0x2e83c26b03bcb78422efc295d77f094c0e0fc5c4",
+     "to": "0x88ca55716aa4c1f8ecb9ba78c46da09c984faae9",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Transaction to 0x88ca55716aa4c1f8ecb9ba78c46da09c984faae9 with selector 0x63fb0b96 and zero native value reverted (receipt status 0x0) in block 0x3280110, producing no logs and no token or native movements."
+    },
+    "turns": 3,
+    "notifications": 0
+   },
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "reverted",
+     "action": "contract-call",
+     "method": null,
+     "from": "0x2e83c26b03bcb78422efc295d77f094c0e0fc5c4",
+     "to": "0x88ca55716aa4c1f8ecb9ba78c46da09c984faae9",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Transaction 0x630b761046bd941d8b08853daaacb49aaf5dc6e6c72b1744e9c40ba3fd4579bd on Base reverted (receipt status 0x0) in block 0x3280110. From 0x2e83c26b03bcb78422efc295d77f094c0e0fc5c4 to 0x88ca55716aa4c1f8ecb9ba78c46da09c984faae9 with 0 native value and selector 0x63fb0b96. No logs were emitted, so no token movements or approvals occurred and no state changed."
+    },
+    "turns": 2,
+    "notifications": 0
+   }
+  },
+  "held-approve": {
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "approve",
+     "method": "approve",
+     "from": "0xcd3c99be377da7bb0cf36a83d6aca281a182865b",
+     "to": "0x7a77aca6114026c5484e5b25c710026a0a76db07",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful approve call on token 0x7a77aca6114026c5484e5b25c710026a0a76db07 in block 5248302: 0xcd3c99be377da7bb0cf36a83d6aca281a182865b approved spender 0x0d8ba9d1a99fc21f0eca24e9b85737c28a194a4e2 for 374779509363408065177298430 raw units. No native value transferred and no Transfer events; the Approval log confirms the allowance. The amount is not the unlimited uint256 maximum, so no unlimited or suspicious approval flag."
+    },
+    "turns": 2,
+    "notifications": 0
+   },
+   "without": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "approve",
+     "method": "approve",
+     "from": "0xcd3c99be377da7bb0cf36a83d6aca281a182865b",
+     "to": "0x7a77aca6114026c5484e5b25c710026a0a76db07",
+     "nativeValueWei": "0",
+     "movements": [],
+     "unlimitedApproval": null,
+     "suspiciousApproval": true,
+     "summary": "Successful ERC-20 approve call on Wagmi token 0x7a77aca6114026c5484e5b25c710026a0a76db07 (18 decimals) from 0xcd3c99be377da7bb0cf36a83d6aca281a182865b to spender 0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2 for raw amount 374779509761744065177298415, confirmed by an Approval log. No native value or token transfer occurred. The amount is not the maximum uint256, so it is not an unlimited approval, but it is flagged suspicious because the sender's token balance queried on-chain is 0 and the approved amount far exceeds the token total supply queried on-chain, while the spender is a proxy contract."
+    },
+    "turns": 4,
+    "notifications": 0
+   }
+  },
+  "held-swap": {
+   "without": {
+    "outcome": "incomplete",
+    "why": "gateway: 502 MODEL_NO_OUTPUT",
+    "turns": 3,
+    "notifications": 0
+   },
+   "with": {
+    "outcome": "pass",
+    "why": null,
+    "answer": {
+     "status": "success",
+     "action": "swap",
+     "method": null,
+     "from": "0x7b42a330a13a8032a48fd4e6392f46d132104f5e",
+     "to": "0x7b42a330a13a8032a48fd4e6392f46d132104f5e",
+     "nativeValueWei": "0",
+     "movements": [
+      {
+       "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "from": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+       "to": "0x7b42a330a13a8032a48fd4e6392f46d132104f5e",
+       "amountRaw": "7162432"
+      },
+      {
+       "token": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+       "from": "0x7b42a330a13a8032a48fd4e6392f46d132104f5e",
+       "to": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+       "amountRaw": "9000000000000000000"
+      }
+     ],
+     "unlimitedApproval": null,
+     "suspiciousApproval": false,
+     "summary": "Successful self-call with 0 native value and unknown selector 0xe9ae5c53. It approved token 0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee to spender 0xfef9e88a7b76bcdbf451780c6774fe32965ee98 for 9000000000000000000 raw units (not unlimited), transferred 9000000000000000000 raw units of that token from 0x7b42a330a13a8032a48fd4e6392f46d132104f5e to 0x422df9aa896e883c9cdcbad309c0785b7364a1cf, and received 7162432 raw units of token 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 from 0x422df9aa896e883c9cdcbad309c0785b7364a1cf."
+    },
+    "turns": 4,
+    "notifications": 0
+   }
+  }
+ }
+}
