@@ -3,15 +3,15 @@
   "tool": "base-v4-hooks-index",
   "result": "success",
   "file": "self_test.py",
-  "sha": "eb54dd630320cc431c4399235742bbd2f7ef1935",
-  "tree": "28dd856436e8ce73b4348b7700dfe731a162ec93",
+  "sha": "6a2be106d9e973771df43d8f4e3ca5ba8d86a8e9",
+  "tree": "8e62d9180f0829ed01c329cee41b1fef3d554d8f",
   "check_sha256": "db8dfe121ca730d31e64d5e637fc5ddf0fdae215e80cc72384ea1fa8e960eec6",
-  "at": "2026-11-29T12:03:36Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46260272932",
-  "tail": "error: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nok: CLI exits 1 on invalid JSON\nerror: [Errno 2] No such file or directory: '/tmp/tmp9x9km9he/missing.json'\nok: CLI exits 1 on a missing file\nusage: python3 validate.py HOOKS.json\nok: CLI exits 2 without a path\n\nResults: 35/35 checks passed",
+  "at": "2026-11-29T18:08:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46293529421",
+  "tail": "error: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nok: CLI exits 1 on invalid JSON\nerror: [Errno 2] No such file or directory: '/tmp/tmpqoh97zj3/missing.json'\nok: CLI exits 1 on a missing file\nusage: python3 validate.py HOOKS.json\nok: CLI exits 2 without a path\n\nResults: 35/35 checks passed",
   "gates": {
     "v": 1,
-    "commit": "eb54dd630320cc431c4399235742bbd2f7ef1935",
+    "commit": "6a2be106d9e973771df43d8f4e3ca5ba8d86a8e9",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,22 +19,17 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46260272932",
-    "tested_sha": "eb54dd630320cc431c4399235742bbd2f7ef1935",
-    "check_from": "same-change",
-    "base_sha": null,
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46293529421",
+    "tested_sha": "6a2be106d9e973771df43d8f4e3ca5ba8d86a8e9",
+    "check_from": "base",
+    "base_sha": "eb54dd630320cc431c4399235742bbd2f7ef1935",
     "check_sha256": "db8dfe121ca730d31e64d5e637fc5ddf0fdae215e80cc72384ea1fa8e960eec6",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
-    "reasons": [
-      "no earlier passing run to take a check from"
-    ],
+    "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-29T12:18:54Z",
-  "verdict_by": "hivemindos"
+  }
 }
