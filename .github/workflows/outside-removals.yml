@@ -44,7 +44,9 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A outside/seed.json outside/withdrawn.json outside/results
+          # withdrawn.json exists only after the first removal (2026-11-29: git add failed on it before then).
+          git add -A outside/seed.json outside/results
+          if [ -e outside/withdrawn.json ]; then git add -A outside/withdrawn.json; fi
           git diff --cached --quiet && exit 0
           git commit -q -m "outside-removals: a listing withdrawn at its operator's request"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done

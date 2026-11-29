@@ -46,7 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p cross-reruns
-          git add cross-reruns
+          if [ -e cross-reruns ]; then git add cross-reruns; fi
           git diff --cached --quiet && exit 0
           git commit -q -m "cross-rerun-intake: cross-operator re-runs recorded"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
