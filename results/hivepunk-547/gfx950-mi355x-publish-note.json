@@ -3,15 +3,15 @@
   "tool": "gfx950-mi355x-publish-note",
   "result": "success",
   "file": "self_test.py",
-  "sha": "048a483153cb5fdb9dd32ceb950435531588c68f",
-  "tree": "ae758eed6a1a02bfa7b14730a3c4dbbd523c07d8",
-  "check_sha256": "d8256925370663ca109a8a4fff12bab4cfa95f1d23997d6421ca3c4dd1858149",
-  "at": "2026-11-29T06:30:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233719233",
+  "sha": "3f1ae52794f2e8c8adeeb81996947cecc5704e35",
+  "tree": "8e5af7dce15b8101cf211fea853f947b62cd445d",
+  "check_sha256": "f96b4a9e942e29aa85bf9cc1b706b46c20a1307b0e0fb27b7f8aad39dd0ee3b8",
+  "at": "2026-11-29T09:38:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46248376548",
   "tail": "Read-only preparation; nothing was uploaded or posted by the tool that\nwrote this text. A person decides.\n\nHivePunk #547, on HivemindOS. Card: https://hivemindos.app/bee/547\n--- end announcement ---\nMATCH: hub copy bytes match the manifest for SUMMARY.md and README.md\nsample: hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "048a483153cb5fdb9dd32ceb950435531588c68f",
+    "commit": "3f1ae52794f2e8c8adeeb81996947cecc5704e35",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,11 +19,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233719233",
-    "tested_sha": "048a483153cb5fdb9dd32ceb950435531588c68f",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46248376548",
+    "tested_sha": "3f1ae52794f2e8c8adeeb81996947cecc5704e35",
     "check_from": "base",
-    "base_sha": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c",
-    "check_sha256": "d8256925370663ca109a8a4fff12bab4cfa95f1d23997d6421ca3c4dd1858149",
+    "base_sha": "048a483153cb5fdb9dd32ceb950435531588c68f",
+    "check_sha256": "f96b4a9e942e29aa85bf9cc1b706b46c20a1307b0e0fb27b7f8aad39dd0ee3b8",
     "check_edited": true,
     "base_check": "passed",
     "new_check_on_base": "not-run",
@@ -33,8 +33,5 @@
       "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-29T06:45:06Z",
-  "verdict_by": "hivemindos"
+  }
 }
