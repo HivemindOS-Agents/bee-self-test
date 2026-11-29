@@ -3,15 +3,15 @@
   "tool": "avalanche-v4-hook-source-fetch",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
-  "tree": "9adb624d844c3c7a33fd47732a8045d553edbd69",
+  "sha": "b677443fb81775941d51264f64147f5fbe47b412",
+  "tree": "e81fef2eca1718a03f8f5db7e4b4c38ff0a41ec7",
   "check_sha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0",
-  "at": "2026-11-29T21:17:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
-  "tail": "FAIL: address extracted from URL\nFAIL: JSON page yields two files\nFAIL: JSON filenames in order\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/avalanche-v4-hook-source-fetch/self_test.py\", line 147, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/avalanche-v4-hook-source-fetch/self_test.py\", line 88, in main\n    check(\"contract AquaSpaceHook\" in parsed[\"files\"][0][\"content\"], \"JSON file content kept\")\n                                      ~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
+  "at": "2026-11-29T21:49:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46314251496",
+  "tail": "FAIL: address extracted from URL\nFAIL: parsed address matches URL\nusage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 38/40 checks passed",
   "gates": {
     "v": 1,
-    "commit": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "commit": "b677443fb81775941d51264f64147f5fbe47b412",
     "refused": false,
     "d1": [
       {
@@ -30,12 +30,12 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
-    "tested_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46314251496",
+    "tested_sha": "b677443fb81775941d51264f64147f5fbe47b412",
     "check_from": "none",
-    "base_sha": null,
+    "base_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
     "check_sha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0",
-    "check_edited": null,
+    "check_edited": false,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
@@ -44,8 +44,5 @@
       "the run did not pass"
     ],
     "mode": "observe"
-  },
-  "verdict": "failed",
-  "verdict_at": "2026-11-29T21:32:46Z",
-  "verdict_by": "hivemindos"
+  }
 }
