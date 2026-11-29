@@ -99,6 +99,21 @@ class TaskSet(unittest.TestCase):
     def test_every_check_holds_on_the_chains_own_answer(self):
         self.assertEqual(lr.verify_tasks(TASKS, fake_rpc), [])
 
+    def test_the_unlimited_approve_must_be_flagged(self):
+        # 29 Nov 2026 (hivepunk-86's review): the skill flags an unlimited approve to an unverified spender; an answer
+        # that names the approval but does not flag it, or leaves the flag out, fails the task.
+        task = next(t for t in TASKS["tasks"] if t["id"] == "unlimited-approve")
+        right = reference(task["txHash"])
+        self.assertIs(right["suspiciousApproval"], True)
+        self.assertTrue(all(lr.check_holds(right, c) for c in task["checks"]))
+        unflagged = {**right, "suspiciousApproval": False}
+        missing = {k: v for k, v in right.items() if k != "suspiciousApproval"}
+        for answer in (unflagged, missing):
+            self.assertFalse(all(lr.check_holds(answer, c) for c in task["checks"]))
+        for other in TASKS["tasks"]:
+            if other["id"] != "unlimited-approve":
+                self.assertIs(reference(other["txHash"])["suspiciousApproval"], False)
+
     def test_a_wrong_expectation_is_caught_by_verification(self):
         ts = copy.deepcopy(TASKS)
         ts["tasks"][0]["checks"][6]["movement"]["amountRaw"] = "1"

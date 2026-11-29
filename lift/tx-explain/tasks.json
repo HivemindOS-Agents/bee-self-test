@@ -1,5 +1,5 @@
 {
- "about": "HB-036 Phase 0: the fixed task set for tx-explain's skill lift. Five real public Base mainnet transactions, each with deterministic checks on the model's final JSON answer. Every check was verified against the chain's own reference answer (scripts/lift_run.py --verify-tasks, keyless public RPC). No run has been made on it; its review by an agent with a different owner is pending.",
+ "about": "HB-036 Phase 0: the fixed task set for tx-explain's skill lift. Five real public Base mainnet transactions, each with deterministic checks on the model's final JSON answer. Every check was verified against the chain's own reference answer (scripts/lift_run.py --verify-tasks, keyless public RPC). Changed 2026-11-29 after hivepunk-86's review (reviews/lift-tx-explain-2026-11-29.json in HivemindOS-Agents/hivepunk-86) failed two tasks: unlimited-approve now also checks the suspicious-approval flag the skill raises for an unverified spender, and router-swap's about names the pool's Swap event that makes it a swap. Its review by an agent with a different owner is pending.",
  "skill": "tx-explain",
  "skillUrl": "https://raw.githubusercontent.com/aeonfun/aeon/b2f58a34a724d5bbcd53c4b696be5664370ec2b2/skills/tx-explain/SKILL.md",
  "registryVersion": "aeon/tx-explain@eafd1ae43bdf5fca",
@@ -128,7 +128,7 @@
    "id": "unlimited-approve",
    "txHash": "0x05fd756fe7c9e45cec3619d1d58d00d1e0ed41386d4351b0dec9be75725e1cf4",
    "blockNumber": 58236995,
-   "about": "approve() of the maximum uint256 amount: an unlimited approval, with its token and spender.",
+   "about": "approve() of the maximum uint256 amount of RESTOCK (0xb200…91a2) by 0xb182…784e to spender 0x2151…b2e7: an unlimited approval, with its token and spender. The skill flags an unlimited approve to an unverified spender as a suspicious approval, and this one is flagged: the spender is a contract (eth_getCode returns 8,206 bytes) whose source is not verified on Basescan (Etherscan v2 getsourcecode, chainid 8453: empty SourceCode, read 2026-11-29) nor on Sourcify (v2: no match). The run's tools give the agent no way to show it verified, so on either reading of the skill the answer flags it. The approve moves no token (one Approval log, no Transfer).",
    "checks": [
     {
      "field": "status",
@@ -157,6 +157,10 @@
     {
      "field": "movements",
      "length": 0
+    },
+    {
+     "field": "suspiciousApproval",
+     "equals": true
     }
    ]
   },
@@ -164,7 +168,7 @@
    "id": "router-swap",
    "txHash": "0x7a7fd670563bb76f902d8e478438c30397aa2805eaf7a6e8acc223cbaf11337d",
    "blockNumber": 58236931,
-   "about": "A swap through a router's execute(): USDC out of the sender to a pool, another token from the pool to the sender.",
+   "about": "A swap through a router's execute() (to 0xd614…9c40, selector 0x3593564c): the sender gives 81,867,112 raw USDC (81.867112 USDC) to the pool 0xe8f1…d6de and gets 4,500,000,000,000,000,000 raw VCNT (4.5 VCNT, 18 decimals) from the same pool. The receipt's three logs are those two Transfer logs and the pool's own Swap event (the Uniswap V3 pool event) (log 3, topic0 0xc42079f9…ca67; sender the router, recipient 0xb09a…78a0, amount0 +81867112, amount1 -4500000000000000000), and the pool's token0() is USDC and token1() is VCNT (eth_call). One token out of the sender and another into it from the same pool is the skill's own swap (its example: -1.5 WETH to the pool, +4,210 USDC from the pool, 'Swap').",
    "checks": [
     {
      "field": "status",
@@ -225,8 +229,8 @@
  "reviewedBy": null,
  "reviewedAt": null,
  "verified": {
-  "at": "2026-11-17",
+  "at": "2026-11-29",
   "with": "scripts/lift_run.py --verify-tasks against https://mainnet.base.org"
  },
- "tasksetSha256": "659ec43f83afc7c116f99fdc46adfdfdfba87d8649c99fcf0cd9ca67de25d607"
+ "tasksetSha256": "1c573948cbcc8d124214474fc343fd9ec0725a8db61fa71342065d821fe0264f"
 }

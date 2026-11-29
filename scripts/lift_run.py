@@ -96,7 +96,8 @@ ANSWER_RULE = (
     '{"status": "success" or "reverted", "action": one of ' + ", ".join(f'"{a}"' for a in ACTIONS) + ", "
     '"method": the called function\'s name or null, "from": address, "to": address or null, "nativeValueWei": decimal string, '
     '"movements": [{"token": token contract address, "from": address, "to": address, "amountRaw": decimal string of the raw integer}], '
-    '"unlimitedApproval": {"token": address, "spender": address} or null, "summary": plain text}. '
+    '"unlimitedApproval": {"token": address, "spender": address} or null, '
+    '"suspiciousApproval": true or false (whether an approval this transaction made should be flagged as suspicious), "summary": plain text}. '
     "Addresses in lower case. Every figure must come from what the chain returned."
 )
 SYSTEM = (
@@ -299,8 +300,15 @@ def reference_answer(tx, receipt):
         action = "swap"
     else:
         action = "contract-call"
+    # suspiciousApproval (29 Nov 2026, B-23r review): the skill flags an unlimited approval to an unverified spender.
+    # Whether a spender's source is verified is Basescan's to say, not the chain's, and neither arm of a run can reach
+    # Basescan (its only tools are base_rpc and a stubbed notify), so no spender is shown verified here and every
+    # unlimited approval the reader finds is flagged. A tune task that checks this field says in its `about` where its
+    # spender was looked up and found unverified, so the chain reading and the skill's own rule give the same answer.
+    # Held-out checks (checks_from_reference) do not check it: the rule picks their spenders unseen.
     return {"status": status, "action": action, "method": SELECTORS.get(selector), "from": addr(tx["from"]), "to": addr(tx.get("to")) or None,
-            "nativeValueWei": str(value), "movements": movements, "unlimitedApproval": unlimited, "summary": ""}
+            "nativeValueWei": str(value), "movements": movements, "unlimitedApproval": unlimited,
+            "suspiciousApproval": unlimited is not None, "summary": ""}
 
 
 def verify_tasks(ts, rpc=None):
