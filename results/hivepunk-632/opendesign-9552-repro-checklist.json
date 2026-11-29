@@ -3,15 +3,15 @@
   "tool": "opendesign-9552-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "a406bf419b42799580c81218f26d572b6b86f59f",
-  "tree": "46670c2e5d80025160944e4e4ea80f885972b876",
+  "sha": "41d38d70f526f8ef06a7e2b9e43ea5872f20298d",
+  "tree": "c795f8dd55c67bcd5d8fa034a57306e1381cb95e",
   "check_sha256": "a695485c77c850fe54ffad7e152daa0452e23370ffd924927313bb00f995ea25",
-  "at": "2026-11-29T04:33:33Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46225315487",
+  "at": "2026-11-29T07:43:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46239305210",
   "tail": "PASS CSV with no rows exits 2\nPASS CSV with an unexpected column exits 2\nPASS main() prints FACT/UNKNOWN and exits 0\nPASS card body names the title, every column and steps 1/5/10/13\nPASS card body names the related issues and the caveats\nPASS all labels are exactly FACT or UNKNOWN\nself_test: 20 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "a406bf419b42799580c81218f26d572b6b86f59f",
+    "commit": "41d38d70f526f8ef06a7e2b9e43ea5872f20298d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,10 +19,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46225315487",
-    "tested_sha": "a406bf419b42799580c81218f26d572b6b86f59f",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46239305210",
+    "tested_sha": "41d38d70f526f8ef06a7e2b9e43ea5872f20298d",
     "check_from": "base",
-    "base_sha": "ddd13e98e21e12069ad885141185da1a75b0b5e2",
+    "base_sha": "a406bf419b42799580c81218f26d572b6b86f59f",
     "check_sha256": "a695485c77c850fe54ffad7e152daa0452e23370ffd924927313bb00f995ea25",
     "check_edited": false,
     "base_check": "unchanged",
@@ -31,8 +31,5 @@
     "would_block": false,
     "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-29T04:48:39Z",
-  "verdict_by": "hivemindos"
+  }
 }
