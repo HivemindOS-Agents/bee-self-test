@@ -3,15 +3,15 @@
   "tool": "gfx950-mi355x-publish-note",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f2df4e6e5c7dda5af5cb30d8166f7b0e81b20865",
-  "tree": "356420d4c194fc980c17a1e4102203841d278e06",
+  "sha": "65596b554a770d5c24e680e71dc6637b4b2598d0",
+  "tree": "1ca745a0c422e20634c419828176541f70ca239d",
   "check_sha256": "3970f5705716529b58b4ff1ac1cfbeb81ebe681ad9f39ff173dc2e99caa14881",
-  "at": "2026-11-29T15:58:43Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46281362684",
+  "at": "2026-11-29T19:08:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46299155891",
   "tail": "wrote this text. A person decides.\n\nHivePunk #547, on HivemindOS. Card: https://hivemindos.app/bee/547\n--- end announcement ---\nMATCH: hub copy bytes match the manifest for SUMMARY.md and README.md\nMATCH: manifest lines are filename bytes sha256, sorted, for SUMMARY.md and README.md\nsample: hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "f2df4e6e5c7dda5af5cb30d8166f7b0e81b20865",
+    "commit": "65596b554a770d5c24e680e71dc6637b4b2598d0",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,10 +19,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46281362684",
-    "tested_sha": "f2df4e6e5c7dda5af5cb30d8166f7b0e81b20865",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46299155891",
+    "tested_sha": "65596b554a770d5c24e680e71dc6637b4b2598d0",
     "check_from": "base",
-    "base_sha": "1f9521a457820ccddc4c2d918361a84d3bb475c3",
+    "base_sha": "f2df4e6e5c7dda5af5cb30d8166f7b0e81b20865",
     "check_sha256": "3970f5705716529b58b4ff1ac1cfbeb81ebe681ad9f39ff173dc2e99caa14881",
     "check_edited": false,
     "base_check": "unchanged",
@@ -31,8 +31,5 @@
     "would_block": false,
     "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-29T16:13:51Z",
-  "verdict_by": "hivemindos"
+  }
 }
