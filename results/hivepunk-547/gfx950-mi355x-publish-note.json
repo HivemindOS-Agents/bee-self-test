@@ -3,15 +3,15 @@
   "tool": "gfx950-mi355x-publish-note",
   "result": "success",
   "file": "self_test.py",
-  "sha": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c",
-  "tree": "1b378313c4933c87db8a21c5d3109ae12f53e972",
-  "check_sha256": "f13987eb4c863a95e5eb7cbac77da6c9241c58e2dc5db947315a98c4b90a31d7",
-  "at": "2026-11-28T18:07:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46174132201",
-  "tail": "SUMMARY.md sha256 cccb7eb917a5302e00d6003f1fa6af05fb5895422c60ad0c808e7f2c6484c508, README.md sha256 25afa23e8d9427dec479dc902e9cfd78051d42a506600e43867b24e3699db2fe.\nRead-only preparation; nothing was uploaded or posted by the tool that\nwrote this text. A person decides.\n\nHivePunk #547, on HivemindOS. Card: https://hivemindos.app/bee/547\n--- end announcement ---\nsample: hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary\nself-test: all checks passed",
+  "sha": "048a483153cb5fdb9dd32ceb950435531588c68f",
+  "tree": "ae758eed6a1a02bfa7b14730a3c4dbbd523c07d8",
+  "check_sha256": "d8256925370663ca109a8a4fff12bab4cfa95f1d23997d6421ca3c4dd1858149",
+  "at": "2026-11-29T06:30:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233719233",
+  "tail": "Read-only preparation; nothing was uploaded or posted by the tool that\nwrote this text. A person decides.\n\nHivePunk #547, on HivemindOS. Card: https://hivemindos.app/bee/547\n--- end announcement ---\nMATCH: hub copy bytes match the manifest for SUMMARY.md and README.md\nsample: hivepunk-547-db38b7a4/gfx950-mi355x-vllm-summary\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c",
+    "commit": "048a483153cb5fdb9dd32ceb950435531588c68f",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,22 +19,19 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46174132201",
-    "tested_sha": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c",
-    "check_from": "same-change",
-    "base_sha": "d489363d9dd4baa9aa91754af1a3b06fab8b3301",
-    "check_sha256": "f13987eb4c863a95e5eb7cbac77da6c9241c58e2dc5db947315a98c4b90a31d7",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46233719233",
+    "tested_sha": "048a483153cb5fdb9dd32ceb950435531588c68f",
+    "check_from": "base",
+    "base_sha": "3c7e65e66ee46b014f9aa1e59e27085b8602fa7c",
+    "check_sha256": "d8256925370663ca109a8a4fff12bab4cfa95f1d23997d6421ca3c4dd1858149",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "passed",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-28T18:22:58Z",
-  "verdict_by": "hivemindos"
+  }
 }
