@@ -1,0 +1,48 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "avalanche-v4-hook-source-fetch",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
+  "tree": "9adb624d844c3c7a33fd47732a8045d553edbd69",
+  "check_sha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0",
+  "at": "2026-11-29T21:17:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
+  "tail": "FAIL: address extracted from URL\nFAIL: JSON page yields two files\nFAIL: JSON filenames in order\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/avalanche-v4-hook-source-fetch/self_test.py\", line 147, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/avalanche-v4-hook-source-fetch/self_test.py\", line 88, in main\n    check(\"contract AquaSpaceHook\" in parsed[\"files\"][0][\"content\"], \"JSON file content kept\")\n                                      ~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
+  "gates": {
+    "v": 1,
+    "commit": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/avalanche-v4-hook-source-fetch/lib/Pool.sol",
+        "namedIn": "tools/avalanche-v4-hook-source-fetch/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/avalanche-v4-hook-source-fetch/libraries/Pool.sol",
+        "namedIn": "tools/avalanche-v4-hook-source-fetch/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328",
+    "tested_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "1009f0fa4bcde21edb025f414bd0cfd31909a28b8e441e423bc636813d3b55b0",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  }
+}
