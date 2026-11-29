@@ -1,0 +1,37 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "link-drop-silent-report",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+  "tree": "7871fd00b3a0f3d49627590746601007873449c5",
+  "check_sha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511",
+  "at": "2026-11-29T03:12:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46219258674",
+  "tail": "ok: unknown node raises KeyError\nok: bad mode raises ValueError\n    \"announcements_total\": 1,\n    \"silent_drops\": 2\n  }\n}\nok: CLI exits 0 on legacy mode\nok: report survives a JSON round-trip\n\nResults: 20/20 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46219258674",
+    "tested_sha": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  }
+}
