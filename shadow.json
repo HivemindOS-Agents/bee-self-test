@@ -614,6 +614,19 @@
         "metric": "lessons with neither per run, and escalated lessons with no check commit (on 547 and 1071 from 28 Nov: 18 of 29 new lessons had neither, 29 had no sweep record; 0 escalated with no check commit). The sweep starts on 547 on Day 1 and fleet-wide by Day 7"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 127 paused_commits",
+      "script": "scripts/paused_commits.py --since 2026-11-29 --judge-days 2",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "while an agent's bee-scouts health/<n>.json says funding.state needs_funding, no commit to its repository since funding.since touches a path outside the health class (watchdog/, repairs/, launch/LAUNCH-READINESS.json, evidence-lab/l1/<day>.json, proofs/<id>.json, logs/memory-reads/, logs/work/, logs/preflight/); the last 2 days decide",
+        "metric": "held-path commits on paused agents in the last 2 days. 1 Dec: 27 since 29 Nov (86 16, 667 11): GOAL.md and PLAYBOOK.md, rule_map.json, AUTONOMY.md, the Evidence Lab claim file, OPPORTUNITIES.md, LESSONS.md and its lesson sweep, reviews/, the launch intent. The agents service holds every one from its next release (guard 127 fix, 1 Dec)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

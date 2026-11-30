@@ -7,6 +7,8 @@ Keyless and read-only. Exit 0 only when the map is valid and matches AUTONOMY.md
     python3 scripts/rule_map_check.py                       # the template's map and AUTONOMY.md in bee-scouts, live
     python3 scripts/rule_map_check.py MAP.json AUTONOMY.md  # two local files
     python3 scripts/rule_map_check.py --agents 547 632      # also: each agent's own copy equals the template's
+                                                            # (not an agent paused for funding: guard 127 holds its
+                                                            # copy until it is funded, so it is said, not compared)
     python3 scripts/rule_map_check.py --self-test           # the fixtures only
 
 What is checked:
@@ -164,6 +166,20 @@ def fetched(source, repo, path):
         raise si.Stop(si.EMPTY, source, f"absent: could not be fetched ({error})")
 
 
+def held_copy(n, read):
+    """Guard 127 (1 Dec 2026): why agent n's copy is not compared, or None. While its bee-scouts health file says it is
+    paused for funding, the host writes no rule_map.json to it (rule_map.json is not health), so its copy stays as it was
+    until it is funded. A health file that cannot be read compares as before."""
+    try:
+        doc = json.loads(read("bee-scouts", f"health/{n}.json"))
+    except Exception:  # noqa: BLE001 - unread or unparseable: compared as before, never skipped
+        return None
+    funding = (doc or {}).get("funding") or {} if isinstance(doc, dict) else {}
+    if funding.get("state") == "needs_funding":
+        return f"hivepunk-{n}: paused for funding since {funding.get('since') or 'an unknown time'}; its rule_map.json is held until it is funded (guard 127), not compared"
+    return None
+
+
 def summary(rule_map):
     rules = [r for r in rule_map.get("rules", []) if re.match(r"^R\d+$", r.get("id", ""))]
     by = {s: [int(r["id"][1:]) for r in rules if status_of(r) == s] for s in STATUSES}
@@ -193,6 +209,10 @@ def main(argv):
         return si.EXIT_STOP
     found = problems(rule_map, markdown)
     for n in agents:
+        held = held_copy(n, fetch)
+        if held:
+            print("NOTE", held)
+            continue
         try:
             if fetch(f"hivepunk-{n}", "rule_map.json") != map_text:
                 found.append(f"hivepunk-{n}: its rule_map.json is not the template's")
@@ -263,7 +283,14 @@ def self_test():
     old["counts"] = {"coded": 4, "partly": 1, "prose": 1}
     assert problems(old, md) == [], problems(old, md)
     assert summary(good()) == {"entries": 6, "autonomyRules": 3, "coded": [1], "in part": [2], "prose": [3], "checked": "2026-11-21"}
-    print(f"self-test: {len(cases) + 9}/{len(cases) + 9} PASS")
+    # Guard 127: a paused agent's copy is said and not compared; a funded one, or one whose health cannot be read, is.
+    health = {"86": json.dumps({"status": "needs_funding", "funding": {"state": "needs_funding", "since": "2026-11-22T00:16:58.208Z"}}),
+              "547": json.dumps({"status": "ok"}), "632": json.dumps({"status": "ok", "funding": {"state": "ok"}}), "1071": "not json"}
+    read = lambda repo, path: health[path.split("/")[1].split(".")[0]]
+    assert held_copy("86", read) and "guard 127" in held_copy("86", read)
+    assert [held_copy(n, read) for n in ("547", "632", "1071")] == [None, None, None]
+    assert held_copy("667", lambda repo, path: (_ for _ in ()).throw(OSError("offline"))) is None
+    print(f"self-test: {len(cases) + 10}/{len(cases) + 10} PASS")
     return 0
 
 
