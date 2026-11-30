@@ -162,6 +162,8 @@ HELPERS = [
     ("health_hb062", lambda m: m.load("547"), "load"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
     ("launch_fix_guards", lambda m: m.get(U), "get"),
+    ("launch_quotes", lambda m: m.read_list(U), "read_list"),
+    ("launch_quotes", lambda m: m.rpc_caller(U)("0x" + "0" * 40, "0x"), "rpc_caller"),
     ("lift_run", lambda m: m.rpc_call(U, "eth_call", []), "rpc_call"),
     ("lift_run", lambda m: m.gateway_chat(U, "k")({"messages": []}), "gateway_chat"),
     ("link_registry", lambda m: m.fetch(U), "fetch (HEAD, then GET on other answers)"),

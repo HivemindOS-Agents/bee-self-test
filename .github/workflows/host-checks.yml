@@ -1,4 +1,8 @@
 # The host's own rule checks, on their fixtures and then on the live public files:
+#   scripts/launch_quotes.py       30 Nov 2026 update row 177 (guards 391, 392): AgentPad's published pair list
+#                                  (hivemindos.app/launchpad/quotes.json) is the launch factory's enabled quoteList(), both
+#                                  ways, and no enabled stock is paused or unauthorized for the PoolManager, hook, locker or
+#                                  factory (report-only while the list is first published, until its decide-by date)
 #   scripts/opportunities_48h.py   HB-056's 48-hour check (20 Nov 2026 update, Part 2: an asked-for item that went on to
 #                                  Building or Shipped inside the window counts)
 #   scripts/opportunities_hb060.py HB-060 and HB-059: every in-lane ask sized or said why, one Hall owner, frozen pins,
@@ -135,7 +139,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py"]
 permissions: {}
 jobs:
   fixtures:
@@ -201,6 +205,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_fail_closed.py'
           python3 scripts/fail_closed.py --lint .
           python3 scripts/live_gate.py --self-test
+          python3 scripts/launch_quotes.py --self-test
           python3 scripts/commit_gates.py --self-test
           python3 scripts/live_gate.py lint .github/workflows/*.yml
       # Every live read runs through scripts/live_gate.py, which records its exit; the last step of this job gives one
@@ -367,6 +372,9 @@ jobs:
           path: ${{ runner.temp }}/feed-state.json
           key: feed-state-${{ github.run_id }}
           restore-keys: feed-state-
+      - name: Live, guards 391 and 392, AgentPad's published pair list against the launch factory on Base (report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "guards 391 392 launch_quotes" -- python3 scripts/launch_quotes.py run
       - name: Live, row 102 feed freshness by newest content time, and a caught-up feed's 30-day backfill diff (report-level until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "row 102 feed_freshness" -- python3 scripts/feed_freshness.py --state "$RUNNER_TEMP/feed-state.json" https://pwn.watch/incidents.json https://pwn.watch/t/ai.json

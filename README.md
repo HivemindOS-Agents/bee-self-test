@@ -259,3 +259,18 @@ hold, read 30 Nov 2026). From 2026-12-01 `eval_seal.py` fails a complete run wit
 
     python3 scripts/lift_run.py --swap-tasks lift/tx-explain/tasks.json
     python3 -m unittest discover -s tests -p 'test_lift_run.py'
+
+## Guards 391 and 392: AgentPad's pair list against the launch factory (30 Nov 2026 dev update, row 177)
+
+A coin on AgentPad launches paired with an asset the launch factory's owner has listed. Row 177 adds tokenized stocks on
+Base as a pair, behind a switch that is off. `scripts/launch_quotes.py` reads, keyless and read-only on Base, the
+factory's `quoteList()` and each asset's `quoteAssets(address)`, and the list HivemindOS publishes at
+https://hivemindos.app/launchpad/quotes.json. The two must hold the same enabled addresses, both ways (guard 392), and
+no enabled stock may have paused transfers or a transfer policy that does not authorize Uniswap's PoolManager, the
+launch hook, the locker and the factory, on every scope; a read that fails never passes (guard 391). It runs in the
+daily host checks, report-only until 7 Dec 2026 while the website first publishes the list (shadow.json). On 30 Nov the
+factory held WETH and $HIVE, both enabled, matching a local copy of the list; NVDAc
+(0xb20000000000000000000078ee7ce2fE4908108C), the first stock HivemindOS proposes to list, passed every stock read.
+
+    python3 scripts/launch_quotes.py --self-test
+    python3 scripts/launch_quotes.py run
