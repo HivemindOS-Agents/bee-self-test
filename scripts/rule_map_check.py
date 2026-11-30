@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """HB-063's rule map check: rule_map.json says which of an agent's rules HivemindOS enforces in code (coded), in part
-(partly) or not at all (prose). This holds the published map to the published rules.
+("in part"; "partly" is its spelling before row 159 of the 30 Nov 2026 update, read the same) or not at all (prose). This holds the published map to the published rules.
 
 Keyless and read-only. Exit 0 only when the map is valid and matches AUTONOMY.md.
 
@@ -10,8 +10,8 @@ Keyless and read-only. Exit 0 only when the map is valid and matches AUTONOMY.md
     python3 scripts/rule_map_check.py --self-test           # the fixtures only
 
 What is checked:
-  1. Every entry has an id, the rule's text and a status of coded, partly or prose; ids are unique.
-  2. A coded or partly entry names a check and says what it does; a prose entry names no check.
+  1. Every entry has an id, the rule's text and a status of coded, in part or prose; ids are unique.
+  2. A coded or in-part entry names a check and says what it does; a prose entry names no check.
   3. AUTONOMY.md's numbered rules are R1..Rn in the map, each with the same text, none missing and none extra: a rule
      added to AUTONOMY.md with no entry fails here.
   4. Every line of AUTONOMY.md's "Checked before every call" list is a coded `preflight:<id>` entry with the same words,
@@ -34,7 +34,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import security_input as si  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/HivemindOS-Agents/{repo}/main/{path}"
-STATUSES = ("coded", "partly", "prose")
+STATUSES = ("coded", "in part", "prose")
+# Row 159: "partly" is the old spelling of "in part", read as it until every published map is rewritten (guard 361's
+# label lint in holder_wording.py reports it).
+LEGACY = {"partly": "in part"}
+
+
+def status_of(entry):
+    s = entry.get("status")
+    return LEGACY.get(s, s)
 
 
 def autonomy_rules(markdown):
@@ -102,15 +110,15 @@ def problems(rule_map, markdown):
         if rid in seen:
             out.append(f"{rid}: duplicate id")
         seen[rid] = r
-        status = r.get("status")
+        status = status_of(r)
         if status not in STATUSES:
             out.append(f"{rid}: bad status {status!r}")
         if not (r.get("text") or "").strip():
             out.append(f"{rid}: no text")
-        if status in ("coded", "partly") and not r.get("check"):
-            out.append(f"{rid}: a coded or partly rule names no check")
-        if status in ("coded", "partly") and len(r.get("evidence") or "") < 20:
-            out.append(f"{rid}: a coded or partly rule does not say what its check does")
+        if status in ("coded", "in part") and not r.get("check"):
+            out.append(f"{rid}: a coded or in-part rule names no check")
+        if status in ("coded", "in part") and len(r.get("evidence") or "") < 20:
+            out.append(f"{rid}: a coded or in-part rule does not say what its check does")
         if status == "prose" and r.get("check"):
             out.append(f"{rid}: a prose rule names a check")
     rules, checks = autonomy_rules(markdown)
@@ -136,8 +144,9 @@ def problems(rule_map, markdown):
     for rid in seen:
         if rid.startswith("preflight:") and rid.split(":", 1)[1] not in checks:
             out.append(f"{rid}: in the map and not in AUTONOMY.md's \"Checked before every call\"")
-    counted = {s: sum(1 for r in entries if r.get("status") == s) for s in STATUSES}
-    if rule_map.get("counts") != counted:
+    counted = {s: sum(1 for r in entries if status_of(r) == s) for s in STATUSES}
+    said = {LEGACY.get(k, k): v for k, v in (rule_map.get("counts") or {}).items()} if isinstance(rule_map.get("counts"), dict) else rule_map.get("counts")
+    if said != counted:
         out.append(f"counts say {rule_map.get('counts')} and the entries count {counted}")
     return out
 
@@ -157,7 +166,7 @@ def fetched(source, repo, path):
 
 def summary(rule_map):
     rules = [r for r in rule_map.get("rules", []) if re.match(r"^R\d+$", r.get("id", ""))]
-    by = {s: [int(r["id"][1:]) for r in rules if r.get("status") == s] for s in STATUSES}
+    by = {s: [int(r["id"][1:]) for r in rules if status_of(r) == s] for s in STATUSES}
     return {"entries": len(rule_map.get("rules", [])), "autonomyRules": len(rules), **{s: sorted(by[s]) for s in STATUSES}, "checked": rule_map.get("checked")}
 
 
@@ -204,13 +213,13 @@ def self_test():
     def good():
         rules = [
             {"id": "R1", "text": "Only a clean public artifact counts.", "status": "coded", "check": "beeFrozenState", "evidence": "A target counts only when its page answers with every file."},
-            {"id": "R2", "text": "Finish before new.", "status": "partly", "check": "the finish gate", "evidence": "A plan for other work is refused while a repair is open."},
+            {"id": "R2", "text": "Finish before new.", "status": "in part", "check": "the finish gate", "evidence": "A plan for other work is refused while a repair is open."},
             {"id": "R3", "text": "Every action carries a why.", "status": "prose", "evidence": "A step with no why is not refused."},
             {"id": "preflight:deny", "text": "A call on the never list is stopped.", "status": "coded", "check": "agentPreflight", "evidence": "Checked in code before the call goes out."},
             {"id": "preflight:repo-scope", "text": "Its own writes go only to tools/<tool>/.", "status": "coded", "check": "agentPreflight", "evidence": "Checked in code before the call goes out."},
             {"id": "guard:sibling-folder", "text": "A new version is a commit to its own folder.", "status": "coded", "check": "agentOppSiblingOf", "evidence": "Refused before anything is written."},
         ]
-        return {"v": 1, "checked": "2026-11-21", "counts": {"coded": 4, "partly": 1, "prose": 1}, "rules": rules}
+        return {"v": 1, "checked": "2026-11-21", "counts": {"coded": 4, "in part": 1, "prose": 1}, "rules": rules}
 
     def broken(change, markdown=md):
         m = good()
@@ -219,13 +228,13 @@ def self_test():
 
     cases = [
         ("valid", lambda m: None, []),
-        ("duplicate", lambda m: m["rules"].append(dict(m["rules"][0])), ["R1: duplicate id", "counts say {'coded': 4, 'partly': 1, 'prose': 1} and the entries count {'coded': 5, 'partly': 1, 'prose': 1}"]),
-        ("coded with no check", lambda m: m["rules"][0].pop("check"), ["R1: a coded or partly rule names no check"]),
-        ("coded with no evidence", lambda m: m["rules"][0].update(evidence="yes"), ["R1: a coded or partly rule does not say what its check does"]),
+        ("duplicate", lambda m: m["rules"].append(dict(m["rules"][0])), ["R1: duplicate id", "counts say {'coded': 4, 'in part': 1, 'prose': 1} and the entries count {'coded': 5, 'in part': 1, 'prose': 1}"]),
+        ("coded with no check", lambda m: m["rules"][0].pop("check"), ["R1: a coded or in-part rule names no check"]),
+        ("coded with no evidence", lambda m: m["rules"][0].update(evidence="yes"), ["R1: a coded or in-part rule does not say what its check does"]),
         ("prose with a check", lambda m: m["rules"][2].update(check="something"), ["R3: a prose rule names a check"]),
-        ("bad status", lambda m: m["rules"][1].update(status="enforced"), ["R2: bad status 'enforced'", "counts say {'coded': 4, 'partly': 1, 'prose': 1} and the entries count {'coded': 4, 'partly': 0, 'prose': 1}"]),
+        ("bad status", lambda m: m["rules"][1].update(status="enforced"), ["R2: bad status 'enforced'", "counts say {'coded': 4, 'in part': 1, 'prose': 1} and the entries count {'coded': 4, 'in part': 0, 'prose': 1}"]),
         ("a rule's text changed", lambda m: m["rules"][1].update(text="Finish first."), ["R2: its text is not AUTONOMY.md's"]),
-        ("a preflight check not coded", lambda m: m["rules"][3].update(status="partly"), ["preflight:deny: not coded, or its words are not AUTONOMY.md's", "counts say {'coded': 4, 'partly': 1, 'prose': 1} and the entries count {'coded': 3, 'partly': 2, 'prose': 1}"]),
+        ("a preflight check not coded", lambda m: m["rules"][3].update(status="in part"), ["preflight:deny: not coded, or its words are not AUTONOMY.md's", "counts say {'coded': 4, 'in part': 1, 'prose': 1} and the entries count {'coded': 3, 'in part': 2, 'prose': 1}"]),
     ]
     for name, change, want in cases:
         assert broken(change) == want, (name, broken(change))
@@ -248,7 +257,12 @@ def self_test():
             stops.append(stop.reason)
     assert stops == [si.UNPARSEABLE, si.UNPARSEABLE, si.EMPTY, si.EMPTY, si.UNPARSEABLE, si.EMPTY, si.EMPTY], stops
     validate(good(), md)
-    assert summary(good()) == {"entries": 6, "autonomyRules": 3, "coded": [1], "partly": [2], "prose": [3], "checked": "2026-11-21"}
+    # A map published before row 159 ("partly" and its count) reads the same.
+    old = good()
+    old["rules"][1]["status"] = "partly"
+    old["counts"] = {"coded": 4, "partly": 1, "prose": 1}
+    assert problems(old, md) == [], problems(old, md)
+    assert summary(good()) == {"entries": 6, "autonomyRules": 3, "coded": [1], "in part": [2], "prose": [3], "checked": "2026-11-21"}
     print(f"self-test: {len(cases) + 9}/{len(cases) + 9} PASS")
     return 0
 

@@ -475,6 +475,32 @@
         "metric": "reopened_delivery_unknown + stale_park + test_edit_released per run (1 + 0 + 3 on 30 Nov: 547 fixprotocol; 547 gfx950 e1, 547 opp-824 e2, 632 uniswap e4)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 365 holder_wording public pages",
+      "script": "scripts/holder_wording.py --files",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-05",
+        "check": "a person or holder approval on an agent action in hivemindos.app's llms.txt files and the x402 skill (row 162); report-only until the website publish that carries the new wording",
+        "metric": "sentences found on the live pages; 0 after the website publish enforces it"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guard 361 holder_wording labels",
+      "script": "scripts/holder_wording.py --labels",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-05",
+        "check": "\"verified\" or \"partly\" as a label in the agents' GOAL.md and rule_map.json (row 159); report-only until the agents release rewrites every rule_map.json with \"in part\"",
+        "metric": "label lines found across the cloned agent trees; 0 after the agents release enforces it"
+      },
+      "decisions": []
     }
   ],
   "rules": [

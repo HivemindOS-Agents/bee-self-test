@@ -39,7 +39,7 @@ MAP_URL = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/t
 MAX_DAYS = 14
 SILENT_DAYS = 2
 DUE_DAYS = 2
-OBSERVING = ("prose", "partly", "observe", "shadow", "report-only")
+OBSERVING = ("prose", "in part", "partly", "observe", "shadow", "report-only")
 FINAL = ("enforce", "retired")
 DATE = re.compile(r"(\d{4}-\d\d-\d\d)")
 
@@ -92,9 +92,10 @@ def problems(rule_map, shadow, today, silent=()):
         lc = r.get("lifecycle") or own.get("lifecycle")
         decisions = r.get("decisions") or own.get("decisions") or []
         p = []
-        if status in ("prose", "partly"):
+        # Row 159 (30 Nov 2026): the map says "in part" from the agents release after 30 Nov; "partly" is its old spelling.
+        if status in ("prose", "in part", "partly"):
             p = ["no-lifecycle"] if not lc else lifecycle_problems(lc, decisions, today, max_days)
-        elif status == "coded" and lc and lc.get("stage") in ("prose", "partly", "observe") and not any(d.get("decision") in FINAL for d in decisions):
+        elif status == "coded" and lc and lc.get("stage") in ("prose", "in part", "partly", "observe") and not any(d.get("decision") in FINAL for d in decisions):
             p = [f"coded-but-observe: the rule map says coded, its lifecycle still says {lc['stage']}"]
         if p:
             found[f"rule {rid}"] = p
@@ -224,7 +225,7 @@ def main(argv):
         if why:
             silent.append((n, why))
     found, dues = problems(rule_map, shadow, today, silent)
-    counts = {s: sum(1 for r in rule_map.get("rules") or [] if r.get("status") == s) for s in ("coded", "partly", "prose")}
+    counts = {s: sum(1 for r in rule_map.get("rules") or [] if r.get("status") == s) for s in ("coded", "in part", "partly", "prose")}
     print(json.dumps({"today": str(today), "ruleMap": counts, "checks": len(shadow.get("checks") or []), "logs": logs, "due": dues, "problems": found}, indent=2))
     for key, p in found.items():
         for line in p:

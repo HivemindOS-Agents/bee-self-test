@@ -46,7 +46,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OBSERVING = ("prose", "partly", "observe", "shadow", "report-only")
+OBSERVING = ("prose", "in part", "partly", "observe", "shadow", "report-only")
 SHA_PIN = re.compile(r"^\s*-?\s*uses:\s*([^@\s]+)@([0-9a-f]{40})\s*(#.*)?$")
 USES = re.compile(r"^\s*-?\s*uses:\s*(\S+)")
 SWALLOW = re.compile(r"\|\|\s*(?:echo\b|true\b|:(?:\s|$)|exit\s+0\b)")

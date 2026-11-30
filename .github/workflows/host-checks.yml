@@ -72,7 +72,9 @@
 #                                  keyed on its bundle id; live, every rescore recorded here is in its bundle
 #   scripts/launch_fix_guards.py   HB-087 (23 Nov v5 section 2): the launch fixes' public guards, M1, M2, M3, M4, M6, M9 and
 #                                  HB-076, each failing first on a seeded bad fixture
-#   scripts/holder_wording.py      guard 305 (27 Nov 2026 update, section 74 item 4) with guard 313's wording: no
+#   scripts/holder_wording.py      guards 335, 361 and 365 (30 Nov 2026 update, rows 143, 159 and 162): the org's
+#                                  descriptions, "checked"-only labels, and no person approval on an agent action;
+#                                  guard 305 (27 Nov 2026 update, section 74 item 4) with guard 313's wording: no
 #                                  "Holder-directed" and no holder step before ordinary work in bee-scouts' MONITOR.md and
 #                                  templates, or in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files
 #   scripts/build_first.py         guards 353 and 356 (30 Nov 2026 update, section 84.2, rows 153 and 156): no agent
@@ -328,6 +330,18 @@ jobs:
               && git -C "$RUNNER_TEMP/scouts-wording" sparse-checkout set templates; } || python3 scripts/live_gate.py unread "guard 305 holder_wording templates" "bee-scouts"
           python3 scripts/live_gate.py run "guard 305 holder_wording templates" -- python3 scripts/holder_wording.py --scouts "$RUNNER_TEMP/scouts-wording"
           python3 scripts/live_gate.py run "guard 305 holder_wording agent files" -- python3 scripts/holder_wording.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: Live, guard 335 no "bee" or person step in the org's repository descriptions (enforced); guard 365 no person or holder approval on an agent action in the public llms.txt files and the x402 skill, and guard 361 no "verified" or "partly" label in the agents' GOAL.md and rule_map.json (both report-only until their decide-by dates)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 335 holder_wording org descriptions" -- python3 scripts/holder_wording.py --org "${GITHUB_REPOSITORY_OWNER}"
+          mkdir -p "$RUNNER_TEMP/public-wording"
+          for page in llms.txt launchpad/llms.txt superagent-api/llms.txt superagent-api/skill.md; do
+            out="$RUNNER_TEMP/public-wording/$(echo "$page" | tr '/' '_')"
+            curl -fsS --max-time 20 "https://hivemindos.app/$page" -o "$out" || python3 scripts/live_gate.py unread "guard 365 holder_wording public pages" "$page"
+          done
+          python3 scripts/live_gate.py run "guard 365 holder_wording public pages" -- python3 scripts/holder_wording.py --files "$RUNNER_TEMP"/public-wording/*
+          python3 scripts/live_gate.py run "guard 361 holder_wording labels" -- python3 scripts/holder_wording.py --labels "$RUNNER_TEMP"/trees/hivepunk-*
       - name: Live, guards 353 and 356 no hosting ban or dataset-only line in the agents' PLAYBOOK and LESSONS files, and every 3rd-time lesson past 48 h names its validator (report-only until their decide-by dates)
         run: |
           python3 scripts/live_gate.py run "guard 353 build_first playbooks" -- python3 scripts/build_first.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
