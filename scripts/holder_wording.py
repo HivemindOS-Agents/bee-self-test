@@ -31,6 +31,7 @@ never an agent.
 import json
 import os
 import re
+import ssl
 import sys
 
 PATTERNS = [
@@ -100,7 +101,11 @@ def read_org(org, token=None, get=None):
     for n in range(1, 21):
         try:
             status, body = get(f"https://api.github.com/orgs/{org}/repos?type=public&per_page=100&page={n}")
-        except Exception as error:  # noqa: BLE001 - any failure to read is unread
+        except Exception as error:  # noqa: BLE001 - any failure to read is unread, never retried
+            # Guard 320: a certificate that did not verify stops here, with no second request and never one unverified.
+            reason = getattr(error, "reason", None)
+            if isinstance(error, ssl.SSLCertVerificationError) or isinstance(reason, ssl.SSLCertVerificationError):
+                return [], f"{org} listing page {n}: certificate did not verify"
             return [], f"{org} listing page {n}: {error}"
         if status != 200 or not isinstance(body, list):
             return [], f"{org} listing page {n} (HTTP {status})"
