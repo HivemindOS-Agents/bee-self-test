@@ -1,0 +1,492 @@
+{
+ "note": "Guard 281 (27 Nov 2026 dev update, row 117). Each case is one repository's tree (its blob paths), README, .gitattributes (\"@host\" is gitattributes-632-7f935b7.txt, the file the host wrote to hivepunk-632 on 28 Nov), its health file's repo block (false: an agent-* repository, which has none to have; null: a hivepunk-<n> with no health file) and its tools/ folders at the row's start, with the findings and levels wanted. Shapes taken from the live repositories on 30 Nov 2026.",
+ "cases": [
+  {
+   "name": "good: a funded agent as the host now writes it (hivepunk-632's shape on 30 Nov)",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": []
+  },
+  {
+   "name": "bad: a NEW tool (after 27 Nov) with no self-test or waiver and no index line (632's tools/self-launch/, 29 Nov)",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md",
+    "tools/self-launch/intent.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "no-self-test",
+     "self-launch",
+     "enforced"
+    ],
+    [
+     "index-omits",
+     "self-launch",
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "grandfathered: a tool from before 27 Nov with no self-test is reported, not enforced (632's announce-dataset-post)",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md",
+    "tools/announce-dataset-post/post.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n- [`announce-dataset-post`](./tools/announce-dataset-post/): Holds a post (no self-test)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint",
+    "announce-dataset-post"
+   ],
+   "want": [
+    [
+     "no-self-test",
+     "announce-dataset-post",
+     "report"
+    ]
+   ]
+  },
+  {
+   "name": "bad: a paused agent with no .gitattributes and no index (hivepunk-86 on 30 Nov): every finding is reported, none enforced",
+   "kind": "paused",
+   "paths": [
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #86\n\n## Links\n\n- its card\n",
+   "attributes": null,
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "no-attributes",
+     null,
+     "report"
+    ],
+    [
+     "no-index",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ]
+   ]
+  },
+  {
+   "name": "bad: a new unmarked top-level folder outside the allow list",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md",
+    "drafts/a.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "dir-not-allowed",
+     null,
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "good: the same folder once marked",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md",
+    "drafts/a.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "drafts/** linguist-documentation\nwork/** linguist-documentation\nlogs/** linguist-documentation\nproofs/** linguist-documentation\nprogress/** linguist-documentation\nevidence-lab/** linguist-documentation\n",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": []
+  },
+  {
+   "name": "bad: the tools index under the journal links",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #632\n\n## Links\n\n- its card\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "index-below-links",
+     null,
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "bad: a health file whose repo block omits the ratio fields, and one with no health file",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "code_file_share": 0.2
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "health-fields",
+     null,
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "bad: no health file at all",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": null,
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "no-health-file",
+     null,
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "bad: the host's .gitattributes with a journal line gone (the two copies drifted)",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "# Written by HivemindOS (row 117). The journal, receipts, media and skill notes stay on main, but GitHub does not count\nwork/** linguist-documentation\nlogs/** linguist-documentation\nproofs/** linguist-documentation\nprogress/** linguist-documentation\nevidence-lab/** linguist-documentation\n",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "rules-drift",
+     null,
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "agent-* repository with no layout (agent-1649cd-667 on 30 Nov): reported, never enforced, no health file expected",
+   "kind": "agent",
+   "paths": [
+    "README.md",
+    "AUTONOMY.md",
+    "work/a.md",
+    "logs/b.jsonl",
+    "evidence-lab/c.json"
+   ],
+   "readme": "# Foil\n",
+   "attributes": null,
+   "health": false,
+   "oldTools": [],
+   "want": [
+    [
+     "no-attributes",
+     null,
+     "report"
+    ],
+    [
+     "no-index",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ],
+    [
+     "journal-unmarked",
+     null,
+     "report"
+    ]
+   ]
+  }
+ ]
+}

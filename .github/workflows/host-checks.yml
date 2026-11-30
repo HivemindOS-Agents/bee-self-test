@@ -111,6 +111,21 @@
 #                                  run in self-test.yml before any tool code (D1 refuses the run). Rule 3 (30 Nov update,
 #                                  section 84.4; guard 304's fixtures): --fixed-claims, a note or message that says
 #                                  "fixed" before the tool's runner record passed (1071 99d68ef is its fixture)
+#   scripts/progress_log.py        Guards 195, 196 and 197 (25 Nov update, section 58, row 63, HB-098), on every hivepunk-*
+#                                  and agent-* repository in the org's own listing: a tool changed in 24 h with no
+#                                  progress/<tool>.md (195), a commit holding only a progress file (196, --judge-days 7),
+#                                  an open file stalled past the host's flag time with no Flagged receipt, an open file
+#                                  the reader cannot parse, or a sibling folder made while a file was open (197,
+#                                  enforced). 195 and 196 are report-only until 2026-12-07: on 30 Nov both were red for
+#                                  host-side reasons (tests/test_progress_log.py)
+#   scripts/repo_layout.py         Guard 281 (27 Nov update, row 117, HB-107): every hivepunk-* and agent-* repository in
+#                                  the org's own listing marks its journal folders in .gitattributes, opens its README
+#                                  with a tools index naming every tools/<name>/, has the ratio fields in bee-scouts'
+#                                  health/<n>.json, and gives a tool first committed after 27 Nov a self_test.py or a
+#                                  SELF_TEST_WAIVER.md. repo_layout.json is the second copy of the host's core
+#                                  agent-repo-layout.ts. Funded agents report-only until 2026-12-07; paused agents,
+#                                  agent-* repositories and older tools report-level until 2026-12-14
+#                                  (tests/test_repo_layout.py)
 #   scripts/live_gate.py           Row 41r1, HB-087r1, HB-074r1: every live read below runs through it and the last step
 #                                  gives one verdict from shadow.json; its lint fails a workflow that swallows a check's
 #                                  failure or uses an action by a tag (HB-071 E)
@@ -141,7 +156,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**"]
 permissions: {}
 jobs:
   fixtures:
@@ -209,6 +224,10 @@ jobs:
           python3 scripts/live_gate.py --self-test
           python3 scripts/launch_quotes.py --self-test
           python3 scripts/commit_gates.py --self-test
+          python3 scripts/progress_log.py --self-test
+          python3 -m unittest discover -s tests -p 'test_progress_log.py'
+          python3 scripts/repo_layout.py --self-test
+          python3 -m unittest discover -s tests -p 'test_repo_layout.py'
           python3 scripts/live_gate.py lint .github/workflows/*.yml
       # Every live read runs through scripts/live_gate.py, which records its exit; the last step of this job gives one
       # verdict from shadow.json (row 41r1). "report-only until <date>" below is that check's lifecycle in shadow.json,
@@ -371,6 +390,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/live_gate.py run "B-43r outside_bodies" -- python3 scripts/outside_bodies.py
+      - name: Live, guards 195 to 197 (row 63) progress files on every hivepunk-* and agent-* repository in the org's listing (197 enforced; 195 and 196 report-only until 2026-12-07)
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 197 progress stalls and siblings" -- python3 scripts/progress_log.py --guard 197 --org "${GITHUB_REPOSITORY_OWNER}" --into "$RUNNER_TEMP/progress"
+          python3 scripts/live_gate.py run "guard 195 progress files" -- python3 scripts/progress_log.py --guard 195 "$RUNNER_TEMP"/progress/*
+          python3 scripts/live_gate.py run "guard 196 progress-only commits" -- python3 scripts/progress_log.py --guard 196 --judge-days 7 "$RUNNER_TEMP"/progress/*
+      - name: Live, guard 281 (row 117) every hivepunk-* and agent-* repository in the org's listing presents as tools (funded agents report-only until 2026-12-07; paused, agent-* and older tools until 2026-12-14)
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 281 repo layout" -- python3 scripts/repo_layout.py --org "${GITHUB_REPOSITORY_OWNER}" --scope enforced --save "$RUNNER_TEMP/repo-layout.json"
+          python3 scripts/live_gate.py run "guard 281 repo layout, report-level" -- python3 scripts/repo_layout.py --from "$RUNNER_TEMP/repo-layout.json" --scope report
       - name: Restore each feed's last freshness state
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:

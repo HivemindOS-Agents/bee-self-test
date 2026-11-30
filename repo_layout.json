@@ -1,0 +1,17 @@
+{
+  "about": "Guard 281 (27 Nov 2026 dev update, row 117, proposed HB-107): what an agent's public repository must hold to read as a tools repository. The second copy of the rules: the first is the monorepo's hivemind-os/src/shared/hive/core/agent-repo-layout.ts (AGENT_REPO_LAYOUT_JOURNAL_DIRS, _JOURNAL_FILES, _GENERATED_FILES, _CODE_DIRS, _HEALTH_FIELDS, _WAIVER_FILE, _SELF_TEST, _INDEX_HEADING and agentRepoLayoutProblems), which is private, so CI here cannot read it. Change both together. tests/test_repo_layout.py renders these lists as the host's .gitattributes and compares them, byte for byte, with the file the host wrote to hivepunk-632 (fixtures/repo-layout/gitattributes-632-7f935b7.txt), and every live run compares them with each host-written .gitattributes it reads (rules-drift).",
+  "since": "2026-11-27",
+  "journalDirs": ["work", "logs", "research", "proofs", "builder-index", "reviews", "repairs", "posts", "watchdog", "progress", "media", "launch", "skills", "evidence-lab", "workflows"],
+  "journalFiles": ["ARTIFACTS.md", "LESSONS.md", "PLAYBOOK.md", "AUTONOMY.md", "OPPORTUNITIES.md", "GOAL.md"],
+  "generatedFiles": ["rule_map.json"],
+  "codeDirs": ["tools", ".github"],
+  "healthFields": ["code_files", "code_test_files", "code_bytes", "docs_files", "logs_data_files", "media_bytes", "code_file_share", "code_nonmedia_byte_share"],
+  "selfTest": "self_test.py",
+  "waiverFile": "SELF_TEST_WAIVER.md",
+  "indexHeading": "## Tools",
+  "journalLinkHeadings": ["Links", "Identity", "More in this repository"],
+  "attributesHeader": [
+    "# Written by HivemindOS (row 117). The journal, receipts, media and skill notes stay on main, but GitHub does not count",
+    "# them as code: the code view and the language bar show the tools."
+  ]
+}

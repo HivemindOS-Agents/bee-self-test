@@ -1,0 +1,349 @@
+{
+ "note": "Guards 195 to 197 (25 Nov 2026 dev update, section 58, row 63). Each case is replayed into a new git repository, commit by commit at its own time, and checked as of `now`. The progress files are in the host's format (agentProgressFile and agentProgressLineText in the monorepo's core agent-progress.ts); realFile is hivepunk-547's progress/gfx950-step-headings-check.md at 7afe354 (30 Nov 2026 14:24 UTC), the commit that holds only it. Made by hand from that history; regenerate nothing from live.",
+ "realFile": "# Progress: gfx950-step-headings-check\n\n- tool: tools/gfx950-step-headings-check/\n- opportunity: none (its own work)\n- started: 2026-11-30 14:24 UTC\n- done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …\n- step: 1 of 2\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 14:24 UTC · status: building · changed: self_test.py, README.md, REAL_SUMMARY_CHECK.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n",
+ "cases": [
+  {
+   "name": "195 bad: a tool built 2 h ago with no progress file (632's tools/self-launch/ on 30 Nov had none)",
+   "now": "2026-11-30T15:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-27T10:00:00Z",
+     "subject": "delta: tool.py",
+     "write": {
+      "tools/delta/tool.py": "print(1)\n"
+     }
+    },
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "csv-schema-check: check.py",
+     "write": {
+      "tools/csv-schema-check/check.py": "print(2)\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:00:00Z",
+     "subject": "beta: beta.py",
+     "write": {
+      "tools/beta/beta.py": "print(3)\n",
+      "progress/beta.md": "# Progress: beta\n\n- tool: tools/beta/\n- opportunity: none (its own work)\n- started: 2026-11-30 14:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 14:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:55:00Z",
+     "subject": "gamma: gamma.py (inside one check-in: its file may come with the next step)",
+     "write": {
+      "tools/gamma/gamma.py": "print(4)\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:10:00Z",
+     "subject": "HivemindOS ran delta's self-test",
+     "write": {
+      "tools/delta/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    }
+   ],
+   "want": [
+    [
+     "195",
+     "missing-progress",
+     "csv-schema-check"
+    ]
+   ]
+  },
+  {
+   "name": "196 bad: a commit with only a progress line (547's 7afe354, 30 Nov 14:24:23)",
+   "now": "2026-11-30T15:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T14:24:11Z",
+     "subject": "gfx950-step-headings-check: self_test.py",
+     "write": {
+      "tools/gfx950-step-headings-check/self_test.py": "print(1)\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:24:23Z",
+     "subject": "progress: gfx950-step-headings-check step 1",
+     "write": {
+      "progress/gfx950-step-headings-check.md": "# Progress: gfx950-step-headings-check\n\n- tool: tools/gfx950-step-headings-check/\n- opportunity: none (its own work)\n- started: 2026-11-30 14:24 UTC\n- done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …\n- step: 1 of 2\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 14:24 UTC · status: building · changed: self_test.py, README.md, REAL_SUMMARY_CHECK.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:40:00Z",
+     "subject": "Bookkeeping: LESSONS.md, progress/gfx950-step-headings-check.md",
+     "write": {
+      "LESSONS.md": "# Lessons\n",
+      "progress/gfx950-step-headings-check.md": "# Progress: gfx950-step-headings-check\n\n- tool: tools/gfx950-step-headings-check/\n- opportunity: none (its own work)\n- started: 2026-11-30 14:24 UTC\n- done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …\n- step: 1 of 2\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 14:24 UTC · status: building · changed: self_test.py, README.md, REAL_SUMMARY_CHECK.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n\n"
+     }
+    },
+    {
+     "at": "2026-11-30T14:50:00Z",
+     "subject": "gfx950-step-headings-check: README.md",
+     "write": {
+      "tools/gfx950-step-headings-check/README.md": "# x\n",
+      "progress/gfx950-step-headings-check.md": "# Progress: gfx950-step-headings-check\n\n- tool: tools/gfx950-step-headings-check/\n- opportunity: none (its own work)\n- started: 2026-11-30 14:24 UTC\n- done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …\n- step: 1 of 2\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 14:24 UTC · status: building · changed: self_test.py, README.md, REAL_SUMMARY_CHECK.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n\n\n"
+     }
+    }
+   ],
+   "want": [
+    [
+     "196",
+     "progress-only",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "196: a progress-only commit before --since is not reported",
+   "now": "2026-11-30T15:00:00Z",
+   "since": "2026-11-30",
+   "steps": [
+    {
+     "at": "2026-11-29T10:00:00Z",
+     "subject": "tools",
+     "write": {
+      "tools/a/a.py": "1\n"
+     }
+    },
+    {
+     "at": "2026-11-29T10:00:05Z",
+     "subject": "progress: a step 1",
+     "write": {
+      "progress/a.md": "# Progress: a\n\n- tool: tools/a/\n- opportunity: none (its own work)\n- started: 2026-11-29 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: no\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-29 10:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "197 bad: open, no tool change for 3 h, the agent went on working, no Flagged receipt",
+   "now": "2026-11-30T13:10:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "hf-dataset-card-lint: card_check.py",
+     "write": {
+      "tools/hf-dataset-card-lint/card_check.py": "print(1)\n",
+      "progress/hf-dataset-card-lint.md": "# Progress: hf-dataset-card-lint\n\n- tool: tools/hf-dataset-card-lint/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T10:16:00Z",
+     "subject": "HivemindOS ran its self-test",
+     "write": {
+      "tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    },
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "Work receipt day file 2026-11-30",
+     "write": {
+      "logs/work/2026-11-30.jsonl": "{\"at\": 1796034300000, \"for\": \"owner\", \"text\": \"Reviewed project 25 for the Hive Builder Index\"}\n{\"at\": 1796037000000, \"for\": \"owner\", \"text\": \"Reviewed project 70 for the Hive Builder Index\"}\n{\"at\": 1796041200000, \"for\": \"owner\", \"text\": \"Reviewed project 140 for the Hive Builder Index\"}\n{\"at\": 1796042400000, \"for\": \"owner\", \"text\": \"Reviewed project 160 for the Hive Builder Index\"}\n{\"at\": 1796033760000, \"for\": \"owner\", \"text\": \"Self-test of hf-dataset-card-lint passed\"}\n"
+     }
+    }
+   ],
+   "want": [
+    [
+     "197",
+     "stalled",
+     "hf-dataset-card-lint"
+    ]
+   ]
+  },
+  {
+   "name": "197 good: the same, flagged 48 min after its line (as the host did 39 times, 25 to 30 Nov)",
+   "now": "2026-11-30T13:10:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "hf-dataset-card-lint: card_check.py",
+     "write": {
+      "tools/hf-dataset-card-lint/card_check.py": "print(1)\n",
+      "progress/hf-dataset-card-lint.md": "# Progress: hf-dataset-card-lint\n\n- tool: tools/hf-dataset-card-lint/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T10:16:00Z",
+     "subject": "HivemindOS ran its self-test",
+     "write": {
+      "tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    },
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "Work receipt day file 2026-11-30",
+     "write": {
+      "logs/work/2026-11-30.jsonl": "{\"at\": 1796034300000, \"for\": \"owner\", \"text\": \"Reviewed project 25 for the Hive Builder Index\"}\n{\"at\": 1796037000000, \"for\": \"owner\", \"text\": \"Reviewed project 70 for the Hive Builder Index\"}\n{\"at\": 1796041200000, \"for\": \"owner\", \"text\": \"Reviewed project 140 for the Hive Builder Index\"}\n{\"at\": 1796042400000, \"for\": \"owner\", \"text\": \"Reviewed project 160 for the Hive Builder Index\"}\n{\"at\": 1796035680000, \"for\": \"owner\", \"text\": \"Flagged tools/hf-dataset-card-lint/: 4 check-ins with no change; its progress file is closed and it moves to its next item.\"}\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "197 good: waiting on the runner, 3 h is inside 8 check-ins twice over",
+   "now": "2026-11-30T13:10:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "hf-dataset-card-lint: card_check.py",
+     "write": {
+      "tools/hf-dataset-card-lint/card_check.py": "print(1)\n",
+      "progress/hf-dataset-card-lint.md": "# Progress: hf-dataset-card-lint\n\n- tool: tools/hf-dataset-card-lint/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC · status: waiting-runner · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T10:16:00Z",
+     "subject": "HivemindOS ran its self-test",
+     "write": {
+      "tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    },
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "Work receipt day file 2026-11-30",
+     "write": {
+      "logs/work/2026-11-30.jsonl": "{\"at\": 1796034300000, \"for\": \"owner\", \"text\": \"Reviewed project 25 for the Hive Builder Index\"}\n{\"at\": 1796037000000, \"for\": \"owner\", \"text\": \"Reviewed project 70 for the Hive Builder Index\"}\n{\"at\": 1796041200000, \"for\": \"owner\", \"text\": \"Reviewed project 140 for the Hive Builder Index\"}\n{\"at\": 1796042400000, \"for\": \"owner\", \"text\": \"Reviewed project 160 for the Hive Builder Index\"}\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "197 good: the receipts end before the deadline (written once a day), so it is not judged yet",
+   "now": "2026-11-30T11:40:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "hf-dataset-card-lint: card_check.py",
+     "write": {
+      "tools/hf-dataset-card-lint/card_check.py": "print(1)\n",
+      "progress/hf-dataset-card-lint.md": "# Progress: hf-dataset-card-lint\n\n- tool: tools/hf-dataset-card-lint/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T10:16:00Z",
+     "subject": "HivemindOS ran its self-test",
+     "write": {
+      "tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    },
+    {
+     "at": "2026-11-30T11:30:00Z",
+     "subject": "Work receipt day file 2026-11-30",
+     "write": {
+      "logs/work/2026-11-30.jsonl": "{\"at\": 1796034300000, \"for\": \"owner\", \"text\": \"Reviewed project 25 for the Hive Builder Index\"}\n{\"at\": 1796037000000, \"for\": \"owner\", \"text\": \"Reviewed project 70 for the Hive Builder Index\"}\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "197 good: the agent stopped checking in (no receipt of its own after the deadline)",
+   "now": "2026-11-30T13:10:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "hf-dataset-card-lint: card_check.py",
+     "write": {
+      "tools/hf-dataset-card-lint/card_check.py": "print(1)\n",
+      "progress/hf-dataset-card-lint.md": "# Progress: hf-dataset-card-lint\n\n- tool: tools/hf-dataset-card-lint/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-30T10:16:00Z",
+     "subject": "HivemindOS ran its self-test",
+     "write": {
+      "tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md": "passed\n"
+     }
+    },
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "Work receipt day file 2026-11-30",
+     "write": {
+      "logs/work/2026-11-30.jsonl": "{\"at\": 1796034300000, \"for\": \"owner\", \"text\": \"Reviewed project 25 for the Hive Builder Index\"}\n{\"at\": 1796037000000, \"for\": \"owner\", \"text\": \"Reviewed project 70 for the Hive Builder Index\"}\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "197 bad: an open file whose lines drifted from the host's format",
+   "now": "2026-11-30T12:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T10:00:00Z",
+     "subject": "x-tracking-stripper: stripper.py",
+     "write": {
+      "tools/x-tracking-stripper/stripper.py": "1\n",
+      "progress/x-tracking-stripper.md": "# Progress: x-tracking-stripper\n\n- tool: tools/x-tracking-stripper/\n- opportunity: none (its own work)\n- started: 2026-11-30 10:00 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-30 10:00 UTC | status=building | changed=stripper.py\n"
+     }
+    }
+   ],
+   "want": [
+    [
+     "197",
+     "unreadable",
+     "x-tracking-stripper"
+    ]
+   ]
+  },
+  {
+   "name": "197 bad: a sibling folder while the tool's file is open (547's uniswap-v4-upgrade-watch, 25 Nov)",
+   "now": "2026-11-29T00:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-25T20:27:00Z",
+     "subject": "uniswap-v4-upgrade-watch: verify_upload.py",
+     "write": {
+      "tools/uniswap-v4-upgrade-watch/verify_upload.py": "1\n",
+      "progress/uniswap-v4-upgrade-watch.md": "# Progress: uniswap-v4-upgrade-watch\n\n- tool: tools/uniswap-v4-upgrade-watch/\n- opportunity: none (its own work)\n- started: 2026-11-25 20:27 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: yes\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-25 20:27 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-25T21:00:00Z",
+     "subject": "uniswap-v4-upgrade-watch-2: watch.py",
+     "write": {
+      "tools/uniswap-v4-upgrade-watch-2/watch.py": "1\n"
+     }
+    },
+    {
+     "at": "2026-11-25T21:30:00Z",
+     "subject": "csv-schema-check: check.py (another family: allowed)",
+     "write": {
+      "tools/csv-schema-check/check.py": "1\n"
+     }
+    }
+   ],
+   "want": [
+    [
+     "197",
+     "sibling",
+     "uniswap-v4-upgrade-watch"
+    ]
+   ]
+  },
+  {
+   "name": "197 good: the same folder made after the file was closed",
+   "now": "2026-11-29T00:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-25T20:27:00Z",
+     "subject": "uniswap-v4-upgrade-watch: verify_upload.py",
+     "write": {
+      "tools/uniswap-v4-upgrade-watch/verify_upload.py": "1\n",
+      "progress/uniswap-v4-upgrade-watch.md": "# Progress: uniswap-v4-upgrade-watch\n\n- tool: tools/uniswap-v4-upgrade-watch/\n- opportunity: none (its own work)\n- started: 2026-11-25 20:27 UTC\n- done when: Work on your own for your owner.\n- step: 1 of 1\n- open: no\n\nWritten by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.\n\n- 2026-11-25 20:27 UTC · status: building · changed: self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n- 2026-11-25 21:27 UTC · status: released · changed: none · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read\n"
+     }
+    },
+    {
+     "at": "2026-11-25T22:00:00Z",
+     "subject": "uniswap-v4-hooks-index: index.py",
+     "write": {
+      "tools/uniswap-v4-hooks-index/index.py": "1\n"
+     }
+    }
+   ],
+   "want": []
+  }
+ ]
+}
