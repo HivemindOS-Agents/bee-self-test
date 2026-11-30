@@ -54,7 +54,7 @@ def commits(repo, since=None, paths=()):
     lists no files."""
     args = ["log", "--first-parent", "--reverse", "--no-renames", "--format=%x01%H%x09%cI%x09%s", "--name-status"]
     if since:
-        args += ["--since", since]
+        args += ["--since", midnight(since)]
     out, found = git(repo, *args, "--", *paths), []
     for line in out.splitlines():
         if line.startswith("\x01"):
@@ -74,7 +74,7 @@ def prefetch(repo, since=None, paths=()):
     """Fetch, in one request, the blobs that the versions of `paths` since `since` need and the clone lacks."""
     args = ["log", "--raw", "--no-abbrev", "--no-renames", "--format="]
     if since:
-        args += ["--since", since]
+        args += ["--since", midnight(since)]
     oids = sorted({f.split()[3] for f in git(repo, *args, "--", *paths, check=False).splitlines() if f.startswith(":") and len(f.split()) > 4} - {"0" * 40})
     if not oids:
         return 0

@@ -269,7 +269,7 @@ def org_repos(org):
 
 def clone(full, into, since):
     path = os.path.join(into, full.split("/", 1)[1])
-    shallow = (datetime.date.fromisoformat(since[:10]) - datetime.timedelta(days=1)).isoformat()
+    shallow = (datetime.date.fromisoformat(since[:10]) - datetime.timedelta(days=1)).isoformat() + "T00:00:00Z"
     if os.path.isdir(os.path.join(path, ".git")):
         git_history.git(path, "fetch", "--quiet", "--filter=blob:none", f"--shallow-since={shallow}", "origin")
         git_history.git(path, "update-ref", "HEAD", "FETCH_HEAD")

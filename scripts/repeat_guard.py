@@ -211,7 +211,7 @@ def lesson_failures(text):
 
 def lesson_history(repo, since=SINCE):
     """Every "- Failed:" line LESSONS.md has carried since `since`, one per play and minute, as its newest version."""
-    out = git_history.git(repo, "log", "-p", "--first-parent", "--since", since, "--format=", "--", "LESSONS.md")
+    out = git_history.git(repo, "log", "-p", "--first-parent", "--since", git_history.midnight(since), "--format=", "--", "LESSONS.md")
     added = [line[1:] for line in out.splitlines() if line.startswith("+- Failed:")]
     seen, found = set(), []
     for f in lesson_failures("\n".join(added)):
@@ -236,7 +236,7 @@ def runner_failures(runs):
 
 def runner_history(runner_repo, n, since=SINCE):
     """This repository's records of hivepunk-<n>'s runs since `since`, one per tool and run time, from its history."""
-    log = git_history.git(runner_repo, "log", "--since", since, "--format=%x01%H", "--name-only", "--", f"results/hivepunk-{n}/")
+    log = git_history.git(runner_repo, "log", "--since", git_history.midnight(since), "--format=%x01%H", "--name-only", "--", f"results/hivepunk-{n}/")
     specs, commit = [], None
     for line in log.splitlines():
         if line.startswith("\x01"):
