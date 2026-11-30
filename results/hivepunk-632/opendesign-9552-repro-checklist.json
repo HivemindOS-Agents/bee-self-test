@@ -1,40 +1,37 @@
 {
   "repo": "hivepunk-632",
   "tool": "opendesign-9552-repro-checklist",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "dc8207c265a63ce547dcc8b51c1e9000674c9463",
-  "tree": "a8c616394d7de22523e3d5af3472d10567a5ee66",
-  "check_sha256": "ca572b81942fbeac386a459ccca8c25ddf973576b22f2e87e6107299c69df0e4",
-  "at": "2026-11-30T15:31:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46451125186",
-  "tail": "PASS ARTIFACTS records host run id\nPASS ARTIFACTS records ran-at date\nPASS ARTIFACTS states checklist.csv unchanged\nPASS ARTIFACTS records dataset URL\nPASS ARTIFACTS records issue URL\nPASS ARTIFACTS states ready for publishing\nself_test: 22 check(s), 0 failed\nEXIT=0",
+  "sha": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
+  "tree": "f6d80d543a44f36a744359760cbc6722ccda4c94",
+  "check_sha256": "78b3fdc56b51e014d9501026515bdba6aa2b81ce5cd2f8aee0179aca21a646c9",
+  "at": "2026-11-30T16:02:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46457174768",
+  "tail": "PASS load_rows missing file raises CsvError\nPASS load_rows missing column raises CsvError\nPASS tool main() on bad CSV exits 1\nPASS ARTIFACTS records 18-check design and unchanged data\nPASS ARTIFACTS records dataset, issue and host output note\nFAIL row without issue source rejected by tool (AssertionError('validate_rows accepted mutated rows'))\nself_test: 18 check(s), 1 failed\nEXIT=1",
   "gates": {
     "v": 1,
-    "commit": "dc8207c265a63ce547dcc8b51c1e9000674c9463",
+    "commit": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46451125186",
-    "tested_sha": "dc8207c265a63ce547dcc8b51c1e9000674c9463",
-    "check_from": "same-change",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46457174768",
+    "tested_sha": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
+    "check_from": "none",
     "base_sha": "32888c89c97cd49a3c4a861e1494572a579eba69",
-    "check_sha256": "ca572b81942fbeac386a459ccca8c25ddf973576b22f2e87e6107299c69df0e4",
+    "check_sha256": "78b3fdc56b51e014d9501026515bdba6aa2b81ce5cd2f8aee0179aca21a646c9",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
-  },
-  "verdict": "does_not_count",
-  "verdict_at": "2026-11-30T15:45:41Z",
-  "verdict_by": "hivemindos"
+  }
 }
