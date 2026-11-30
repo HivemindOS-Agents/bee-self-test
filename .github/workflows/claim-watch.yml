@@ -35,6 +35,10 @@
 # with no escalation note, an escalation that skipped a read, an empty feed, or an all-clear on a stale feed fails the
 # run; a feed or repository that could not be read is a STOP. That job alone may write, and only advisory-watch/ (on its
 # schedule and on dispatch, never on a push); it runs no code but this repository's.
+# Guard 337 part b (1 Dec 2026): every day, stale feed or not, the scan reads each watched repository's own advisories
+# and its newest releases, and keeps every repository GHSA and security release ("Security fixes", a Security heading, a
+# GHSA or CVE id) in advisory-watch/seen-links.json with the day it was first seen. Required: a watched repository not
+# read that day, or a link read that day and missing from the list, fails the run; a list that cannot be read is a STOP.
 name: claim-watch
 on:
   workflow_dispatch:
@@ -42,7 +46,7 @@ on:
     - cron: "10 7 * * *"
   push:
     branches: [main]
-    paths: ["scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", ".github/workflows/claim-watch.yml", "scripts/advisory_watch.py", "scripts/watched-repos.json", "scripts/security_hygiene.py", "tests/test_advisory_watch.py", "fixtures/advisory-watch/**", "outside/seed.json"]
+    paths: ["advisory-watch/seen-links.json", "scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", ".github/workflows/claim-watch.yml", "scripts/advisory_watch.py", "scripts/watched-repos.json", "scripts/security_hygiene.py", "tests/test_advisory_watch.py", "fixtures/advisory-watch/**", "outside/seed.json"]
 permissions: {}
 jobs:
   replay:
@@ -132,7 +136,7 @@ jobs:
           [ -f "advisory-watch/$DAY.jsonl" ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "advisory-watch/$DAY.jsonl"
+          git add -- "advisory-watch/$DAY.jsonl" advisory-watch/seen-links.json
           git diff --cached --quiet && exit 0
           git commit --quiet -m "advisory watch: $DAY feed freshness"
           for try in 1 2 3 4 5 6; do

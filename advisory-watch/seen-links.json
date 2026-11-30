@@ -1,0 +1,470 @@
+{
+ "about": "Guard 337 part b (30 Nov 2026 dev update, row 144, section 81.4): every repository GHSA and security release of the watched repositories (scripts/watched-repos.json plus outside/seed.json) that scripts/advisory_watch.py has read, with the day it was first seen. The daily scan adds new ones; a link read that day and missing here fails the check. Seeded 1 Dec 2026 from a full read.",
+ "links": [
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-f33v-89w7-f9vc",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:11:08Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f33v-89w7-f9vc"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-wvv2-676g-r57j",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:10:46Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wvv2-676g-r57j"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-g7v6-hfx3-8rv6",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:10:28Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-g7v6-hfx3-8rv6"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-6663-fm5v-gqm5",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:10:10Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-3whj-m8jj-x97q",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:09:49Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3whj-m8jj-x97q"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-5pwg-5xfw-x322",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:09:28Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-5pwg-5xfw-x322"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-qf89-h82f-h5r5",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:09:10Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-qf89-h82f-h5r5"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-48j5-hj63-c82c",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:08:51Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-48j5-hj63-c82c"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-38j4-j742-j7r3",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:26:31Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-38j4-j742-j7r3"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-8wv7-r664-7594",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:24:57Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-8wv7-r664-7594"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-r2q8-f657-4r56",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:24:32Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-r2q8-f657-4r56"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-pm7p-vphh-2cg7",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:24:02Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-pm7p-vphh-2cg7"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-9vjp-x34c-xg6v",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:23:38Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-87qg-cmw8-jc5m",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:22:44Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-87qg-cmw8-jc5m"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-h2g3-rwxm-xfm3",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:22:16Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-h2g3-rwxm-xfm3"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-rq2p-q7c4-6g27",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:21:45Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-rq2p-q7c4-6g27"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-p9cv-8g75-4xcg",
+   "kind": "repo-ghsa",
+   "published": "2026-11-11T07:28:07Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-p9cv-8g75-4xcg"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-q74p-4wrc-q7w6",
+   "kind": "repo-ghsa",
+   "published": "2026-11-11T07:27:42Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-q74p-4wrc-q7w6"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-f9hh-cmx9-2f23",
+   "kind": "repo-ghsa",
+   "published": "2026-11-11T07:27:04Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-f9hh-cmx9-2f23"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-6hqx-gqrx-c5r2",
+   "kind": "repo-ghsa",
+   "published": "2026-11-11T07:25:22Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-v2gx-m79c-pvxj",
+   "kind": "repo-ghsa",
+   "published": "2026-11-27T10:08:17Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-v2gx-m79c-pvxj"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-3xgv-mvj6-g78r",
+   "kind": "repo-ghsa",
+   "published": "2026-11-18T09:29:59Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-3xgv-mvj6-g78r"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-9w48-x22j-rrm7",
+   "kind": "repo-ghsa",
+   "published": "2026-11-12T01:34:05Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-9w48-x22j-rrm7"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-5572-x678-xmv8",
+   "kind": "repo-ghsa",
+   "published": "2026-11-12T01:33:54Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-5572-x678-xmv8"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-pp85-586h-2m95",
+   "kind": "repo-ghsa",
+   "published": "2026-11-12T01:33:39Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-pp85-586h-2m95"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-fvg8-f358-w2c8",
+   "kind": "repo-ghsa",
+   "published": "2026-11-12T01:33:28Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-fvg8-f358-w2c8"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-rwv7-mh2c-ff2p",
+   "kind": "repo-ghsa",
+   "published": "2026-11-05T00:29:00Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-rwv7-mh2c-ff2p"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-h9j8-vj8g-v3gg",
+   "kind": "repo-ghsa",
+   "published": "2026-11-05T00:28:41Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-h9j8-vj8g-v3gg"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-2fw8-7jmw-r937",
+   "kind": "repo-ghsa",
+   "published": "2026-11-04T23:44:10Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2fw8-7jmw-r937"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-m5pj-3536-3xcp",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T18:32:07Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-m5pj-3536-3xcp"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-vcc9-3xgm-p9v4",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T18:31:52Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-vcc9-3xgm-p9v4"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-q978-78c7-phqw",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T18:31:35Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-q978-78c7-phqw"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-2rq8-f55p-j2jp",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:57:01Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2rq8-f55p-j2jp"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-f6mc-jg3x-vq53",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:56:14Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-f6mc-jg3x-vq53"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-6x67-4w4w-9f3w",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:55:41Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-6x67-4w4w-9f3w"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-4fc4-wcmh-4g86",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:55:10Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-4fc4-wcmh-4g86"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-wmjf-2m46-2352",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:54:33Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-wmjf-2m46-2352"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-8qgq-27v6-55w3",
+   "kind": "repo-ghsa",
+   "published": "2026-10-21T06:53:29Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-8qgq-27v6-55w3"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-g9hg-qhmf-q45m",
+   "kind": "repo-ghsa",
+   "published": "2025-09-06T20:53:00Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-g9hg-qhmf-q45m"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "GHSA-7f8r-222p-6f5g",
+   "kind": "repo-ghsa",
+   "published": "2025-06-13T15:01:31Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-7f8r-222p-6f5g"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.6.0",
+   "kind": "security-release",
+   "published": "2026-11-27T09:51:35Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.5.0",
+   "kind": "security-release",
+   "published": "2026-11-18T09:13:14Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.5.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.4.0",
+   "kind": "security-release",
+   "published": "2026-11-11T07:07:16Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.4.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.3.0",
+   "kind": "security-release",
+   "published": "2026-11-04T21:28:41Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.2.0",
+   "kind": "security-release",
+   "published": "2026-10-28T20:57:13Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.2.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.1.0",
+   "kind": "security-release",
+   "published": "2026-10-25T00:03:20Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.1.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v1.0.0",
+   "kind": "security-release",
+   "published": "2026-10-11T02:40:29Z",
+   "repo": "modelcontextprotocol/servers",
+   "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v1.0.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.17.0",
+   "kind": "security-release",
+   "published": "2026-11-27T09:36:58Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.17.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "1.0.7",
+   "kind": "security-release",
+   "published": "2026-11-27T07:18:52Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.7"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.16.0",
+   "kind": "security-release",
+   "published": "2026-11-18T09:08:03Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.16.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "1.0.6",
+   "kind": "security-release",
+   "published": "2026-11-18T08:06:30Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.6"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.15.0",
+   "kind": "security-release",
+   "published": "2026-11-12T00:46:29Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.15.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "1.0.5",
+   "kind": "security-release",
+   "published": "2026-11-11T21:39:41Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.5"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.14.0",
+   "kind": "security-release",
+   "published": "2026-11-04T23:55:33Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.14.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "1.0.4",
+   "kind": "security-release",
+   "published": "2026-11-04T23:28:28Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.4"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.13.0",
+   "kind": "security-release",
+   "published": "2026-10-28T18:41:38Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.13.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "2.12.0",
+   "kind": "security-release",
+   "published": "2026-10-21T18:13:42Z",
+   "repo": "modelcontextprotocol/inspector",
+   "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.12.0"
+  },
+  {
+   "firstSeen": "2026-11-30",
+   "id": "v2.2.0",
+   "kind": "security-release",
+   "published": "2026-10-27T13:55:38Z",
+   "repo": "whiteknightonhorse/APIbase",
+   "url": "https://github.com/whiteknightonhorse/APIbase/releases/tag/v2.2.0"
+  }
+ ],
+ "v": 1
+}
