@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: HivemindOS-Agents/bee-self-test
-          ref: 1258a76cdbc24a046ccc2f807e707bfb3e28a013 # the bee-self-test commit whose verify_claims.py you run (keep it a full commit)
+          ref: 680f694b08575ecd64dd895484aafc3e3af57723 # the bee-self-test commit whose verify_claims.py you run (keep it a full commit)
           persist-credentials: false
       - name: Re-run the claim
         run: |
