@@ -172,6 +172,7 @@ HELPERS = [
     ("opportunities_hb060", lambda m: m.fetch(U), "fetch"),
     ("outside_batch", lambda m: m.Reader(token="t").get(U), "Reader.get"),
     ("outside_bodies", lambda m: m.get(U), "get"),
+    ("paused_commits", lambda m: m.read_health("86", None), "read_health (guard 127's health files)"),
     ("repair_receipts", lambda m: m.read_health("547"), "read_health"),
     ("repeat_guard", lambda m: m.read_health("547"), "read_health"),
     ("rule_lifecycle", lambda m: m.main(["--shadow", os.path.join(ROOT, "shadow.json")]), "main (the rule map)"),
