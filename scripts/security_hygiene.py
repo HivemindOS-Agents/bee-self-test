@@ -6,6 +6,10 @@
      X-Frame-Options DENY or SAMEORIGIN; /.well-known/security.txt must be served with a Contact line.
   C  `main` is protected: each repository's rules for `main` hold non_fast_forward and deletion. Those two rules block
      a force-push and a delete only, so the HivemindOS app's and Actions' normal pushes keep working.
+     Guard 330 (30 Nov 2026 update, section 81.6): with --org, the repositories are the org's own public listing
+     (GET /orgs/<org>/repos, every page), never a fixed list, and each one's default branch is read: a repository
+     created after this file was written (hivepunk-115, 27 Nov, ran three days with no rule) fails within one scan.
+     Archived repositories are skipped and named (they take no push); private ones are not in the public listing.
   D  no internal host or home path in an agent repository's current tree: `<name>.internal/`, `localhost:<port>`,
      `/Users/<name>/` or `/home/<name>/` (632's two work notes of 17 Nov 2026 carry the media studio's internal
      gateway host, b44fe92 and d99d7c0).
@@ -15,7 +19,7 @@ whether they have landed, and whether they stay landed. HB-071 E (every action p
 scripts/live_gate.py's lint, which is required.
 
     python3 scripts/security_hygiene.py --self-test                          # the fixtures only, no network
-    python3 scripts/security_hygiene.py [--repos OWNER/REPO...] [--trees DIR...] [--no-site]
+    python3 scripts/security_hygiene.py [--org ORG] [--repos OWNER/REPO...] [--trees DIR...] [--no-site]
                                                                              # DIR: a checkout of hivepunk-<n>
 
 GH_TOKEN, when set, is sent to the GitHub API only (its rate limit); the rules of a public repository are public.
@@ -57,10 +61,69 @@ def security_txt_problems(status, text):
     return []
 
 
-def ruleset_problems(repo, rules):
-    """rules: the list GET /repos/{repo}/rules/branches/main returns."""
+def ruleset_problems(repo, rules, branch="main"):
+    """rules: the list GET /repos/{repo}/rules/branches/{branch} returns (active rules only)."""
     kinds = {r.get("type") for r in rules if isinstance(r, dict)}
-    return [f"C: {repo} main has no {k} rule" for k in ("non_fast_forward", "deletion") if k not in kinds]
+    return [f"C: {repo} {branch} has no {k} rule" for k in ("non_fast_forward", "deletion") if k not in kinds]
+
+
+def org_listing(pages):
+    """pages: each page GET /orgs/{org}/repos?type=public answered, in order. Returns ([(full_name, default_branch)],
+    [archived full_name], why-not-read or None). An empty listing is never a clean org (HB-136): it is unread."""
+    repos, archived = [], []
+    for page in pages:
+        if not isinstance(page, list):
+            return [], [], "the listing is not a list"
+        for r in page:
+            if not isinstance(r, dict) or not r.get("full_name") or not r.get("default_branch"):
+                return [], [], "a listed repository has no full_name or default_branch"
+            if r.get("private"):
+                continue
+            if r.get("archived"):
+                archived.append(r["full_name"])
+            else:
+                repos.append((r["full_name"], r["default_branch"]))
+    if not repos:
+        return [], archived, "the listing holds no repository"
+    return repos, archived, None
+
+
+def read_org(org, token=None, get=None):
+    """The org's public listing, every page (100 a page). (repos, archived, why-not-read or None)."""
+    get = get or fetch
+    pages = []
+    for n in range(1, 21):
+        status, _, body = get(f"https://api.github.com/orgs/{org}/repos?type=public&per_page=100&page={n}", token)
+        try:
+            page = json.loads(body) if status == 200 else None
+        except ValueError:
+            page = None
+        if not isinstance(page, list):
+            return [], [], f"{org} listing page {n} (HTTP {status})"
+        pages.append(page)
+        if len(page) < 100:
+            return org_listing(pages)
+    return [], [], f"{org} listing has more than 20 pages"
+
+
+def org_rule_problems(org, token=None, get=None):
+    """Guard 330: (problems, unread, archived) for every repository in the org's listing, on its default branch."""
+    get = get or fetch
+    repos, archived, why = read_org(org, token, get)
+    if why:
+        return [], [why], archived
+    problems, unread = [], []
+    for repo, branch in repos:
+        status, _, body = get(f"https://api.github.com/repos/{repo}/rules/branches/{branch}", token)
+        try:
+            rules = json.loads(body) if status == 200 else None
+        except ValueError:
+            rules = None
+        if not isinstance(rules, list):
+            unread.append(f"{repo} rules (HTTP {status})")
+            continue
+        problems += ruleset_problems(repo, rules, branch)
+    return problems, unread, archived
 
 
 def internal_problems(name, files):
@@ -105,7 +168,7 @@ def fetch(url, token=None, method="GET"):
         return None, {}, ""
 
 
-def live(repos, trees, site=True):
+def live(repos, trees, site=True, orgs=()):
     problems, unread = [], []
     if site:
         for page in PAGES:
@@ -120,6 +183,12 @@ def live(repos, trees, site=True):
         else:
             problems += security_txt_problems(status, text)
     token = os.environ.get("GH_TOKEN")
+    for org in orgs:
+        found, missed, archived = org_rule_problems(org, token)
+        problems += found
+        unread += missed
+        for repo in archived:
+            print(f"C: {repo} is archived (takes no push): not checked", file=sys.stderr)
     for repo in repos:
         status, _, body = fetch(f"https://api.github.com/repos/{repo}/rules/branches/main", token)
         try:
@@ -158,6 +227,10 @@ def self_test():
         ("C bad: no rules (22 Nov, all 8 repositories)", len(ruleset_problems("o/r", [])), 2),
         ("C bad: deletion only", len(ruleset_problems("o/r", [{"type": "deletion"}])), 1),
         ("C good", len(ruleset_problems("o/r", [{"type": "deletion"}, {"type": "non_fast_forward"}])), 0),
+        ("C bad: an empty org listing is unread, never clean", org_listing([[]])[2] is not None, True),
+        ("C good: archived and private repositories are not checked", org_listing([[
+            {"full_name": "o/a", "default_branch": "main"}, {"full_name": "o/b", "default_branch": "trunk", "archived": True},
+            {"full_name": "o/c", "default_branch": "main", "private": True}]])[:2], ([("o/a", "main")], ["o/b"])),
         ("D bad: 632's 17 Nov work note", len(internal_problems("hivepunk-632", {"work/2026-11-17-0944.md":
             '  "https://hivemindos-media-studio-gateway.internal/v1/outputs/mgen_849bcdc9-d67b-472f-be58-1341cb9f7714/0"\n'})), 1),
         ("D bad: a home path and a localhost port", len(internal_problems("x", {"a.md": "see /Users/someone/proj\n", "b.md": "http://localhost:8787/x\n"})), 2),
@@ -173,9 +246,9 @@ def self_test():
 def main(argv):
     if argv == ["--self-test"]:
         return self_test()
-    repos, trees, site, key = [], [], True, None
+    repos, trees, orgs, site, key = [], [], [], True, None
     for arg in argv:
-        if arg in ("--repos", "--trees"):
+        if arg in ("--repos", "--trees", "--org"):
             key = arg
         elif arg == "--no-site":
             site = False
@@ -183,10 +256,12 @@ def main(argv):
             repos.append(arg)
         elif key == "--trees":
             trees.append(arg)
+        elif key == "--org":
+            orgs.append(arg)
         else:
             print(__doc__)
             return 2
-    return live(repos, trees, site)
+    return live(repos, trees, site, orgs)
 
 
 if __name__ == "__main__":

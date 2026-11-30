@@ -1,0 +1,14 @@
+{
+  "note": "Guard 330 (30 Nov 2026 update, section 81.6): GET /orgs/HivemindOS-Agents/repos?type=public as it stood on 27 Nov 2026 after hivepunk-115 was created (17:09 UTC), cut to four repositories, with each one's GET /repos/<repo>/rules/branches/<default branch>. hivepunk-115 had no rule until 30 Nov; hivepunk-old is archived and is skipped.",
+  "listing": [
+    {"full_name": "HivemindOS-Agents/bee-scouts", "name": "bee-scouts", "default_branch": "main", "private": false, "archived": false},
+    {"full_name": "HivemindOS-Agents/hivepunk-104", "name": "hivepunk-104", "default_branch": "main", "private": false, "archived": false},
+    {"full_name": "HivemindOS-Agents/hivepunk-115", "name": "hivepunk-115", "default_branch": "main", "private": false, "archived": false},
+    {"full_name": "HivemindOS-Agents/hivepunk-old", "name": "hivepunk-old", "default_branch": "main", "private": false, "archived": true}
+  ],
+  "rules": {
+    "HivemindOS-Agents/bee-scouts": [{"type": "non_fast_forward", "ruleset_id": 1}, {"type": "deletion", "ruleset_id": 1}],
+    "HivemindOS-Agents/hivepunk-104": [{"type": "deletion", "ruleset_id": 2}, {"type": "non_fast_forward", "ruleset_id": 2}],
+    "HivemindOS-Agents/hivepunk-115": []
+  }
+}
