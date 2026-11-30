@@ -6,11 +6,18 @@ read. prefetch() asks for every blob a read will need in one request instead of 
 """
 import datetime
 import os
+import re
 import subprocess
 
 
 def ts(text):
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+
+
+def midnight(since):
+    """A --since that is a bare date, as midnight UTC. git reads a bare "2026-12-01" as that day at the current time of
+    day in the machine's zone, so a commit at 01:00 UTC falls before it when the check runs later in the day."""
+    return f"{since}T00:00:00Z" if isinstance(since, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", since) else since
 
 
 def judged(rows, days, now=None, at=lambda r: r["at"]):

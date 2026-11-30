@@ -41,9 +41,7 @@ PIN = re.compile(r"\b(?:sha(?:256)?|commit|version|upstream)\b|\b[0-9a-f]{40}\b|
 CHECK_5 = re.compile(r"a repeated failure leads to a code check or skill change", re.I)
 
 
-def utc(since):
-    """A --since date is midnight UTC, never the machine's own zone."""
-    return f"{since}T00:00:00Z" if re.fullmatch(r"\d{4}-\d\d-\d\d", since or "") else since
+utc = git_history.midnight
 
 
 def notes_commits(repo, since=SINCE):

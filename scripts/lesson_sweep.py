@@ -184,7 +184,7 @@ def runs_of(runner, name, since):
     """This repository's records of the agent's runs since `since`, from the history of results/<repo>/."""
     out = []
     try:
-        log = git_history.git(runner, "log", "--since", since, "--format=%x01%H", "--name-only", "--", f"results/{name}/")
+        log = git_history.git(runner, "log", "--since", git_history.midnight(since), "--format=%x01%H", "--name-only", "--", f"results/{name}/")
     except OSError:
         return out
     specs, commit = [], None
@@ -213,14 +213,15 @@ def day_files(repo, since):
 
 def check_agent(repo, runner, since, now):
     name = os.path.basename(os.path.normpath(repo))
-    git_history.prefetch(repo, since, ["LESSONS.md"])
-    lessons = [l for l in new_lessons(repeat_guard.lesson_history(repo, since)) if l["at"] >= git_history.ts(f"{since}T00:00:00Z")]
+    start = git_history.midnight(since)
+    git_history.prefetch(repo, start, ["LESSONS.md"])
+    lessons = [l for l in new_lessons(repeat_guard.lesson_history(repo, start)) if l["at"] >= git_history.ts(start)]
     git_history.prefetch_head(repo)
     view = sweep_view(lessons, sweep_records(day_files(repo, since)), runs_of(runner, name, since))
     head = git_history.git(repo, "show", "HEAD:LESSONS.md", check=False)
     if not head.strip():
         raise si.Stop(si.EMPTY, f"{name} LESSONS.md", "absent or empty at HEAD")
-    view["escalated"] = escalated_without_check(head, git_history.commits(repo, since), now)
+    view["escalated"] = escalated_without_check(head, git_history.commits(repo, start), now)
     return {"repo": name, **view}
 
 
