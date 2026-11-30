@@ -14,7 +14,9 @@ with no token: "auth, allowed", as api.hivemindos.app/mcp is by design).
                                                      # once (HEAD, then GET; redirects followed; 10 s timeout)
 
 Problems: an unregistered shape (with how many files use it and one example), and a dead shape (a registered or
-unregistered shape whose sample does not answer what its kind says). Shadow mode, report-only; nothing is written.
+unregistered shape whose sample does not answer what its kind says). A link link_registry.json `allowed`s in one exact
+file, with its reason (a proposal quoted in a dated note, never a link the host wrote), is listed on every run and not
+counted; the same link in any other file still counts. Enforced since 1 Dec 2026 (shadow.json); nothing is written.
 Exit 0 when every link is a registered shape that answers, 1 when not, 2 when a clone could not be read.
 """
 import json
@@ -41,7 +43,10 @@ KINDS = ("page", "redirect", "auth")
 TIMEOUT = 10
 # {chain}: a coin page's chain word (24 Nov 2026 dev update, section 32.1: the site documents /agents/robinhood/... beside
 # /agents/base/...), the launchpad chains of the one chain config.
-PARTS = {"{n}": r"\d+", "{address}": r"0x[0-9a-fA-F]{40}", "{slug}": r"[A-Za-z0-9._-]+", "{chain}": "(?:" + "|".join(chains.launchpad_slugs()) + ")"}
+PARTS = {"{n}": r"\d+", "{address}": r"0x[0-9a-fA-F]{40}", "{slug}": r"[A-Za-z0-9._-]+", "{chain}": "(?:" + "|".join(chains.launchpad_slugs()) + ")",
+         # {day}: a UTC date in a path ("/log/2026-11-29.jsonl"); before 1 Dec 2026 every day's log was its own shape.
+         "{day}": r"\d{4}-\d\d-\d\d"}
+DAY = re.compile(r"^\d{4}-\d\d-\d\d(?=$|\.)")
 
 
 def clean(url):
@@ -58,7 +63,7 @@ def shape_of(url):
     url = clean(url)
     scheme, _, rest = url.partition("://")
     host, _, path = rest.partition("/")
-    segs = [("{address}" if re.fullmatch(PARTS["{address}"], s) else "{n}" if s.isdigit() else s) for s in path.split("/") if s]
+    segs = [("{address}" if re.fullmatch(PARTS["{address}"], s) else "{n}" if s.isdigit() else DAY.sub("{day}", s)) for s in path.split("/") if s]
     return f"https://{host}" + "".join("/" + s for s in segs)
 
 
@@ -121,10 +126,21 @@ def fetch(url):
     return got
 
 
-def survey(links, registry, get=fetch):
-    """links: [(file, url)]. Returns the shapes used, the unregistered ones and the dead ones."""
+def allowed_link(registry, file, url):
+    """The registry's `allowed` entry for this exact link in this exact file, or None."""
+    return next((a for a in registry.get("allowed") or [] if clean(a.get("link") or "") == clean(url) and a.get("file") == file and (a.get("reason") or "").strip()), None)
+
+
+def survey(links, registry, get=fetch, kept_out=None):
+    """links: [(file, url)]. Returns the shapes used, the unregistered ones and the dead ones. A link the registry
+    allows in that exact file (`allowed`, with its reason) is left out and appended to kept_out, which the caller lists."""
     match, used = matcher(registry), {}
     for file, url in links:
+        allowed = allowed_link(registry, file, url)
+        if allowed:
+            if kept_out is not None:
+                kept_out.append({"file": file, "link": clean(url), "reason": allowed["reason"]})
+            continue
         s = match(url)
         key = s["shape"] if s else shape_of(url)
         row = used.setdefault(key, {"shape": key, "registered": bool(s), "kind": s["kind"] if s else "page", "sample": s["sample"] if s else clean(url), "files": set(), "links": 0, "example": url})
@@ -217,7 +233,22 @@ def self_test():
         bad.append(f"a shape with a placeholder: got {got} from {links_in(prose)}")
     if [shape_of(u) for u in links_in("see https://hivemindos.app/notes/<slug> here")] != ["https://hivemindos.app/notes/x"]:
         bad.append(f"an unregistered shape with a placeholder: got {[shape_of(u) for u in links_in('see https://hivemindos.app/notes/<slug> here')]}")
-    total = 1 + 9 + 1 + 2 + 1 + 1 + 2
+    # 1 Dec 2026: a day log is one shape whatever its day, and a link allowed in one exact file is listed, not counted,
+    # while the same link in any other file still counts.
+    if shape_of("https://agents.hivemindos.app/agents/1071/log/2026-11-26.jsonl") != "https://agents.hivemindos.app/agents/{n}/log/{day}.jsonl" \
+            or (match("https://agents.hivemindos.app/agents/547/log/2026-11-30.jsonl") or {}).get("shape") != "https://agents.hivemindos.app/agents/{n}/log/{day}.jsonl":
+        bad.append("a day log is one shape: {day}")
+    note = "https://hivemindos.app/notes/agent-memory-lint-fixtures/"
+    allows = {"shapes": registry["shapes"], "allowed": [{"link": note, "file": "hivepunk-547/work/a.md", "reason": "a proposal quoted in a dated note"}]}
+    kept = []
+    used, unregistered, dead = survey([("hivepunk-547/work/a.md", note), ("hivepunk-632/README.md", note)], allows, get, kept)
+    if [k["file"] for k in kept] != ["hivepunk-547/work/a.md"] or [r["shape"] for r in dead] != ["https://hivemindos.app/notes/agent-memory-lint-fixtures"] or used[0]["files"] != 1:
+        bad.append(f"an allowed link counts only outside its file: kept {kept}, dead {[r['shape'] for r in dead]}")
+    kept = []
+    survey([("hivepunk-547/work/a.md", note)], {"shapes": registry["shapes"], "allowed": [{"link": note, "file": "hivepunk-547/work/a.md", "reason": " "}]}, get, kept)
+    if kept:
+        bad.append("an allowed entry with no reason allows nothing")
+    total = 1 + 9 + 1 + 2 + 1 + 1 + 2 + 3
     for line in bad:
         print("FAIL", line)
     print(f"link registry self-test: {total - len(bad)} of {total} passed")
@@ -242,8 +273,11 @@ def main(argv):
             continue
         per[n] = len(found)
         links += [(f"hivepunk-{n}/{file}", url) for file, url in found]
-    used, unregistered, dead = survey(links, registry)
-    print(json.dumps({"mode": "shadow", "links": per, "registryProblems": registry_problems(registry), "shapes": used,
+    kept_out = []
+    used, unregistered, dead = survey(links, registry, kept_out=kept_out)
+    for a in kept_out:
+        print(f"ALLOWED {a['link']} in {a['file']}: {a['reason'][:160]}", file=sys.stderr)
+    print(json.dumps({"mode": "shadow", "links": per, "allowed": kept_out, "registryProblems": registry_problems(registry), "shapes": used,
                       "unregistered": [r["shape"] for r in unregistered], "dead": [{"shape": r["shape"], "status": r["status"], "error": r["error"]} for r in dead]}, indent=2, default=str))
     for r in unregistered:
         print(f"UNREGISTERED {r['shape']} ({r['links']} links in {r['files']} files, e.g. {r['example'][:90]}), sample answered {r['status']}", file=sys.stderr)

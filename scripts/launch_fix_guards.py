@@ -11,7 +11,8 @@ fail and a good one that must pass (--self-test):
   M3  the fee and burn lines keep "first $10" (the site's llms.txt, the AgentPad llms.txt and SKILL.md)
   M4  no incident on /v1/status stays open over 3 days with no update (the monitor the v5 table names)
   M6  openapi.json has no duplicate operationId, and every Launchpad POST has a requestBody
-  M9  every service /v1/catalog lists answers /v1/pricing?service=<id> with a price
+  M9  every service /v1/catalog lists answers /v1/pricing?service=<id> with a price, or, listed "coming-soon", with
+      the coming-soon answer (no price yet)
   HB-076  every coin-holding agent has its health/<n>.json in bee-scouts
 
 Not here, and why: M5 (one tool count across the MCP docs, llms.txt and SKILL.md) has no single public count to hold
@@ -90,15 +91,28 @@ def m6_openapi(spec):
     return errs + [f"M6: duplicate operationId {k}" for k, n in sorted(ids.items()) if n > 1]
 
 
-def m9_priced(prices):
-    """prices: {service id: /v1/pricing body or None}."""
+def m9_priced(prices, statuses=None):
+    """prices: {service id: /v1/pricing body or None}; statuses: {service id: its /v1/catalog status}.
+
+    A service the catalog lists as "coming-soon" has no price yet, and /v1/pricing says so ({"ok": true, "comingSoon":
+    true, "pricing": null}); that pair is not a problem (1 Dec 2026: autonomy, board, cards, evidence-lab and repos were
+    listed coming-soon and M9 failed every run on them since 30 Nov). The two must agree: a service the catalog lists as
+    available that /v1/pricing calls coming-soon, or one with neither a price nor a coming-soon answer, is a problem."""
+    statuses = statuses or {}
     out = []
     for sid, body in sorted(prices.items()):
         pricing = body.get("pricing") if isinstance(body, dict) else None
         if isinstance(body, dict) and "unread" in body:
             out.append(f"M9: /v1/pricing?service={sid} could not be read twice (HTTP {body['unread']}), so its price is unknown")
             continue
-        if not (isinstance(body, dict) and body.get("ok") is True and isinstance(pricing, dict) and pricing):
+        if isinstance(body, dict) and body.get("ok") is True and isinstance(pricing, dict) and pricing:
+            continue
+        soon = isinstance(body, dict) and body.get("ok") is True and body.get("comingSoon") is True
+        if soon and statuses.get(sid) == "coming-soon":
+            continue
+        if soon:
+            out.append(f"M9: /v1/pricing calls {sid} coming soon while /v1/catalog lists it as {statuses.get(sid) or 'no status'}")
+        else:
             out.append(f"M9: {sid} is in /v1/catalog and /v1/pricing gives it no price")
     return out
 
@@ -180,7 +194,8 @@ def live():
             code, body = get(url)
         prices[sid] = body if code in (200, 400, 404) else {"unread": code}
         time.sleep(0.3)
-    problems += m9_priced(prices)
+    statuses = {s.get("id"): s.get("status") for s in (catalog or {}).get("services") or [] if isinstance(s, dict) and s.get("id")}
+    problems += m9_priced(prices, statuses)
     print(json.dumps({"coins": agents, "services": len(services), "problems": problems, "unread": unread}, indent=2))
     for line in unread:
         print(f"STOP empty_security_setting: {line}: could not be read", file=sys.stderr)
@@ -209,6 +224,9 @@ def self_test():
         ("M6 good", len(m6_openapi({"paths": {"/launchpad/ballpit/quote": {"post": {"operationId": "q", "requestBody": {}}}}})), 0),
         ("M9 bad: a listed service with no price", len(m9_priced({"studio": {"ok": False, "error": "unknown service"}, "x": None})), 2),
         ("M9 good", len(m9_priced({"studio": {"ok": True, "pricing": {"model": "per-operation"}}})), 0),
+        ("M9 good: listed coming-soon and priced as coming soon", len(m9_priced({"repos": {"ok": True, "serviceId": "repos", "comingSoon": True, "pricing": None}}, {"repos": "coming-soon"})), 0),
+        ("M9 bad: listed available, priced as coming soon", len(m9_priced({"studio": {"ok": True, "comingSoon": True, "pricing": None}}, {"studio": "available"})), 1),
+        ("M9 bad: listed coming-soon, no price and no coming-soon answer", len(m9_priced({"repos": {"ok": False, "error": "unknown service"}}, {"repos": "coming-soon"})), 1),
         ("HB-076 bad: 104 and 65 hold coins, 65 has no health file", len(hb076_health(["104", "65"], {"104"})), 1),
         ("HB-076 good", len(hb076_health(["104", "65"], {"104", "65"})), 0),
     ]

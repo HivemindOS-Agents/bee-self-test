@@ -10,6 +10,9 @@ nothing in an agent repository is run.
     python3 scripts/repair_receipts.py DIR...               # clones of hivepunk-<n> (their repairs/, LESSONS.md and
                                                             # watchdog/ are read; health/<n>.json is read live)
     python3 scripts/repair_receipts.py DIR... --health HDIR # the same, with health/<n>.json read from HDIR/<n>.json
+    python3 scripts/repair_receipts.py --judge-days N DIR... # a receipt-level problem (R1 to R8, a recheck, a reopen or
+                                                            # correction beside it, R3's judge part) on a receipt closed
+                                                            # more than N days ago is history; health problems always count
 
 A receipt must:
   R1  say how it ended as one of fixed-verified, outcome-verified, outcome-unverified, administrative
@@ -42,7 +45,8 @@ A health file must:
   H3  have a receipt in repairs/ for every RELEASED repair once one health write has passed: a RELEASED row whose
       closedAt (else lastObservedAt) is more than an hour older than the health file's own `at`, with no
       repairs/<id>--e<k>.json (guard 346)
-  H2  keep an open step repair's counters moving: no LESSONS failure of that play more than 20 minutes newer than
+  H2  keep an open step repair's counters moving: no LESSONS failure of that play, written before the health file
+      itself (its `at`), more than 20 minutes newer than
       its lastObservedAt. A failure the file lists under `policySkips` (HB-062), or whose line went to `skip`,
       `policy_skip` or `stopped_on_rule`, is not a failed attempt and is not counted here either; nor is a funds pause
       or a host limit (labels.py), which are said on their own line per agent instead.
@@ -88,6 +92,9 @@ ONE_WRITE = datetime.timedelta(hours=1)
 # host's scrub (core secret-scrub.ts) and holder_wording.py --reppo carry the same pattern.
 SECRET = re.compile(r"private[_ ]?key|seed phrase|mnemonic|api[_-]?key|bearer |secret[_-]?key|0x[0-9a-f]{64}\b|x402ck_[A-Za-z0-9_-]+", re.I)
 RECEIVER_HOURS = 24
+# Guard 340 (30 Nov 2026 update, row 140): from this day a step close needs its step's own judge. A receipt the host writes
+# after the fact (`backfilled`) for a close before it records that close as it was, as R5 does for a receiver.
+GUARD_340_FROM = datetime.datetime(2026, 11, 30, tzinfo=datetime.timezone.utc)
 STEP_CLOSES = ("outcome-verified", "outcome-unverified")
 WATCHDOG_GRACE_HOURS = 24
 LESSON = re.compile(r"^- Failed: (?P<play>.*?) · Reason: (?P<reason>.*?) · (?P<at>\d{4}-\d\d-\d\d \d\d:\d\d) UTC(?P<rest>.*)$")
@@ -170,8 +177,11 @@ def side_problems(suffix, rec, base):
 
 
 def judge_close_problem(r, judgement_of, reopened, stopped_keys=()):
-    """R3's judge part (guard 340): a step close whose step's own judge failed or has no file, and no reopen beside it."""
+    """R3's judge part (guard 340): a step close whose step's own judge failed or has no file, and no reopen beside it. A
+    backfilled receipt of a close before guard 340 existed records it as it was (GUARD_340_FROM)."""
     if (r.get("close") or {}).get("kind") not in STEP_CLOSES or reopened:
+        return None
+    if r.get("backfilled") and closed_at(r) is not None and closed_at(r) < GUARD_340_FROM:
         return None
     key = repair_rules.step_key(r["close"].get("closedBy"))
     if key is None or key in stopped_keys:
@@ -260,6 +270,14 @@ def health_problems(health, failures, now):
             return False
         return not any(play == f["play"] and abs((f["at"] - at).total_seconds()) <= 1800 for play, at in skipped)
     failures = [f for f in failures if counted(f)]
+    # A failure after the health file was written is one the file could not have counted yet: H2 reads only failures up to
+    # its own `at` (1 Dec 2026: 1071's health of 17:04 UTC 30 Nov was called stale on a failure of 18:56 UTC).
+    try:
+        wrote = ts(health["at"])
+    except (KeyError, TypeError, ValueError, AttributeError):
+        wrote = None
+    if wrote is not None:
+        failures = [f for f in failures if f["at"] <= wrote]
     for r in health.get("repairs") or []:
         if r.get("state") == "ESCALATED" and not (r.get("receiver") or {}).get("who"):
             at = escalated_at(r)
@@ -386,11 +404,29 @@ def judgement_reader(repo, report):
     return of
 
 
-def read_receipts(repo, now, report):
+def closed_at(r):
+    """A receipt's close time, or None when it has none readable."""
+    try:
+        return ts(r["close"]["at"])
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def read_receipts(repo, now, report, since=None):
     """Its repairs/ folder. This check owns the receipts (<repair>--e<k>.json), their rechecks, and the host's reopens,
     relabels and recheck corrections beside them; an honest-failure row (<repair>--e<k>.honest-failure.json) is
-    kept_rules.py's, and is left to it."""
+    kept_rules.py's, and is left to it. since (--judge-days): a problem of a receipt, or of a file beside it, whose
+    receipt closed before it goes to report["history"]: it is said, and does not decide the exit (a receipt is never
+    edited, so a gap in one written before the host's fix can never be undone). A receipt with no readable close time,
+    and every health-file problem, always counts."""
     folder, receipts, side = os.path.join(repo, "repairs"), {}, {}
+    report.setdefault("history", [])
+    closes = {}
+
+    def put(base, lines):
+        when = closes.get(base)
+        old = since is not None and when is not None and when < since
+        report["history" if old else "problems"].extend(lines)
     if not os.path.isdir(folder):
         report.setdefault("unread", []).append("repairs/")
         si.default_used(f"{os.path.basename(os.path.normpath(repo))} repairs/", "absent: no repair of this agent has ended, so no receipt is written yet")
@@ -406,19 +442,22 @@ def read_receipts(repo, now, report):
             continue
         if suffix is not None:
             side.setdefault(name[:-len(suffix)], {})[suffix] = r
-            report["problems"] += [f"{name}: {p}" for p in side_problems(suffix, r, name[:-len(suffix)])]
             continue
         receipts[name[:-5]] = r
+        closes[name[:-5]] = closed_at(r) if isinstance(r, dict) else None
         report["receipts"] += 1
         report["byCloseKind"][r.get("close", {}).get("kind")] = report["byCloseKind"].get(r.get("close", {}).get("kind"), 0) + 1
-        report["problems"] += [f"{name}: {p}" for p in receipt_problems(r)]
+        put(name[:-5], [f"{name}: {p}" for p in receipt_problems(r)])
         if name != f"{r.get('repair')}--e{r.get('episode')}.json":
-            report["problems"].append(f"{name}: its name is not its repair and episode")
+            put(name[:-5], [f"{name}: its name is not its repair and episode"])
         written = commits_of(repo, f"repairs/{name}")
         if written is not None and written > 1:
-            report["problems"].append(f"{name}: R8 written {written} times; a receipt is never edited")
+            put(name[:-5], [f"{name}: R8 written {written} times; a receipt is never edited"])
         if "recheckDue" in r and ts(r["recheckDue"]) <= now and not os.path.exists(os.path.join(folder, name[:-5] + ".recheck.json")):
             report["rechecks"]["due"] += 1
+    for base, files in side.items():
+        for suffix, r in files.items():
+            put(base, [f"{base}{suffix}: {p}" for p in side_problems(suffix, r, base)])
     judgement_of = judgement_reader(repo, report)
     if judgement_of is None and any((r.get("close") or {}).get("kind") in STEP_CLOSES for r in receipts.values()):
         report.setdefault("unread", []).append("work/")
@@ -427,7 +466,7 @@ def read_receipts(repo, now, report):
         if judgement_of is not None and isinstance(r.get("close"), dict):
             line = judge_close_problem(r, judgement_of, bool(side.get(base, {}).get(".reopen.json")), judgement_of.stopped)
             if line:
-                report["problems"].append(f"{base}.json: {line}")
+                put(base, [f"{base}.json: {line}"])
     for name in sorted(os.listdir(folder)):
         if not name.endswith(".recheck.json"):
             continue
@@ -438,7 +477,7 @@ def read_receipts(repo, now, report):
             continue
         base = name[:-len(".recheck.json")]
         report["rechecks"][c.get("verdict")] = report["rechecks"].get(c.get("verdict"), 0) + 1
-        report["problems"] += [f"{name}: {p}" for p in recheck_problems(c, receipts.get(base))]
+        put(base, [f"{name}: {p}" for p in recheck_problems(c, receipts.get(base))])
         repair = base.rpartition("--e")[0]
         later = [r for b, r in receipts.items() if b.rpartition("--e")[0] == repair]
         episode = base.rpartition("--e")[2]
@@ -447,18 +486,18 @@ def read_receipts(repo, now, report):
                    and int(b.rpartition("--e")[2]) >= int(episode) for k, f in files.items() if k in (".reopen.json", ".relabel.json")]
         line = held_problem(c, receipts.get(base), later, reopens, bool(side.get(base, {}).get(".recheck-correction.json")))
         if line:
-            report["problems"].append(f"{name}: {line}")
+            put(base, [f"{name}: {line}"])
     return report
 
 
-def check_agent(repo, now, health_dir=None):
+def check_agent(repo, now, health_dir=None, since=None):
     """One agent's clone: its receipts and rechecks, its LESSONS lines, its health file (live, or from health_dir) and its
     watchdog. A file that STOPs is listed under `stops` and the rest of the report is still worked out."""
     n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
     report = {"agent": n, "receipts": 0, "byCloseKind": {k: 0 for k in CLOSE_KINDS}, "rechecks": {"held": 0, "recurred": 0, "due": 0},
               "lessons": {"lines": 0, "byBucket": {}, "unrouted": []}, "problems": [], "watchdog": {"noRepair": [], "contradictions": []},
               "stops": [], "unread": []}
-    read_receipts(repo, now, report)
+    read_receipts(repo, now, report, since)
     failures, text, path = [], None, os.path.join(repo, "LESSONS.md")
     if not os.path.exists(path):
         report["unread"].append("LESSONS.md")
@@ -600,6 +639,13 @@ def self_test():
     received = {"repairs": [dict(r, receiver={"who": "HivemindOS host"}, lastObservedAt="2026-11-21T09:19:00.000Z") for r in health["repairs"]]}
     if health_problems(received, lessons(text), now):
         bad.append(f"received and counted: got {health_problems(received, lessons(text), now)}")
+    # 1071 on 30 Nov 2026: its health file of 17:04 UTC holds publish-dataset at 12:51; LESSONS has a failure at 18:56,
+    # after the file was written. Not stale: the file could not have counted it. Written at 19:00, it would be.
+    late = {"at": "2026-11-30T17:04:16.054Z", "repairs": [{"id": "rp-1071-s-publish-dataset", "kind": "step:publish-dataset", "state": "ESCALATED", "lastObservedAt": "2026-11-30T12:51:07.313Z",
+                                                          "receiver": {"who": "HivemindOS host"}, "escalation": None}]}
+    line = "- Failed: Publish a small open dataset · Reason: base-v4-hooks-index cannot be published as a dataset: tool_no_data. · 2026-11-30 18:56 UTC · 4th time running"
+    if health_problems(late, lessons(line), ts("2026-11-30T19:30:00Z")) or len(health_problems({**late, "at": "2026-11-30T19:00:00.000Z"}, lessons(line), ts("2026-11-30T19:30:00Z"))) != 1:
+        bad.append("H2 reads only failures up to its health file's own time")
     # 547 at 11:05 UTC 21 Nov: its one later publish-dataset line is a topic refusal the file lists as a policy skip.
     skip547 = {"policySkips": [{"at": "2026-11-21T02:53:17.049Z", "play": "publish-dataset", "filter": "hb043:topic"}],
                "repairs": [{"id": "rp-547-s-publish-dataset", "artifact": "publish-dataset", "kind": "step:publish-dataset", "state": "RECURRENCE_DETECTED", "lastObservedAt": "2026-11-20T23:57:05.729Z", "closedBy": None, "escalation": None}]}
@@ -709,7 +755,22 @@ def self_test():
         bad.append("346: released inside the last health write is not yet late")
     if released_without_receipt(h1071, {r["id"] for r in h1071["repairs"]}):
         bad.append("346: every RELEASED row with its receipt is no problem")
-    total = len(cases) + 6 + 5 + 1 + 3 + 2 + 3 + 5 + 3
+    # --judge-days (1 Dec 2026): of 1071's three step closes judged on 1 Dec over 7 days, the two of 29 Nov count and the
+    # research close of 21 Nov is history; from 8 Dec all three are. A backfilled receipt of a close before guard 340 has
+    # no judge part.
+    got = read_receipts(os.path.join(rules, "hivepunk-1071"), ts("2026-12-01T00:00:00Z"), blank(), ts("2026-11-24T00:00:00Z"))
+    if r3(got) != ["rp-1071-s-build-tool--e1.json", "rp-1071-s-publish-dataset--e3.json"] or [p.split(":")[0] for p in got["history"]] != ["rp-1071-s-research--e1.json"]:
+        bad.append(f"judge-days: inside the window they count: got {got['problems']}, history {got['history']}")
+    got = read_receipts(os.path.join(rules, "hivepunk-1071"), ts("2026-12-08T12:00:00Z"), blank(), ts("2026-12-01T12:00:00Z"))
+    if r3(got) or len([p for p in got["history"] if " R3 " in p]) != 3:
+        bad.append(f"judge-days: before the window they are history: got {got['problems']}, history {got['history']}")
+    backfilled = {"close": {"kind": "outcome-unverified", "closedBy": "step: a build-tool step ended done (its note of 2026-11-29T03:21:14.214Z) at 2026-11-29T03:21:14.214Z", "at": "2026-11-29T03:21:14.214Z"}, "backfilled": True}
+    never = lambda key: None
+    never.stopped = ()
+    if judge_close_problem(backfilled, never, False) is not None or judge_close_problem({**backfilled, "backfilled": False}, never, False) is None \
+            or judge_close_problem({**backfilled, "close": {**backfilled["close"], "at": "2026-11-30T09:00:00Z"}}, never, False) is None:
+        bad.append("340: a backfilled receipt of a close before 30 Nov has no judge part; one after it, or not backfilled, has")
+    total = len(cases) + 6 + 5 + 1 + 3 + 2 + 3 + 5 + 3 + 3 + 1
     for line in bad:
         print("FAIL", line)
     print(f"repair receipts self-test: {total - len(bad)} of {total} passed")
@@ -727,14 +788,24 @@ if __name__ == "__main__":
             sys.exit(si.EXIT_STOP)
         health_dir = args[at + 1]
         args = args[:at] + args[at + 2:]
+    judge_days = None
+    if "--judge-days" in args:
+        at = args.index("--judge-days")
+        try:
+            judge_days = int(args[at + 1])
+        except (IndexError, ValueError):
+            print(si.Stop(si.EMPTY, "--judge-days", "names no whole number of days").line(), file=sys.stderr)
+            sys.exit(si.EXIT_STOP)
+        args = args[:at] + args[at + 2:]
     if not args:
         print(__doc__)
         sys.exit(2)
     now = datetime.datetime.now(datetime.timezone.utc)
+    since = now - datetime.timedelta(days=judge_days) if judge_days is not None else None
     reports, unread = [], 0
     for repo in args:
         try:
-            reports.append(check_agent(repo, now, health_dir))
+            reports.append(check_agent(repo, now, health_dir, since))
         except (OSError, ValueError, KeyError, AttributeError, TypeError) as error:
             # A file whose inner shape is wrong beyond what read_* checks: still a named reason, never a traceback.
             unread += 1
@@ -743,5 +814,7 @@ if __name__ == "__main__":
     labels.print_lines(reports)
     problems = sum(len(r["problems"]) for r in reports)
     stops = sum(len(r["stops"]) for r in reports)
-    print(f"repair receipts: {sum(r['receipts'] for r in reports)} receipts, {problems} problems, {stops} stops in {len(reports)} agents", file=sys.stderr)
+    history = sum(len(r.get("history") or []) for r in reports)
+    print(f"repair receipts: {sum(r['receipts'] for r in reports)} receipts, {problems} problems, {stops} stops in {len(reports)} agents"
+          + (f"; {history} more on receipts closed before the last {judge_days} days are history and do not decide the exit" if judge_days is not None else ""), file=sys.stderr)
     sys.exit(si.EXIT_STOP if unread or stops else 1 if problems else 0)

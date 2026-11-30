@@ -63,11 +63,13 @@
 #                                  date at most 14 days out, and an agent's preflight logs have not gone quiet (shadow)
 #   scripts/done_paths.py          HB-067 G: a build step's note headed Done changed something under tools/ and names
 #                                  only tools/ folders that exist (shadow)
-#   --judge-days 7                 rule_stops, repeat_guard and done_paths report everything since their start date,
+#   --judge-days 7                 rule_stops, repeat_guard, done_paths and (from 30 Nov) repair_receipts' receipt-level
+#                                  problems report everything since their start date,
 #                                  and only the last 7 days decide their exit: their shadow.json metrics are per day,
 #                                  and a note or dispatch from before the host's fix can never be undone
 #   scripts/link_registry.py       HB-067 C: every hivemindos.app link in the agents' repositories is a shape in
-#                                  link_registry.json, and one sample a shape answers (shadow)
+#                                  link_registry.json, and one sample a shape answers (enforced from 30 Nov; a link it
+#                                  `allowed`s in one exact file, with its reason, is printed every run and not counted)
 #   scripts/feed_freshness.py      25 Nov update row 102 (guard 263, replacing 24 Nov guard 26): a feed is current only
 #                                  while its newest content timestamp (updatedAt, or an item's updatedAt or startedAt) is
 #                                  at most 48 h old, never by generatedAt; a stale feed that catches up is diffed against
@@ -283,14 +285,14 @@ jobs:
       - name: Live, B-13r every rescore recorded here is written back into its bundle, keyed on the bundle id (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "B-13r rescore write-back" -- python3 scripts/rescore_writeback.py rescores "$RUNNER_TEMP"/repos/hivepunk-*
-      - name: Live, HB-065 repair receipts, escalation receivers and where failures went (a STOP fails the run; problems report-only until 2026-11-28 in shadow.json)
+      - name: Live, HB-065 repair receipts, escalation receivers and where failures went (a STOP fails the run; receipt problems judged over 7 days; report-only until its extended decide-by date in shadow.json)
         run: |
           mkdir -p "$RUNNER_TEMP/receipts"
           for n in 547 632 667 1071 86; do
             { git clone --quiet --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/hivepunk-${n}.git" "$RUNNER_TEMP/receipts/hivepunk-${n}" \
               && git -C "$RUNNER_TEMP/receipts/hivepunk-${n}" sparse-checkout set repairs watchdog work; } || python3 scripts/live_gate.py unread "HB-065 repair_receipts" "hivepunk-${n}"
           done
-          python3 scripts/live_gate.py run "HB-065 repair_receipts" -- python3 scripts/repair_receipts.py "$RUNNER_TEMP"/receipts/hivepunk-*
+          python3 scripts/live_gate.py run "HB-065 repair_receipts" -- python3 scripts/repair_receipts.py --judge-days 7 "$RUNNER_TEMP"/receipts/hivepunk-*
       - name: Live, guards 329, 334, 340, 341, 344 and 345 repairs that actually close, reasons kept, rests only for real risk, stale reopens and parks (report-only until their decide-by dates)
         run: |
           python3 scripts/live_gate.py run "guards 329 340 repair_rules closes" -- python3 scripts/repair_rules.py detect --only closes "$RUNNER_TEMP"/receipts/hivepunk-*
@@ -337,10 +339,10 @@ jobs:
       - name: Live, HB-067 G Done build notes against what their step committed (shadow until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-067 G done_paths" -- python3 scripts/done_paths.py --since 2026-11-14 --judge-days 7 "$RUNNER_TEMP"/history/hivepunk-*
-      - name: Live, HB-067 A every prose rule and shadow check has a decide-by date, and preflight logs go on (shadow until its decide-by date)
+      - name: Live, HB-067 A every prose rule and shadow check has a decide-by date, and preflight logs go on (enforced from 30 Nov)
         run: |
           python3 scripts/live_gate.py run "HB-067 A rule_lifecycle" -- python3 scripts/rule_lifecycle.py "$RUNNER_TEMP"/history/hivepunk-*
-      - name: Live, HB-067 C every hivemindos.app link is a registered shape that answers (shadow until its decide-by date)
+      - name: Live, HB-067 C every hivemindos.app link is a registered shape that answers (enforced from 30 Nov)
         run: |
           python3 scripts/live_gate.py run "HB-067 C link_registry" -- python3 scripts/link_registry.py "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, HB-036 plus, what each recorded lift run lacks, and the held-out tasks picked again (report-only until its decide-by date)
@@ -353,7 +355,7 @@ jobs:
       - name: Live, HB-054 plus, Sourcify labels recomputed against each contract's own chain (a label the code does not back, exit 2, fails the run; exit 1 report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-054 source_match unlisted" -- python3 scripts/source_match.py
-      - name: Live, HB-087 the launch fixes' public guards (M1, M2, M3, M4, M6, M9 and HB-076; report-only until its decide-by date)
+      - name: Live, HB-087 the launch fixes' public guards (M1, M2, M3, M4, M6, M9 and HB-076; enforced)
         run: |
           python3 scripts/live_gate.py run "HB-087 launch_fix_guards" -- python3 scripts/launch_fix_guards.py
       - name: Live, HB-071 B, C and D, the security hygiene monitors (report-only until its decide-by date)

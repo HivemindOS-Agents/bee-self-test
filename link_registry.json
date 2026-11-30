@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "about": "The hivemindos.app link shapes the host may write into a card, README, note, post or email footer (HB-067 C). {n} is an agent number, {address} a 0x address; a trailing slash, a query and a #fragment do not change a shape. kind: page answers 200 (after any redirect), redirect answers 3xx and then 200 (redirect, allowed), auth answers 401 or 403 with no token (auth, allowed). Read by scripts/link_registry.py; seeded 22 Nov 2026 from every hivemindos.app link in hivepunk-547, 632, 667, 1071 and 86 and the Hugging Face card footer, each sample fetched once. Two shapes found there are not registered because they answered 404: /agents/hivepunkz (no number) and /notes/{slug}.",
+  "about": "The hivemindos.app link shapes the host may write into a card, README, note, post or email footer (HB-067 C). {n} is an agent number, {address} a 0x address; a trailing slash, a query and a #fragment do not change a shape. kind: page answers 200 (after any redirect), redirect answers 3xx and then 200 (redirect, allowed), auth answers 401 or 403 with no token (auth, allowed). Read by scripts/link_registry.py; seeded 22 Nov 2026 from every hivemindos.app link in hivepunk-547, 632, 667, 1071 and 86 and the Hugging Face card footer, each sample fetched once. Two shapes found there are not registered because they answered 404: /agents/hivepunkz (no number) and /notes/{slug}. `allowed`: an exact link in one exact file that is not a link the host wrote (a proposal quoted in a dated note), with its reason; the check lists each one on every run and never counts it, and any other file holding the same link still counts (1 Dec 2026).",
   "kinds": {
     "page": "200 after any redirect",
     "redirect": "a 3xx, then 200",
@@ -180,6 +180,32 @@
       "kind": "page",
       "sample": "https://hivemindos.app/hivepunkz/mint/SKILL.md",
       "where": "the HivePunkz mint skill, cited in scout notes (added 27 Nov 2026; answered 200)"
+    },
+    {
+      "shape": "https://agents.hivemindos.app/agents/{n}/.well-known/agent-card.json",
+      "kind": "page",
+      "sample": "https://agents.hivemindos.app/agents/1071/.well-known/agent-card.json",
+      "where": "an agent's A2A card, linked from its evidence-lab/claims.json (registered 1 Dec 2026, HB-067 C decision; answered 200)"
+    },
+    {
+      "shape": "https://agents.hivemindos.app/agents/{n}/log/{day}.jsonl",
+      "kind": "page",
+      "sample": "https://agents.hivemindos.app/agents/1071/log/2026-11-29.jsonl",
+      "where": "an agent's public day log ({day} a UTC date), linked from evidence-lab/claims.json and logs/work/ (registered 1 Dec 2026; answered 200)"
+    },
+    {
+      "shape": "https://api.hivemindos.app/v1/hall/bounties",
+      "kind": "page",
+      "sample": "https://api.hivemindos.app/v1/hall/bounties",
+      "where": "the Hall's open bounties, named in a 30 Nov scout note on openapi.json (registered 1 Dec 2026; answered 200)"
+    }
+  ],
+  "allowed": [
+    {
+      "link": "https://hivemindos.app/notes/agent-memory-lint-fixtures",
+      "file": "hivepunk-547/work/2026-11-07-0053-scout-announce-agent-memory-lint-fixtures-from-the-superagen.md",
+      "at": "2026-12-01",
+      "reason": "547's scout note of 7 Nov 2026 proposes this page (\"new page, plain HTML\") for the site; it was never made and no host file links it. A proposal in a dated note, never a link the host wrote; the 22 Nov seed already named /notes/{slug} as answering 404. Listed on every run, never silently passed."
     }
   ]
 }
