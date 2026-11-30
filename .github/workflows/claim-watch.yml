@@ -26,6 +26,15 @@
 # workflows, in bee-scouts and the five agents' repositories) are read again against OSV MAL records, naming those new
 # or modified in the last day. Required: a package with a live MAL record (exit 1), or one that could not be looked up,
 # or nothing to read (exit 2), fails the run. Only advisory records are read; no package is downloaded.
+#
+# Guard 337 (30 Nov 2026 update, row 144, section 81.4): an empty reviewed-advisory feed is not an all-clear. The `feed`
+# job writes advisory-watch/<day>.jsonl each day (scripts/advisory_watch.py): a feed_freshness line with the newest
+# GitHub reviewed advisory's published time, and, when that is more than 72 h old, an escalation note and the unreviewed
+# feed since then and each watched repository's own advisories (scripts/watched-repos.json, next to claim_watch.py, plus
+# outside/seed.json). On 30 Nov the newest reviewed advisory was 110 h old. Required: on Monday to Friday a stale feed
+# with no escalation note, an escalation that skipped a read, an empty feed, or an all-clear on a stale feed fails the
+# run; a feed or repository that could not be read is a STOP. That job alone may write, and only advisory-watch/ (on its
+# schedule and on dispatch, never on a push); it runs no code but this repository's.
 name: claim-watch
 on:
   workflow_dispatch:
@@ -33,7 +42,7 @@ on:
     - cron: "10 7 * * *"
   push:
     branches: [main]
-    paths: ["scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", ".github/workflows/claim-watch.yml"]
+    paths: ["scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", ".github/workflows/claim-watch.yml", "scripts/advisory_watch.py", "scripts/watched-repos.json", "scripts/security_hygiene.py", "tests/test_advisory_watch.py", "fixtures/advisory-watch/**", "outside/seed.json"]
 permissions: {}
 jobs:
   replay:
@@ -95,3 +104,43 @@ jobs:
           curl -fsS "$base/$1.md" -o "$RUNNER_TEMP/$1.md" || echo "watch/$1.md could not be read: the lint below names a day with no render"
           python3 scripts/claim_watch.py --status "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
           python3 scripts/claim_watch.py --lint "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Guard 337 fixtures (required)
+        run: |
+          set -eu
+          python3 scripts/advisory_watch.py --self-test
+          python3 -m unittest discover -s tests -p 'test_advisory_watch.py'
+      - name: Guard 337, the day's feed_freshness line, and on a stale reviewed feed the escalation and its further reads
+        env:
+          # Only for GitHub's public advisory API (its rate limit). It writes nothing there.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          day=$(date -u +%Y-%m-%d)
+          echo "DAY=$day" >> "$GITHUB_ENV"
+          python3 scripts/advisory_watch.py scan --out "advisory-watch/$day.jsonl"
+      - name: Keep the day's file (schedule and dispatch only)
+        if: ${{ !cancelled() && github.event_name != 'push' && env.DAY != '' }}
+        run: |
+          set -eu
+          [ -f "advisory-watch/$DAY.jsonl" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "advisory-watch/$DAY.jsonl"
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "advisory watch: $DAY feed freshness"
+          for try in 1 2 3 4 5 6; do
+            git push --quiet && exit 0
+            sleep $((try * 2))
+            git pull --quiet --rebase
+          done
+          exit 1
+      - name: Guard 337 on the day's file (required)
+        if: ${{ !cancelled() && env.DAY != '' }}
+        run: python3 scripts/advisory_watch.py check "advisory-watch/$DAY.jsonl"

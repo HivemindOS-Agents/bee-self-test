@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "about": "Guard 337 (30 Nov 2026 dev update, row 144, section 81.4): the pinned MCP and agent repositories whose own advisories are read by scripts/advisory_watch.py, next to scripts/claim_watch.py. Repository advisories can be served on a repository's /security/advisories page and never reach GitHub's global advisory API (modelcontextprotocol/servers GHSA-6663-fm5v-gqm5 answered 200 there and 404 on the global API on 30 Nov 2026). The outside seed list is read from outside/seed.json, never copied here.",
+  "repos": [
+    "modelcontextprotocol/servers",
+    "modelcontextprotocol/inspector",
+    "coinbase/x402",
+    "coinbase/agentkit"
+  ],
+  "alsoFrom": ["outside/seed.json"]
+}
