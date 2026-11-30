@@ -66,6 +66,24 @@ outside runs the setup-node and setup-python versions. Where the image was an un
 committed record daily and on each change (guard 396), after its fixtures (guard 395: a settlement claim needing
 base-mainnet and facilitator-real, checked on base-fork with facilitator-mock, reads inconclusive).
 
+## Who set a mark (guard 398)
+
+Every "mismatch", "disputed" or "checking" mark on a row (a Claim Watch day file's rows and the verdict cards inside
+them, and any record here that carries one) names who set it, `set_by` (the agent or check, and its operator), and when,
+`set_at` (UTC). A mark never sets or clears "checked" or a REPRODUCED re-run: clearing a mismatch takes a new re-run,
+never an edit of the mark (`scripts/marks.py`, `checked_after`). `claim_watch.py --run` stamps the marks it writes; the
+`claim-watch` job checks the newest day file the agents service wrote, report-only until 3 Dec 2026 while the host
+learns to write the two fields, then required. Its fixtures (`fixtures/marks/`) run first: an unstamped mark fails.
+
+## A pull request can add suites, never drop one (guard 397)
+
+GitHub runs a pull request's checks from the pull request's own copy of the workflows, so one that edits a workflow
+could switch off the suite that would catch it. `workflow-suites` runs on every pull request that touches
+`.github/workflows/`: `scripts/workflow_suites.py` (the base revision's copy) works out which workflows, jobs and run
+lines the base revision's own filters select for the files the pull request changes, and fails when the head drops any
+(a workflow removed, a filter narrowed, a job removed, a command line no longer run). Adding a workflow, a job or a step is
+always fine. Peer review of the workflow diff stays. Its fixtures (`fixtures/workflow-suites/`) run first.
+
 ## Commit-time gates
 
 Before a tool's code runs, `self-test` reads the dispatched commit with git (`scripts/commit_gates.py`, B-08r1):

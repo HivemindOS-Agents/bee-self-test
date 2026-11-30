@@ -39,6 +39,9 @@
 # and its newest releases, and keeps every repository GHSA and security release ("Security fixes", a Security heading, a
 # GHSA or CVE id) in advisory-watch/seen-links.json with the day it was first seen. Required: a watched repository not
 # read that day, or a link read that day and missing from the list, fails the run; a list that cannot be read is a STOP.
+# Guard 398 (30 Nov 2026 add-on, section 95): a mismatch, disputed or checking mark on a row names who set it (set_by,
+# an agent and its operator) and when (set_at, UTC); a mark never sets or clears "checked", only a new re-run does
+# (scripts/marks.py, its fixtures run with the others). --run stamps the marks it writes.
 name: claim-watch
 on:
   workflow_dispatch:
@@ -46,7 +49,7 @@ on:
     - cron: "10 7 * * *"
   push:
     branches: [main]
-    paths: ["advisory-watch/seen-links.json", "scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", ".github/workflows/claim-watch.yml", "scripts/advisory_watch.py", "scripts/watched-repos.json", "scripts/security_hygiene.py", "tests/test_advisory_watch.py", "fixtures/advisory-watch/**", "outside/seed.json"]
+    paths: ["advisory-watch/seen-links.json", "scripts/claim_watch.py", "scripts/security_input.py", "tests/test_security_inputs.py", "tests/test_claim_watch_osv.py", "tests/test_claim_watch_read_cap.py", "fixtures/claim-watch/**", "scripts/marks.py", "fixtures/marks/**", ".github/workflows/claim-watch.yml", "scripts/advisory_watch.py", "scripts/watched-repos.json", "scripts/security_hygiene.py", "tests/test_advisory_watch.py", "fixtures/advisory-watch/**", "outside/seed.json"]
 permissions: {}
 jobs:
   replay:
@@ -62,6 +65,7 @@ jobs:
         run: |
           set -eu
           python3 scripts/claim_watch.py --self-test
+          python3 scripts/marks.py --self-test
           python3 scripts/security_input.py --self-test
           python3 -m unittest discover -s tests -p 'test_security_inputs.py' -k ClaimWatch
           python3 -m unittest discover -s tests -p 'test_claim_watch_osv.py'
@@ -108,6 +112,9 @@ jobs:
           curl -fsS "$base/$1.md" -o "$RUNNER_TEMP/$1.md" || echo "watch/$1.md could not be read: the lint below names a day with no render"
           python3 scripts/claim_watch.py --status "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
           python3 scripts/claim_watch.py --lint "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
+          # Guard 398 (30 Nov 2026 add-on, section 95): every mismatch, disputed or checking mark names set_by and set_at;
+          # report-only on the agents service's day file until scripts/marks.py MARKS_ENFORCED_FROM, then required.
+          python3 scripts/marks.py --check "$RUNNER_TEMP/$1.jsonl"
   feed:
     runs-on: ubuntu-latest
     timeout-minutes: 5

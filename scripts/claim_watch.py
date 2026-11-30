@@ -1373,7 +1373,11 @@ if __name__ == "__main__":
             stopped(stop)
         rows = [read_skill(entry) for entry in skills]
         import datetime
-        day = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        import marks
+        now = datetime.datetime.now(datetime.timezone.utc)
+        day = now.strftime("%Y-%m-%d")
+        # Guard 398: a mismatch, disputed or checking mark names who set it and when (scripts/marks.py).
+        rows = [marks.stamp(row, "claim-watch", "hivemindos", now.strftime("%Y-%m-%dT%H:%M:%SZ")) for row in rows]
         text, digest = day_file(day, rows)
         sys.stdout.write(text)
         print(json.dumps({"day": day, "rows": len(rows), "sha256": digest, "protect": protect(day, rows)}), file=sys.stderr)

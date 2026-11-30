@@ -1,0 +1,43 @@
+# Guard 397 (30 Nov 2026 dev add-on, section 96, row 179's bigger change, HB-124): a pull request that edits a workflow
+# can add suites, never drop one. GitHub runs a pull request's checks from its own copy of the workflows, so for a pull
+# request touching .github/workflows/ scripts/workflow_suites.py works out which workflows, jobs and run lines the BASE
+# revision's filters (branches, paths, paths-ignore on pull_request and push) select for the files it changes, and fails
+# when the head drops any: a file removed, a filter narrowed, a job removed, a command line no longer run. Adding is
+# always fine. Peer review of the workflow diff stays; this check is in addition to it.
+#
+# Required on every pull request that edits a workflow, after its fixtures (drop a job, narrow a filter, drop or change a
+# step, remove the file: each fails; add a job passes). It reads git objects only, runs nothing from the pull request
+# and writes nothing.
+name: workflow-suites
+on:
+  pull_request:
+    paths: [".github/workflows/**", "scripts/workflow_suites.py", "fixtures/workflow-suites/**"]
+  push:
+    branches: [main]
+    paths: ["scripts/workflow_suites.py", "fixtures/workflow-suites/**", ".github/workflows/workflow-suites.yml"]
+permissions: {}
+jobs:
+  suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet pyyaml==6.0.2
+      - name: Guard 397, the fixtures (required)
+        run: python3 scripts/workflow_suites.py --self-test
+      - name: Guard 397, no suite the base selects is dropped (required)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "No base and head commit."; exit 2; }
+          # The check itself is the base revision's copy: a pull request cannot loosen the rule that judges it.
+          git show "$BASE_SHA:scripts/workflow_suites.py" > "$RUNNER_TEMP/workflow_suites.py" 2>/dev/null || cp scripts/workflow_suites.py "$RUNNER_TEMP/workflow_suites.py"
+          python3 "$RUNNER_TEMP/workflow_suites.py" "$BASE_SHA" "$HEAD_SHA"
