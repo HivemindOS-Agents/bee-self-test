@@ -501,6 +501,19 @@
         "metric": "label lines found across the cloned agent trees; 0 after the agents release enforces it"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 347 skill_notes",
+      "script": "scripts/skill_notes.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "more than 2 commits in one UTC day to one skills/<slug>/SKILL.md (or a notes file beside it) in an agent repository; a commit that adds a Learned line with no new skill folder and no upstream pin change; bee-scouts MONITOR.md check 5 reads 'a repeated failure leads to a code check or skill change' (30 Nov update, guard 347)",
+        "metric": "findings in the last 7 days per run (0 on 30 Nov: the last notes commits were 12 Nov; 77 before that on 547 and 1071), and MONITOR.md check 5 (1: it reads 'A failure leads to a skill.')"
+      },
+      "decisions": []
     }
   ],
   "rules": [
