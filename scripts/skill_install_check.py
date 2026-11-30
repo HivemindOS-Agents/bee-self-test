@@ -542,7 +542,32 @@ def pinned_procedures(text):
     return out
 
 
-def procedure_files(repo, commit, path, get_text):
+def git_tree_lister():
+    """list_tree(repo, commit) -> every path at that commit, read with git (trees only, no file bodies): no API, so no
+    API rate limit. A fetch that fails is unreadable."""
+    import subprocess, tempfile
+    seen = {}
+
+    def list_tree(repo, commit):
+        if (repo, commit) not in seen:
+            with tempfile.TemporaryDirectory(prefix="skill-install-") as d:
+                env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": d, "GIT_TERMINAL_PROMPT": "0"}
+                steps = [["git", "init", "-q", d], ["git", "-C", d, "fetch", "-q", "--depth", "1", "--filter=blob:none", f"https://github.com/{repo}.git", commit],
+                         ["git", "-C", d, "ls-tree", "-r", "--name-only", "FETCH_HEAD"]]
+                out = None
+                for step in steps:
+                    try:
+                        out = subprocess.run(step, capture_output=True, text=True, timeout=180, env=env)
+                    except subprocess.TimeoutExpired:
+                        raise Unreadable(f"{repo}@{commit[:7]}: its tree could not be read in time")
+                    if out.returncode != 0:
+                        raise Unreadable(f"{repo}@{commit[:7]}: its tree could not be read")
+                seen[(repo, commit)] = set(out.stdout.splitlines())
+        return seen[(repo, commit)]
+    return list_tree
+
+
+def procedure_files(repo, commit, path, get_text, list_tree=None):
     """{relative path: text} of a pinned procedure: its file, and every .md in the references/ folder beside it."""
     files = {}
     text = get_text(f"https://raw.githubusercontent.com/{repo}/{commit}/{path}")
@@ -550,19 +575,12 @@ def procedure_files(repo, commit, path, get_text):
         raise Unreadable(f"{repo}@{commit[:7]}/{path} is not at its pin")
     files[path] = text
     folder = path.rsplit("/", 1)[0] if "/" in path else ""
-    listing = get_text(f"https://api.github.com/repos/{repo}/contents/{folder + '/' if folder else ''}references?ref={commit}")
-    if listing:
-        try:
-            entries = json.loads(listing)
-        except ValueError:
-            raise Unreadable(f"{repo}@{commit[:7]}: the references listing is not JSON")
-        for entry in entries if isinstance(entries, list) else []:
-            if entry.get("type") == "file" and str(entry.get("name", "")).endswith(".md"):
-                ref = f"{folder + '/' if folder else ''}references/{entry['name']}"
-                body = get_text(f"https://raw.githubusercontent.com/{repo}/{commit}/{ref}")
-                if body is None:
-                    raise Unreadable(f"{repo}@{commit[:7]}/{ref} is listed but not there")
-                files[ref] = body
+    prefix = f"{folder + '/' if folder else ''}references/"
+    for ref in sorted(p for p in (list_tree or git_tree_lister())(repo, commit) if p.startswith(prefix) and p.endswith(".md")):
+        body = get_text(f"https://raw.githubusercontent.com/{repo}/{commit}/{ref}")
+        if body is None:
+            raise Unreadable(f"{repo}@{commit[:7]}/{ref} is in its tree but could not be read")
+        files[ref] = body
     return files
 
 
@@ -571,7 +589,7 @@ def load_sources(path=SOURCES_FILE):
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text):
+def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text, list_tree=None):
     """The report: {files, skills, procedures, commands, packages, failures, warnings}. Raises si.Stop when nothing is
     read. Each pinned procedure an agent's SKILL.md names is read once at its pin and reported at every file naming it."""
     sources = load_sources() if sources is None else sources
@@ -585,7 +603,8 @@ def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text)
     targets = [(r.name, r, False) for r in repos] + ([("bee-self-test", own_dir, True)] if own_dir else [])
     report = {"files": 0, "skills": 0, "procedures": 0, "commands": 0, "packages": 0, "failures": [], "warnings": [],
               "repos": [name for name, _, _ in targets]}
-    read_once = {}
+    read_once, named_by = {}, {}
+    list_tree = list_tree or git_tree_lister()
     for name, directory, own in targets:
         for rel, kind in files_of(directory, own):
             report["files"] += 1
@@ -605,16 +624,22 @@ def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text)
                 key = (repo, commit, path)
                 if key not in read_once:
                     try:
-                        files = procedure_files(repo, commit, path, get_text)
+                        files = procedure_files(repo, commit, path, get_text, list_tree)
                         read_once[key] = [(f, row) for f, text in files.items() for row in check_text(text, sources, fetch, lines=markdown_lines(text))]
                         report["procedures"] += 1
                     except Unreadable as error:
                         read_once[key] = [(path, (0, "", [f"the pinned procedure could not be read, so it fails closed ({error})"], []))]
+                # A procedure's line is one finding, however many agents' copies name it: each copy is listed beside it.
                 for f, (m, command, problems, warnings) in read_once[key]:
-                    report["packages"] += 1
-                    where = f"{name}:{rel.as_posix()}:{n} via {repo}@{commit[:7]}/{f}:{m}"
-                    report["failures"] += [{"at": where, "command": command, "reason": p} for p in problems]
-                    report["warnings"] += [{"at": where, "command": command, "reason": w} for w in warnings]
+                    where = f"{repo}@{commit[:7]}/{f}:{m}"
+                    if where not in named_by:
+                        named_by[where] = []
+                        report["packages"] += 1
+                        report["failures"] += [{"at": where, "named_by": named_by[where], "command": command, "reason": p} for p in problems]
+                        report["warnings"] += [{"at": where, "named_by": named_by[where], "command": command, "reason": w} for w in warnings]
+                    copy = f"{name}:{rel.as_posix()}:{n}"
+                    if copy not in named_by[where]:
+                        named_by[where].append(copy)
     if root is not None and report["skills"] == 0:
         raise si.Stop(si.EMPTY, root, "no SKILL.md or reference file was read in any repository: 0 files is not clean")
     return report
@@ -673,7 +698,15 @@ if __name__ == "__main__":
         own = pathlib.Path(args[args.index("--self") + 1]) if "--self" in args else None
         root = None if args[0] == "--self" else pathlib.Path(args[0])
         report = scan(root, own)
-        print(json.dumps(report, indent=2))
+        # The record travels through a step output (60 KB): past that, the failures are cut with the count kept.
+        text = json.dumps(report, separators=(",", ":"))
+        if len(text) > 58_000:
+            report["failures_total"] = len(report["failures"])
+            while len(json.dumps(report, separators=(",", ":"))) > 58_000 and report["failures"]:
+                report["failures"] = report["failures"][: max(1, len(report["failures"]) * 3 // 4)]
+            report["failures_shown"] = len(report["failures"])
+            text = json.dumps(report, separators=(",", ":"))
+        print(text)
         sys.exit(1 if report["failures"] else 0)
     except si.Stop as stop:
         print(stop.line(), file=sys.stderr)
