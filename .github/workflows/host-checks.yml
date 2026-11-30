@@ -27,7 +27,11 @@
 #   scripts/repair_receipts.py     HB-065: a repair that ended has a valid receipt in its agent's repository, never
 #                                  edited; an escalation names its receiver within 24 hours; an open step repair's
 #                                  counters follow LESSONS.md; every LESSONS failure names its one bucket. An
-#                                  honest-failure row is kept_rules.py's, not a receipt (HB-067 D, one owner a file kind)
+#                                  honest-failure row is kept_rules.py's, not a receipt (HB-067 D, one owner a file kind).
+#                                  30 Nov update: a step close whose own judge failed or is missing (R3, guard 340), a
+#                                  "held" recheck with a later episode or reopen in its window (guard 342), a RELEASED
+#                                  repair with no receipt after one health write (H3, guard 346); relabels, reopens and
+#                                  recheck corrections are read as their own kinds
 #   scripts/repair_rules.py        Guards 329, 334, 340, 341, 342, 344 and 345 (30 Nov 2026 update, sections 84.1 and 84.4,
 #                                  rows 140, 141, 145, 146, 147): a step is judged on its own play's job; a step repair
 #                                  closes only on a later done step whose own judge passed; no reason is ever dropped and a

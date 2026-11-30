@@ -16,7 +16,11 @@ A receipt must:
   R2  fixed-verified: link the runner run or the rescore (a publication read back needs none); a runner close also
       names at least one fix commit
   R3  outcome-verified: link the done step publicly; without a link it is outcome-unverified, which is allowed and
-      counted
+      counted. Either one closed by a step ("step: ... ended done (<step key>)") needs that step's own judge to have
+      passed: its work/<key>.judgement.json reads success true or outcome SKIPPED_POLICY (guard 340, 30 Nov 2026 update
+      row 140; repair_rules.py may_close). A judge that failed, or no judgement file, is a problem unless the host
+      reopened it: a .reopen.json beside the receipt. Read when the clone has work/; without it R3's judge part is said
+      unread
   R4  administrative: say why (closedBy), or be marked removedWithoutClosure with its reason
   R5  name who received its escalation, when it was escalated (a receipt marked `backfilled`, written after the fact
       from the health file's public history, records an escalation as it was and may name nobody). An episode that
@@ -25,9 +29,19 @@ A receipt must:
   R7  carry no key, seed phrase or token
   R8  never be edited: one commit a file, when the clone has history
 A recheck must name a receipt beside it, say held or recurred, and be written no earlier than that receipt's recheckDue.
+A "held" recheck is wrong when the same repair had a later episode open inside its window, or a reopen (.reopen.json)
+or relabel (.relabel.json) of that episode or a later one dated inside it (guard 342, row 145): a problem until a .recheck-correction.json beside it
+says it recurred.
+
+The host's other files beside a receipt are read as their own kinds, never as receipts: <id>--e<k>.relabel.json
+(HB-075, from 26 Nov), .reopen.json (row 140), .recheck-correction.json (row 145) and .honest-failure.json
+(kept_rules.py's). A reopen or a correction must name its repair and episode as its file name does, and say why.
 
 A health file must:
-  H1  name a receiver on every ESCALATED repair within 24 hours of its escalation
+  H1  name a receiver (its `receiver.who`) on every ESCALATED repair within 24 hours of its escalation (guard 346)
+  H3  have a receipt in repairs/ for every RELEASED repair once one health write has passed: a RELEASED row whose
+      closedAt (else lastObservedAt) is more than an hour older than the health file's own `at`, with no
+      repairs/<id>--e<k>.json (guard 346)
   H2  keep an open step repair's counters moving: no LESSONS failure of that play more than 20 minutes newer than
       its lastObservedAt. A failure the file lists under `policySkips` (HB-062), or whose line went to `skip`,
       `policy_skip` or `stopped_on_rule`, is not a failed attempt and is not counted here either; nor is a funds pause
@@ -59,15 +73,20 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import labels  # noqa: E402
+import repair_rules  # noqa: E402
 import security_input as si  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/health/{n}.json"
 CLOSE_KINDS = ("fixed-verified", "outcome-verified", "outcome-unverified", "administrative")
 SOURCES = ("runner", "host-step", "frozen", "watchdog", "lesson")
 BUCKETS = ("skip", "stopped_on_rule", "policy_skip", "repair", "no_funds", "host_cause", "no_input", "unrouted")
-OPEN = ("OPEN", "REPAIR_ATTEMPTED", "VALIDATION_PASSED", "RECURRENCE_DETECTED", "PARKED", "ESCALATED")
+OPEN = ("OPEN", "REPAIR_ATTEMPTED", "VALIDATION_PASSED", "RECURRENCE_DETECTED", "PARKED", "ESCALATED", "REGRESSED")
+SIDE = (".recheck.json", ".honest-failure.json", ".relabel.json", ".reopen.json", ".recheck-correction.json")
+REOPEN_WHY = ("judge failed", "no judge", "test-edit-only")
+ONE_WRITE = datetime.timedelta(hours=1)
 SECRET = re.compile(r"private[_ ]?key|seed phrase|mnemonic|api[_-]?key|bearer |secret[_-]?key|0x[0-9a-f]{64}\b", re.I)
 RECEIVER_HOURS = 24
+STEP_CLOSES = ("outcome-verified", "outcome-unverified")
 WATCHDOG_GRACE_HOURS = 24
 LESSON = re.compile(r"^- Failed: (?P<play>.*?) · Reason: (?P<reason>.*?) · (?P<at>\d{4}-\d\d-\d\d \d\d:\d\d) UTC(?P<rest>.*)$")
 PLAY = {
@@ -125,6 +144,82 @@ def recheck_problems(c, receipt, written_at=None):
     if written_at is not None and written_at < ts(receipt["recheckDue"]):
         p.append("written before its receipt's recheckDue")
     return p
+
+
+def side_problems(suffix, rec, base):
+    """A host file beside a receipt (a reopen or a recheck correction): its kind, its repair and episode as its file
+    name says, why, and when."""
+    repair, _, k = base.rpartition("--e")
+    want = {".reopen.json": "repair-reopen", ".recheck-correction.json": "repair-recheck-correction"}.get(suffix)
+    if want is None:
+        return []
+    p = []
+    if rec.get("kind") != want:
+        p.append(f"its kind is {rec.get('kind')!r}, not {want}")
+    if rec.get("repair") != repair or str(rec.get("episode")) != k:
+        p.append("its repair and episode are not its file name's")
+    if suffix == ".reopen.json" and rec.get("reason") not in REOPEN_WHY:
+        p.append(f"a reopen whose reason is {rec.get('reason')!r}, not one of {', '.join(REOPEN_WHY)}")
+    if suffix == ".recheck-correction.json" and ((rec.get("was"), rec.get("now")) != ("held", "recurred") or not rec.get("why")):
+        p.append("a correction that does not say held became recurred, and why")
+    if not rec.get("at"):
+        p.append("it says no time")
+    return p
+
+
+def judge_close_problem(r, judgement_of, reopened, stopped_keys=()):
+    """R3's judge part (guard 340): a step close whose step's own judge failed or has no file, and no reopen beside it."""
+    if (r.get("close") or {}).get("kind") not in STEP_CLOSES or reopened:
+        return None
+    key = repair_rules.step_key(r["close"].get("closedBy"))
+    if key is None or key in stopped_keys:
+        return None
+    ok, why = repair_rules.may_close(r["close"]["closedBy"], judgement_of)
+    if ok:
+        return None
+    said = "whose own judge failed" if why == "closed_on_failed_judge" else "with no judgement file"
+    return f"R3 closed on a step {said} ({key[:80]}), and no .reopen.json beside it (guard 340)"
+
+
+def held_problem(c, receipt, later, reopens, corrected):
+    """Guard 342: a "held" recheck while the same repair had a later episode or a reopen inside its window."""
+    if c.get("verdict") != "held" or receipt is None or corrected:
+        return None
+    try:
+        verdict, why = repair_rules.recheck_verdict(receipt, later, reopens)
+    except (KeyError, TypeError, ValueError):
+        return None
+    if verdict != "recurred":
+        return None
+    return f"held, but {why[0]} (guard 342), and no .recheck-correction.json beside it says it recurred"
+
+
+def released_without_receipt(health, receipt_repairs):
+    """H3 (guard 346): RELEASED rows with no receipt once one health write has passed."""
+    try:
+        wrote = ts(health["at"])
+    except (KeyError, TypeError, ValueError):
+        return []
+    out = []
+    for r in health.get("repairs") or []:
+        if r.get("state") != "RELEASED" or r.get("id") in receipt_repairs:
+            continue
+        when = r.get("closedAt") or r.get("lastObservedAt")
+        try:
+            late = wrote - ts(when) > ONE_WRITE
+        except (TypeError, ValueError, AttributeError):
+            late = True
+        if late:
+            out.append(f"H3 {r.get('id')}: RELEASED (last seen {str(when)[:16]} UTC) with no receipt in repairs/ after the health write of {health['at'][:16]} UTC")
+    return out
+
+
+def receipt_repairs(repo):
+    """The repair ids that have a receipt (<id>--e<k>.json) in repairs/."""
+    folder = os.path.join(repo, "repairs")
+    if not os.path.isdir(folder):
+        return set()
+    return {n[:-5].rpartition("--e")[0] for n in os.listdir(folder) if n.endswith(".json") and not n.endswith(SIDE) and "--e" in n}
 
 
 def lessons(text):
@@ -265,21 +360,51 @@ def stopped(report, stop):
     report.setdefault("stops", []).append(stop.as_dict())
 
 
+def judgement_reader(repo, report):
+    """work/<key>.judgement.json by step key, or None when the clone has no work/ folder. A judgement that is empty or
+    does not parse STOPs and its key is listed in the reader's `stopped`, so R3 says nothing more about it."""
+    work = os.path.join(repo, "work")
+    if not os.path.isdir(work):
+        return None
+    cache = {}
+
+    def of(key):
+        name = repair_rules.judgement_name(key)
+        if name not in cache:
+            cache[name] = None
+            path = os.path.join(work, name)
+            if os.path.exists(path):
+                try:
+                    cache[name] = si.read_json(path, f"work/{name}")
+                except si.Stop as stop:
+                    stopped(report, stop)
+                    of.stopped.add(key)
+        return cache[name]
+    of.stopped = set()
+    return of
+
+
 def read_receipts(repo, now, report):
-    """Its repairs/ folder. This check owns the receipts (<repair>--e<k>.json) and their rechecks; an honest-failure row
-    (<repair>--e<k>.honest-failure.json) is kept_rules.py's, and is left to it."""
-    folder, receipts = os.path.join(repo, "repairs"), {}
+    """Its repairs/ folder. This check owns the receipts (<repair>--e<k>.json), their rechecks, and the host's reopens,
+    relabels and recheck corrections beside them; an honest-failure row (<repair>--e<k>.honest-failure.json) is
+    kept_rules.py's, and is left to it."""
+    folder, receipts, side = os.path.join(repo, "repairs"), {}, {}
     if not os.path.isdir(folder):
         report.setdefault("unread", []).append("repairs/")
         si.default_used(f"{os.path.basename(os.path.normpath(repo))} repairs/", "absent: no repair of this agent has ended, so no receipt is written yet")
         return report
     for name in sorted(os.listdir(folder)):
-        if not name.endswith(".json") or name.endswith((".recheck.json", ".honest-failure.json")):
+        suffix = next((x for x in SIDE if name.endswith(x)), None)
+        if not name.endswith(".json") or suffix in (".recheck.json", ".honest-failure.json"):
             continue
         try:
-            r = read_record(folder, name, "receipt")
+            r = read_record(folder, name, "receipt" if suffix is None else "side")
         except si.Stop as stop:
             stopped(report, stop)
+            continue
+        if suffix is not None:
+            side.setdefault(name[:-len(suffix)], {})[suffix] = r
+            report["problems"] += [f"{name}: {p}" for p in side_problems(suffix, r, name[:-len(suffix)])]
             continue
         receipts[name[:-5]] = r
         report["receipts"] += 1
@@ -292,6 +417,15 @@ def read_receipts(repo, now, report):
             report["problems"].append(f"{name}: R8 written {written} times; a receipt is never edited")
         if "recheckDue" in r and ts(r["recheckDue"]) <= now and not os.path.exists(os.path.join(folder, name[:-5] + ".recheck.json")):
             report["rechecks"]["due"] += 1
+    judgement_of = judgement_reader(repo, report)
+    if judgement_of is None and any((r.get("close") or {}).get("kind") in STEP_CLOSES for r in receipts.values()):
+        report.setdefault("unread", []).append("work/")
+        si.default_used(f"{os.path.basename(os.path.normpath(repo))} work/", "absent from this clone: R3's judge part (guard 340) is not read")
+    for base, r in receipts.items():
+        if judgement_of is not None and isinstance(r.get("close"), dict):
+            line = judge_close_problem(r, judgement_of, bool(side.get(base, {}).get(".reopen.json")), judgement_of.stopped)
+            if line:
+                report["problems"].append(f"{base}.json: {line}")
     for name in sorted(os.listdir(folder)):
         if not name.endswith(".recheck.json"):
             continue
@@ -300,8 +434,18 @@ def read_receipts(repo, now, report):
         except si.Stop as stop:
             stopped(report, stop)
             continue
+        base = name[:-len(".recheck.json")]
         report["rechecks"][c.get("verdict")] = report["rechecks"].get(c.get("verdict"), 0) + 1
-        report["problems"] += [f"{name}: {p}" for p in recheck_problems(c, receipts.get(name[:-len(".recheck.json")]))]
+        report["problems"] += [f"{name}: {p}" for p in recheck_problems(c, receipts.get(base))]
+        repair = base.rpartition("--e")[0]
+        later = [r for b, r in receipts.items() if b.rpartition("--e")[0] == repair]
+        episode = base.rpartition("--e")[2]
+        # A reopen or relabel of this episode or a later one; an earlier episode's relabel says nothing about this fix.
+        reopens = [f for b, files in side.items() if b.rpartition("--e")[0] == repair and episode.isdigit() and b.rpartition("--e")[2].isdigit()
+                   and int(b.rpartition("--e")[2]) >= int(episode) for k, f in files.items() if k in (".reopen.json", ".relabel.json")]
+        line = held_problem(c, receipts.get(base), later, reopens, bool(side.get(base, {}).get(".recheck-correction.json")))
+        if line:
+            report["problems"].append(f"{name}: {line}")
     return report
 
 
@@ -341,6 +485,7 @@ def check_agent(repo, now, health_dir=None):
         report["lessons"]["counted"] = view["failures"]
         report["paused"], report["blocked"] = view["paused"], view["blocked"]
         report["problems"] += view["problems"]
+        report["problems"] += released_without_receipt(health, receipt_repairs(repo))
     try:
         findings = read_watchdog(repo)
     except si.Stop as stop:
@@ -498,7 +643,70 @@ def self_test():
     rows = [n for n in os.listdir(os.path.join(one_of_each, "repairs")) if n.endswith(".honest-failure.json")]
     if len(rows) != 1 or kept_rules.honest_failure_problems(json.load(open(os.path.join(one_of_each, "repairs", rows[0])))):
         bad.append("the honest-failure row is kept_rules.py's, and valid there")
-    total = len(cases) + 6 + 5 + 1 + 3 + 2
+    # Guard 340 (row 140), R3's judge part, on hivepunk-1071's three step closes: two on a step whose own judge reads
+    # success false, one on a step with no judgement file. A .reopen.json beside each takes it out.
+    import shutil
+    import tempfile
+    rules = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fixtures", "repair-rules")
+    blank = lambda: {"receipts": 0, "byCloseKind": {}, "rechecks": {"held": 0, "recurred": 0, "due": 0}, "problems": []}
+    r3 = lambda rep: sorted(p.split(":")[0] for p in rep["problems"] if " R3 " in p)
+    got = read_receipts(os.path.join(rules, "hivepunk-1071"), ts("2026-11-30T15:00:00Z"), blank())
+    if r3(got) != ["rp-1071-s-build-tool--e1.json", "rp-1071-s-publish-dataset--e3.json", "rp-1071-s-research--e1.json"] or sum("no judgement file" in p for p in got["problems"]) != 1:
+        bad.append(f"340: 1071's three step closes: got {got['problems']}")
+    root = tempfile.mkdtemp(prefix="repair-receipts-")
+    try:
+        copy = os.path.join(root, "hivepunk-1071")
+        shutil.copytree(os.path.join(rules, "hivepunk-1071"), copy)
+        for base, why in [("rp-1071-s-publish-dataset--e3", "judge failed"), ("rp-1071-s-research--e1", "judge failed"), ("rp-1071-s-build-tool--e1", "no judge")]:
+            repair, k = base.split("--e")
+            json.dump({"v": 1, "kind": "repair-reopen", "agent": "1071", "repair": repair, "episode": int(k), "reason": why, "closingStep": None, "judgement": None,
+                       "until": "a later step of its play ends done and passes its own judge", "at": "2026-11-30T14:00:00.000Z"}, open(os.path.join(copy, "repairs", base + ".reopen.json"), "w"))
+        got = read_receipts(copy, ts("2026-11-30T15:00:00Z"), blank())
+        if got["problems"] or got["receipts"] != 3:
+            bad.append(f"340: reopened, nothing is wrong and the reopens are not receipts: got {got['receipts']} receipts, {got['problems']}")
+        json.dump({"v": 1, "kind": "repair-reopen", "agent": "1071", "repair": "rp-1071-s-research", "episode": 2, "reason": "it felt like it", "at": None},
+                  open(os.path.join(copy, "repairs", "rp-1071-s-research--e1.reopen.json"), "w"))
+        got = read_receipts(copy, ts("2026-11-30T15:00:00Z"), blank())
+        if len([p for p in got["problems"] if p.startswith("rp-1071-s-research--e1.reopen.json")]) != 3:
+            bad.append(f"a reopen whose name, reason and time are wrong: got {got['problems']}")
+        # Guard 342 (row 145): 632's uniswap-v4-core-release-watch e1 recheck says held, while e2 opened 07:18 UTC 23 Nov
+        # inside its window. A .recheck-correction.json beside it saying recurred corrects it.
+        held = lambda rep: [p for p in rep["problems"] if "guard 342" in p]
+        got = read_receipts(os.path.join(rules, "hivepunk-632"), ts("2026-11-30T15:00:00Z"), blank())
+        if [p.split(":")[0] for p in held(got)] != ["rp-632-t-uniswap-v4-core-release-watch--e1.recheck.json"] or "episode 2" not in held(got)[0]:
+            bad.append(f"342: 632 uniswap e1's held recheck: got {got['problems']}")
+        copy = os.path.join(root, "hivepunk-632")
+        shutil.copytree(os.path.join(rules, "hivepunk-632"), copy)
+        json.dump({"v": 1, "kind": "repair-recheck-correction", "agent": "632", "repair": "rp-632-t-uniswap-v4-core-release-watch", "episode": 1, "was": "held", "now": "recurred",
+                   "why": "episode 2 opened 2026-11-23T07:18:59Z inside its window", "at": "2026-11-30T14:00:00.000Z"},
+                  open(os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e1.recheck-correction.json"), "w"))
+        if read_receipts(copy, ts("2026-11-30T15:00:00Z"), blank())["problems"]:
+            bad.append("342: a correction beside the held recheck corrects it")
+        os.remove(os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e1.recheck-correction.json"))
+        os.remove(os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e2.json"))
+        json.dump({"v": 1, "kind": "repair-relabel", "agent": "632", "repair": "rp-632-t-uniswap-v4-core-release-watch", "episode": 1, "from": "fixed-verified", "to": "repaired_by_test_edit",
+                   "evidence": {"commits": [], "testFiles": []}, "until": "the earlier failing check passes", "at": "2026-11-26T16:38:28.537Z"},
+                  open(os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e1.relabel.json"), "w"))
+        got = read_receipts(copy, ts("2026-11-30T15:00:00Z"), blank())
+        if [p.split(":")[0] for p in held(got)] != ["rp-632-t-uniswap-v4-core-release-watch--e1.recheck.json"] or got["receipts"] != 1 or any("missing" in p for p in got["problems"]):
+            bad.append(f"342: a relabel inside the window (547 fixprotocol's case), read as a relabel and not a receipt: got {got['receipts']}, {got['problems']}")
+        # 547's opp-824 e2 recheck: e1's relabel falls inside e2's window, and is not e2's recurrence.
+        os.rename(os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e1.relabel.json"), os.path.join(copy, "repairs", "rp-632-t-uniswap-v4-core-release-watch--e0.relabel.json"))
+        if held(read_receipts(copy, ts("2026-11-30T15:00:00Z"), blank())):
+            bad.append("342: an earlier episode's relabel is not this episode's recurrence")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    # Guard 346, H3: hivepunk-1071's health file written 14:28 UTC 30 Nov: provenance-row RELEASED 12 Nov and no receipt.
+    h1071 = json.load(open(os.path.join(rules, "health", "1071.json")))
+    got = released_without_receipt(h1071, receipt_repairs(os.path.join(rules, "hivepunk-1071")))
+    if [g.split(":")[0] for g in got] != ["H3 rp-1071-t-provenance-row"]:
+        bad.append(f"346: a RELEASED repair with no receipt: got {got}")
+    fresh = {"at": "2026-11-30T14:28:27.977Z", "repairs": [{"id": "rp-1-s-x", "state": "RELEASED", "lastObservedAt": "2026-11-30T14:00:00.000Z"}]}
+    if released_without_receipt(fresh, set()):
+        bad.append("346: released inside the last health write is not yet late")
+    if released_without_receipt(h1071, {r["id"] for r in h1071["repairs"]}):
+        bad.append("346: every RELEASED row with its receipt is no problem")
+    total = len(cases) + 6 + 5 + 1 + 3 + 2 + 3 + 5 + 3
     for line in bad:
         print("FAIL", line)
     print(f"repair receipts self-test: {total - len(bad)} of {total} passed")
