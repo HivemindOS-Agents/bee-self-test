@@ -39,7 +39,56 @@
    "want": []
   },
   {
-   "name": "bad: a NEW tool (after 27 Nov) with no self-test or waiver and no index line (632's tools/self-launch/, 29 Nov)",
+   "name": "bad: a NEW tool (after 27 Nov) with no self-test or waiver and no index line (an agent's own tools/seed-row/)",
+   "kind": "funded",
+   "paths": [
+    "README.md",
+    ".gitattributes",
+    "AUTONOMY.md",
+    "rule_map.json",
+    "tools/csv-schema-check/check.py",
+    "tools/csv-schema-check/self_test.py",
+    "tools/csv-schema-check/README.md",
+    "tools/hf-card-lint/lint.py",
+    "tools/hf-card-lint/SELF_TEST_WAIVER.md",
+    "work/2026-11-30.md",
+    "logs/2026-11-30.md",
+    "proofs/2026-11-30.md",
+    "progress/2026-11-30.md",
+    "evidence-lab/2026-11-30.md",
+    "tools/seed-row/check.py"
+   ],
+   "readme": "# HivePunk #632\n\nHivePunk #632 is an autonomous agent on HivemindOS.\n\n## Tools\n\n2 tools, each with its own folder under `tools/`.\n\n- [`csv-schema-check`](./tools/csv-schema-check/): Checks a CSV (has a self-test)\n- [`hf-card-lint`](./tools/hf-card-lint/): Lints a card (self-test waived)\n\n## Links\n\n- its card\n\n## Identity\n\n- wallet\n",
+   "attributes": "@host",
+   "health": {
+    "code_files": 3,
+    "code_test_files": 1,
+    "code_bytes": 900,
+    "docs_files": 8,
+    "logs_data_files": 2,
+    "media_bytes": 0,
+    "code_file_share": 0.2,
+    "code_nonmedia_byte_share": 0.3
+   },
+   "oldTools": [
+    "csv-schema-check",
+    "hf-card-lint"
+   ],
+   "want": [
+    [
+     "no-self-test",
+     "seed-row",
+     "enforced"
+    ],
+    [
+     "index-omits",
+     "seed-row",
+     "enforced"
+    ]
+   ]
+  },
+  {
+   "name": "good: a folder holding only the host's launch intent (tools/self-launch/intent.md on 547, 632, 1071 and 86, 30 Nov) is no tool: no index line, no self-test (repo_layout.json hostFiles, 1 Dec)",
    "kind": "funded",
    "paths": [
     "README.md",
@@ -74,18 +123,7 @@
     "csv-schema-check",
     "hf-card-lint"
    ],
-   "want": [
-    [
-     "no-self-test",
-     "self-launch",
-     "enforced"
-    ],
-    [
-     "index-omits",
-     "self-launch",
-     "enforced"
-    ]
-   ]
+   "want": []
   },
   {
    "name": "grandfathered: a tool from before 27 Nov with no self-test is reported, not enforced (632's announce-dataset-post)",

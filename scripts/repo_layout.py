@@ -77,10 +77,14 @@ def encode(name):
 
 
 def tools_of(paths, r):
+    """Every tools/<name>/ folder. A folder holding only files HivemindOS writes itself (repo_layout.json "hostFiles":
+    the self-launch intent) is no tool, as the core's agentRepoLayoutTools leaves it out (1 Dec 2026)."""
+    host = set(r.get("hostFiles", []))
+    own = {p.split("/")[1] for p in paths if p.startswith("tools/") and p.count("/") >= 2 and p.split("/")[1] and p not in host}
     tools = {}
     for p in paths:
         parts = p.split("/")
-        if parts[0] != "tools" or len(parts) < 3 or not parts[1]:
+        if parts[0] != "tools" or len(parts) < 3 or not parts[1] or parts[1] not in own:
             continue
         t = tools.setdefault(parts[1], {"selfTest": False, "waiver": False})
         rest = "/".join(parts[2:])

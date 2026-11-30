@@ -52,6 +52,20 @@
    ]
   },
   {
+   "name": "195 good: the host's own launch intent under tools/self-launch/ is no tool and needs no progress file (hostFiles, 1 Dec)",
+   "now": "2026-11-30T15:00:00Z",
+   "steps": [
+    {
+     "at": "2026-11-30T13:00:00Z",
+     "subject": "Launch intent for $HIVEPUNK632",
+     "write": {
+      "tools/self-launch/intent.md": "# Launch intent\n"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
    "name": "196 bad: a commit with only a progress line (547's 7afe354, 30 Nov 14:24:23)",
    "now": "2026-11-30T15:00:00Z",
    "steps": [

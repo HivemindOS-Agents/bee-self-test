@@ -73,6 +73,11 @@ def deadline(limit):
     leaves the host twice its own time."""
     return QUIET_AFTER + 2 * limit * CHECK_IN
 NOT_A_CHANGE = ("SELFTEST_OUTPUT.md",)
+# Files HivemindOS writes itself under tools/ that are no tool (repo_layout.json "hostFiles": the self-launch intent, 1 Dec
+# 2026): a commit that changes only these changes no tool, so it needs no progress file (guard 195) and is no tool change
+# (guard 197).
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "repo_layout.json"), encoding="utf-8") as _f:
+    HOST_FILES = frozenset(json.load(_f).get("hostFiles", []))
 REPO_NAME = re.compile(r"^(hivepunk-\d+|agent-[A-Za-z0-9-]+)$")
 LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC · status: (\S+) · changed: (.*?) · next: (.*?) · eta: (.*?) · spent: (.*)$")
 OPEN = re.compile(r"^- open: (yes|no)\s*$", re.M)
@@ -117,7 +122,7 @@ def tool_paths(commit):
     out = {}
     for _, p in commit["files"]:
         parts = p.split("/")
-        if parts[0] == "tools" and len(parts) >= 3 and parts[-1] not in NOT_A_CHANGE:
+        if parts[0] == "tools" and len(parts) >= 3 and parts[-1] not in NOT_A_CHANGE and p not in HOST_FILES:
             out.setdefault(parts[1], []).append(p)
     return out
 

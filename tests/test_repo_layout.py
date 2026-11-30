@@ -60,7 +60,7 @@ class Api:
 def fleet():
     tools = ["tools/card-lint/lint.py", "tools/card-lint/self_test.py"]
     return {
-        "hivepunk-632": {"paths": ["README.md", ".gitattributes", "work/a.md", *tools, "tools/self-launch/intent.md"],
+        "hivepunk-632": {"paths": ["README.md", ".gitattributes", "work/a.md", *tools, "tools/self-launch/intent.md", "tools/seed-row/check.py"],
                          "files": {"README.md": README, ".gitattributes": HOST}, "old": ["card-lint"], "health": {"status": "repairing", "repo": HEALTH}},
         "hivepunk-86": {"paths": ["README.md", "work/a.md", *tools], "files": {"README.md": "# HivePunk #86\n"}, "old": ["card-lint"], "health": {"status": "needs_funding", "repo": HEALTH}},
         "agent-1649cd-667": {"paths": ["README.md", "work/a.md"], "files": {"README.md": "# Foil\n"}, "old": []},
@@ -93,7 +93,8 @@ class Live(unittest.TestCase):
     def test_levels(self):
         reports = {r["repo"]: r for r in rl.read_org(ORG, RULES, get=Api(fleet()))[0]}
         got = lambda name: sorted((f["kind"], f.get("tool"), f["level"]) for f in reports[name]["findings"])
-        self.assertEqual(got("hivepunk-632"), [("index-omits", "self-launch", "enforced"), ("no-self-test", "self-launch", "enforced")])
+        # The host's launch intent alone (hostFiles) is no tool; the agent's own new tools/seed-row/ is.
+        self.assertEqual(got("hivepunk-632"), [("index-omits", "seed-row", "enforced"), ("no-self-test", "seed-row", "enforced")])
         self.assertEqual({f[2] for f in got("hivepunk-86")}, {"report"})
         self.assertIn(("no-attributes", None, "report"), got("hivepunk-86"))
         self.assertEqual({f[2] for f in got("agent-1649cd-667")}, {"report"})
