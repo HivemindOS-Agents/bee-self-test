@@ -1,0 +1,114 @@
+# Row 178 (30 Nov 2026 dev add-on, section 94, HB-123; guards 393 and 394): the install lines inside pinned skills.
+# Rule 24 pins and hashes every SKILL.md, but a pinned skill can still say `pip install <a name its tool's author never
+# published>` (graphql-cop, 29 Nov 2026, GHSA-7r2g-4cwq-g66g). scripts/skill_install_check.py reads every install line
+# in every agent repository's SKILL.md and reference files, and (question 160) in this repository's own helper scripts,
+# workflows and outside/seed.json: each package must be pinned, resolve on its registry to the source repository
+# scripts/install-sources.json records for it, and not be quarantined or yanked. A registry that cannot be read fails.
+#
+# Its own workflow, not a step of skill-files.yml: that one clones skills/ only, reads no network and records the
+# frontmatter in results/skill-files.json; this one also reads the reference files and asks four registries, and its
+# record is results/skill-install.json. Each record says one thing.
+#
+# An agent's SKILL.md is its pinned copy: the method it reads is the upstream file its blob link names at a 40-hex commit,
+# so that file and the references/ folder beside it are read at the pin and checked too. On a push or a pull request
+# only this repository's own lines are checked (a new unpinned line here fails it); the daily run reads every agent
+# repository and records results/skill-install.json.
+#
+# The regression cases run first, with no network (fixtures/skill-install/: `pip install graphql-cop` must fail, guard
+# 393), then one live read of the same case against PyPI. Required (guard 394): any failure fails the run, and on the
+# schedule and on dispatch the record still lands. Zero is not clean: no skill file read is a STOP (exit 2) with nothing
+# recorded. Nothing is installed and nothing in any repository is run: its files are only read.
+name: skill-install
+on:
+  schedule:
+    - cron: "35 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", ".github/workflows/**"]
+  pull_request:
+    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", ".github/workflows/**"]
+permissions: {}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.scan.outputs.report }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: The regression cases (guard 393), then the same case against PyPI now
+        run: |
+          set -eu
+          python3 scripts/skill_install_check.py --fixtures fixtures/skill-install
+          python3 scripts/skill_install_check.py --live-case
+      - name: Fetch every agent repository's skills and reference files (schedule and dispatch)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/repos"
+          gh api --paginate "orgs/${GITHUB_REPOSITORY_OWNER}/repos?per_page=100" --jq '.[] | select(.archived | not) | .name' \
+            | grep -E '^(hivepunk|agent)-[A-Za-z0-9._-]{1,90}$' | while read -r repo; do
+            git clone --quiet --depth 1 --filter=blob:none --no-checkout "https://github.com/${GITHUB_REPOSITORY_OWNER}/${repo}.git" "$RUNNER_TEMP/repos/${repo}" \
+              && git -C "$RUNNER_TEMP/repos/${repo}" sparse-checkout set --no-cone '/skills/' '**/references/' '**/reference/' '**/reference*.md' '**/SKILL.md' \
+              && git -C "$RUNNER_TEMP/repos/${repo}" checkout --quiet || echo "${repo}" >> "$RUNNER_TEMP/unread.txt"
+          done
+          if [ -s "$RUNNER_TEMP/unread.txt" ]; then echo "STOP empty_security_setting: could not be cloned: $(tr '\n' ' ' < "$RUNNER_TEMP/unread.txt")"; exit 2; fi
+      - id: scan
+        name: Every install line, against its registry
+        run: |
+          set +e
+          # A push or pull request is checked for its own lines (a new unpinned line here fails it); the daily run reads
+          # every agent repository too and records the result.
+          if [ -d "$RUNNER_TEMP/repos" ]; then
+            python3 scripts/skill_install_check.py "$RUNNER_TEMP/repos" --self . > "$RUNNER_TEMP/report.json"
+          else
+            python3 scripts/skill_install_check.py --self . > "$RUNNER_TEMP/report.json"
+          fi
+          status=$?
+          cat "$RUNNER_TEMP/report.json"
+          if [ -s "$RUNNER_TEMP/report.json" ]; then
+            { echo 'report<<HIVE_SKILL_INSTALL_END'; head -c 60000 "$RUNNER_TEMP/report.json"; echo; echo 'HIVE_SKILL_INSTALL_END'; } >> "$GITHUB_OUTPUT"
+          fi
+          exit $status
+  record:
+    needs: scan
+    if: always() && needs.scan.outputs.report != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Record the result
+        env:
+          REPORT: ${{ needs.scan.outputs.report }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os, datetime
+          report = json.loads(os.environ["REPORT"])
+          record = {"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "run": os.environ["RUN"],
+                    **{k: report[k] for k in ("repos", "files", "skills", "commands", "packages", "failures", "warnings")}}
+          with open("results/skill-install.json", "w") as out:
+              json.dump(record, out, indent=2)
+              out.write("\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/skill-install.json
+          git commit --quiet -m "skill install lines: $(python3 -c 'import json; d=json.load(open("results/skill-install.json")); print("%d files, %d packages, %d failures" % (d["files"], d["packages"], len(d["failures"])))')" || exit 0
+          for try in 1 2 3 4 5 6; do
+            git push --quiet && exit 0
+            sleep $((try * 2))
+            git pull --quiet --rebase
+          done
+          exit 1

@@ -26,6 +26,26 @@ all, or an agent repository that could not be cloned, stops the run with `empty_
 Every security reader here reads its inputs through `scripts/security_input.py` (empty, comma-only, unparseable and
 absent inputs, in `tests/test_security_inputs.py`).
 
+## Install lines inside pinned skills (row 178, guards 393 and 394)
+
+Rule 24 pins and hashes every skill, but a pinned skill can still tell an agent to `pip install` a name its tool's
+author never published: on 29 Nov 2026 a public skill set said `pip install graphql-cop`, a PyPI name owned by a third
+party and quarantined the next day (GHSA-7r2g-4cwq-g66g). Every day at 05:35 UTC, and on demand, `skill-install` reads
+every install line (pip, pipx, uv, npm, pnpm, yarn, npx, cargo and go) in every agent repository's `SKILL.md` and
+reference files, in the procedure each pinned copy names (the upstream file at its 40-hex commit, and the `references/`
+folder beside it), and in this repository's own helper scripts, workflows and `outside/seed.json`. Each package must
+carry a version or commit pin, resolve on its registry to the source repository `scripts/install-sources.json` records
+for it, and not be quarantined or yanked. This is a positive match, not a banned list: a package with no recorded source
+fails. A registry that cannot be read fails; it is never a pass. The result goes to `results/skill-install.json`, each
+failure as repository, file and line.
+
+Its regression cases run first, with no network (`fixtures/skill-install/`, recorded registry answers): `pip install
+graphql-cop` must fail (guard 393), an unpinned line and a line whose registry names another source fail, and a pinned,
+source-matched line passes; then the same graphql-cop case is read from PyPI live. Any failure fails the run (guard 394).
+A push or pull request here is checked for this repository's own lines only, so a new unpinned line fails it. A failing
+skill is a repair its agent logs: the host stops loading that skill until it is fixed, and the agent's other work goes on.
+Nothing is installed and nothing in a repository is run.
+
 ## Commit-time gates
 
 Before a tool's code runs, `self-test` reads the dispatched commit with git (`scripts/commit_gates.py`, B-08r1):

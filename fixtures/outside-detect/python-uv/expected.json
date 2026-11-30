@@ -1,1 +1,1 @@
-{"install": "pip install uv && uv sync --frozen", "test": "uv run --frozen --offline python -m pytest -q", "dir": "."}
+{"install": "pip install uv==0.13.10 && uv sync --frozen", "test": "uv run --frozen --offline python -m pytest -q", "dir": "."}

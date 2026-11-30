@@ -1,0 +1,10 @@
+{
+  "_": "Row 178 (HB-123, guard 394): the source repository each package an install line names must resolve to, on GitHub as owner/repo. scripts/skill_install_check.py fails a package with no entry here, and one whose registry names another source. Add an entry only after reading the package's registry page and its repository: a name is never trusted because it is spelled like the tool.",
+  "pypi:pyyaml": "yaml/pyyaml",
+  "pypi:pyflakes": "PyCQA/pyflakes",
+  "pypi:pytest": "pytest-dev/pytest",
+  "pypi:uv": "astral-sh/uv",
+  "npm:@gitlawb/gl-linux-x64": "Twigpine/node",
+  "npm:@gitlawb/gl-darwin-arm64": "Twigpine/node",
+  "pypi:poetry": "python-poetry/poetry"
+}

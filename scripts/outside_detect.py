@@ -50,14 +50,14 @@ def detect(files, read):
         return {"reason": "couldn't run here: no lockfile pins the install"}
     if (any(m in files for m in PY_MARKERS) or any(f.startswith("tests/") for f in files)) and _py_tests(files):
         if "uv.lock" in files:
-            return {"install": "pip install uv && uv sync --frozen", "test": "uv run --frozen --offline python -m pytest -q", "dir": "."}
+            return {"install": "pip install uv==0.13.10 && uv sync --frozen", "test": "uv run --frozen --offline python -m pytest -q", "dir": "."}
         if "poetry.lock" in files:
-            return {"install": "pip install poetry && poetry install --no-interaction", "test": "poetry run python -m pytest -q", "dir": "."}
+            return {"install": "pip install poetry==2.5.2 && poetry install --no-interaction", "test": "poetry run python -m pytest -q", "dir": "."}
         if "requirements.txt" in files:
-            return {"install": "pip install pytest -r requirements.txt", "test": "python -m pytest -q", "dir": "."}
+            return {"install": "pip install pytest==9.2.0 -r requirements.txt", "test": "python -m pytest -q", "dir": "."}
         if "pyproject.toml" in files or "setup.py" in files:
-            return {"install": "pip install pytest && pip install -e .", "test": "python -m pytest -q", "dir": "."}
-        return {"install": "pip install pytest", "test": "python -m pytest -q", "dir": "."}
+            return {"install": "pip install pytest==9.2.0 && pip install -e .", "test": "python -m pytest -q", "dir": "."}
+        return {"install": "pip install pytest==9.2.0", "test": "python -m pytest -q", "dir": "."}
     return {"reason": NO_TEST}
 
 
