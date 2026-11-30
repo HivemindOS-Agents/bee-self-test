@@ -160,6 +160,7 @@ HELPERS = [
     ("fail_closed", lambda m: m.open_archive("o/r", "main"), "open_archive"),
     ("feed_freshness", lambda m: m.read_feed(U), "read_feed"),
     ("health_hb062", lambda m: m.load("547"), "load"),
+    ("holder_wording", lambda m: m.read_org("o"), "read_org (guard 335's org listing)"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
     ("launch_fix_guards", lambda m: m.get(U), "get"),
     ("launch_quotes", lambda m: m.read_list(U), "read_list"),
