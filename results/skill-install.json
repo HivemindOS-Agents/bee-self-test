@@ -1,0 +1,797 @@
+{
+  "at": "2026-11-30T17:35:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46474935386",
+  "repos": [
+    "agent-13ea30-723",
+    "agent-1649cd-4200",
+    "agent-1649cd-667",
+    "agent-92b725-1",
+    "agent-a5d603-1",
+    "hivepunk-104",
+    "hivepunk-106",
+    "hivepunk-1071",
+    "hivepunk-115",
+    "hivepunk-134",
+    "hivepunk-21",
+    "hivepunk-425",
+    "hivepunk-544",
+    "hivepunk-547",
+    "hivepunk-576",
+    "hivepunk-632",
+    "hivepunk-65",
+    "hivepunk-667",
+    "hivepunk-86",
+    "hivepunk-91",
+    "bee-self-test"
+  ],
+  "files": 185,
+  "skills": 99,
+  "commands": 12,
+  "packages": 57,
+  "failures": [
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:29",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install sagemaker",
+      "reason": "sagemaker: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:29",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install sagemaker",
+      "reason": "sagemaker: no expected source repository recorded for pypi:sagemaker in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:47",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": "uv pip install --python .venv/bin/python --upgrade boto3 awscli   # Windows: .venv\\Scripts\\python.exe",
+      "reason": "boto3: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:47",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": "uv pip install --python .venv/bin/python --upgrade boto3 awscli   # Windows: .venv\\Scripts\\python.exe",
+      "reason": "boto3: no expected source repository recorded for pypi:boto3 in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:51",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install --upgrade pip boto3 awscli",
+      "reason": "pip: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:51",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install --upgrade pip boto3 awscli",
+      "reason": "pip: no expected source repository recorded for pypi:pip in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:87",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install --upgrade boto3",
+      "reason": "boto3: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/hf-cloud-python-env-setup/SKILL.md:87",
+      "named_by": [
+        "hivepunk-1071:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-547:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-632:skills/hf-cloud-python-env-setup/SKILL.md:8",
+        "hivepunk-86:skills/hf-cloud-python-env-setup/SKILL.md:8"
+      ],
+      "command": ".venv/bin/python -m pip install --upgrade boto3",
+      "reason": "boto3: no expected source repository recorded for pypi:boto3 in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:72",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx @huggingface/hub",
+      "reason": "@huggingface/hub: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:72",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx @huggingface/hub",
+      "reason": "@huggingface/hub: no expected source repository recorded for npm:@huggingface/hub in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:83",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx -y @huggingface/hub upload datasets/<namespace>/<repo> ./local/parquet-folder data",
+      "reason": "@huggingface/hub: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:83",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx -y @huggingface/hub upload datasets/<namespace>/<repo> ./local/parquet-folder data",
+      "reason": "@huggingface/hub: no expected source repository recorded for npm:@huggingface/hub in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:89",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx -y @huggingface/hub upload datasets/<namespace>/<repo> ./local/parquet-folder data --private",
+      "reason": "@huggingface/hub: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-datasets/SKILL.md:89",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-667:skills/huggingface-datasets/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-datasets/SKILL.md:8"
+      ],
+      "command": "npx -y @huggingface/hub upload datasets/<namespace>/<repo> ./local/parquet-folder data --private",
+      "reason": "@huggingface/hub: no expected source repository recorded for npm:@huggingface/hub in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/SKILL.md:14",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install -U huggingface_hub",
+      "reason": "huggingface_hub: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/SKILL.md:14",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install -U huggingface_hub",
+      "reason": "huggingface_hub: no expected source repository recorded for pypi:huggingface-hub in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:25",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install -U huggingface_hub && \\",
+      "reason": "huggingface_hub: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:25",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install -U huggingface_hub && \\",
+      "reason": "huggingface_hub: no expected source repository recorded for pypi:huggingface-hub in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:65",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install --no-build-isolation --no-deps git+<repo>",
+      "reason": "git+<repo>: a source install not pinned to a 40-hex commit"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:65",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install --no-build-isolation --no-deps git+<repo>",
+      "reason": "git+<repo>: a source install from a host other than GitHub cannot be matched to its repository"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-gsplat.md:23",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install --no-build-isolation --no-deps git+https://github.com/graphdeco-inria/diff-gaussian-rasterization.git",
+      "reason": "git+https://github.com/graphdeco-inria/diff-gaussian-rasterization.git: a source install not pinned to a 40-hex commit"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:68",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026",
+      "reason": "git+\u2026: a source install not pinned to a 40-hex commit"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:68",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026",
+      "reason": "git+\u2026: a source install from a host other than GitHub cannot be matched to its repository"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:106",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026pytorch3d.git",
+      "reason": "git+\u2026pytorch3d.git: a source install not pinned to a 40-hex commit"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:106",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026pytorch3d.git",
+      "reason": "git+\u2026pytorch3d.git: a source install from a host other than GitHub cannot be matched to its repository"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:109",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026torchmcubes.git",
+      "reason": "git+\u2026torchmcubes.git: a source install not pinned to a 40-hex commit"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/requirements.md:109",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install git+\u2026torchmcubes.git",
+      "reason": "git+\u2026torchmcubes.git: a source install from a host other than GitHub cannot be matched to its repository"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-zerogpu/references/cuda-and-deps.md:44",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-zerogpu/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-zerogpu/SKILL.md:8"
+      ],
+      "command": "uv add <side-car>",
+      "reason": "<side-car>: not a package name (a placeholder or a typo): the line installs nothing that can be checked"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-zerogpu/references/cuda-and-deps.md:54",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-zerogpu/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-zerogpu/SKILL.md:8"
+      ],
+      "command": "uv add <torch-side-car>",
+      "reason": "<torch-side-car>: not a package name (a placeholder or a typo): the line installs nothing that can be checked"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-trackio/references/logging_metrics.md:11",
+      "named_by": [
+        "hivepunk-547:skills/huggingface-trackio/SKILL.md:8"
+      ],
+      "command": "pip install trackio",
+      "reason": "trackio: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-trackio/references/logging_metrics.md:11",
+      "named_by": [
+        "hivepunk-547:skills/huggingface-trackio/SKILL.md:8"
+      ],
+      "command": "pip install trackio",
+      "reason": "trackio: no expected source repository recorded for pypi:trackio in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-trackio/references/logging_metrics.md:13",
+      "named_by": [
+        "hivepunk-547:skills/huggingface-trackio/SKILL.md:8"
+      ],
+      "command": "uv pip install trackio",
+      "reason": "trackio: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-trackio/references/logging_metrics.md:13",
+      "named_by": [
+        "hivepunk-547:skills/huggingface-trackio/SKILL.md:8"
+      ],
+      "command": "uv pip install trackio",
+      "reason": "trackio: no expected source repository recorded for pypi:trackio in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:78",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "$ npx polygraphso@<version> check npm/@modelcontextprotocol/server-filesystem",
+      "reason": "polygraphso@<version>: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:78",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "$ npx polygraphso@<version> check npm/@modelcontextprotocol/server-filesystem",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:135",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx -y -p @polygraphso/litmus polygraphso-litmus litmus npm/@your-scope/your-mcp-server",
+      "reason": "@polygraphso/litmus: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:135",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx -y -p @polygraphso/litmus polygraphso-litmus litmus npm/@your-scope/your-mcp-server",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:147",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check <server>",
+      "reason": "polygraphso: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:147",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check <server>",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:157",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g @polygraphso/litmus        # or use npx, above",
+      "reason": "@polygraphso/litmus: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:157",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g @polygraphso/litmus        # or use npx, above",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:194",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci",
+      "reason": "@polygraphso/litmus@<version>: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:194",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:242",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check <registry>/<owner>/<name>",
+      "reason": "polygraphso: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/SKILL.md:242",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check <registry>/<owner>/<name>",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:69",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check",
+      "reason": "polygraphso: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:69",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso check",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:139",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci",
+      "reason": "@polygraphso/litmus@<version>: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:139",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:142",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci --no-discover --server npm/@scope/your-mcp --skill ./your-skill --min-grade B --strict",
+      "reason": "@polygraphso/litmus@<version>: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/ci-gate.md:142",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx @polygraphso/litmus@<version> ci --no-discover --server npm/@scope/your-mcp --skill ./your-skill --min-grade B --strict",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:20",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso@<version> check npm/@modelcontextprotocol/server-filesystem   # sub-second lookup",
+      "reason": "polygraphso@<version>: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:20",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx polygraphso@<version> check npm/@modelcontextprotocol/server-filesystem   # sub-second lookup",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:21",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g polygraphso                                                          # or install globally",
+      "reason": "polygraphso: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:21",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g polygraphso                                                          # or install globally",
+      "reason": "polygraphso: no expected source repository recorded for npm:polygraphso in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:66",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g @polygraphso/litmus",
+      "reason": "@polygraphso/litmus: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:66",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npm i -g @polygraphso/litmus",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:68",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx -y -p @polygraphso/litmus polygraphso-litmus litmus <ref>",
+      "reason": "@polygraphso/litmus: no version or commit pin"
+    },
+    {
+      "at": "BankrBot/skills@7a06e93/polygraph/references/cli.md:68",
+      "named_by": [
+        "hivepunk-547:skills/polygraph/SKILL.md:8",
+        "hivepunk-632:skills/polygraph/SKILL.md:8"
+      ],
+      "command": "npx -y -p @polygraphso/litmus polygraphso-litmus litmus <ref>",
+      "reason": "@polygraphso/litmus: no expected source repository recorded for npm:@polygraphso/litmus in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-llm-trainer/SKILL.md:333",
+      "named_by": [
+        "hivepunk-632:skills/huggingface-llm-trainer/SKILL.md:8"
+      ],
+      "command": "uvx trl-jobs sft \\",
+      "reason": "trl-jobs: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-llm-trainer/SKILL.md:333",
+      "named_by": [
+        "hivepunk-632:skills/huggingface-llm-trainer/SKILL.md:8"
+      ],
+      "command": "uvx trl-jobs sft \\",
+      "reason": "trl-jobs: no expected source repository recorded for pypi:trl-jobs in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-llm-trainer/references/local_training_macos.md:40",
+      "named_by": [
+        "hivepunk-632:skills/huggingface-llm-trainer/SKILL.md:8"
+      ],
+      "command": "pip install -U \"torch>=2.2\" \"transformers>=4.40\" \"trl>=0.12\" \"peft>=0.10\" \\",
+      "reason": "\"torch>=2.2\": no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-llm-trainer/references/local_training_macos.md:40",
+      "named_by": [
+        "hivepunk-632:skills/huggingface-llm-trainer/SKILL.md:8"
+      ],
+      "command": "pip install -U \"torch>=2.2\" \"transformers>=4.40\" \"trl>=0.12\" \"peft>=0.10\" \\",
+      "reason": "torch: no expected source repository recorded for pypi:torch in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/SKILL.md:103",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install \"sentence-transformers[train]>=5.0\"        # add [train,image] / [audio] / [video] for [SentenceTransformer] multimodal",
+      "reason": "sentence-transformers[train]>=5.0: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/SKILL.md:103",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install \"sentence-transformers[train]>=5.0\"        # add [train,image] / [audio] / [video] for [SentenceTransformer] multimodal",
+      "reason": "sentence-transformers: no expected source repository recorded for pypi:sentence-transformers in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/SKILL.md:105",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install trackio                                    # optional tracker (or wandb / tensorboard / mlflow)",
+      "reason": "trackio: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/SKILL.md:105",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install trackio                                    # optional tracker (or wandb / tensorboard / mlflow)",
+      "reason": "trackio: no expected source repository recorded for pypi:trackio in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/base_model_selection.md:79",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install duckdb",
+      "reason": "duckdb: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/base_model_selection.md:79",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install duckdb",
+      "reason": "duckdb: no expected source repository recorded for pypi:duckdb in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/model_architectures.md:141",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install \"sentence-transformers[image]\"",
+      "reason": "sentence-transformers[image]: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/model_architectures.md:141",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install \"sentence-transformers[image]\"",
+      "reason": "sentence-transformers: no expected source repository recorded for pypi:sentence-transformers in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/training_args.md:192",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install wandb && wandb login",
+      "reason": "wandb: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/training_args.md:192",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install wandb && wandb login",
+      "reason": "wandb: no expected source repository recorded for pypi:wandb in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/training_args.md:251",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install optuna",
+      "reason": "optuna: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/training_args.md:251",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install optuna",
+      "reason": "optuna: no expected source repository recorded for pypi:optuna in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/troubleshooting.md:90",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install trackio",
+      "reason": "trackio: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/train-sentence-transformers/references/troubleshooting.md:90",
+      "named_by": [
+        "hivepunk-632:skills/train-sentence-transformers/SKILL.md:8"
+      ],
+      "command": "pip install trackio",
+      "reason": "trackio: no expected source repository recorded for pypi:trackio in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/transformers-js/SKILL.md:30",
+      "named_by": [
+        "hivepunk-632:skills/transformers-js/SKILL.md:8"
+      ],
+      "command": "npm install @huggingface/transformers",
+      "reason": "@huggingface/transformers: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/transformers-js/SKILL.md:30",
+      "named_by": [
+        "hivepunk-632:skills/transformers-js/SKILL.md:8"
+      ],
+      "command": "npm install @huggingface/transformers",
+      "reason": "@huggingface/transformers: no expected source repository recorded for npm:@huggingface/transformers in scripts/install-sources.json"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/transformers-js/SKILL.md:457",
+      "named_by": [
+        "hivepunk-632:skills/transformers-js/SKILL.md:8"
+      ],
+      "command": "npm install @huggingface/tokenizers",
+      "reason": "@huggingface/tokenizers: no version or commit pin"
+    },
+    {
+      "at": "huggingface/skills@fabc634/skills/transformers-js/SKILL.md:457",
+      "named_by": [
+        "hivepunk-632:skills/transformers-js/SKILL.md:8"
+      ],
+      "command": "npm install @huggingface/tokenizers",
+      "reason": "@huggingface/tokenizers: no expected source repository recorded for npm:@huggingface/tokenizers in scripts/install-sources.json"
+    }
+  ],
+  "warnings": []
+}
