@@ -139,7 +139,8 @@ def git(repo, *args):
 def read_repo(repo, since="2026-11-21T00:00:00Z"):
     """Its work notes and the files added under tools/ since the host began to label stops (03:29 UTC 21 Nov 2026)."""
     notes, stops, adds, bad = [], [], [], []
-    log = git(repo, "log", "--since", since, "--diff-filter=A", "--name-only", "--format=@%H %cI", "--", "work/", "tools/")
+    # A bare --since day is midnight UTC (git_history.midnight), never that day at the current time of day.
+    log = git(repo, "log", "--since", git_history.midnight(since), "--diff-filter=A", "--name-only", "--format=@%H %cI", "--", "work/", "tools/")
     commit = when = None
     for line in log.splitlines():
         if line.startswith("@"):
