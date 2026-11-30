@@ -1,0 +1,40 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "card-claim-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+  "tree": "5f65a1756b86ea3aa3dcb37633110b8aaad526ec",
+  "check_sha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488",
+  "at": "2026-11-30T19:35:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+  "tail": "Traceback (most recent call last):\n    ~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/http/server.py\", line 148, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.14/socketserver.py\", line 478, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -2] Name or service not known",
+  "gates": {
+    "v": 1,
+    "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+    "tested_sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
