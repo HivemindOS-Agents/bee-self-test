@@ -3,15 +3,15 @@
   "tool": "card-claim-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "015f9b9feedf33268838464d8412f4a9fffe641e",
-  "tree": "ecaa52c9c24b189fd76af3faa4fb7431f54ee629",
+  "sha": "50693be85edc6de4602cc8b2fa85e9d70975e649",
+  "tree": "f80a9bbd9ae091b7eb97b3d3645c46a9e0339c3e",
   "check_sha256": "422e881abf539c8022d1ff16b2c5c275e39a384a27b2b62182bc1c58779391a2",
-  "at": "2026-11-30T20:09:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46502871642",
+  "at": "2026-11-30T23:19:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46535557212",
   "tail": "Traceback (most recent call last):\n    ~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/http/server.py\", line 148, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.14/socketserver.py\", line 478, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -2] Name or service not known",
   "gates": {
     "v": 1,
-    "commit": "015f9b9feedf33268838464d8412f4a9fffe641e",
+    "commit": "50693be85edc6de4602cc8b2fa85e9d70975e649",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,8 +19,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46502871642",
-    "tested_sha": "015f9b9feedf33268838464d8412f4a9fffe641e",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46535557212",
+    "tested_sha": "50693be85edc6de4602cc8b2fa85e9d70975e649",
     "check_from": "none",
     "base_sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
     "check_sha256": "422e881abf539c8022d1ff16b2c5c275e39a384a27b2b62182bc1c58779391a2",
@@ -36,8 +36,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-11-30T20:39:16Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
