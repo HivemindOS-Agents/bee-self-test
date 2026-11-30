@@ -10,5 +10,8 @@
   "tail": "HF API rfilename list converts to sorted paths\nsiblings, files and plain-list forms convert\nblank/comment/bullet lines, duplicates, ./ and backslash handling\n--strip-prefix works with leading ./\ninvalid, wrong-shape, bad-entry, missing, empty and blank inputs fail clearly\nCLI exits 0 to stdout/-o, 1 on invalid input, 2 on usage error\nconvert() returns sorted unique paths plus duplicates\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-19T07:25:41Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

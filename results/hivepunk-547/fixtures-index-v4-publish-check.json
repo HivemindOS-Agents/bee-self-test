@@ -10,5 +10,8 @@
   "tail": "FAIL: row count is 2, expected exactly 4\nmissing column fails and mentions 'header is'\nextra column fails and mentions 'header is'\nempty description fails and mentions 'empty description'\nurl outside path fails and mentions 'is not under'\nurl tail mismatch fails and mentions 'expected'\nmissing file fails with 'not found'\nCLI exits 0 for good CSV and 1 for bad CSV\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-16T22:27:07Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

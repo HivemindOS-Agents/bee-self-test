@@ -10,5 +10,8 @@
   "tail": "changed case reports alpha.py and beta.txt with old/new values\nadded/removed case reports added gamma.txt and removed beta.txt\nduplicate case fails and names alpha.py in new and in old\nheader-only old file reports every new row as added\nmissing file and bad header fail with clear messages\nunsorted rows fail and are reported\nCLI exits 0 for identical, 1 with FAIL for changed and for bad usage\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-17T18:18:47Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

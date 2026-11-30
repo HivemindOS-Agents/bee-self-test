@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import lift_run as lr  # noqa: E402
+import runtime_verdict  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUFFIX = ".rescored.json"
@@ -71,6 +72,10 @@ def rescore_skill(skill_dir, skill_bytes, root=ROOT):
         if problems:
             refused.append((source, "; ".join(problems)))
             continue
+        # Row 179 (guard 396): a rescore grades the run's own stored results again in Python: it needs what the task
+        # set's author asked for (tasks.json runtime_required) and Python 3, and ran on this interpreter.
+        asked = (lr.load_json(skill_dir / "tasks.json") or {}).get("runtime_required") if (skill_dir / "tasks.json").exists() else None
+        out = runtime_verdict.stamp(out, runtime_verdict.union(asked, "python-3"), runtime_verdict.python_now())
         target = path.with_name(path.stem + SUFFIX)
         with open(target, "w", encoding="utf-8") as f:
             json.dump(out, f, indent=1)

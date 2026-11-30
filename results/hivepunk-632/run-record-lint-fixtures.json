@@ -10,5 +10,8 @@
   "tail": "PASS fixture-rows.csv fixtures/unlabelled-claim.txt expected_finding matches linter\nPASS exporter load_rows matches fixture-rows.csv sorted\nPASS exporter writes fixtures.csv and fixtures.json\nPASS fixtures.csv round-trips to source rows\nPASS fixtures.json round-trips to source rows\nPASS fixtures.json columns in order\nself_test: 31 check(s), 0 failed\nEXIT=0",
   "verdict": "passed",
   "verdict_at": "2026-11-18T15:10:55Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

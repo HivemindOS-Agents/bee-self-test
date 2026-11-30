@@ -33,6 +33,8 @@ jobs:
       check: ${{ steps.find.outputs.check }}
       tail: ${{ steps.tail.outputs.tail }}
       gates: ${{ steps.gates.outputs.gates }}
+      runtime_required: ${{ steps.runtime.outputs.required }}
+      runtime_ran: ${{ steps.runtime.outputs.ran }}
     steps:
       - id: find
         name: Fetch the tool
@@ -56,6 +58,32 @@ jobs:
             fi
           done
           echo "kind=none" >> "$GITHUB_OUTPUT"
+      - id: runtime
+        name: The runtime the self-test runs on (row 179, scripts/runtime_verdict.py's floor and the interpreter here)
+        if: steps.find.outputs.kind != 'none'
+        env:
+          KIND: ${{ steps.find.outputs.kind }}
+        run: |
+          set -eu
+          # Only reads: the tool's package.json engines.node (one clear major), and this runner's own interpreters.
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, subprocess, sys
+          kind, folder = os.environ["KIND"], os.path.join("work", "tools", os.environ["TOOL"])
+          if kind == "self_test.py":
+              required, ran = "python-3", "python-%d.%d" % sys.version_info[:2]
+          elif kind == "self_test.mjs":
+              try:
+                  spec = json.load(open(os.path.join(folder, "package.json"))).get("engines", {}).get("node") or ""
+              except Exception:
+                  spec = ""
+              m = re.fullmatch(r"\s*[\^~=v]*\s*(\d{1,3})(?:\.(?:\d+|x|\*)){0,2}\s*", spec)
+              required = f"node-{m.group(1)}" if m else "none"
+              version = subprocess.run(["node", "-p", "process.versions.node"], capture_output=True, text=True).stdout.strip()
+              ran = f"node-{version.split('.')[0]}" if re.fullmatch(r"\d+\.\d+\.\d+", version) else "unknown"
+          else:
+              required, ran = "none", "none"
+          print(f"required={required}\nran={ran}")
+          PY
       - id: gates
         name: Commit-time gates, before any tool code (B-08r1; D1 refuses, D5 and D22 are recorded)
         if: steps.find.outputs.kind != 'none'
@@ -263,6 +291,8 @@ jobs:
           CHECK: ${{ needs.test.outputs.check }}
           TAIL: ${{ needs.test.outputs.tail }}
           GATES: ${{ needs.test.outputs.gates }}
+          RUNTIME_REQUIRED: ${{ needs.test.outputs.runtime_required }}
+          RUNTIME_RAN: ${{ needs.test.outputs.runtime_ran }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           # HB-061: what the three base jobs observed. A mixed run counts only when its tree was built.
           BASE: ${{ needs.basis.outputs.base }}
@@ -274,7 +304,8 @@ jobs:
           [[ "$REPO" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ && "$TOOL" =~ ^[a-z0-9][a-z0-9-]{1,47}$ ]] || exit 0
           mkdir -p "results/${REPO}"
           python3 - <<'PY'
-          import json, os, datetime
+          import json, os, datetime, sys
+          sys.path.insert(0, "scripts")
           result = "none" if os.environ["KIND"] == "none" else os.environ["RESULT"]
           record = {"repo": os.environ["REPO"], "tool": os.environ["TOOL"], "result": result, "file": os.environ["KIND"] or None,
                     "sha": os.environ["SHA"] or None, "tree": os.environ.get("TREE") or None, "check_sha256": os.environ.get("CHECK") or None, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -297,6 +328,11 @@ jobs:
                                              "base_job": os.environ.get("BASE_JOB") or "", "newbase_job": os.environ.get("NEWBASE_JOB") or ""})
           except Exception as error:
               record["verified_by"] = {"kind": "runner" if result == "success" else "none", "check_from": "none", "reasons": [f"the stamp could not be worked out: {type(error).__name__}"]}
+          # Row 179 (guard 396): the runtime the claim needs and the one it ran on; a run that found no self-test needs
+          # nothing. A mismatch reads "inconclusive" (scripts/runtime_verdict.py).
+          from runtime_verdict import stamp as runtime_stamp
+          none = os.environ["KIND"] in ("", "none")
+          record = runtime_stamp(record, "none" if none else os.environ.get("RUNTIME_REQUIRED") or "", "none" if none else os.environ.get("RUNTIME_RAN") or "")
           with open(f"results/{record['repo']}/{record['tool']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")

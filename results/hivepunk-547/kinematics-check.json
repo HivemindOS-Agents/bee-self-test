@@ -10,5 +10,8 @@
   "tail": "consistent m/rad rows pass\nconsistent mm/deg boundary values pass\nmixed length and angle units flagged\nbad index/type/negative/range/unit flagged\nnon-numeric, nan and inf flagged\nmissing/extra columns, empty and header-only fail clearly; parse_number works\nCLI exits 0 PASS, 1 FAIL/missing, 2 usage; -o writes report\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-20T00:14:39Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

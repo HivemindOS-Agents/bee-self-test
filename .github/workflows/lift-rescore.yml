@@ -12,7 +12,7 @@ on:
     types: [lift-rescore]
   push:
     branches: [main]
-    paths: ["lift/*/tasks.json", "scripts/lift_rescore.py", "scripts/lift_run.py", "tests/test_lift_rescore.py", ".github/workflows/lift-rescore.yml"]
+    paths: ["lift/*/tasks.json", "scripts/lift_rescore.py", "scripts/lift_run.py", "scripts/runtime_verdict.py", "tests/test_lift_rescore.py", ".github/workflows/lift-rescore.yml"]
   workflow_dispatch:
 permissions: {}
 concurrency:

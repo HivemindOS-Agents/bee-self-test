@@ -10,5 +10,8 @@
   "tail": "valid case passes (file and in-memory)\nmissing-field case names thesis and risks\nbad-label case names claims[1], the label GUESS and the derived tally\ncount-mismatch case reports fact 2 vs 1 FACT claim\nbad-decidedBy case fails for 'human' and bee forms pass\ninvalid JSON, bad name/date, empty claims and missing source fail specifically\nCLI exits 0 with ok for valid, 1 with FAIL for bad decidedBy and for no args\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-18T00:56:39Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

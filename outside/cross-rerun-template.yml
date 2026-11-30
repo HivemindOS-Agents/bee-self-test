@@ -37,7 +37,9 @@ jobs:
           python3 - "$repo" "$bundle" <<'PY'
           import json, os, sys
           out = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "raw.json")))
-          rec = {"bundle": sys.argv[2], "repo": sys.argv[1], "result": out.get("result", "UNABLE"), "observed": out.get("observed", ""), "scorerCommit": out.get("scorerCommit")}
+          rec = {"bundle": sys.argv[2], "repo": sys.argv[1], "result": out.get("result", "UNABLE"), "observed": out.get("observed", ""), "scorerCommit": out.get("scorerCommit"),
+                 # The runtime the claim needs and the one your runner ran it on (row 179): without them it reads inconclusive.
+                 "runtime_required": out.get("runtimeRequired"), "runtime_ran": out.get("runtimeRan")}
           json.dump(rec, open("hiveos-rerun.json", "w"), indent=2)
           print(rec)
           PY

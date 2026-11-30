@@ -10,5 +10,8 @@
   "tail": "valid case passes (3 entries, 3 files, 3 URLs)\nmissing-file case names data/items.csv and tools/check.py\nmalformed-URL case fails and url_problem flags host/scheme/port/space\nempty-index case reports no artifact entries found\nmissing index file fails with not found\nCLI exits 0 with ok for valid, 1 with FAIL for missing-file and empty\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-18T04:40:37Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

@@ -9,5 +9,8 @@
   "tail": "clean sample: 3 row(s), 0 issue(s)\nbad sample: 2 row(s), 4 issue(s)\n    - count mismatch: index has 3 entries, markdown has 2 rows\n    - row 'fixtures/bad-rows/' in markdown but not in index\n    - entry 'bad-card/' in index but not in markdown\n    - entry 'bad-rows/' in index but not in markdown\nthis folder: 3 row(s), 0 issue(s)\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-13T07:18:10Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

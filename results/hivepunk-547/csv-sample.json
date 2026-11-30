@@ -9,5 +9,8 @@
   "tail": "PASS reconcile_notes: dry run planned ADD=L001,L004 DROP=L018\nPASS reconcile_notes: --write applied, re-run plan empty, OK=3\nPASS column readback: notes present on L001/L004, dropped on L018\nAll self-tests passed.",
   "verdict": "passed",
   "verdict_at": "2026-11-15T13:03:50Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3",
+  "runtime_verdict": "matches"
 }

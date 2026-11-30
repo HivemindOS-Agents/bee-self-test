@@ -10,5 +10,8 @@
   "tail": "sha256 and byte counts match a fresh hash for every file\nmatching listing verifies ok (page lists 3 path(s); folder holds 3 file(s))\nmismatch names both data/a.csv (missing) and data/extra.csv (extra)\nparser ignores comments and blanks, strips ./ and spaces\nno README.md: STOP and exit 1\nmissing folder: STOP and exit 1\nCLI codes: list 0, verify match 0, verify mismatch 1\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-16T06:56:29Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

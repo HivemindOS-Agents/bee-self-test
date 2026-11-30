@@ -15,7 +15,7 @@ on:
     types: [rescore]
   push:
     branches: [main]
-    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", "rescores/**", ".github/workflows/rescore.yml"]
+    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", "scripts/runtime_verdict.py", "rescores/**", ".github/workflows/rescore.yml"]
 permissions: {}
 jobs:
   test:
@@ -31,6 +31,8 @@ jobs:
       commit: ${{ steps.verify.outputs.commit }}
       set_sha256: ${{ steps.verify.outputs.set_sha256 }}
       sealed_at: ${{ steps.verify.outputs.sealed_at }}
+      runtime_required: ${{ steps.verify.outputs.runtime_required }}
+      runtime_ran: ${{ steps.verify.outputs.runtime_ran }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -41,6 +43,10 @@ jobs:
         run: |
           python3 scripts/eval_seal.py --self-test
           python3 scripts/eval_seal.py --check rescores lift
+      - name: Guard 396, every verdict record carries the runtime it needs and the one it ran on
+        run: |
+          python3 scripts/runtime_verdict.py --self-test
+          python3 scripts/runtime_verdict.py --check
       - id: verify
         name: Re-run the claim
         if: github.event_name == 'repository_dispatch'
@@ -63,6 +69,9 @@ jobs:
           seal = out.get("setSha256") if re.fullmatch(r"[0-9a-f]{64}", str(out.get("setSha256"))) else ""
           sealed = out.get("sealedAt") if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", str(out.get("sealedAt"))) else ""
           print(f"set_sha256={seal}\nsealed_at={sealed}")
+          # Row 179: only tokens of the runtime vocabulary leave the job.
+          tok = lambda v: v if re.fullmatch(r"[a-z0-9.,-]{1,120}", str(v or "")) else ""
+          print(f"runtime_required={tok(out.get('runtimeRequired'))}\nruntime_ran={tok(out.get('runtimeRan'))}")
           PY
   record:
     needs: test
@@ -84,6 +93,8 @@ jobs:
           COMMIT: ${{ needs.test.outputs.commit }}
           SET_SHA256: ${{ needs.test.outputs.set_sha256 }}
           SEALED_AT: ${{ needs.test.outputs.sealed_at }}
+          RUNTIME_REQUIRED: ${{ needs.test.outputs.runtime_required }}
+          RUNTIME_RAN: ${{ needs.test.outputs.runtime_ran }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
@@ -91,7 +102,9 @@ jobs:
           [[ "$PEER" =~ ^[1-9][0-9]{0,5}$ && "$PEER_OWNER" =~ ^0x[0-9a-fA-F]{40}$ ]] || exit 0
           mkdir -p "rescores/${REPO}"
           python3 - <<'PY'
-          import json, os, datetime
+          import json, os, datetime, sys
+          sys.path.insert(0, "scripts")
+          from runtime_verdict import stamp as runtime_stamp
           result = os.environ["RESULT"] if os.environ["RESULT"] in ("REPRODUCED", "DIFFERENT", "UNABLE") else "UNABLE"
           record = {"v": 1, "kind": "claim-rescore", "repo": os.environ["REPO"], "bundle": os.environ["BUNDLE"], "result": result,
                     "observed": os.environ["OBSERVED"] or ("the run did not finish" if result == "UNABLE" else ""),
@@ -101,6 +114,9 @@ jobs:
                     "set_sha256": os.environ.get("SET_SHA256") or None, "sealed_at": os.environ.get("SEALED_AT") or None,
                     "grader": "exit code and count", "judge": "none", "ran": result != "UNABLE",
                     "spend": {"usd": 0, "basis": "no model or paid call: a public GitHub runner"}}
+          # Row 179 (guard 396): what the claim needs and what it ran on; a mismatch reads "inconclusive", and the host
+          # never counts that REPRODUCED as checked.
+          record = runtime_stamp(record, os.environ.get("RUNTIME_REQUIRED") or "", os.environ.get("RUNTIME_RAN") or "")
           with open(f"rescores/{record['repo']}/{record['bundle']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")

@@ -10,5 +10,8 @@
   "tail": "PASS card contains verified EXIT=0 line\nPASS card contains verbatim logged self-test tail\nPASS card names publisher account\nPASS card lists checksums.txt among its files\nPASS build_dataset.py source contains no network string\nPASS self_test.py source contains no network string\nself_test: 23 check(s), 0 failed\nEXIT=0",
   "verdict": "passed",
   "verdict_at": "2026-11-19T10:49:52Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

@@ -21,6 +21,9 @@ the same commit and the same result produces the same public record as a free on
 Runs no outside code."""
 import copy, datetime, hashlib, json, os, pathlib, re, sys, tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_verdict  # noqa: E402
+
 HIVE_OWNERS = {"hivemindos-agents", "liamvisionary"}
 REPO = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -82,13 +85,17 @@ def results_record(entry, outcome, before, now, run):
                 rec.update(state="held", held_at=held_at, held_until=stamp_of(parse(held_at) + datetime.timedelta(days=HOLD_DAYS)))
     else:
         rec.update(state="couldn't run", reason=outcome.get("reason") or "couldn't run here")
-    return rec
+    # Row 179 (guard 396): what the tests need (the seed entry's own runtime_required, with the checker's floor from
+    # the run added) and what they ran on. The sandbox has the network off, so never a chain or a facilitator.
+    required = runtime_verdict.union(entry.get("runtime_required"), outcome.get("runtime_floor"))
+    return runtime_verdict.stamp(rec, required, outcome.get("runtime_ran") or "")
 
 
 def check_record(check_id, rec):
     """The paid check's own file, from the same public record: settle only when `completed`."""
     out = {"v": 1, "kind": "outside-check", "check_id": check_id, "repo": rec["repo"], "commit": rec["commit"], "ran_at": rec["ran_at"],
            "run": rec["run"], "completed": rec["state"] in ("ran", "held"), "state": rec["state"]}
+    out.update({k: rec[k] for k in ("runtime_required", "runtime_ran", "runtime_verdict") if k in rec})
     if rec["state"] == "ran":
         out.update({k: rec[k] for k in ("passed", "failed", "total", "runner")})
     elif rec["state"] == "held":
@@ -118,7 +125,7 @@ def write(env, root=".", now=None):
     seed = json.loads(seed_path.read_text())
     want = env.get("WANT", "")
     check_id = env.get("CHECK_ID", "")
-    outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK")}
+    outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK", "RUNTIME_FLOOR", "RUNTIME_RAN")}
     run = env.get("RUN", "")
     entry = next((e for e in seed["entries"] if e["repo"] == want), None)
     written = []
@@ -225,6 +232,18 @@ def self_test():
     # Withdrawn: no results file again from the seed run.
     d = fresh({"outside/withdrawn.json": {"v": 1, "entries": [{"repo_sha256": withdrawn_hash("acme/tool"), "withdrawn_at": stamp_of(t0), "issue": "https://github.com/x/y/issues/1"}]}})
     ok(write(dict(passed, WANT="acme/tool", RUN="r"), d, t0) == [], "a withdrawn repository is not recorded")
+    # Row 179: the runtime fields, the author's requirement kept and the checker's floor added.
+    d = fresh()
+    write(dict(passed, WANT="acme/tool", RUN="r", RUNTIME_FLOOR="node-22", RUNTIME_RAN="node-22"), d, t0)
+    rec = _read(d / res)
+    ok(rec.get("runtime_required") == "node-22" and rec.get("runtime_ran") == "node-22" and rec.get("runtime_verdict") == "matches", f"runtime fields on a run: {rec}")
+    d = fresh()
+    seed_rt = copy.deepcopy(seed); seed_rt["entries"][0]["runtime_required"] = "base-mainnet,facilitator-real"
+    _dump(d / "outside" / "seed.json", seed_rt)
+    write(dict(passed, WANT="acme/tool", RUN="r", RUNTIME_FLOOR="node-22", RUNTIME_RAN="node-22"), d, t0)
+    rec = _read(d / res)
+    ok(rec.get("runtime_required") == "base-mainnet,facilitator-real,node-22" and rec.get("runtime_verdict") == "inconclusive",
+       f"an author's settlement requirement on a network-off run reads inconclusive: {rec}")
     ok(claim_nonce("Acme/Tool") == claim_nonce("acme/tool") and len(claim_nonce("a/b")) == len("hiveos-claim-") + 16, "the claim nonce")
     for b in bad:
         print("FAIL", b)

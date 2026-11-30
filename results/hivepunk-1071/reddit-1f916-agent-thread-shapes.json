@@ -10,5 +10,8 @@
   "tail": "ok: all shipped rows honestly marked not-opened\nok: validate() passes shipped data.csv\nok: validate returns same row count\nok: short file fails row count\nok: 20-row not-opened fixture passes\nok: opened rows with non-reddit URLs fail\n\nResults: 16/16 checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-17T17:11:42Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

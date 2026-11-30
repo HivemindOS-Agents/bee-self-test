@@ -28,7 +28,7 @@ on:
     - cron: "0 9 * * 1"
   push:
     branches: [main]
-    paths: ["scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
+    paths: ["scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "scripts/runtime_verdict.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
 permissions: {}
 jobs:
   selftest:
@@ -43,6 +43,7 @@ jobs:
       - run: python3 scripts/outside_counts.py --self-test
       - run: python3 scripts/outside_detect.py --self-test
       - run: python3 scripts/outside_record.py --self-test
+      - run: python3 scripts/runtime_verdict.py --self-test
   plan:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
@@ -75,6 +76,8 @@ jobs:
       reason: ${{ steps.result.outputs.reason }}
       lock: ${{ steps.result.outputs.lock }}
       test_command: ${{ steps.result.outputs.test_command }}
+      runtime_floor: ${{ steps.runtime.outputs.floor }}
+      runtime_ran: ${{ steps.runtime.outputs.ran }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -161,6 +164,16 @@ jobs:
           echo "code=$code" >> "$RUNNER_TEMP/r.env"
           if [ "$code" = 124 ]; then echo "reason=couldn't run here: the tests did not finish in 10 minutes" >> "$RUNNER_TEMP/r.env"; fi
           python3 "$GITHUB_WORKSPACE/scripts/outside_counts.py" "$RUNNER_TEMP/test.log" "$code" > "$RUNNER_TEMP/counts.json"
+      - id: runtime
+        name: The runtime the tests need and the one they ran on (row 179)
+        if: always() && env.SEED_SKIP != '1'
+        run: |
+          set -u
+          cmd=$(cat "$RUNNER_TEMP/test.sh" 2>/dev/null || true)
+          dir="$RUNNER_TEMP/t/${SEED_DIR:-.}"
+          # -I: nothing in the clone is on the import path; this reads only the project's package.json engines.node.
+          echo "floor=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" floor --for "$cmd" --dir "$dir")" >> "$GITHUB_OUTPUT"
+          echo "ran=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" ran --for "$cmd")" >> "$GITHUB_OUTPUT"
       - id: result
         name: Counts only
         run: |
@@ -211,6 +224,8 @@ jobs:
           REASON: ${{ needs.run.outputs.reason }}
           LOCK: ${{ needs.run.outputs.lock }}
           TEST_COMMAND: ${{ needs.run.outputs.test_command }}
+          RUNTIME_FLOOR: ${{ needs.run.outputs.runtime_floor }}
+          RUNTIME_RAN: ${{ needs.run.outputs.runtime_ran }}
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

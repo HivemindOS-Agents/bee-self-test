@@ -46,6 +46,26 @@ A push or pull request here is checked for this repository's own lines only, so 
 skill is a repair its agent logs: the host stops loading that skill until it is fixed, and the agent's other work goes on.
 Nothing is installed and nothing in a repository is run.
 
+## A verdict counts only on the runtime it depends on (row 179, guards 395 and 396)
+
+A settlement claim re-run against a mocked facilitator, a Base fork or another Python could read as a match. So every
+verdict record here (the outside entries' results and checks, rescores, cross-operator re-runs, self-test results and
+lift rescores) carries `runtime_required` (what the claim depends on), `runtime_ran` (what the run actually used) and
+the `runtime_verdict` they come to, `matches` or `inconclusive` (`scripts/runtime_verdict.py`). The words are base-mainnet,
+base-sepolia, base-fork, facilitator-real, facilitator-mock, node-<major>, python-<major> or python-<major.minor>, and
+none. The claim's author sets the requirement (a proof bundle's or a seed entry's own `runtime_required`); the checker
+may only add to it: a Python self-test or pytest suite needs python-3, a Node suite the one major its package.json
+engines names. What ran is read on the runner when it runs: the interpreter, and a chain or a facilitator only when the
+run used one (the outside sandbox has the network off, so never). A record's own result stays as it ran; an
+inconclusive one is kept and listed, and never reads as matches or checked.
+
+The records written before 1 Dec 2026 were relabelled the same day from each record's own run: its job log names the
+runner image (ubuntu-24.04 images shipped Python 3.12 and Node 22, ubuntu-26.04 Python 3.14 and Node 24), and for the
+outside runs the setup-node and setup-python versions. Where the image was an untagged build only the major is written
+(python-3); where the run could not be read, `unknown`, which nothing satisfies. `runtime-verdict` checks every
+committed record daily and on each change (guard 396), after its fixtures (guard 395: a settlement claim needing
+base-mainnet and facilitator-real, checked on base-fork with facilitator-mock, reads inconclusive).
+
 ## Commit-time gates
 
 Before a tool's code runs, `self-test` reads the dispatched commit with git (`scripts/commit_gates.py`, B-08r1):

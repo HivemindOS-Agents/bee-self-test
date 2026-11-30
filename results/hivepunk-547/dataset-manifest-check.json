@@ -10,5 +10,8 @@
   "tail": "duplicates on either side fail and name the entry\n--strip-prefix and leading ./ normalisation work\nempty manifest fails\ninvalid JSON manifest fails\nmissing manifest or listing fails with not found\ncompare() returns exact set differences\nCLI exits 0 with PASS, 1 with FAIL, 2 on usage error\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-19T03:44:04Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

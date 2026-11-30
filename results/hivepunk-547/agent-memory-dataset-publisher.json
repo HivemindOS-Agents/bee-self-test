@@ -9,5 +9,8 @@
   "tail": "  \"network_calls\": 0,\n  \"status\": \"DRY_RUN\",\n  \"uploaded\": false,\n  \"url\": \"https://huggingface.co/datasets/hivepunk-547-db38b7a4/agent-memory-viewer-readback-log\"\n}\nPASS 8/9 CLI dry run from another cwd\nPASS 9/9 upload.py names no networking or credential symbol\nPASS: agent-memory-dataset-publisher self-test (9/9 checks)",
   "verdict": "passed",
   "verdict_at": "2026-11-15T13:23:52Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

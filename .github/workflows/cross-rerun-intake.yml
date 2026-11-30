@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/cross_rerun_intake.py", "fixtures/cross-rerun/**", ".github/workflows/cross-rerun-intake.yml"]
+    paths: ["scripts/cross_rerun_intake.py", "scripts/runtime_verdict.py", "fixtures/cross-rerun/**", ".github/workflows/cross-rerun-intake.yml"]
 permissions: {}
 concurrency:
   group: cross-rerun-intake

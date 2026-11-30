@@ -19,6 +19,9 @@ runner does (no token, a clean environment, four minutes), and prints one of:
 The tool's code is run. Run this where that is safe, as the runner does: a job with no permissions and no secrets."""
 import hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_verdict  # noqa: E402
+
 COUNT = re.compile(r"^Results: (\d{1,6})/(\d{1,6}) checks passed\s*$")
 REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}/[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
 PATH = re.compile(r"^tools/([a-z0-9][a-z0-9-]{1,47})/(self_test\.(?:py|mjs|sh))$")
@@ -125,6 +128,10 @@ def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
     try:
         repo, path, commit, sha256, tool = pinned(bundle)
         out["scorerCommit"] = commit
+        # Row 179: the runtime the claim needs (the bundle author's runtime_required, with the checker's floor added,
+        # never taken away) and the one this runner runs it on (scripts/runtime_verdict.py).
+        out["runtimeRequired"] = runtime_verdict.union(bundle.get("runtime_required"), runtime_verdict.floor(path))
+        out["runtimeRan"] = runtime_verdict.ran_now(path)
         # Guard 280 (row 116): the eval set's hash and when it was sealed, both from the bundle written before any re-run.
         out["setSha256"] = sha256
         if isinstance(bundle.get("at"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", bundle["at"]):

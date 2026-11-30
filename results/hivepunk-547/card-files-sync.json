@@ -10,5 +10,8 @@
   "tail": "quoted names (incl. comma) match on both sides\nmismatch lists missing (beta.py, gamma.py) and extra (stray.py)\nduplicate in data.csv fails and names alpha.py\nduplicate in Files list fails and names beta.py\nmissing Files section fails and mentions 'Files'\nmissing README and missing data.csv fail with 'not found'\nCLI exits 0 with ok for match and 1 with FAIL for mismatch\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-17T08:42:47Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

@@ -10,5 +10,8 @@
   "tail": "PASS empty model list yields no labels\nPASS empty snapshot renders no why lines\nPASS snapshot with no models key renders no why lines\nPASS non-dict snapshot renders no why lines\nPASS sentinel still wins for a single-entry snapshot\nPASS repeated label_entries call is deterministic and ordered\nPASS module source contains no network string\nself_test: 37 check(s), 0 failed",
   "verdict": "passed",
   "verdict_at": "2026-11-16T06:36:25Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

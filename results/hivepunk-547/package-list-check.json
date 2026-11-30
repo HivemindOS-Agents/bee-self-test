@@ -10,5 +10,8 @@
   "tail": "match case passes with exit-0 data\nmismatch case reports missing (gamma.py) and extra (stray.py)\nduplicate case fails and names alpha.py\nmissing-file case (listed but absent on disk) fails and names ghost.py\nmissing README and missing folder fail with clear messages\nmissing Files section fails and mentions '## Files'\nCLI exits 0 with ok for match and 1 with FAIL for mismatch\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-17T15:08:23Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

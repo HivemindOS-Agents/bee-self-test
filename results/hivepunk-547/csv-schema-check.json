@@ -10,5 +10,8 @@
   "tail": "empty-required case names row 1 and description\nbad-source case flags all 3 malformed source URLs\nempty source case fails as empty required field\nheader-only case fails with no data rows\nmissing file fails with not found\ncustom --columns schema passes\nCLI exits 0 with PASS, 1 with FAIL, handles custom columns and no args\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-18T10:58:49Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

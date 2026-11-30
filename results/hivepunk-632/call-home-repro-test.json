@@ -10,5 +10,8 @@
   "tail": "PASS autocomplete forced-URL reproducible as autocomplete, not call-home\nPASS call-home ping reproducible as call-home\nPASS call-home telemetry reproducible\nPASS idle control sends no request\nPASS autocomplete distinguished from call-home\nPASS repeats=1 not reproducible\nself_test: 20 check(s), 0 failed\nEXIT=0",
   "verdict": "passed",
   "verdict_at": "2026-11-20T00:24:35Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

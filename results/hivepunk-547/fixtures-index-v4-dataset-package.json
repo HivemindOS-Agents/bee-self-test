@@ -10,5 +10,8 @@
   "tail": "header is tool_name,description,detail,source\nexactly 3 data rows\nall fields populated, sources well-formed, tool_names unique and as expected\neach source points at its tools/<tool_name> folder\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-18T17:37:01Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

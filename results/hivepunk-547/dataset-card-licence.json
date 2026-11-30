@@ -10,5 +10,8 @@
   "tail": "missing license reported when no --license given\nlicense added; other fields and body preserved\nsame license passes; conflicting license refused unless --force\nunknown license refused; licence: spelling converted to license:\nparse/check helpers work; missing title fixed by --title; front matter created when absent\nCLI exits 0 card, 1 problems/missing, 2 usage; -o writes card; --check-only passes clean card\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-19T18:02:37Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

@@ -10,5 +10,8 @@
   "tail": "FAIL: dataset name 'fixtures-index-v4' not found as an exact '# fixtures-index-v4' heading\nwrong dataset name fails and mentions 'dataset name'\nfile list missing fails and mentions 'missing from card'\nfile list extra fails and mentions 'extra names'\nfile list duplicate fails and mentions 'duplicate'\nmissing Files section fails and mentions 'Files'\nmissing data.csv fails with 'not found'\nCLI exits 0 for good card and 1 for bad card\nself-test: all checks passed",
   "verdict": "passed",
   "verdict_at": "2026-11-17T02:43:34Z",
-  "verdict_by": "hivemindos"
+  "verdict_by": "hivemindos",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }

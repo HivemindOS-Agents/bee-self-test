@@ -24,6 +24,7 @@ import base64, datetime, io, json, os, pathlib, re, sys, urllib.error, urllib.pa
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outside_record  # noqa: E402
+import runtime_verdict  # noqa: E402
 from outside_batch import GH, RAW, Reader  # noqa: E402
 
 ORG = os.environ.get("GITHUB_REPOSITORY_OWNER", "HivemindOS-Agents")
@@ -99,8 +100,21 @@ def check(reader, repo, bundle, body, org=ORG):
     if not isinstance(got, dict) or got.get("repo") != repo or got.get("bundle") != bundle or got.get("result") not in ("REPRODUCED", "DIFFERENT", "UNABLE"):
         return None, "the artifact does not hold this bundle's result"
     observed = re.sub(r"[^A-Za-z0-9 ,./:()'-]", "", str(got.get("observed") or ""))[:200]
-    return {"v": 1, "kind": "cross-rerun", "repo": repo, "bundle": bundle, "result": got["result"], "observed": observed,
-            "operator": owner, "operator_differs": True, "their_run": m.group(0), "pinned": pin.group(1)}, None
+    rec = {"v": 1, "kind": "cross-rerun", "repo": repo, "bundle": bundle, "result": got["result"], "observed": observed,
+           "operator": owner, "operator_differs": True, "their_run": m.group(0), "pinned": pin.group(1)}
+    # Row 179 (guard 396): what the claim needs (the artifact's, which verify_claims.py worked out from the bundle, with
+    # the floor for the bundle's self-test added) and what the operator's runner ran it on. An artifact from a template
+    # older than these fields says nothing: its runtime is unknown and the record reads inconclusive, never checked.
+    clean = lambda v: v if isinstance(v, str) and all(runtime_verdict.TOKEN.match(t) for t in (runtime_verdict.tokens(v) or ["?"])) else None
+    bundle_json = reader.json(f"{RAW}/{org}/{repo}/main/proofs/{bundle}.json") or {}
+    path = str(((bundle_json.get("scorer") or {}) if isinstance(bundle_json, dict) else {}).get("path") or "")
+    # With neither the artifact's requirement nor the bundle's file to work one out, the requirement is unknown: never
+    # "none", which would let any run match.
+    floor = runtime_verdict.floor(path) if path else (None if clean(got.get("runtime_required")) else runtime_verdict.UNKNOWN)
+    required = runtime_verdict.union(clean(got.get("runtime_required")), floor)
+    if isinstance(bundle_json, dict) and bundle_json.get("runtime_required"):
+        required = runtime_verdict.union(bundle_json["runtime_required"], required)
+    return runtime_verdict.stamp(rec, required, clean(got.get("runtime_ran")) or runtime_verdict.UNKNOWN), None
 
 
 def run(reader, root=".", now=None, org=ORG, intake_run=""):
@@ -149,6 +163,8 @@ def self_test():
        f"the good REPRODUCED and the good DIFFERENT are recorded, the rest refused: {got}")
     rec = json.loads((d / got[0]).read_text()) if got else {}
     ok(rec.get("operator_differs") is True and rec.get("result") == "REPRODUCED" and rec.get("pinned") == "b" * 40, f"the record: {rec}")
+    # Row 179: an artifact with no runtime fields (a template older than them) is kept, and reads inconclusive.
+    ok(rec.get("runtime_ran") == "unknown" and rec.get("runtime_verdict") == "inconclusive", f"an old artifact's runtime: {rec}")
     if len(got) > 1:
         ok(json.loads((d / got[1]).read_text()).get("result") == "DIFFERENT", "a DIFFERENT is recorded like a pass")
     again = run(ByteReader(fixtures), d, now, org="HivemindOS-Agents")

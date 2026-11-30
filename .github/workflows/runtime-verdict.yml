@@ -1,0 +1,34 @@
+# Row 179 (30 Nov 2026 dev add-on, section 96, HB-124; guards 395 and 396): a claim counts as checked only on the
+# runtime it depends on. Every verdict record here (outside/results/ and outside/checks/, rescores/, cross-reruns/,
+# results/<repository>/<tool>.json and lift rescores) carries runtime_required, runtime_ran and the runtime_verdict they
+# come to (scripts/runtime_verdict.py); a mismatch reads "inconclusive", and the record stays listed.
+#
+# Required: the fixtures first (guard 395, a settlement claim checked against a mocked facilitator on a Base fork reads
+# inconclusive; guard 396, a row missing either field, or reading matches while the two differ, fails), then every
+# committed record. A record job's own push does not start a workflow (GITHUB_TOKEN), so this also runs daily.
+# It reads the checkout only and writes nothing.
+name: runtime-verdict
+on:
+  schedule:
+    - cron: "50 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/runtime_verdict.py", "outside/results/**", "outside/checks/**", "rescores/**", "cross-reruns/**", "results/**", "lift/**", ".github/workflows/runtime-verdict.yml"]
+  pull_request:
+    paths: ["scripts/runtime_verdict.py", "outside/results/**", "outside/checks/**", "rescores/**", "cross-reruns/**", "results/**", "lift/**", ".github/workflows/runtime-verdict.yml"]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Guards 395 and 396, the fixtures (required)
+        run: python3 scripts/runtime_verdict.py --self-test
+      - name: Guard 396, every committed verdict record (required)
+        run: python3 scripts/runtime_verdict.py --check
