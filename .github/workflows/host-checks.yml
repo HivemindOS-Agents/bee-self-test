@@ -87,6 +87,8 @@
 #                                  HB-076, each failing first on a seeded bad fixture
 #   scripts/holder_wording.py      guards 335, 361 and 365 (30 Nov 2026 update, rows 143, 159 and 162): the org's
 #                                  descriptions, "checked"-only labels, and no person approval on an agent action;
+#                                  guards 401 and 402 (30 Nov add-on, row 180): the Reppo pilot's receipts carry only
+#                                  allowlisted fields, name the agent and "no human step", and no tree holds an x402ck_ token;
 #                                  guard 305 (27 Nov 2026 update, section 74 item 4) with guard 313's wording: no
 #                                  "Holder-directed" and no holder step before ordinary work in bee-scouts' MONITOR.md and
 #                                  templates, or in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files
@@ -374,7 +376,7 @@ jobs:
               && git -C "$RUNNER_TEMP/scouts-wording" sparse-checkout set templates; } || python3 scripts/live_gate.py unread "guard 305 holder_wording templates" "bee-scouts"
           python3 scripts/live_gate.py run "guard 305 holder_wording templates" -- python3 scripts/holder_wording.py --scouts "$RUNNER_TEMP/scouts-wording"
           python3 scripts/live_gate.py run "guard 305 holder_wording agent files" -- python3 scripts/holder_wording.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
-      - name: Live, guard 335 no "bee" or person step in the org's repository descriptions (enforced); guard 365 no person or holder approval on an agent action in the public llms.txt files and the x402 skill, and guard 361 no "verified" or "partly" label in the agents' GOAL.md and rule_map.json (both report-only until their decide-by dates)
+      - name: Live, guard 335 no "bee" or person step in the org's repository descriptions (enforced); guard 365 no person or holder approval on an agent action in the public llms.txt files and the x402 skill, and guard 361 no "verified" or "partly" label in the agents' GOAL.md and rule_map.json (both report-only until their decide-by dates); guards 401 and 402 the Reppo pilot's receipts are allowlisted, name the agent and "no human step", and no tree holds a credit token (enforced)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -386,6 +388,8 @@ jobs:
           done
           python3 scripts/live_gate.py run "guard 365 holder_wording public pages" -- python3 scripts/holder_wording.py --files "$RUNNER_TEMP"/public-wording/*
           python3 scripts/live_gate.py run "guard 361 holder_wording labels" -- python3 scripts/holder_wording.py --labels "$RUNNER_TEMP"/trees/hivepunk-*
+          # Guards 401 and 402 (30 Nov 2026 add-on section 98, row 180): the Reppo pilot's receipts and no credit token in any tree.
+          python3 scripts/live_gate.py run "guards 401 402 holder_wording reppo" -- python3 scripts/holder_wording.py --reppo "$RUNNER_TEMP"/trees/hivepunk-*
       - name: Live, guard 347 the agents' skill notes stay quiet, and MONITOR.md check 5 (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guard 347 skill_notes" -- python3 scripts/skill_notes.py --since 2026-11-10 --judge-days 7 --monitor "$RUNNER_TEMP/scouts-wording/MONITOR.md" "$RUNNER_TEMP"/history/hivepunk-*

@@ -17,6 +17,7 @@ the two pattern lists the same.
     python3 scripts/holder_wording.py --org ORG               # guard 335: the org's public listing's descriptions
     python3 scripts/holder_wording.py --labels DIR...         # guard 361: "verified"/"partly" labels in GOAL.md, rule_map.json
     python3 scripts/holder_wording.py --files FILE...         # guard 365: public pages and llms.txt files, read as text
+    python3 scripts/holder_wording.py --reppo DIR...          # guards 401, 402: Reppo pilot receipts in hivepunk-<n>
 
 Guard 365 (30 Nov 2026 update, row 162) adds a person or holder approval on an agent action ("ask the person to approve",
 "a person approves the exact amount", the card's old "or its holder's ask" and "asks for an app", an AgentPad "approval
@@ -24,6 +25,17 @@ line"); a denial in the same sentence does not excuse these, and a buyer approvi
 Guard 335 (row 143): an org repository's description never says "bee"/"bees" as a word or "a person decides", nor
 puts a holder step in front of the work; repository names are exempt. Guard 361 (row 159): "checked" is the only
 positive label, so an agent's GOAL.md never labels work "verified" and rule_map.json never says "partly".
+
+Guards 401 and 402 (30 Nov 2026 add-on section 98, row 180, HB-125): agent 632's Reppo pilot. Each receipt in an agent
+repository's proofs/reppo/*.json carries only the allowlisted fields (eval id, taskType, status, score, route,
+confidence, creditsCharged, createdAt, completedAt, the artifact URL, the sha256 of the exact input, the Basescan
+settlement, and the agent, label and statement), is labelled "self-reported third-party score, not a Hive check", never
+reads "checked" or "verified", names the agent and states "no human step", and names no human step (an API key, a
+sign-in, billing, an approval or a holder prompt). No file in the tree holds an x402ck_ credit token. The first copy of
+the receipt rules is the monorepo's hivemind-os/src/shared/hive/core/agent-reppo-pilot.ts
+(agentReppoPilotReceiptProblems; its tests are tests/agent-reppo-pilot.test.ts); keep the two the same. Guard 400 (the
+signer's cap, a 2 USDC term and a Permit2 term refused, no loop, a stop on 400/401/402/503) is held by the signer's
+own policy and its tests in the agents service (test/reppo-pilot.test.ts).
 
 Exit 0: none found. 1: a holder step. 2: a file named could not be read (never a pass). It blocks the host's merge,
 never an agent.
@@ -59,6 +71,12 @@ DESCRIPTION_BAD = [re.compile(r"\bbees?\b", re.I), re.compile(r"\ba person decid
 # Guard 361: "verified" or "partly" as a label.
 LABEL = re.compile(r"\bverified\b|\bpartly\b", re.I)
 AGENT_FILES = ("AUTONOMY.md", "PLAYBOOK.md", "GOAL.md", "MONITOR.md")
+# Guards 401 and 402: the Reppo pilot's receipts and its credit token.
+REPPO_FIELDS = {"agent", "by", "label", "statement", "id", "taskType", "status", "score", "route", "confidence", "creditsCharged",
+                "createdAt", "completedAt", "artifactUrl", "inputSha256", "settlementTx"}
+REPPO_LABEL = "self-reported third-party score, not a Hive check"
+REPPO_TOKEN = re.compile(r"\bx402ck_[A-Za-z0-9_-]+")
+REPPO_HUMAN = re.compile(r"\b(?:api[ _-]?key|sign(?:ed)?[ -]?in|billing|approv\w*|holder prompt|authorization|bearer)\b", re.I)
 
 
 def sentences(text):
@@ -136,6 +154,65 @@ def label_problems(root):
         if any(LABEL.search(str(k)) for k in (data.get("counts") or {})):
             out.append(f"{rmap}: its counts say partly")
     return out
+
+
+def reppo_statement(agent):
+    return f"Bought, submitted and published by agent {agent} on its own; no human step."
+
+
+def reppo_receipt_problems(name, r):
+    """Guards 401 and 402 on one Reppo receipt."""
+    if not isinstance(r, dict):
+        return [f"{name}: not a receipt"]
+    out = []
+    extra = sorted(set(r) - REPPO_FIELDS)
+    if extra:
+        out.append(f"{name}: guard 401 fields outside the allowlist: {', '.join(extra[:6])}")
+    text = json.dumps(r)
+    if REPPO_TOKEN.search(text):
+        out.append(f"{name}: guard 401 it carries a credit token")
+    if re.search(r"\bchecked\b|\bverified\b", text, re.I):
+        out.append(f'{name}: guard 401 a Reppo score reads as a Hive "checked"')
+    if r.get("label") != REPPO_LABEL:
+        out.append(f"{name}: guard 401 its label is not {REPPO_LABEL!r}")
+    agent = r.get("agent") if isinstance(r.get("agent"), str) and re.fullmatch(r"[1-9][0-9]{0,9}", r.get("agent")) else None
+    if not agent or f"agent {agent}" not in str(r.get("by", "")):
+        out.append(f"{name}: guard 402 it does not name the agent")
+    if not agent or r.get("statement") != reppo_statement(agent):
+        out.append(f'{name}: guard 402 it does not state "no human step"')
+    if REPPO_HUMAN.search(text):
+        out.append(f"{name}: guard 402 it names a human step: {REPPO_HUMAN.search(text).group(0)!r}")
+    return out
+
+
+def reppo_tree_problems(root):
+    """Guards 401 and 402 on one agent repository: (receipts read, problems)."""
+    out, receipts = [], 0
+    folder = os.path.join(root, "proofs", "reppo")
+    if os.path.isdir(folder):
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".json"):
+                continue
+            path = os.path.join(folder, name)
+            receipts += 1
+            try:
+                with open(path, encoding="utf-8") as f:
+                    out += reppo_receipt_problems(path, json.load(f))
+            except (OSError, ValueError) as error:
+                out.append(f"{path}: unreadable ({error})")
+    for base, dirs, names in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
+        for name in names:
+            path = os.path.join(base, name)
+            try:
+                if os.path.getsize(path) > 2_000_000:
+                    continue
+                with open(path, encoding="utf-8", errors="ignore") as f:
+                    if REPPO_TOKEN.search(f.read()):
+                        out.append(f"{path}: guard 401 a credit token (x402ck_) in the repository")
+            except OSError:
+                continue
+    return receipts, out
 
 
 def file_text(path):
@@ -243,6 +320,33 @@ def self_test():
             json.dump({"about": "coded, in part or prose", "counts": {"coded": 1, "in part": 1}, "rules": [{"id": "R3", "status": "in part"}]}, f)
         good = label_problems(root)
     org_cases += [("guard 361: GOAL.md's verified, rule_map's partly status, about line and counts", len(bad) == 4), ("guard 361: checked and in part pass", good == [])]
+    # Guards 401 and 402: the receipt agent 632's pilot publishes (the agents service's test writes the same shape).
+    good_receipt = {"agent": "632", "by": "agent 632, HivemindOS", "label": REPPO_LABEL, "statement": reppo_statement("632"),
+                    "id": "ev_42", "taskType": "action", "status": "COMPLETED", "score": 82, "route": "ship", "confidence": "high",
+                    "creditsCharged": 440, "createdAt": "2026-12-02T10:06:00.000Z", "completedAt": "2026-12-02T10:07:00.000Z",
+                    "artifactUrl": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/b99b280/tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md",
+                    "inputSha256": "a" * 64, "settlementTx": "https://basescan.org/tx/0x" + "7" * 64}
+    reppo = lambda **over: reppo_receipt_problems("r", {**good_receipt, **over})
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, "proofs", "reppo"))
+        os.makedirs(os.path.join(root, "logs"))
+        with open(os.path.join(root, "proofs", "reppo", "eval-ev_42.json"), "w") as f:
+            json.dump(good_receipt, f)
+        clean_tree = reppo_tree_problems(root)
+        with open(os.path.join(root, "logs", "run.log"), "w") as f:
+            f.write("bought credits, token x402ck_AbC-123_def\n")
+        leaked_tree = reppo_tree_problems(root)
+    org_cases += [
+        ("guards 401, 402: the pilot's receipt passes", reppo() == []),
+        ("guard 401: a field outside the allowlist (the eval's reason)", any("allowlist" in p for p in reppo(reason="Great work"))),
+        ("guard 401: a credit token in a receipt", any("credit token" in p for p in reppo(settlementTx="x402ck_AbC-123_def"))),
+        ("guard 401: a Reppo score labelled checked", any('"checked"' in p for p in reppo(label="checked by Reppo"))),
+        ("guard 402: no agent named", any("name the agent" in p for p in reppo(by="HivemindOS"))),
+        ("guard 402: no 'no human step'", any("no human step" in p for p in reppo(statement="Bought by agent 632."))),
+        ("guard 402: a human step named", any("human step" in p for p in reppo(statement=reppo_statement("632") + " Its holder approved it."))),
+        ("guards 401, 402: a clean tree passes with its one receipt", clean_tree == (1, [])),
+        ("guard 401: a credit token in a log fails the tree", leaked_tree[0] == 1 and any("credit token" in p for p in leaked_tree[1])),
+    ]
     for name, ok in org_cases:
         failed += not ok
         print(f"{'ok' if ok else 'FAIL'}: {name}")
@@ -274,6 +378,15 @@ def main(argv):
             return 2
         problems = [p for name, d in repos for p in description_problems(name, d)]
         print(json.dumps({"org": org, "repos": len(repos), "problems": problems}, indent=2))
+        return 1 if problems else 0
+    if "--reppo" in argv:
+        roots = [r for r in argv[argv.index("--reppo") + 1:] if not r.startswith("--")]
+        if not roots or not all(os.path.isdir(r) for r in roots):
+            print("guards 401, 402: a tree named could not be read (zero is not clean)")
+            return 2
+        counts = [reppo_tree_problems(root) for root in roots]
+        problems = [p for _, found in counts for p in found]
+        print(json.dumps({"trees": len(roots), "receipts": sum(n for n, _ in counts), "problems": problems}, indent=2))
         return 1 if problems else 0
     if "--labels" in argv:
         roots = [r for r in argv[argv.index("--labels") + 1:] if not r.startswith("--")]

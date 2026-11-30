@@ -84,7 +84,9 @@ OPEN = ("OPEN", "REPAIR_ATTEMPTED", "VALIDATION_PASSED", "RECURRENCE_DETECTED", 
 SIDE = (".recheck.json", ".honest-failure.json", ".relabel.json", ".reopen.json", ".recheck-correction.json")
 REOPEN_WHY = ("judge failed", "no judge", "test-edit-only")
 ONE_WRITE = datetime.timedelta(hours=1)
-SECRET = re.compile(r"private[_ ]?key|seed phrase|mnemonic|api[_-]?key|bearer |secret[_-]?key|0x[0-9a-f]{64}\b", re.I)
+# Guard 401 (30 Nov 2026 add-on section 98, row 180): a Reppo x402 credit token (x402ck_...) is a bearer secret too; the
+# host's scrub (core secret-scrub.ts) and holder_wording.py --reppo carry the same pattern.
+SECRET = re.compile(r"private[_ ]?key|seed phrase|mnemonic|api[_-]?key|bearer |secret[_-]?key|0x[0-9a-f]{64}\b|x402ck_[A-Za-z0-9_-]+", re.I)
 RECEIVER_HOURS = 24
 STEP_CLOSES = ("outcome-verified", "outcome-unverified")
 WATCHDOG_GRACE_HOURS = 24
@@ -552,6 +554,7 @@ def self_test():
         ("an unknown close kind and source", receipt(close={"kind": "fixed", "closedBy": "x", "at": T, "removedWithoutClosure": False, "why": None}, source={"type": "agent-note", "ref": None, "health": "x"}),
          ["R1 bad close kind 'fixed'", "R6 bad source type 'agent-note'"]),
         ("a receipt that carries a key", receipt(cause={"text": "api_key=sk-live-123", "hash": "x", "laterCauses": [], "hashes": ["x"]}), ["R7 it carries something that reads as a secret"]),
+        ("guard 401: a receipt that carries a Reppo credit token", receipt(cause={"text": "token x402ck_AbC-123_def", "hash": "x", "laterCauses": [], "hashes": ["x"]}), ["R7 it carries something that reads as a secret"]),
         ("a receipt missing its close", {k: v for k, v in receipt().items() if k != "close"}, ["missing close"]),
     ]
     bad = []
