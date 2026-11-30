@@ -31,15 +31,21 @@ Also:
 Funds rows ("paused: needs funding") and host-limit rows are never failures or repeats; each is its own line per agent.
 A rule that held is not a failure either: a line that went to skip, policy_skip or stopped_on_rule, or (before the
 host wrote buckets) one that reads "Skipped:", "Stopped on ..." or "That is a stop on a rule", or whose cause once
-went to one of those buckets.
+went to one of those buckets. Nor is a cause the 30 Nov update says is never a failure (rows 141 and 146;
+repair_rules.PRE_PLAN): a pay-outside no-fit (a policy skip), a duplicate subject, "no topic", a sibling folder, a
+reached quota.
 
     python3 scripts/repeat_guard.py --self-test       # the fixtures only (fixtures/repeat-guard/), no network
-    python3 scripts/repeat_guard.py [--since 2026-11-14] [--judge-days N] [--runner .] [--health-dir DIR] [--host-fix S=T] DIR...
+    python3 scripts/repeat_guard.py [--since 2026-11-14] [--judge-days N] [--exit agent|host|all] [--runner .] [--health-dir DIR]
+                                    [--host-fix S=T] DIR...
                                                       # clones of hivepunk-<n> with history; health/<n>.json is read
                                                       # live unless --health-dir names a bee-scouts health/ folder
 
-Shadow mode, report-only: it holds nothing. Exit 0 when nothing would be held, 1 when something would, 2 when a clone
-could not be read. With --judge-days N every repeat since --since is still read and reported (a third try needs the
+It holds nothing itself: the host does. Since 30 Nov 2026 (row 137, shadow.json's decision on HB-067 B) a repeat with an
+agent cause is enforced, and "hold" means the agent takes a different approach this check-in, never a stop; the rest
+(a host-cause repeat, a misrouted line, a write that never landed, a paid play after a pause) is the host's to fix.
+--exit picks what decides the exit: agent (the agent-cause repeats), host (everything else), all (both; the default).
+Exit 0 when nothing would be held, 1 when something would, 2 when a clone could not be read. With --judge-days N every repeat since --since is still read and reported (a third try needs the
 two before it), and only what was held, misrouted or failed to land in the last N days decides the exit.
 """
 import datetime
@@ -53,6 +59,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import git_history  # noqa: E402
 import labels  # noqa: E402
 import repair_receipts  # noqa: E402
+import repair_rules  # noqa: E402
 
 LIMIT = 2
 SINCE = "2026-11-14"
@@ -181,7 +188,8 @@ def guard_view(failures, released=None, source=None):
     if source is None:
         source = failures[0]["source"] if failures else "lessons"
     held_rule = {id(i) for k in keyed(failures) if any(i.get("bucket") in HELD_BUCKETS for i in k["items"]) for i in k["items"]}
-    kept = [f for f in failures if id(f) not in held_rule and f.get("bucket") not in HELD_BUCKETS and not HELD_TEXT.search(f.get("cause") or "")]
+    kept = [f for f in failures if id(f) not in held_rule and f.get("bucket") not in HELD_BUCKETS and not HELD_TEXT.search(f.get("cause") or "")
+            and not repair_rules.PRE_PLAN.search(f.get("cause") or "")]
     counted, funds, host = labels.split(kept, text=lambda f: f.get("row", f))
     keys = guard(counted, source, released)
     would = [{"subject": k["subject"], "cause": k["cause"], "tries": k["tries"], "wouldHold": len(k["held"]), "heldFrom": stamp(k["held"][0]["at"]), "heldAt": [stamp(h["at"]) for h in k["held"]],
@@ -472,7 +480,19 @@ def self_test():
         bad.append(f"the judging window: got {got}")
     if exit_counts([report], None) != {"keys": 2, "dispatches": 3, "agent": 2, "misrouted": 1, "landed": 1, "paid": 0}:
         bad.append(f"no window judges every row: got {exit_counts([report], None)}")
-    total = 5 + 3 + 2 + 2 + 1 + 1 + 1 + 3 + 2 + 1 + 1 + 1 + 2
+    # --exit (row 137): agent-cause repeats are enforced on their own; a host-cause repeat or a write that never landed
+    # decides only the host's exit.
+    agent_only = {"keys": 1, "dispatches": 1, "agent": 1, "misrouted": 0, "landed": 0, "paid": 0}
+    host_only = {"keys": 1, "dispatches": 2, "agent": 0, "misrouted": 0, "landed": 1, "paid": 0}
+    if [decides(agent_only, m) for m in EXITS] != [True, False, True] or [decides(host_only, m) for m in EXITS] != [False, True, True]:
+        bad.append("--exit agent decides on the agent-cause repeats only, --exit host on the rest")
+    # Rows 141 and 146: 1071's pay-outside no-fit x5 and its duplicate-subject research x6 (26-30 Nov) are no repeats.
+    pre = [{"source": "lessons", "subject": "pay-outside", "cause": "No vetted outside service under $1 fits this step.", "at": T(f"2026-11-30T0{h}:00:00Z"), "bucket": "repair"} for h in range(5)]
+    pre += [{"source": "lessons", "subject": "research", "cause": "It already wrote up agent-dispatch on 2026-11-23; one subject is written once in 7 days.", "at": T(f"2026-11-26T0{h}:00:00Z"), "bucket": "unrouted"} for h in range(6)]
+    view = guard_view(pre, source="lessons")
+    if view["wouldHold"] or view["rulesThatHeld"] != 11:
+        bad.append(f"a no-fit and a duplicate subject are never repeats: got {view['wouldHold']}, {view['rulesThatHeld']}")
+    total = 5 + 3 + 2 + 2 + 1 + 1 + 1 + 3 + 2 + 1 + 1 + 1 + 2 + 1 + 1
     for line in bad:
         print("FAIL", line)
     print(f"repeat guard self-test: {total - len(bad)} of {total} passed")
@@ -499,17 +519,33 @@ def exit_counts(reports, days, now=None):
     return {"keys": keys, "dispatches": dispatches, "agent": agent, "misrouted": mis, "landed": landed, "paid": paid}
 
 
+EXITS = ("agent", "host", "all")
+
+
+def decides(judged, mode="all"):
+    """Whether exit_counts() fails the run for --exit mode: agent, the agent-cause repeats only; host, every other
+    finding; all, either."""
+    agent = judged["agent"] > 0
+    host = judged["keys"] - judged["agent"] > 0 or judged["misrouted"] or judged["landed"] or judged["paid"]
+    return bool({"agent": agent, "host": host}.get(mode, agent or host))
+
+
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
     since, runner, health_dir, fixes, repos = SINCE, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), None, [], []
-    days = None
+    days, mode = None, "all"
     it = iter(argv)
     for a in it:
         if a == "--since":
             since = next(it)
         elif a == "--judge-days":
             days = int(next(it))
+        elif a == "--exit":
+            mode = next(it, "")
+            if mode not in EXITS:
+                print(f"STOP unparseable_security_setting: --exit: {mode!r} is not one of {', '.join(EXITS)}", file=sys.stderr)
+                return 2
         elif a == "--runner":
             runner = next(it)
         elif a == "--health-dir":
@@ -548,7 +584,8 @@ def main(argv):
         print(f"repeat guard, the last {days} days (what the exit is decided on): {judged['keys']} repeated causes ({judged['agent']} the agent's), "
               f"{judged['dispatches']} dispatches would be held, {judged['misrouted']} misrouted lines, {judged['landed']} writes that never landed, "
               f"{judged['paid']} paid plays after a funding pause", file=sys.stderr)
-    return 2 if unread else 1 if judged["keys"] or judged["misrouted"] or judged["landed"] or judged["paid"] else 0
+    print(f"repeat guard: the exit is decided on {mode} ({'agent-cause repeats, enforced since 2026-11-30' if mode == 'agent' else 'host-cause repeats, routing, writes and paid plays' if mode == 'host' else 'every finding'})", file=sys.stderr)
+    return 2 if unread else 1 if decides(judged, mode) else 0
 
 
 if __name__ == "__main__":

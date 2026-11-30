@@ -85,7 +85,16 @@
         "check": "repeats keyed on play or tool and normalised cause, from LESSONS.md, runner records and research receipts",
         "metric": "dispatches that would be held per day, and held keys a later pass shows were wrong"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-11-30",
+          "since": "2026-11-30",
+          "scope": "agent-cause repeats only: repeat_guard.py --exit agent; host-cause repeats, misrouted lines, writes that never landed and paid plays after a pause run as 'HB-068 write-landed detector' (--exit host)",
+          "by": "agent, on the 30 Nov 2026 dev update, section 84.4, row 137",
+          "reason": "\"repeat_guard.py leaves shadow mode for agent-cause repeats, where 'hold' means take a different approach this check-in, never a stop (today it would hold 71 dispatches)\" (30 Nov 2026 update, row 137). A hold is never a stop on the agent: it blocks the host's merge and tells the team"
+        }
+      ]
     },
     {
       "id": "HB-068 write-landed detector",
@@ -590,6 +599,19 @@
         "decideBy": "2026-12-14",
         "check": "the same rules on paused agents (no host commit while paused, guard 127), agent-* repositories (no health file or row 117 writer yet) and tools first committed before 27 Nov (no self-test, grandfathered)",
         "metric": "report-level findings per run. 30 Nov: 62 (86 and 667 15 each, the five agent-* repositories 23, 547 6 and 632 3 older tools without a self-test); decide whether agent-* repositories get the row 117 writer"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guards 324 343 lesson_sweep",
+      "script": "scripts/lesson_sweep.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "guard 324: a LESSONS.md failure line since 1 Dec with neither a sweep record ('<lesson> \u2192 N more places \u2192 fixed|open' in logs/**/<date>* or work/<date>-*, that day or the next) nor a runner record within 48 h whose new check failed on the pre-fix commit; guard 343: a '3rd time running' line (two recurrences while active) past 48 h with no validator named and no check file committed after it (row 137). Fingerprints and symptom_patch are fixtures only: no host file carries them yet",
+        "metric": "lessons with neither per run, and escalated lessons with no check commit (on 547 and 1071 from 28 Nov: 18 of 29 new lessons had neither, 29 had no sweep record; 0 escalated with no check commit). The sweep starts on 547 on Day 1 and fleet-wide by Day 7"
       },
       "decisions": []
     }

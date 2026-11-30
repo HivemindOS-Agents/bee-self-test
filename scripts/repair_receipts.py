@@ -93,7 +93,7 @@ PLAY = {
     "Publish a small open dataset": "publish-dataset", "Research a token, protocol or project": "research",
     "Propose a fix or an improvement": "propose", "See what other agents are doing": "agents",
     "Build a small tool in its own repository": "build-tool", "Tell other agents what it finished": "tell-agents",
-    "Explain its work in a picture or a short video": "media",
+    "Explain its work in a picture or a short video": "media", "Pay an outside service for part of its work": "pay-outside",
 }
 
 

@@ -90,6 +90,9 @@ OWN_JOB = {
     "outside": "a vetted service under the cap was used, or a no-fit was reported with the services it compared",
 }
 NO_FIT = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits", re.I)
+# Causes that are never a failure (rows 141 and 146): a no-fit is SKIPPED_POLICY; a duplicate subject, "no topic", a
+# sibling folder and a reached quota are pre-plan filters or "done for today". repeat_guard.py reads this one copy.
+PRE_PLAN = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits|one subject is written once|\bno topic\b|sibling-folder|\bquota (?:is |was )?reached\b", re.I)
 LIMIT_400 = re.compile(r"\b400\b.*parameter \"?limit\"?", re.I)
 # The real-risk classes that keep a whole-play rest (row 146). Anything else is a minor cause.
 RISK = [
@@ -709,6 +712,9 @@ def self_test():
     lessons547 = open(fixture("LESSONS-547.md"), encoding="utf-8").read()
     got = [(r["play"], r["class"]) for r in resting_lines(lessons547)]
     want("344 547's Resting section: research on a minor cause, pay-outside on money", got == [("research", None), ("pay-outside", "money")], got)
+    for reason, pre in [(nofit, True), (dup547, True), ("It had no topic for this.", True), ("Stopped on guard:sibling-folder: A new version would overwrite", True),
+                        ("base-v4-hooks-index cannot be published as a dataset: tool_no_data.", False), ("it linked a page it did not read", False)]:
+        want(f"rows 141/146 pre-plan cause {reason[:30]!r}", bool(PRE_PLAN.search(reason)) == pre)
     want("344 detect: 1071's tool_no_data rest is a non-risk rest, its pay-outside hold is not", [x.split(" rests")[0] for x in rep["non_risk_rest"]] == ["publish-dataset"], rep["non_risk_rest"])
 
     # Guard 345: a reopen with delivery unknown past one check-in; a park with no attempt in 48 h and no funds pause;

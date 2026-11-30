@@ -52,7 +52,13 @@
 #   scripts/repeat_guard.py        HB-067 B: a repeat is keyed on the play or tool and its normalised cause, not the
 #                                  commit, in LESSONS.md, the runner's records and research receipts; the 3rd try on one
 #                                  cause would be held. HB-068: a tool that failed 3 times on a missing file no commit
-#                                  ever added is the host's limit (shadow)
+#                                  ever added is the host's limit. Row 137 (30 Nov): agent-cause repeats are enforced
+#                                  (--exit agent; "hold" is a different approach this check-in, never a stop), the rest
+#                                  runs as HB-068 (--exit host)
+#   scripts/lesson_sweep.py        Guards 324 and 343 (row 137): a new LESSONS line has a sweep record ("lesson → N more
+#                                  places → fixed/open" in its day file) or a failing-first test; a known failure
+#                                  fingerprint opens no new repair; a pasted expected output is symptom_patch; an
+#                                  escalated lesson has a check commit within 48 h (report-only)
 #   scripts/rule_lifecycle.py      HB-067 A: every prose or partly rule and every check in shadow.json has a decide-by
 #                                  date at most 14 days out, and an agent's preflight logs have not gone quiet (shadow)
 #   scripts/done_paths.py          HB-067 G: a build step's note headed Done changed something under tools/ and names
@@ -156,7 +162,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py"]
 permissions: {}
 jobs:
   fixtures:
@@ -193,6 +199,7 @@ jobs:
           python3 scripts/repair_receipts.py --self-test
           python3 scripts/repair_rules.py --self-test
           python3 scripts/skill_notes.py --self-test
+          python3 scripts/lesson_sweep.py --self-test
           python3 scripts/rule_stops.py --self-test
           python3 scripts/kept_rules.py --self-test
           python3 scripts/labels.py --self-test
@@ -286,12 +293,16 @@ jobs:
       - name: Live, HB-063 rule map against AUTONOMY.md both ways, and the five agents' copies (enforced; fails the run at its last step)
         run: |
           python3 scripts/live_gate.py run "HB-063 rule_map_check" -- python3 scripts/rule_map_check.py --agents 547 632 667 1071 86
-      - name: Live, HB-067 B and HB-068 repeats keyed on their cause, and writes that never landed, from each agent repository's whole history (shadow until its decide-by date)
+      - name: Live, HB-067 B and HB-068 repeats keyed on their cause, and writes that never landed, from each agent repository's whole history (agent-cause repeats enforced since 30 Nov, row 137; the rest under HB-068's lifecycle)
         run: |
           for d in "$RUNNER_TEMP"/history/hivepunk-*; do
             git -C "$d" fetch --quiet --unshallow --filter=blob:none origin || python3 scripts/live_gate.py unread "agent history" "all of $d's history"
           done
-          python3 scripts/live_gate.py run "HB-067 B repeat_guard" -- python3 scripts/repeat_guard.py --since 2026-11-14 --judge-days 7 "$RUNNER_TEMP"/history/hivepunk-*
+          python3 scripts/live_gate.py run "HB-067 B repeat_guard" -- python3 scripts/repeat_guard.py --since 2026-11-14 --judge-days 7 --exit agent "$RUNNER_TEMP"/history/hivepunk-*
+          python3 scripts/live_gate.py run "HB-068 write-landed detector" -- python3 scripts/repeat_guard.py --since 2026-11-14 --judge-days 7 --exit host "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, guards 324 and 343 a new lesson has a sweep record or a failing-first test, and an escalated lesson a check commit after 48 h (report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "guards 324 343 lesson_sweep" -- python3 scripts/lesson_sweep.py "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, B-08r1 the commit-time gates D1, D5 and D22 on the five agents' tools (folders changed in 24 h daily, every folder on Mondays; report-only until its decide-by date)
         run: |
           every=""; [ "$(date -u +%u)" = "1" ] && every="--all"
