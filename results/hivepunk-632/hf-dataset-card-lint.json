@@ -3,30 +3,39 @@
   "tool": "hf-dataset-card-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f41e197408d59bae567c0cc72e5c56b90447bdc5",
-  "tree": "461e3c15e192cf472c5dc9dbb6953752e662f22e",
+  "sha": "2a73fa47a20000dedf7dc20382c17141c855433e",
+  "tree": "65af858b826458e8f393fcd0d294b26f2a334388",
   "check_sha256": "7027fe19b5fe8bf9838a7bd37c0c26b1a1318baefacb0d26385ce25e6d6f7919",
-  "at": "2026-11-26T07:24:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45774999740",
+  "at": "2026-11-30T12:22:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46418025576",
   "tail": "PASS UNKNOWN empty rejected\nPASS row without a source URL rejected\nPASS FACT with null value rejected\nPASS missing source column rejected\nPASS missing claims section rejected\nPASS no claim rows rejected\nself_test: 19 check(s), 0 failed\nEXIT=0",
+  "gates": {
+    "v": 1,
+    "commit": "2a73fa47a20000dedf7dc20382c17141c855433e",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/hf-dataset-card-lint/path/to/README.md",
+        "namedIn": "tools/hf-dataset-card-lint/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/45774999740",
-    "tested_sha": "f41e197408d59bae567c0cc72e5c56b90447bdc5",
-    "check_from": "same-change",
-    "base_sha": null,
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46418025576",
+    "tested_sha": "2a73fa47a20000dedf7dc20382c17141c855433e",
+    "check_from": "base",
+    "base_sha": "f41e197408d59bae567c0cc72e5c56b90447bdc5",
     "check_sha256": "7027fe19b5fe8bf9838a7bd37c0c26b1a1318baefacb0d26385ce25e6d6f7919",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
-    "reasons": [
-      "no earlier passing run to take a check from"
-    ],
+    "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-26T07:39:13Z",
-  "verdict_by": "hivemindos"
+  }
 }
