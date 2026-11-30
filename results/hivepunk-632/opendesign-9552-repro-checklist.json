@@ -3,15 +3,15 @@
   "tool": "opendesign-9552-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "07e3cb854b193b686dacac982aff102c95bbf66a",
-  "tree": "f4f7a7452534736cf3a7ca05ad8c712a02a7b7af",
+  "sha": "36db20282857a68b47fd85035fe9a15d6c64f0fd",
+  "tree": "a5bcf201670930f79328a8c2d8625b1d1e4c288e",
   "check_sha256": "40641cad595c4b3c2510fd53d533c892f96879a8b41f2ecebfabcc8a2440bf12",
-  "at": "2026-11-30T02:35:27Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46341778648",
+  "at": "2026-11-30T06:02:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46363571496",
   "tail": "PASS card body names the related issues and the caveats\nPASS all labels are exactly FACT or UNKNOWN\nPASS ready-to-post comment cites the target issue, dataset URL and counts\nPASS ready-to-post comment claims no post and leaves comment_url unset\nPASS README cites the checklist URL, the counts and all six caveats\nPASS ARTIFACTS records the target issue and an unset comment_url\nself_test: 24 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "07e3cb854b193b686dacac982aff102c95bbf66a",
+    "commit": "36db20282857a68b47fd85035fe9a15d6c64f0fd",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,22 +19,17 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46341778648",
-    "tested_sha": "07e3cb854b193b686dacac982aff102c95bbf66a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46363571496",
+    "tested_sha": "36db20282857a68b47fd85035fe9a15d6c64f0fd",
     "check_from": "base",
-    "base_sha": "bb3850644eefaaa9aab12a212c2e4208e5b69147",
+    "base_sha": "07e3cb854b193b686dacac982aff102c95bbf66a",
     "check_sha256": "40641cad595c4b3c2510fd53d533c892f96879a8b41f2ecebfabcc8a2440bf12",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
-  },
-  "verdict": "passed",
-  "verdict_at": "2026-11-30T02:50:30Z",
-  "verdict_by": "hivemindos"
+  }
 }
