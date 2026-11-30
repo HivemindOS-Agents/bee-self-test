@@ -1,0 +1,25 @@
+{
+  "want": "fail",
+  "record": {
+    "lift": {
+      "tasksetSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "runAt": "2026-12-01T00:00:00Z",
+      "lift": 2,
+      "state": "complete",
+      "inputSwap": {
+        "rule": "next-task-v1",
+        "state": "discriminates",
+        "swap": {
+          "passed": 4,
+          "of": 5
+        },
+        "real": {
+          "passed": 5,
+          "of": 5
+        }
+      }
+    },
+    "spentUsd": 0.42,
+    "judgeCalls": 0
+  }
+}

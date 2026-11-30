@@ -14,7 +14,10 @@ A record dated 2026-11-30 or later fails when it:
   - has no spend (a number of USD, with its basis);
   - is REPRODUCED or DIFFERENT with ran false (a check that was not run is stored as not made, never as passed).
 Older records are reported, never failed. Skill-lift runs (lift/<skill>/runs/*.json) are read the same way: from
-2026-11-30 a run needs its tasksetSha256 and spentUsd, and one that used judge calls carries no lift.
+2026-11-30 a run needs its tasksetSha256 and spentUsd, and one that used judge calls carries no lift. Guard 326 (30 Nov
+2026 dev update, section 83): from 2026-12-01 a complete run needs its input-swap run (lift_run.py's `inputSwap`,
+finished), a block that says "discriminates" needs a swapped score below 4/5 of the real one, and one within 20% says
+"not a test of this skill"; a run that carries `checked: true` needs both a complete lift and a discriminating swap.
 
   eval_seal.py --check PATH...   PATH is a folder (read recursively for *.json) or a file; exit 1 on a failure
   eval_seal.py --self-test       fixtures/eval-seal/<case>.json, each with "want": "pass" | "fail" | "report"
@@ -24,6 +27,8 @@ import json, pathlib, re, sys
 
 # The first full day after rescore.yml writes the seal (landed 29 Nov 2026; records of that day may predate it).
 FROM = "2026-11-30"
+# Guard 326's first day: lift_run.py runs the input swap from this commit on; earlier runs are reported, never failed.
+SWAP_FROM = "2026-12-01"
 MECHANICAL = {"exit code and count", "exact", "tolerance"}
 ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
 
@@ -56,6 +61,19 @@ def problems(rec):
             out.append("no spend published (spentUsd)")
         if int(rec.get("judgeCalls") or 0) > 0 and lift.get("lift") is not None:
             out.append("a lift that used a model judge")
+        swap = lift.get("inputSwap") if isinstance(lift.get("inputSwap"), dict) else {}
+        state = swap.get("state")
+        s, r = (swap.get("swap") or {}).get("passed"), (swap.get("real") or {}).get("passed")
+        close = isinstance(s, int) and isinstance(r, int) and s * 5 >= r * 4
+        if at[:10] >= SWAP_FROM:
+            if lift.get("state") == "complete" and state not in ("discriminates", "not-a-test"):
+                out.append("a complete run with no finished input-swap run (guard 326)")
+            if state == "discriminates" and (not isinstance(s, int) or not isinstance(r, int) or close):
+                out.append("an input swap within 20% of the real score marked discriminates (guard 326)")
+            if state == "not-a-test" and swap.get("label") != "not a test of this skill":
+                out.append('an input swap within 20% not labelled "not a test of this skill" (guard 326)')
+        if (rec.get("checked") is True or lift.get("checked") is True) and not (lift.get("state") == "complete" and lift.get("lift") is not None and state == "discriminates" and not close):
+            out.append("a checked lift line without a complete run whose input swap discriminates (guard 326)")
         return at[:10] >= FROM, out
     return None, []
 

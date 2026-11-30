@@ -13,6 +13,12 @@
 # (they must be the ones the block-hash rule gives after the skill's edit) and the run counts them beside the tune set.
 # Every run carries a calibration label; without lift/<skill>/calibration.json (the same tasks run once through the real
 # agent runtime) it is `proxy-uncalibrated`. A run dispatched with `promotion` fails unless it is a promote test.
+#
+# Guard 326 (30 Nov 2026 dev update, section 83): the check job also scores each task's checks against another task's
+# chain-derived answer (no model), and fails a task set whose tasks pass on the wrong input. The run itself runs the
+# with arm once more with each task's input swapped for the next task's (lift_run.py INPUT_SWAP_RULE), inside the same
+# --max-cost-usd cap, and its block says `discriminates` or `not-a-test` ("not a test of this skill"). Only a complete
+# run whose swap discriminates can back a checked skill-lift line; the last step says which, and records either way.
 name: skill-lift (manual-only)
 on:
   workflow_dispatch:
@@ -73,6 +79,11 @@ jobs:
           [[ "$SKILL" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Not a skill slug."; exit 2; }
           python3 scripts/lift_run.py --check-taskset "lift/$SKILL/tasks.json"
           python3 scripts/lift_run.py --verify-tasks "lift/$SKILL/tasks.json"
+      - name: The tasks fail on a swapped input, with no model (guard 326)
+        run: |
+          set -eu
+          [[ "$SKILL" =~ ^[a-z0-9][a-z0-9-]{0,60}$ ]] || { echo "Not a skill slug."; exit 2; }
+          python3 scripts/lift_run.py --swap-tasks "lift/$SKILL/tasks.json"
       - name: The held-out tasks are the ones the rule picks after the skill's edit (HB-036 +)
         run: |
           set -eu
@@ -150,6 +161,12 @@ jobs:
           set -eu
           [ -f "$RUNNER_TEMP/out/run.json" ] || { echo "No run was written."; exit 1; }
           python3 scripts/lift_run.py --check-promotion "$RUNNER_TEMP/out/run.json"
+      - name: Can this run back a checked skill-lift line? (guard 326; recorded either way)
+        if: always()
+        run: |
+          set -u
+          [ -f "$RUNNER_TEMP/out/run.json" ] || { echo "No run was written."; exit 0; }
+          python3 scripts/lift_run.py --check-checked "$RUNNER_TEMP/out/run.json" || echo "Not a checked line: the record says why."  # lint-allowed: guard 326 decides the line, never whether the run is recorded
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:

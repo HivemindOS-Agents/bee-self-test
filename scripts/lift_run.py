@@ -14,6 +14,16 @@ task incomplete: the budget ran out, the gateway failed, an answer was cut off, 
 incomplete run (stopped early), an unreviewed task set or a stale skill file shows its counts and its state, and
 `lift: null`. It is never shown as lift, and never summed into an agent score.
 
+Input swap (guard 326, 30 Nov 2026 dev update section 83, merged into row 116): beside the no-skill baseline, every run
+also runs the "with" arm once more with each task's input swapped for another task's (the transaction of the next task
+in the set, scored against the task's own checks: INPUT_SWAP_RULE). A task set that still scores close to the real run
+with the wrong input rewards what a model guesses, not what it reads (https://huggingface.co/papers/2611.30895). The
+lift block's `inputSwap` says `not-a-test` ("not a test of this skill") when the swapped score is within 20% of the real
+one, and only a `discriminates` block can back a checked skill-lift line (checked_problems, --check-checked, and
+promotion). A run with no swap run, including every run before 1 Dec 2026, reads `missing` and backs no checked line;
+it is still rescored (B-23r) and shown with its counts. --swap-tasks is the same control with no model: each task's
+checks against another task's chain-derived answer.
+
 Sandbox: the model gets two tools, `base_rpc` (keyless, read-only JSON-RPC to one public Base RPC, a short allow-list of
 methods) and `notify` (stubbed in both arms: it records the call and sends nothing). No Hive secret is given to the
 model or its tools; the gateway key is read from an environment variable and sent only to the gateway endpoint.
@@ -41,6 +51,8 @@ HB-036 "+" (20 Nov 2026): held-out tasks and a calibrated proxy, before any skil
   python3 scripts/lift_run.py --pick-held-out lift/tx-explain/tasks.json --out lift/tx-explain/held-out.json
   python3 scripts/lift_run.py --verify-held-out lift/tx-explain/held-out.json --taskset lift/tx-explain/tasks.json
   python3 scripts/lift_run.py --check-promotion LIFT.json                         # a promotion's lift block
+  python3 scripts/lift_run.py --check-checked RUN.json                            # guard 326: can it back a checked line
+  python3 scripts/lift_run.py --swap-tasks lift/tx-explain/tasks.json             # guard 326 with no model, from the chain
   python3 scripts/lift_run.py --audit lift/*/runs/*.json                          # report-only: what each record lacks
   python3 scripts/lift_run.py --verify-tasks lift/tx-explain/tasks.json          # re-derive each check from the chain
   python3 scripts/lift_run.py --verify-tasks TASKS.json --chain robinhood         # the same on Robinhood Chain's RPC
@@ -88,6 +100,19 @@ HELD_OUT_RULE = {
     ),
 }
 CALIBRATION_MAX_DISAGREE = 1
+# Guard 326: a swapped score at or above 4/5 of the real score is "within 20%" of it, and the task set is not a test.
+INPUT_SWAP_CLOSE = (4, 5)
+INPUT_SWAP_LABEL = "not a test of this skill"
+INPUT_SWAP_STATES = ("missing", "partial", "not-a-test", "discriminates")
+INPUT_SWAP_RULE = {
+    "id": "next-task-v1",
+    "text": (
+        "Each task of the tune set is run once more in the with arm, with the skill, asked about the transaction of the next "
+        "task in the set that has a different one (the last wraps to the first), and scored on its own checks. The score is "
+        "the tasks passed. Within 20% means the swapped score is at least 4/5 of the real with-arm score; then the task set "
+        "is not a test of this skill."
+    ),
+}
 TX_HASH = re.compile(r"^0x[0-9a-f]{64}$")
 ADDRESS = re.compile(r"^0x[0-9a-f]{40}$")
 
@@ -589,6 +614,9 @@ def promotion_problems(lift):
                 problems.append("the previous skill's held-out run has incomplete tasks")
             elif (held.get("with") or {}).get("passed", 0) < previous.get("passed", 0):
                 problems.append(f"the held-out count dropped: {held['with']['passed']} against the previous skill's {previous['passed']}, of {of}")
+    swap_why = input_swap_problem(lift)
+    if swap_why:
+        problems.append(swap_why)
     calibration = lift.get("calibration")
     if not isinstance(calibration, dict):
         problems.append("no calibration record")
@@ -608,6 +636,13 @@ def audit(lift):
         lacks.append("no calibration label")
     elif lift["calibration"].get("label") != "calibrated":
         lacks.append("proxy-uncalibrated")
+    swap = lift.get("inputSwap") if isinstance(lift.get("inputSwap"), dict) else {}
+    if swap.get("state") in (None, "missing"):
+        lacks.append("no input-swap run")
+    elif swap.get("state") == "not-a-test":
+        lacks.append(INPUT_SWAP_LABEL)
+    elif swap.get("state") == "partial":
+        lacks.append("input-swap run unfinished")
     return lacks
 
 
@@ -722,6 +757,121 @@ def run_arm(task, arm, skill_text, cfg, chat, rpc, budget, judge=None):
     return {**last, "turns": turns, "notifications": len(notifications)}
 
 
+# ---- Guard 326: the input-swap control --------------------------------------------------------------------------------
+
+def input_swap_pairs(tasks):
+    """[(task, the task whose input it gets)]: the next task with a different transaction, wrapping; [] when fewer than
+    two different inputs exist (nothing to swap with)."""
+    tasks = list(tasks or [])
+    if len({t.get("txHash") for t in tasks}) < 2:
+        return []
+    pairs = []
+    for i, task in enumerate(tasks):
+        for step in range(1, len(tasks)):
+            other = tasks[(i + step) % len(tasks)]
+            if other.get("txHash") != task.get("txHash"):
+                pairs.append((task, other))
+                break
+    return pairs
+
+
+def swapped_task(task, other):
+    """The task as the swap run asks it: the other task's input, this task's checks."""
+    return {**task, "txHash": other["txHash"], "swappedFrom": other["id"]}
+
+
+def checks_held(answer, task):
+    """How many of a task's deterministic checks an answer meets ([held, of]); a judge check is not counted here."""
+    checks = [c for c in task.get("checks") or [] if "judge" not in c]
+    if not isinstance(answer, dict):
+        return [0, len(checks)]
+    return [sum(1 for c in checks if check_holds(answer, c)), len(checks)]
+
+
+def input_swap_close(swapped, real):
+    """Within 20%: the swapped score is at least 4/5 of the real one (a real score of 0 leaves nothing to tell apart)."""
+    return swapped * INPUT_SWAP_CLOSE[1] >= real * INPUT_SWAP_CLOSE[0]
+
+
+def input_swap_block(ts, results):
+    """The lift block's `inputSwap`, from a run's results: the pairs, the swapped and real counts, and its state."""
+    tasks = ts.get("tasks") or []
+    pairs = input_swap_pairs(tasks)
+    if not pairs:
+        return {"rule": INPUT_SWAP_RULE["id"], "state": "missing", "why": "fewer than two different inputs to swap"}
+    swap = [((results.get(t["id"]) or {}).get("swap")) for t, _ in pairs]
+    if not any(isinstance(s, dict) for s in swap):
+        return {"rule": INPUT_SWAP_RULE["id"], "state": "missing", "why": "no input-swap run"}
+    outcomes = [(s or {}).get("outcome", "incomplete") for s in swap]
+    real = [((results.get(t["id"]) or {}).get("with") or {}) for t, _ in pairs]
+    swapped_counts = {"passed": outcomes.count("pass"), "failed": outcomes.count("fail"), "incomplete": outcomes.count("incomplete"), "of": len(pairs)}
+    real_counts = {"passed": sum(1 for r in real if r.get("outcome") == "pass"), "of": len(pairs)}
+    held = lambda rows: [sum(checks_held(r.get("answer"), t)[i] if r.get("outcome") != "pass" else len([c for c in t.get("checks") or [] if "judge" not in c]) for r, (t, _) in zip(rows, pairs)) for i in (0, 1)]
+    block = {
+        "rule": INPUT_SWAP_RULE["id"],
+        "pairs": [{"task": t["id"], "input": o["id"]} for t, o in pairs],
+        "swap": swapped_counts, "real": real_counts,
+        "checks": {"swap": held([s or {} for s in swap]), "real": held(real)},
+    }
+    if swapped_counts["incomplete"] or any(r.get("outcome") not in ("pass", "fail") for r in real):
+        block["state"] = "partial"
+    elif input_swap_close(swapped_counts["passed"], real_counts["passed"]):
+        block["state"], block["label"] = "not-a-test", INPUT_SWAP_LABEL
+    else:
+        block["state"] = "discriminates"
+    return block
+
+
+def input_swap_problem(lift):
+    """Why a lift block's input swap cannot back a checked skill-lift line, or None (guard 326)."""
+    swap = lift.get("inputSwap") if isinstance(lift.get("inputSwap"), dict) else None
+    if not swap or swap.get("state") == "missing":
+        return "no input-swap run (guard 326)"
+    if swap.get("state") == "partial":
+        return "the input-swap run did not finish"
+    if swap.get("state") == "not-a-test":
+        return f"{INPUT_SWAP_LABEL}: the swapped input scored {(swap.get('swap') or {}).get('passed')} against the real {(swap.get('real') or {}).get('passed')}, within 20%"
+    if swap.get("state") != "discriminates":
+        return f"unknown input-swap state {swap.get('state')}"
+    s, r = (swap.get("swap") or {}).get("passed"), (swap.get("real") or {}).get("passed")
+    if not isinstance(s, int) or not isinstance(r, int) or input_swap_close(s, r):
+        return "the input-swap counts do not back its state"
+    if r != (lift.get("with") or {}).get("passed"):
+        return "the input-swap's real count is not the run's with-arm count"
+    return None
+
+
+def checked_problems(lift):
+    """Why a lift block cannot back a checked skill-lift line ([] when it can): a complete run whose input swap tells
+    the real input from a wrong one."""
+    problems = []
+    if lift.get("state") != "complete" or lift.get("lift") is None:
+        problems.append(f"the run is {lift.get('state')}, not complete")
+    why = input_swap_problem(lift)
+    if why:
+        problems.append(why)
+    return problems
+
+
+def taskset_swap_report(ts, rpc):
+    """Guard 326 with no model: each task's checks against the chain's own answer for the task its input is swapped
+    with. A task whose checks all hold on another task's answer does not test reading its input."""
+    rows, blind = [], 0
+    answers = {}
+    for task in ts.get("tasks") or []:
+        tx = rpc("eth_getTransactionByHash", [task["txHash"]])
+        receipt = rpc("eth_getTransactionReceipt", [task["txHash"]])
+        answers[task["id"]] = reference_answer(tx, receipt) if tx and receipt else None
+    for task, other in input_swap_pairs(ts.get("tasks") or []):
+        held, of = checks_held(answers.get(other["id"]), task)
+        blind += 1 if of and held == of else 0
+        rows.append({"task": task["id"], "input": other["id"], "checksHeld": held, "of": of})
+    n = len(rows)
+    state = "missing" if not n else ("not-a-test" if input_swap_close(blind, n) else "discriminates")
+    return {"rule": INPUT_SWAP_RULE["id"], "pairs": rows, "blindPassed": blind, "of": n, "state": state,
+            **({"label": INPUT_SWAP_LABEL} if state == "not-a-test" else {})}
+
+
 # ---- The lift block (B6) -------------------------------------------------------------------------------------------
 
 def held_out_block(held, results, ts, previous_sha=None):
@@ -782,6 +932,8 @@ def lift_block(ts, results, model, run_at, report, skill_sha, stopped=None, held
         "gap": None if held_block.get("state") in ("missing", "invalid") else {"tuneMissed": with_["of"] - with_["passed"], "heldOutMissed": held_block["with"]["of"] - held_block["with"]["passed"]},
         "previousSkillSha256": previous_sha,
         "calibration": calibration_block(calibration, ts, results, model),
+        # Guard 326: the tune set run once more with each task's input swapped; only `discriminates` backs a checked line.
+        "inputSwap": input_swap_block(ts, results),
         **({"stoppedBecause": stopped} if stopped else {}),
     }
 
@@ -840,6 +992,18 @@ def lift_block_problems(lift, current_skill_sha, ts=None):
             problems.append("no calibration label")
         elif calibration["label"] == "calibrated" and (calibration.get("disagree", 99) > CALIBRATION_MAX_DISAGREE or not calibration.get("tasks")):
             problems.append("a calibrated label without the agreement that backs it")
+    # Guard 326: a block that names an input swap names a known state, and a state its counts back. A block with none
+    # (every run before 1 Dec 2026, and their B-23r rescores) is not failed here: it backs no checked line.
+    if "inputSwap" in lift:
+        swap = lift.get("inputSwap") if isinstance(lift.get("inputSwap"), dict) else {}
+        if swap.get("state") not in INPUT_SWAP_STATES:
+            problems.append(f"unknown input-swap state {swap.get('state')}")
+        elif swap["state"] in ("not-a-test", "discriminates"):
+            s, r = (swap.get("swap") or {}).get("passed"), (swap.get("real") or {}).get("passed")
+            if not isinstance(s, int) or not isinstance(r, int) or input_swap_close(s, r) != (swap["state"] == "not-a-test"):
+                problems.append("the input-swap counts do not back its state")
+            if swap["state"] == "not-a-test" and swap.get("label") != INPUT_SWAP_LABEL:
+                problems.append(f"a task set within 20% of its swapped score is not labelled \"{INPUT_SWAP_LABEL}\"")
     if ts is not None:
         review = review_problem(ts)
         if lift.get("state") == "complete" and review:
@@ -880,7 +1044,8 @@ def gateway_chat(endpoint, key, timeout=90):
 
 
 def run(ts, skill_text, cfg, chat, rpc, budget, judge=None, now=None, report=None, held=None, calibration=None, previous_skill_text=None):
-    """Both arms of every task; the order alternates per task so neither arm always goes first. With `held`, the held-out
+    """Both arms of every task; the order alternates per task so neither arm always goes first. Then (guard 326) each tune
+    task once more in the with arm with another task's input, scored on its own checks. With `held`, the held-out
     tasks are run after the tune set, in the same way and inside the same budget; with `previous_skill_text` (a rewrite),
     the previous version of the skill is run on the held-out tasks too, as the arm "previous"."""
     skill_sha = sha256_bytes(skill_text.encode())
@@ -891,7 +1056,22 @@ def run(ts, skill_text, cfg, chat, rpc, budget, judge=None, now=None, report=Non
     if skill_sha != ts.get("skillSha256"):
         return block("the skill file is not the pinned one"), results, budget
     held_tasks = [] if not held or held_out_problems(held, ts) else held.get("tasks") or []
-    for index, task in enumerate(list(ts["tasks"]) + held_tasks):
+    tune = list(ts["tasks"])
+
+    def swap_run():
+        """Guard 326: each tune task once more in the with arm with another task's input, inside the same budget."""
+        for one, other in input_swap_pairs(tune):
+            try:
+                results[one["id"]]["swap"] = {**run_arm(swapped_task(one, other), "with", skill_text, cfg, chat, rpc, budget, judge), "input": other["id"]}
+            except Stop as why:
+                return str(why)
+        return None
+
+    for index, task in enumerate(tune + held_tasks):
+        if index == len(tune):
+            stopped = swap_run()  # after the tune set, before the held-out tasks
+            if stopped:
+                break
         results[task["id"]] = {}
         arms = ("with", "without") if index % 2 == 0 else ("without", "with")
         if task in held_tasks and previous_skill_text is not None:
@@ -905,6 +1085,8 @@ def run(ts, skill_text, cfg, chat, rpc, budget, judge=None, now=None, report=Non
                 break
         if stopped:
             break
+    if not stopped and not held_tasks:
+        stopped = swap_run()
     return block(stopped), results, budget
 
 
@@ -950,6 +1132,8 @@ def parser():
     p.add_argument("--verify-held-out", metavar="HELD_OUT_JSON", help="pick again from the chain and compare, against --taskset")
     p.add_argument("--check-promotion", metavar="LIFT_JSON", help="whether a lift block is a promote test (HB-036 +)")
     p.add_argument("--audit", nargs="+", metavar="RUN_JSON", help="report-only: what each recorded run lacks")
+    p.add_argument("--check-checked", metavar="RUN_JSON", help="guard 326: whether a run (or its lift block) can back a checked skill-lift line")
+    p.add_argument("--swap-tasks", metavar="TASKS_JSON", help="guard 326 with no model: each task's checks against another task's chain-derived answer")
     p.add_argument("--rescore", metavar="RUN_JSON", help="B-23r: a recorded run's lift block again, from its own results, against --taskset once it is reviewed (same tasksetSha256 and skill); no model is called, into --out")
     p.add_argument("--held-out", metavar="HELD_OUT_JSON", help="a run: also run these held-out tasks")
     p.add_argument("--calibration", metavar="CALIBRATION_JSON", help="a run: the proxy-vs-runtime record for this task set and model")
@@ -1045,6 +1229,19 @@ def main(argv=None):
             f.write("\n")
         print(json.dumps({"state": out["lift"]["state"], "lift": out["lift"]["lift"], "reviewedBy": out["lift"]["reviewedBy"]}, indent=1))
         return 0
+    if a.check_checked:
+        record = load_json(a.check_checked)
+        problems = checked_problems(record.get("lift") if isinstance(record.get("lift"), dict) else record)
+        print(json.dumps({"checked": not problems, "problems": problems}, indent=1))
+        return 1 if problems else 0
+    if a.swap_tasks:
+        ts = load_json(a.swap_tasks)
+        why = chain_refusal(ts)
+        if why:
+            return refused(why)
+        report = taskset_swap_report(ts, lambda method, params: rpc_call(a.rpc, method, params))
+        print(json.dumps(report, indent=1))
+        return 1 if report["state"] == "not-a-test" else 0
     if a.check_promotion:
         record = load_json(a.check_promotion)
         problems = promotion_problems(record.get("lift") if isinstance(record.get("lift"), dict) else record)
@@ -1090,7 +1287,7 @@ def main(argv=None):
     record = {"lift": lift, "harness": {"name": "bee-self-test scripts/lift_run.py", "commit": os.environ.get("GITHUB_SHA") or None},
               "config": {**cfg, "rpc": a.rpc, "maxCostUsd": a.max_cost_usd, "maxJudgeCalls": a.max_judge_calls, "notifications": "stubbed"},
               "spentUsd": round(budget.spent, 6), "judgeCalls": budget.judge_calls,
-              "results": {tid: {arm: {k: v for k, v in r.items() if k in ("outcome", "why", "turns", "notifications", "answer")} for arm, r in arms.items()} for tid, arms in results.items()}}
+              "results": {tid: {arm: {k: v for k, v in r.items() if k in ("outcome", "why", "turns", "notifications", "answer", "input")} for arm, r in arms.items()} for tid, arms in results.items()}}
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(record, f, indent=1)

@@ -173,7 +173,7 @@ class Runs(unittest.TestCase):
         self.assertEqual(lift["skillSha256"], SKILL_SHA)
         self.assertEqual(lift["runAt"], "1970-01-01T00:00:00Z")
         self.assertEqual(set(lift) - {"stoppedBecause"}, {"skillSha256", "tasksetSha256", "model", "with", "without", "lift", "state", "runAt", "report", "reviewedBy",
-                                                          "tune", "heldOut", "gap", "previousSkillSha256", "calibration"})
+                                                          "tune", "heldOut", "gap", "previousSkillSha256", "calibration", "inputSwap"})
         # HB-036 +: a run with no held-out file and no runtime record says so, and is no promote test.
         self.assertEqual(lift["tune"], {"with": lift["with"], "without": lift["without"]})
         self.assertEqual(lift["heldOut"], {"state": "missing"})
@@ -248,7 +248,7 @@ class Runs(unittest.TestCase):
         calls = []
         lift, results, budget = lr.run(ts, SKILL, CFG, CannedModel(), fake_rpc, self.budget(judge=1), judge=lambda rubric, answer: calls.append(rubric) or True, now=0)
         self.assertEqual(budget.judge_calls, 1)
-        self.assertEqual([r["outcome"] for r in results["usdc-transfer"].values()], ["pass", "incomplete"])
+        self.assertEqual([results["usdc-transfer"][arm]["outcome"] for arm in ("with", "without")], ["pass", "incomplete"])
         self.assertEqual(lift["state"], "partial")
 
 
@@ -581,13 +581,9 @@ class HeldOut(unittest.TestCase):
         self.assertEqual(lr.promotion_problems(norun), [], "a first version has no previous skill to hold against")
 
     def test_the_audit_says_what_a_record_lacks(self):
-        self.assertEqual(lr.audit(lr.load_json(ROOT / "lift/tx-explain/runs/2026-11-17.json")["lift"]), ["no held-out counts", "no calibration label"])
+        self.assertEqual(lr.audit(lr.load_json(ROOT / "lift/tx-explain/runs/2026-11-17.json")["lift"]), ["no held-out counts", "no calibration label", "no input-swap run"])
         self.assertEqual(lr.audit(self.promotable(calibrate=False)), ["proxy-uncalibrated"])
         self.assertEqual(lr.audit(self.promotable()), [])
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class Rescore(unittest.TestCase):
@@ -623,3 +619,114 @@ class Rescore(unittest.TestCase):
         stopped = self.recorded()
         stopped["lift"]["stoppedBecause"] = "cap"
         self.assertIn("incomplete", lr.rescore_run(stopped, taskset(reviewed=True), SKILL_SHA, "x")[1])
+
+    def test_a_run_before_the_input_swap_is_still_rescored_and_backs_no_checked_line(self):
+        # Guard 326 must not break B-23r: an old run has no swap results, is rescored as before, and says why it is not
+        # checked.
+        out, why = lr.rescore_run(self.recorded(), taskset(reviewed=True), SKILL_SHA, "runs/x.json")
+        self.assertIsNone(why)
+        self.assertEqual(out["lift"]["inputSwap"]["state"], "missing")
+        self.assertEqual(lr.lift_block_problems(out["lift"], SKILL_SHA, taskset(reviewed=True)), [])
+        self.assertEqual(lr.checked_problems(out["lift"]), ["no input-swap run (guard 326)"])
+        for path in sorted((ROOT / "lift/tx-explain/runs").glob("*.json")):
+            lift = lr.load_json(path)["lift"]
+            self.assertIn("no input-swap run (guard 326)", lr.checked_problems(lift), path.name)
+
+
+class InputSwap(unittest.TestCase):
+    """Guard 326: each task's input swapped for another task's; a task set that scores close to the real run with the
+    wrong input is not a test of this skill, and only a run whose swap tells them apart backs a checked line."""
+
+    def budget(self, max_cost=1.0):
+        return lr.Budget(max_cost, {"test/model-1": {"inputUsdPerMTok": 0.5, "outputUsdPerMTok": 2.0}}, "test/model-1", 0)
+
+    def test_pairs_take_the_next_different_input_and_need_two(self):
+        tasks = [{"id": "a", "txHash": "0x1"}, {"id": "b", "txHash": "0x1"}, {"id": "c", "txHash": "0x2"}]
+        self.assertEqual([(t["id"], o["id"]) for t, o in lr.input_swap_pairs(tasks)], [("a", "c"), ("b", "c"), ("c", "a")])
+        self.assertEqual(lr.input_swap_pairs(tasks[:2]), [])
+        self.assertEqual(lr.input_swap_block({"tasks": tasks[:1]}, {})["state"], "missing")
+
+    def test_a_task_set_that_reads_its_input_discriminates_and_backs_a_checked_line(self):
+        model = CannedModel(right_without={"native-transfer"})
+        lift, results, _ = lr.run(taskset(), SKILL, CFG, model, fake_rpc, self.budget(), now=0)
+        swap = lift["inputSwap"]
+        self.assertEqual(swap["state"], "discriminates")
+        self.assertEqual(swap["rule"], "next-task-v1")
+        ids = [t["id"] for t in TASKS["tasks"]]
+        self.assertEqual(swap["pairs"], [{"task": ids[i], "input": ids[(i + 1) % 5]} for i in range(5)])
+        self.assertEqual(swap["real"], {"passed": 5, "of": 5})
+        self.assertEqual(swap["swap"]["of"], 5)
+        self.assertLess(swap["swap"]["passed"] * 5, 4 * 5)
+        self.assertEqual(swap["checks"]["real"][0], swap["checks"]["real"][1], "every check held on the real input")
+        self.assertLess(swap["checks"]["swap"][0], swap["checks"]["swap"][1])
+        # The swap run is the with arm: the skill in the prompt, the other task's transaction asked about.
+        swapped = [b for b in model.bodies if any(m["role"] == "user" and m["content"] == f"Explain Base transaction {TASKS['tasks'][1]['txHash']}." for m in b["messages"])]
+        self.assertTrue(any(any(m["role"] == "system" and m["content"].startswith("Skill ") for m in b["messages"]) for b in swapped))
+        self.assertEqual(results[ids[0]]["swap"]["input"], ids[1])
+        self.assertEqual(lr.lift_block_problems(lift, SKILL_SHA, taskset()), [])
+        self.assertEqual(lr.checked_problems(lift), [])
+
+    def test_a_task_set_answerable_without_reading_is_not_a_test_of_this_skill(self):
+        ts = taskset()
+        for t in ts["tasks"]:
+            t["checks"] = [{"field": "from", "isNull": False}]  # true of any transaction's answer
+        ts["tasksetSha256"] = lr.taskset_sha256(ts)
+        lift, _, _ = lr.run(ts, SKILL, CFG, CannedModel(), fake_rpc, self.budget(), now=0)
+        swap = lift["inputSwap"]
+        self.assertEqual(swap["state"], "not-a-test")
+        self.assertEqual(swap["label"], "not a test of this skill")
+        self.assertEqual(lr.lift_block_problems(lift, SKILL_SHA, ts), [], "the block is honest; it just backs no checked line")
+        self.assertTrue(any(p.startswith("not a test of this skill") for p in lr.checked_problems(lift)))
+        self.assertTrue(any(p.startswith("not a test of this skill") for p in lr.promotion_problems(lift)))
+        self.assertIn("not a test of this skill", lr.audit(lift))
+
+    def test_within_twenty_percent_is_four_fifths_of_the_real_score(self):
+        self.assertTrue(lr.input_swap_close(4, 5))
+        self.assertFalse(lr.input_swap_close(3, 5))
+        self.assertTrue(lr.input_swap_close(0, 0), "a real score of 0 leaves nothing to tell apart")
+        self.assertTrue(lr.input_swap_close(6, 5), "a swap that beats the real run is no test either")
+
+    def test_a_forged_or_unfinished_swap_backs_nothing(self):
+        lift, _, _ = lr.run(taskset(), SKILL, CFG, CannedModel(), fake_rpc, self.budget(), now=0)
+        forged = copy.deepcopy(lift)
+        forged["inputSwap"]["swap"]["passed"] = 5
+        self.assertIn("the input-swap counts do not back its state", lr.lift_block_problems(forged, SKILL_SHA, taskset()))
+        self.assertIn("the input-swap counts do not back its state", lr.checked_problems(forged))
+        unlabelled = copy.deepcopy(forged)
+        unlabelled["inputSwap"]["state"] = "not-a-test"
+        self.assertTrue(any("not labelled" in p for p in lr.lift_block_problems(unlabelled, SKILL_SHA, taskset())))
+        self.assertIn("unknown input-swap state maybe", lr.lift_block_problems({**lift, "inputSwap": {"state": "maybe"}}, SKILL_SHA, taskset()))
+        # The budget runs out inside the swap run: the run is incomplete, and nothing is checked.
+        model = CannedModel()
+        full, _, spent = lr.run(taskset(), SKILL, CFG, model, fake_rpc, self.budget(), now=0)
+        cap = spent.spent * 0.8
+        short, results, _ = lr.run(taskset(), SKILL, CFG, CannedModel(), fake_rpc, self.budget(max_cost=cap), now=0)
+        self.assertEqual(short["state"], "incomplete")
+        self.assertIsNone(short["lift"])
+        self.assertTrue(lr.checked_problems(short))
+
+    def test_the_swap_run_follows_the_tune_set_and_asks_each_next_transaction(self):
+        order = []
+        model = CannedModel()
+        def chat(body):
+            order.append(next(m["content"] for m in body["messages"] if m["role"] == "user"))
+            return model(body)
+        lr.run(taskset(), SKILL, CFG, chat, fake_rpc, self.budget(), now=0)
+        asks = [o.split()[-1].rstrip(".") for o in order]
+        firsts = []
+        for a in asks:
+            if not firsts or firsts[-1] != a:
+                firsts.append(a)
+        tune = [t["txHash"] for t in TASKS["tasks"]]
+        self.assertEqual(firsts[-5:], tune[1:] + tune[:1], "the swap run asks, in order, about each next task's transaction")
+
+    def test_no_model_swap_report_from_the_chain(self):
+        report = lr.taskset_swap_report(TASKS, fake_rpc)
+        self.assertEqual(report["of"], 5)
+        self.assertEqual(report["blindPassed"], 0, "no task's checks all hold on another task's transaction")
+        self.assertEqual(report["state"], "discriminates")
+        self.assertTrue(all(r["checksHeld"] < r["of"] for r in report["pairs"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

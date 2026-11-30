@@ -244,3 +244,18 @@ was not run; skill-lift runs need their task set hash and spend, and a lift that
 records are reported, never failed. It runs on every rescore and in the daily host checks.
 
     python3 scripts/eval_seal.py --self-test
+
+## Guard 326: every skill-lift run also runs with each task's input swapped (30 Nov 2026 dev update, section 83)
+
+Next to the no-skill baseline, `scripts/lift_run.py` runs the with arm once more with each task's input swapped for the
+next task's (rule `next-task-v1`), scored on the task's own checks, inside the same `--max-cost-usd` cap. When the
+swapped score is within 20% of the real one (at least 4/5 of it), the task set rewards what a model guesses rather
+than what it reads, and the block's `inputSwap` says `not-a-test`, "not a test of this skill". Only a complete run
+whose swap `discriminates` can back a checked skill-lift line (`--check-checked`, and every promotion). Runs from
+before 1 Dec 2026 have no swap: they are rescored as before (B-23r) and back no checked line. `--swap-tasks` is the
+same control with no model, from the chain; tx-explain's five tasks pass 0 of 5 on a swapped input (7 of 32 checks
+hold, read 30 Nov 2026). From 2026-12-01 `eval_seal.py` fails a complete run with no finished swap, a swap marked
+`discriminates` that is within 20%, and any `checked: true` without both.
+
+    python3 scripts/lift_run.py --swap-tasks lift/tx-explain/tasks.json
+    python3 -m unittest discover -s tests -p 'test_lift_run.py'
