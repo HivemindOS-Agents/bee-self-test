@@ -167,7 +167,10 @@ class DailyRecheck(unittest.TestCase):
         self.assertEqual(set(hits), {("@guangnao/claude-cli", "MAL-2026-13209"), ("@apexfdn/copilot-mcp", "MAL-2026-20505")})
         self.assertTrue(hits[("@guangnao/claude-cli", "MAL-2026-13209")]["new"], "modified 24 Nov 19:30, published 5 Aug")
         self.assertEqual(report["outcome"], "ADVISORY_HIT")
-        self.assertIn({"package": {"name": "@guangnao/claude-cli", "ecosystem": "npm"}, "version": "1.0.5"}, [b for u, b in net.calls if "osv.dev" in u])
+        # Row 101 (guard 323): asked by name, so a record on another version is seen ("checking"); the version decides.
+        self.assertIn({"package": {"name": "@guangnao/claude-cli", "ecosystem": "npm"}}, [b for u, b in net.calls if "osv.dev" in u])
+        self.assertEqual({v["package"]: v["card"] for v in report["verdicts"]},
+                         {"@guangnao/claude-cli": "flagged, install blocked", "@apexfdn/copilot-mcp": "flagged, install blocked"})
 
     def test_recheck_clean_and_unread(self):
         with with_net(Net(osv={}, ghsa={})):
@@ -189,3 +192,73 @@ class DailyRecheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+STOCK = ("Any computer that has this package installed or running should be considered fully compromised. All secrets and "
+         "keys stored on that computer should be rotated immediately from a different computer.")
+SHA = "6670596421c16d24bb01fa62c8468006c62486e7a985ec936a837765a28f6314"
+# The two live cases of 30 Nov 2026 (row 101's clause, guard 323), as OSV and GitHub served them on 1 Dec 2026, details cut
+# to their first sentences. The agents service's core test agent-claim-watch-verdicts.test.ts runs the same records.
+SKILLDROP_OSV = {"id": "MAL-2026-20745", "aliases": ["GHSA-m84r-3742-mc89"], "published": "2026-11-28T19:14:24Z", "modified": "2026-11-28T19:30:04Z",
+                 "details": f"\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: ghsa-malware ({SHA})\n{STOCK}\n",
+                 "database_specific": {"malicious-packages-origins": [{"versions": ["1.19.0"], "id": "GHSA-m84r-3742-mc89", "sha256": SHA, "source": "ghsa-malware"}]},
+                 "affected": [{"package": {"name": "skilldrop-cli", "ecosystem": "npm"}, "versions": ["1.19.0"]}]}
+SKILLDROP_GH = {"ghsa_id": "GHSA-m84r-3742-mc89", "description": STOCK, "published_at": "2026-11-28T19:14:24Z",
+                "vulnerabilities": [{"package": {"name": "skilldrop-cli", "ecosystem": "npm"}, "vulnerable_version_range": "= 1.19.0"}]}
+LILITH_GH = {"ghsa_id": "GHSA-7mj6-995p-927j", "description": STOCK, "published_at": "2026-11-28T20:18:33Z",
+             "vulnerabilities": [{"package": {"name": "lilith-skill", "ecosystem": "npm"}, "vulnerable_version_range": "= 0.1.3"}]}
+
+
+class VerdictsPerSource(unittest.TestCase):
+    """Row 101's clause (30 Nov 2026 update, section 81.7, guard 323)."""
+
+    def test_each_source_is_its_own_row(self):
+        osv = cw.osv_sources(SKILLDROP_OSV, "skilldrop-cli")
+        self.assertEqual([(x["source"], x["id"], x["verdict"], x["reasoned"], x["versions"], x["sha256"]) for x in osv],
+                         [("osv:ghsa-malware", "GHSA-m84r-3742-mc89", "flagged", False, ["1.19.0"], SHA)])
+        self.assertTrue(osv[0]["sourceQuote"].startswith("Any computer that has this package"))
+        gh = cw.github_source(SKILLDROP_GH, "skilldrop-cli")
+        self.assertEqual((gh["source"], gh["verdict"], gh["reasoned"], gh["versions"]), ("github", "flagged", False, ["1.19.0"]))
+        self.assertFalse(cw.reason_free("The postinstall script posts ~/.npmrc to a remote host."))
+
+    def test_the_named_version_is_blocked_and_its_neighbour_stays_checking(self):
+        v = lambda version: cw.package_verdict({"ecosystem": "npm", "name": "skilldrop-cli", "version": version}, [SKILLDROP_OSV], [SKILLDROP_GH])
+        self.assertEqual(v("1.19.0")["card"], "flagged, install blocked")
+        self.assertEqual(len(v("1.19.0")["sources"]), 1, "the GHSA OSV imported counts once")
+        self.assertEqual(v("1.22.0")["card"], "checking", "1.22.0 is still listed: the project is not marked")
+        self.assertEqual(v(None)["card"], "flagged, install blocked", "an install that pins no version could fetch 1.19.0")
+        row = cw.advisory_row("s", [{"ecosystem": "npm", "name": "skilldrop-cli"}], [{"ecosystem": "npm", "name": "skilldrop-cli", "osv": "MAL-2026-20745"}], [v("1.22.0")])
+        self.assertEqual(row["outcome"], "CHECKING_VERSION")
+
+    def test_disputed(self):
+        flag = lambda reasoned: {"source": "github", "id": "G", "verdict": "flagged", "sourceQuote": "", "reasoned": reasoned, "versions": ["1.0.0"], "sha256": None}
+        clear = {"source": "osv:amazon-inspector", "id": "M", "verdict": "cleared", "sourceQuote": "no evidence of installer-side harm", "reasoned": True, "versions": ["1.0.0"], "sha256": None}
+        self.assertEqual(cw.card_verdict([flag(False), clear], "1.0.0"), "disputed, install blocked")
+        self.assertEqual(cw.card_verdict([flag(True), clear], "1.0.0"), "disputed")
+        self.assertEqual(cw.card_verdict([flag(False), clear], "1.1.0"), "checking")
+
+    def test_a_github_malware_advisory_with_no_osv_record_after_24h_is_a_pipeline_note(self):
+        import datetime
+        at = datetime.datetime(2026, 11, 28, 20, 18, 33, tzinfo=datetime.timezone.utc).timestamp()
+        self.assertEqual(cw.pipeline_notes([LILITH_GH], [], at + 23 * 3600), [])
+        self.assertEqual(cw.pipeline_notes([LILITH_GH], [], at + 25 * 3600),
+                         ["GHSA-7mj6-995p-927j: GitHub published it 2026-11-28T20:18Z and OSV has no record of it after 24 h; the OSV import is behind."])
+        self.assertEqual(cw.pipeline_notes([LILITH_GH], [{"id": "MAL-2026-20746", "aliases": ["GHSA-7mj6-995p-927j"]}], at + 48 * 3600), [])
+
+    def test_the_daily_recheck_blocks_the_named_version_only(self):
+        lock = {"lockfileVersion": 3, "packages": {"": {}, "node_modules/skilldrop-cli": {"version": "1.22.0"}}}
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "package-lock.json")
+            with open(path, "w") as f:
+                json.dump(lock, f)
+            with with_net(Net(osv={"skilldrop-cli": [SKILLDROP_OSV]}, ghsa={"skilldrop-cli": [SKILLDROP_GH]})):
+                report, code = cw.recheck([path])
+            self.assertEqual((code, report["outcome"], report["hits"]), (0, "CHECKING_VERSION", []))
+            self.assertEqual(report["verdicts"][0]["card"], "checking")
+            lock["packages"]["node_modules/skilldrop-cli"]["version"] = "1.19.0"
+            with open(path, "w") as f:
+                json.dump(lock, f)
+            with with_net(Net(osv={"skilldrop-cli": [SKILLDROP_OSV]}, ghsa={"skilldrop-cli": [SKILLDROP_GH]})):
+                report, code = cw.recheck([path])
+            self.assertEqual((code, report["outcome"], [h["osv"] for h in report["hits"]]), (1, "ADVISORY_HIT", ["MAL-2026-20745"]))

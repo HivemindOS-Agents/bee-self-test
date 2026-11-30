@@ -46,7 +46,10 @@ against the 402 they answer: MATCH, PRICE_QUOTED, PRICE_DIFF, PAYTO_DIFF, NETWOR
 and for the HiveOS Evidence Lab's reader of outside listings NOT_CHECKABLE: a network or asset the config does not take
 for x402, such as USDC on Robinhood Chain, whose x402 asset is USDG) and advisory
 (the packages a pinned skill installs against OSV's malware records and GitHub's malware advisories: NO_HIT,
-ADVISORY_HIT, NOT_READ). HivemindOS's
+ADVISORY_HIT, CHECKING_VERSION, NOT_READ; row 101's clause, guard 323: each source's verdict, reason text, versions and
+report hash are kept apart on the row, a reason-free flag blocks the versions it names, a pinned version no source
+names stays CHECKING_VERSION, reasoned sources that disagree are disputed, and a GitHub malware advisory with no OSV
+record 24 h on is a pipeline note). HivemindOS's
 own targets have a row each; other parties' are counted ("target": "sample", one row an outcome with "count"), with the
 seed that picked them, so the same registry ids can be picked again: sample(seed, n, max) below is the host's own.
 
@@ -395,11 +398,21 @@ def package_refs(text):
     return out
 
 
-def advisory_row(target, refs, hits):
-    """hits: [{ecosystem, name, and osv (a MAL id) or ghsa (a GHSA id)}], or None when a lookup failed."""
+def advisory_row(target, refs, hits, verdicts=None, notes=()):
+    """hits: [{ecosystem, name, and osv (a MAL id) or ghsa (a GHSA id)}], or None when a lookup failed. verdicts (row
+    101, guard 323): each named package's sources and card (package_verdict); given, the outcome is theirs:
+    ADVISORY_HIT when a card blocks install, CHECKING_VERSION when an advisory only names other versions or reasoned
+    sources disagree, NO_HIT when none flags. notes: pipeline notes (pipeline_notes)."""
     if hits is None:
         return {"family": "advisory", "target": target, "outcome": "NOT_READ", "refs": len(refs)}
-    row = {"family": "advisory", "target": target, "outcome": "ADVISORY_HIT" if hits else "NO_HIT", "refs": len(refs)}
+    named = None if verdicts is None else sorted((v for v in verdicts if v["sources"]), key=lambda v: (v["package"], v["ecosystem"]))
+    outcome = ("ADVISORY_HIT" if hits else "NO_HIT") if named is None else "ADVISORY_HIT" if any(card_blocks(v["card"]) for v in named) \
+        else "CHECKING_VERSION" if any(v["card"] in ("checking", "disputed") for v in named) else "NO_HIT"
+    row = {"family": "advisory", "target": target, "outcome": outcome, "refs": len(refs)}
+    if named:
+        row["verdicts"] = named
+    if notes:
+        row["pipelineNotes"] = sorted(notes)
     if hits:
         row["hits"] = sorted(({"package": h["name"], "ecosystem": h["ecosystem"], **({"osv": h["osv"]} if "osv" in h else {"ghsa": h["ghsa"]})} for h in hits),
                              key=lambda h: (h["package"], h.get("osv") or h.get("ghsa")))
@@ -675,8 +688,18 @@ OSV_ECOSYSTEM = {"npm": "npm", "pip": "PyPI"}
 def osv_mal_of(pkg):
     """The live (not withdrawn) OSV MAL records that name this package, at its version when it has one, or None when
     OSV could not be read. Each record: {id, published, modified, aliases}."""
+    records = osv_records(pkg)
+    if records is None:
+        return None
+    return [{"id": v["id"], "published": v.get("published"), "modified": v.get("modified"), "aliases": list(v.get("aliases") or [])}
+            for v in records if not v.get("withdrawn")]
+
+
+def osv_records(pkg, versioned=True):
+    """Every OSV MAL record that names this package, withdrawn ones included, as OSV serves them, or None when OSV
+    could not be read. `versioned`: ask at the package's version when it has one."""
     query = {"package": {"name": pkg["name"], "ecosystem": OSV_ECOSYSTEM.get(pkg["ecosystem"], pkg["ecosystem"])}}
-    if pkg.get("version"):
+    if versioned and pkg.get("version"):
         query["version"] = pkg["version"]
     out, token = [], None
     for _ in range(10):
@@ -690,9 +713,7 @@ def osv_mal_of(pkg):
             return None
         if not isinstance(answer, dict):
             return None
-        for v in answer.get("vulns") or []:
-            if str(v.get("id", "")).startswith("MAL-") and not v.get("withdrawn"):
-                out.append({"id": v["id"], "published": v.get("published"), "modified": v.get("modified"), "aliases": list(v.get("aliases") or [])})
+        out += [v for v in answer.get("vulns") or [] if isinstance(v, dict) and str(v.get("id", "")).startswith("MAL-")]
         token = answer.get("next_page_token")
         if not token:
             return out
@@ -701,6 +722,12 @@ def osv_mal_of(pkg):
 
 def ghsa_malware_of(pkg):
     """The GHSA ids of GitHub's published malware advisories that name this package, or None when the query failed."""
+    items = ghsa_malware_records(pkg)
+    return None if items is None else [a["ghsa_id"] for a in items if not a.get("withdrawn_at")]
+
+
+def ghsa_malware_records(pkg):
+    """GitHub's malware advisories that name this package, as GitHub serves them, or None when the query failed."""
     url = f"https://api.github.com/advisories?type=malware&ecosystem={pkg['ecosystem']}&affects={urllib.parse.quote(pkg['name'])}&per_page=10"
     headers = {"User-Agent": "bee-self-test", "Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {os.environ['GH_TOKEN']}"} if os.environ.get("GH_TOKEN") else {})}
     try:
@@ -708,7 +735,130 @@ def ghsa_malware_of(pkg):
             items = json.loads(r.read())
     except (OSError, ValueError):
         return None
-    return [a["ghsa_id"] for a in items if any(str((v.get("package") or {}).get("name", "")).lower() == pkg["name"] for v in a.get("vulnerabilities") or [])]
+    if not isinstance(items, list):
+        return None
+    return [a for a in items if isinstance(a, dict) and isinstance(a.get("ghsa_id"), str)
+            and any(str((v.get("package") or {}).get("name", "")).lower() == pkg["name"] for v in a.get("vulnerabilities") or [])]
+
+
+# ---- Row 101's clause (30 Nov 2026 dev update section 81.7, guard 323): verdicts per source ---------------------------
+# Each source's verdict, its own reason text (sourceQuote), the versions it names and the hash it gives its report are
+# separate fields, never one merged bit. The first copy is the agents service's hivemind-os core/agent-claim-watch.ts
+# (agentClaimOsvSources, agentClaimGithubSource, agentClaimArtifactCard, agentClaimPipelineNotes); change both. The
+# tests/test_claim_watch_osv.py runs the same two live cases as its test, agent-claim-watch-verdicts.test.ts.
+STOCK = re.compile(r"^any computer that has this package installed or running should be considered fully compromised\b", re.I)
+PIPELINE_SEC = 24 * 3600
+BLOCKING_CARDS = ("flagged, install blocked", "disputed, install blocked")
+
+
+def reason_free(text):
+    """A source's text that gives no reason of its own: empty, or GitHub's stock words for every malware advisory."""
+    t = re.sub(r"^\s*-+\s*$", "", str(text or ""), flags=re.M)
+    t = re.sub(r"_-= Per source details[^\n]*", "", t, flags=re.I)
+    t = re.sub(r"^\s*##\s*Source:[^\n]*$", "", t, flags=re.M | re.I).strip()
+    return not t or bool(STOCK.match(t))
+
+
+def quote(text):
+    return " ".join(str(text or "").split())[:400]
+
+
+def card_blocks(card):
+    return card in BLOCKING_CARDS
+
+
+def osv_sources(vuln, pkg):
+    """An OSV record's sources for one package: one per malicious-packages origin, or the record itself."""
+    vid = str(vuln.get("id") or "") if isinstance(vuln, dict) else ""
+    if not vid.startswith("MAL-"):
+        return []
+    details = vuln.get("details") if isinstance(vuln.get("details"), str) else ""
+    affected = next((a for a in vuln.get("affected") or [] if str((a.get("package") or {}).get("name", "")).lower() == pkg), {})
+    listed = [x for x in affected.get("versions") or [] if isinstance(x, str)][:50]
+    if vuln.get("withdrawn"):
+        return [{"source": "osv", "id": vid, "verdict": "cleared", "sourceQuote": quote(details), "reasoned": not reason_free(details), "versions": listed, "sha256": None}]
+    origins = (vuln.get("database_specific") or {}).get("malicious-packages-origins") or []
+    if not origins:
+        return [{"source": "osv", "id": vid, "verdict": "flagged", "sourceQuote": quote(details), "reasoned": not reason_free(details), "versions": listed, "sha256": None}]
+
+    def section(source, sha):
+        m = re.search(r"##\s*Source:\s*" + re.escape(source) + (r"\s*\(" + sha + r"\)" if sha else ""), details, re.I)
+        if not m:
+            return ""
+        rest = details[m.start():].split("\n", 1)[1] if "\n" in details[m.start():] else ""
+        end = re.search(r"^\s*##\s*Source:", rest, re.M)
+        return rest[:end.start()] if end else rest
+    out = []
+    for o in origins:
+        source = str(o.get("source") or "unknown")[:60]
+        sha = o.get("sha256") if isinstance(o.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", o["sha256"]) else None
+        text = section(source, sha)
+        versions = [x for x in o.get("versions") or [] if isinstance(x, str)][:50] if isinstance(o.get("versions"), list) else listed
+        out.append({"source": f"osv:{source}", "id": str(o.get("id") or vid)[:80], "verdict": "flagged", "sourceQuote": quote(text),
+                    "reasoned": not reason_free(text), "versions": versions, "sha256": sha})
+    return out
+
+
+def github_source(adv, pkg):
+    """A GitHub malware advisory's source for one package; each "= x" range names x, any other range every version."""
+    if not isinstance(adv, dict) or not isinstance(adv.get("ghsa_id"), str):
+        return None
+    mine = [v for v in adv.get("vulnerabilities") or [] if str((v.get("package") or {}).get("name", "")).lower() == pkg]
+    if not mine:
+        return None
+    ranges = [str(v.get("vulnerable_version_range") or "").strip() for v in mine]
+    exact = all(re.fullmatch(r"=\s*[\w.+-]+(\s*,\s*=\s*[\w.+-]+)*", r) for r in ranges)
+    versions = list(dict.fromkeys(p.strip().lstrip("=").strip() for r in ranges for p in r.split(",")))[:50] if exact else []
+    text = adv.get("description") if isinstance(adv.get("description"), str) else ""
+    withdrawn = bool(adv.get("withdrawn_at"))
+    return {"source": "github", "id": adv["ghsa_id"][:80], "verdict": "cleared" if withdrawn else "flagged", "sourceQuote": quote(text),
+            "reasoned": not withdrawn and not reason_free(text), "versions": versions, "sha256": None}
+
+
+def card_verdict(sources, version):
+    """The card for the version installed (None: not pinned). A reason-free flag still blocks the versions it names;
+    reasoned sources that disagree are disputed; a pinned version no source names stays checking while another is
+    flagged. An install that pins no version could fetch a flagged one, so every source names it."""
+    named = [s for s in sources if not s["versions"] or version is None or version in s["versions"]]
+    if any(s["verdict"] == "flagged" and not s["reasoned"] for s in named):
+        return "disputed, install blocked" if any(s["verdict"] == "cleared" and s["reasoned"] for s in named) else "flagged, install blocked"
+    said = {s["verdict"] for s in named if s["reasoned"]}
+    if len(said) > 1:
+        return "disputed"
+    if said == {"flagged"}:
+        return "flagged, install blocked"
+    return "checking" if any(s["verdict"] == "flagged" for s in sources) else "no flag"
+
+
+def package_verdict(pkg, osv, github):
+    """A package's sources (the GHSA OSV imported counted once) and its card."""
+    from_osv = [x for v in osv for x in osv_sources(v, pkg["name"])]
+    seen = {x["id"] for x in from_osv} | {a for v in osv if isinstance(v, dict) for a in v.get("aliases") or [] if isinstance(a, str)}
+    from_gh = [x for x in (github_source(a, pkg["name"]) for a in github) if x and x["id"] not in seen]
+    sources = sorted(from_osv + from_gh, key=lambda x: (x["source"], x["id"]))
+    return {"package": pkg["name"], "ecosystem": pkg["ecosystem"], "version": pkg.get("version"),
+            "card": card_verdict(sources, pkg.get("version")), "sources": sources}
+
+
+def pipeline_notes(github, osv, now):
+    """GitHub malware advisories with no OSV record 24 h after GitHub published them: one note each."""
+    import datetime
+    in_osv = set()
+    for v in osv:
+        if isinstance(v, dict):
+            in_osv |= {a for a in v.get("aliases") or [] if isinstance(a, str)}
+            in_osv |= {o.get("id") for o in (v.get("database_specific") or {}).get("malicious-packages-origins") or [] if isinstance(o, dict)}
+    out = []
+    for a in github:
+        try:
+            at = datetime.datetime.fromisoformat(str(a.get("published_at")).replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            continue
+        if a.get("ghsa_id") in in_osv or now - at < PIPELINE_SEC:
+            continue
+        stamp = datetime.datetime.fromtimestamp(at, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        out.append(f"{a['ghsa_id']}: GitHub published it {stamp}Z and OSV has no record of it after 24 h; the OSV import is behind.")
+    return out
 
 
 def advisories_of(pkg):
@@ -790,28 +940,44 @@ def recheck(paths, since=None):
     if not paths:
         raise si.Stop(si.EMPTY, "--packages", "no lockfile, manifest or text to read")
     refs = lock_refs(paths)
-    hits, unread = [], []
+    hits, unread, verdicts, notes = [], [], [], []
     for pkg in refs:
-        mal = osv_mal_of(pkg)
-        if mal is None:
+        # Row 101 (guard 323): every record of the package's name, so a flag on another version stays visible ("checking").
+        records = osv_records(pkg, versioned=False)
+        if records is None:
             unread.append(pkg)
             continue
+        gh_records = ghsa_malware_records(pkg)
+        verdict = package_verdict(pkg, records, gh_records or [])
+        if verdict["sources"]:
+            verdicts.append(verdict)
+        notes += pipeline_notes(gh_records or [], records, time.time())
+        named = {x["id"] for x in verdict["sources"] if x["verdict"] == "flagged" and (not x["versions"] or not pkg.get("version") or pkg["version"] in x["versions"])}
+        mal = [{"id": v["id"], "published": v.get("published"), "modified": v.get("modified"), "aliases": list(v.get("aliases") or [])}
+               for v in records if not v.get("withdrawn") and (not pkg.get("version") or v["id"] in named
+                                                               or any(o.get("id") in named for o in (v.get("database_specific") or {}).get("malicious-packages-origins") or [])
+                                                               or not [x for x in osv_sources(v, pkg["name"]) if x["versions"]])]
         new = {r["id"] for r in mal_new_since(mal, since)} if since else set()
         for r in mal:
             hits.append(dict({"package": pkg["name"], "ecosystem": pkg["ecosystem"], "osv": r["id"], "published": r["published"],
                               "modified": r["modified"], "new": r["id"] in new}, **({"version": pkg["version"]} if pkg.get("version") else {})))
-        aliased = {a for r in mal for a in r["aliases"]}
-        ghsa = ghsa_malware_of(pkg)
+        aliased = {a for r in records for a in r.get("aliases") or []}
+        ghsa = None if gh_records is None else [a["ghsa_id"] for a in gh_records if not a.get("withdrawn_at")]
         if ghsa is None and not mal:
             unread.append(pkg)  # the same rule as advisories_of: no clean answer from a lookup that did not happen
             continue
         for g in ghsa or []:
-            if g not in aliased:
+            if g not in aliased and (not pkg.get("version") or g in named):
                 hits.append(dict({"package": pkg["name"], "ecosystem": pkg["ecosystem"], "ghsa": g}, **({"version": pkg["version"]} if pkg.get("version") else {})))
-    outcome = "ADVISORY_HIT" if hits else "NOT_READ" if unread else "NO_HIT"
+    blocked = any(card_blocks(v["card"]) for v in verdicts)
+    checking = [v for v in verdicts if v["card"] in ("checking", "disputed")]
+    outcome = "ADVISORY_HIT" if blocked else "NOT_READ" if unread else "CHECKING_VERSION" if checking else "NO_HIT"
     report = {"family": "advisory", "files": len(paths), "packages": len(refs), "outcome": outcome, "since": since,
-              "hits": sorted(hits, key=lambda h: (h["package"], h.get("osv") or h.get("ghsa"))), "notRead": unread}
-    return report, 1 if hits else 2 if unread else 0
+              "hits": sorted(hits, key=lambda h: (h["package"], h.get("osv") or h.get("ghsa"))), "notRead": unread,
+              "verdicts": sorted(verdicts, key=lambda v: (v["package"], v["ecosystem"], v.get("version") or "")), "pipelineNotes": sorted(set(notes))}
+    # A flag that names this version (or every version) blocks; one that names only other versions is "checking", never
+    # the whole project, and does not fail the run (row 101, guard 323).
+    return report, 1 if blocked else 2 if unread else 0
 
 
 def replay_outward(row, rows):
@@ -851,11 +1017,16 @@ def replay_outward(row, rows):
         if data is None:
             return (target, "UNABLE", "its pinned skill could not be read")
         refs = package_refs(data.decode("utf-8", "replace"))
-        found = [(p, advisories_of(p)) for p in refs]
-        hits = [hit_of(p, g) for p, a in found for g in a or []]
-        if not hits and any(a is None for _, a in found):
+        found = [(p, osv_records(p), ghsa_malware_records(p)) for p in refs]
+        ids = [None if o is None or (g is None and not [v for v in o if not v.get("withdrawn")]) else
+               [v["id"] for v in o if not v.get("withdrawn")] + [a["ghsa_id"] for a in g or [] if not a.get("withdrawn_at")
+                                                                 and a["ghsa_id"] not in {x for v in o for x in v.get("aliases") or []}]
+               for p, o, g in found]
+        hits = [hit_of(p, i) for (p, _, _), a in zip(found, ids) for i in a or []]
+        if not hits and any(a is None for a in ids):
             hits = None
-        now = advisory_row(target, refs, hits)
+        verdicts = [package_verdict(p, o, g or []) for p, o, g in found if o is not None]
+        now = advisory_row(target, refs, hits, verdicts if hits is not None else None)
         return (target, "MATCH" if (now["outcome"], now["refs"]) == (row["outcome"], row.get("refs")) else "CHANGED", f"{row['outcome']} then, {now['outcome']} now")
     return (target, "UNABLE", "not a family this replay reads")
 
@@ -1223,6 +1394,12 @@ if __name__ == "__main__":
                   f"{hit.get('osv') or hit.get('ghsa')}{' (new or modified since ' + since + ')' if hit.get('new') else ''}", file=sys.stderr)
         for pkg in report["notRead"]:
             print(f"NOT_READ {pkg['ecosystem']}:{pkg['name']}: OSV could not be read; never counted as clean", file=sys.stderr)
+        for v in report["verdicts"]:
+            print(f"VERDICT {v['ecosystem']}:{v['package']}{'@' + v['version'] if v.get('version') else ''}: {v['card']} ("
+                  + "; ".join(f"{x['source']} {x['id']} {x['verdict']}{'' if x['reasoned'] else ', no reason given'}"
+                              f"{' on ' + ', '.join(x['versions']) if x['versions'] else ' on every version'}" for x in v["sources"]) + ")", file=sys.stderr)
+        for note in report["pipelineNotes"]:
+            print(f"PIPELINE {note}", file=sys.stderr)
         sys.exit(code)
     if args[:1] in (["--lint"], ["--status"]) and len(args) in (3, 4):
         # --lint DAYFILE INDEX [RENDER] / --status DAYFILE INDEX [RENDER]: HB-090's lint and its one status
