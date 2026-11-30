@@ -1,40 +1,37 @@
 {
   "repo": "hivepunk-632",
   "tool": "opendesign-9552-repro-checklist",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
-  "tree": "f6d80d543a44f36a744359760cbc6722ccda4c94",
-  "check_sha256": "78b3fdc56b51e014d9501026515bdba6aa2b81ce5cd2f8aee0179aca21a646c9",
-  "at": "2026-11-30T16:02:43Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46457174768",
-  "tail": "PASS load_rows missing file raises CsvError\nPASS load_rows missing column raises CsvError\nPASS tool main() on bad CSV exits 1\nPASS ARTIFACTS records 18-check design and unchanged data\nPASS ARTIFACTS records dataset, issue and host output note\nFAIL row without issue source rejected by tool (AssertionError('validate_rows accepted mutated rows'))\nself_test: 18 check(s), 1 failed\nEXIT=1",
+  "sha": "88e6fe2f6628b37130afd16d91ec6201c263701d",
+  "tree": "8db7f873e2de57d6ba77845189b2ac666624e592",
+  "check_sha256": "f23e08ffd36721a40aba6523a4b908b6aa270227413dc107b9ae0fe414ae0ed6",
+  "at": "2026-11-30T16:21:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46460766770",
+  "tail": "PASS row with no issue source (empty) rejected by tool\nPASS load_rows missing file raises CsvError\nPASS load_rows missing column raises CsvError\nPASS tool main() on bad CSV exits 1\nPASS ARTIFACTS records 19-check design and unchanged data\nPASS ARTIFACTS records dataset, issue and host output note\nself_test: 19 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
+    "commit": "88e6fe2f6628b37130afd16d91ec6201c263701d",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46457174768",
-    "tested_sha": "9e3610bd031bc9bac4f8ab370648ba7cadbeb085",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46460766770",
+    "tested_sha": "88e6fe2f6628b37130afd16d91ec6201c263701d",
+    "check_from": "same-change",
     "base_sha": "32888c89c97cd49a3c4a861e1494572a579eba69",
-    "check_sha256": "78b3fdc56b51e014d9501026515bdba6aa2b81ce5cd2f8aee0179aca21a646c9",
+    "check_sha256": "f23e08ffd36721a40aba6523a4b908b6aa270227413dc107b9ae0fe414ae0ed6",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
-  },
-  "verdict": "failed",
-  "verdict_at": "2026-11-30T16:17:36Z",
-  "verdict_by": "hivemindos"
+  }
 }
