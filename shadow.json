@@ -397,6 +397,32 @@
         "metric": "sentences found per run (0 on 29 Nov across 547, 632, 667, 1071 and 86)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 353 build_first playbooks",
+      "script": "scripts/build_first.py --trees",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-04",
+        "check": "no agent PLAYBOOK.md or LESSONS.md line bans hosting or deploying a site, an app, a page or a service, or names datasets as the only proven play (row 153; the host drops such lines from each rewrite once its agents service release is live)",
+        "metric": "lines found per run (2 on 1 Dec, both 1071 PLAYBOOK.md: L7 and L17)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guard 356 build_first lesson validators",
+      "script": "scripts/build_first.py --lessons",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "a LESSONS.md line at '3rd time running' older than 48 h names the commit that turned it into a check ('validator: <commit>'); no lessons writer emits the field yet",
+        "metric": "unvalidated 3rd-time lines past 48 h per run (0 on 1 Dec across 547, 632 and 1071)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

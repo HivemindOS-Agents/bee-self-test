@@ -65,6 +65,11 @@
 #   scripts/holder_wording.py      guard 305 (27 Nov 2026 update, section 74 item 4) with guard 313's wording: no
 #                                  "Holder-directed" and no holder step before ordinary work in bee-scouts' MONITOR.md and
 #                                  templates, or in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files
+#   scripts/build_first.py         guards 353 and 356 (30 Nov 2026 update, section 84.2, rows 153 and 156): no agent
+#                                  PLAYBOOK.md or LESSONS.md line bans hosting or deploying, or names datasets as the only
+#                                  proven play (the host's copy of the patterns is core bee-own-playbook.ts); a LESSONS.md
+#                                  line at "3rd time running" past 48 h names its validator commit (both report-only until
+#                                  their decide-by dates)
 #   scripts/readme_files.py        guard 307 (section 74 item 6): a guarded tool (readme_guard.json, 547's restored
 #                                  uniswap-v4-upgrade-watch) keeps every file its README names, and its newest self-test
 #                                  passed on its current files
@@ -115,7 +120,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**"]
 permissions: {}
 jobs:
   fixtures:
@@ -170,6 +175,7 @@ jobs:
           python3 scripts/rescore_writeback.py --self-test
           python3 scripts/launch_fix_guards.py --self-test
           python3 scripts/holder_wording.py --self-test
+          python3 scripts/build_first.py --self-test
           python3 scripts/readme_files.py --self-test
           python3 scripts/security_hygiene.py --self-test
           python3 -m unittest discover -s tests -p 'test_org_rules.py'
@@ -305,6 +311,10 @@ jobs:
               && git -C "$RUNNER_TEMP/scouts-wording" sparse-checkout set templates; } || python3 scripts/live_gate.py unread "guard 305 holder_wording templates" "bee-scouts"
           python3 scripts/live_gate.py run "guard 305 holder_wording templates" -- python3 scripts/holder_wording.py --scouts "$RUNNER_TEMP/scouts-wording"
           python3 scripts/live_gate.py run "guard 305 holder_wording agent files" -- python3 scripts/holder_wording.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: Live, guards 353 and 356 no hosting ban or dataset-only line in the agents' PLAYBOOK and LESSONS files, and every 3rd-time lesson past 48 h names its validator (report-only until their decide-by dates)
+        run: |
+          python3 scripts/live_gate.py run "guard 353 build_first playbooks" -- python3 scripts/build_first.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
+          python3 scripts/live_gate.py run "guard 356 build_first lesson validators" -- python3 scripts/build_first.py --lessons "$RUNNER_TEMP"/trees/hivepunk-*
       - name: Live, guard 307 a guarded tool keeps every file its README names and is self-tested on its current files (enforced)
         run: |
           python3 scripts/live_gate.py run "guard 307 readme_files" -- python3 scripts/readme_files.py --live --guard readme_guard.json --results results
