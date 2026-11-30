@@ -1,7 +1,7 @@
 {
   "schema": "hive.bazaar-intent-rank.v1",
   "date": "2026-11-30",
-  "startedAt": "2026-11-30T06:01:14Z",
+  "startedAt": "2026-11-30T16:02:39Z",
   "fixture": {
     "path": "fixtures/bazaar-intents/bazaar-intents.json",
     "sha256": "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6",
@@ -13,7 +13,7 @@
   ],
   "paid": false,
   "complete": true,
-  "finishedAt": "2026-11-30T06:01:28Z",
+  "finishedAt": "2026-11-30T16:02:55Z",
   "search": {
     "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search",
     "network": "eip155:8453",
@@ -57,7 +57,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:14Z",
+      "fetchedAt": "2026-11-30T16:02:39Z",
       "attempts": 1,
       "flags": []
     },
@@ -75,12 +75,12 @@
       "top": {
         "host": "api.agentstools.dev",
         "resource": "https://api.agentstools.dev/search/news",
-        "l30DaysUniquePayers": 4
+        "l30DaysUniquePayers": 5
       },
       "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:15Z",
+      "fetchedAt": "2026-11-30T16:02:40Z",
       "attempts": 1,
       "flags": []
     },
@@ -103,7 +103,7 @@
       "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:15Z",
+      "fetchedAt": "2026-11-30T16:02:41Z",
       "attempts": 1,
       "flags": []
     },
@@ -126,7 +126,7 @@
       "resultCount": 15,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:16Z",
+      "fetchedAt": "2026-11-30T16:02:42Z",
       "attempts": 1,
       "flags": []
     },
@@ -149,7 +149,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:17Z",
+      "fetchedAt": "2026-11-30T16:02:42Z",
       "attempts": 1,
       "flags": []
     },
@@ -157,7 +157,7 @@
       "id": "reddit-voc",
       "query": "reddit voice of customer research",
       "expect": "listed",
-      "bestRank": 1,
+      "bestRank": 2,
       "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create",
       "resourceIsExpected": true,
       "expectedFound": [
@@ -168,7 +168,7 @@
       "l30DaysTotalCalls": 1,
       "hiveHits": [
         {
-          "rank": 1,
+          "rank": 2,
           "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create"
         },
         {
@@ -177,14 +177,14 @@
         }
       ],
       "top": {
-        "host": "api.hivemindos.app",
-        "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create",
-        "l30DaysUniquePayers": 1
+        "host": "social.duoleads.com",
+        "resource": "https://social.duoleads.com/v1/reddit/search",
+        "l30DaysUniquePayers": 7
       },
       "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:18Z",
+      "fetchedAt": "2026-11-30T16:02:43Z",
       "attempts": 1,
       "flags": []
     },
@@ -204,10 +204,10 @@
         "resource": "https://agent-data-tools.revmesh2074.workers.dev/crypto/research",
         "l30DaysUniquePayers": 2
       },
-      "resultCount": 12,
+      "resultCount": 11,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:18Z",
+      "fetchedAt": "2026-11-30T16:02:44Z",
       "attempts": 1,
       "flags": []
     },
@@ -222,7 +222,7 @@
         "https://api.hivemindos.app/v1/x402/svg-studio/svgs.vectorize"
       ],
       "l30DaysUniquePayers": 2,
-      "l30DaysTotalCalls": 17,
+      "l30DaysTotalCalls": 16,
       "hiveHits": [
         {
           "rank": 3,
@@ -241,7 +241,7 @@
       "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:19Z",
+      "fetchedAt": "2026-11-30T16:02:45Z",
       "attempts": 1,
       "flags": []
     },
@@ -264,7 +264,7 @@
       "resultCount": 19,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:20Z",
+      "fetchedAt": "2026-11-30T16:02:46Z",
       "attempts": 1,
       "flags": []
     },
@@ -287,7 +287,7 @@
       "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:20Z",
+      "fetchedAt": "2026-11-30T16:02:47Z",
       "attempts": 1,
       "flags": []
     },
@@ -303,7 +303,7 @@
         "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/photo-keyworder/analyses"
       ],
       "l30DaysUniquePayers": 1,
-      "l30DaysTotalCalls": 13,
+      "l30DaysTotalCalls": 12,
       "hiveHits": [
         {
           "rank": 1,
@@ -322,7 +322,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:21Z",
+      "fetchedAt": "2026-11-30T16:02:47Z",
       "attempts": 1,
       "flags": []
     },
@@ -338,7 +338,7 @@
         "https://api.hivemindos.app/v1/x402/leadgen-data/leads.nearby"
       ],
       "l30DaysUniquePayers": 1,
-      "l30DaysTotalCalls": 12,
+      "l30DaysTotalCalls": 11,
       "hiveHits": [
         {
           "rank": 2,
@@ -357,7 +357,7 @@
       "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:22Z",
+      "fetchedAt": "2026-11-30T16:02:48Z",
       "attempts": 1,
       "flags": []
     },
@@ -366,7 +366,7 @@
       "query": "onchain token transfers and holder flows",
       "expect": "listed",
       "bestRank": 2,
-      "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.flows",
+      "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.transfers",
       "resourceIsExpected": true,
       "expectedFound": [
         "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.flows",
@@ -377,11 +377,11 @@
       "hiveHits": [
         {
           "rank": 2,
-          "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.flows"
+          "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.transfers"
         },
         {
           "rank": 3,
-          "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.transfers"
+          "resource": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.flows"
         }
       ],
       "top": {
@@ -392,7 +392,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:23Z",
+      "fetchedAt": "2026-11-30T16:02:49Z",
       "attempts": 1,
       "flags": []
     },
@@ -408,7 +408,7 @@
         "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/testnet-faucet/claims"
       ],
       "l30DaysUniquePayers": 2,
-      "l30DaysTotalCalls": 13,
+      "l30DaysTotalCalls": 12,
       "hiveHits": [
         {
           "rank": 1,
@@ -427,7 +427,7 @@
       "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:23Z",
+      "fetchedAt": "2026-11-30T16:02:50Z",
       "attempts": 1,
       "flags": []
     },
@@ -450,7 +450,7 @@
       "resultCount": 3,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:24Z",
+      "fetchedAt": "2026-11-30T16:02:51Z",
       "attempts": 1,
       "flags": []
     },
@@ -485,7 +485,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:25Z",
+      "fetchedAt": "2026-11-30T16:02:51Z",
       "attempts": 1,
       "flags": []
     },
@@ -505,10 +505,10 @@
         "resource": "https://agentsvc.io/api/v1/proxy/agent-memory",
         "l30DaysUniquePayers": 2
       },
-      "resultCount": 12,
+      "resultCount": 11,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:26Z",
+      "fetchedAt": "2026-11-30T16:02:52Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -532,7 +532,7 @@
       "resultCount": 17,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:26Z",
+      "fetchedAt": "2026-11-30T16:02:53Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -556,7 +556,7 @@
       "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:27Z",
+      "fetchedAt": "2026-11-30T16:02:54Z",
       "attempts": 1,
       "flags": []
     },
@@ -579,7 +579,7 @@
       "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-11-30T06:01:28Z",
+      "fetchedAt": "2026-11-30T16:02:55Z",
       "attempts": 1,
       "flags": []
     }
