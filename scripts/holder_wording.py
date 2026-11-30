@@ -321,11 +321,14 @@ def self_test():
         good = label_problems(root)
     org_cases += [("guard 361: GOAL.md's verified, rule_map's partly status, about line and counts", len(bad) == 4), ("guard 361: checked and in part pass", good == [])]
     # Guards 401 and 402: the receipt agent 632's pilot publishes (the agents service's test writes the same shape).
+    # Base's explorer from the one chain config (chain_literals.py): never a literal here.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import chains  # noqa: E402
     good_receipt = {"agent": "632", "by": "agent 632, HivemindOS", "label": REPPO_LABEL, "statement": reppo_statement("632"),
                     "id": "ev_42", "taskType": "action", "status": "COMPLETED", "score": 82, "route": "ship", "confidence": "high",
                     "creditsCharged": 440, "createdAt": "2026-12-02T10:06:00.000Z", "completedAt": "2026-12-02T10:07:00.000Z",
                     "artifactUrl": "https://github.com/HivemindOS-Agents/hivepunk-632/blob/b99b280/tools/hf-dataset-card-lint/SELFTEST_OUTPUT.md",
-                    "inputSha256": "a" * 64, "settlementTx": "https://basescan.org/tx/0x" + "7" * 64}
+                    "inputSha256": "a" * 64, "settlementTx": chains.get("base")["explorer"] + "/tx/0x" + "7" * 64}
     reppo = lambda **over: reppo_receipt_problems("r", {**good_receipt, **over})
     with tempfile.TemporaryDirectory() as root:
         os.makedirs(os.path.join(root, "proofs", "reppo"))
