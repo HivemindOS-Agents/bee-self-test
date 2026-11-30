@@ -423,6 +423,58 @@
         "metric": "unvalidated 3rd-time lines past 48 h per run (0 on 1 Dec across 547, 632 and 1071)"
       },
       "decisions": []
+    },
+    {
+      "id": "guards 329 340 repair_rules closes",
+      "script": "scripts/repair_rules.py detect --only closes",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "a step repair's receipt closed by a later step whose own judge failed (closed_on_failed_judge) or has no judgement file (closed_without_judge), with no .reopen.json beside it; an open step repair with a passing judgement of its play newer than its last failure (30 Nov update row 140). Its fixtures are required in the fixtures step",
+        "metric": "closed_on_failed_judge + closed_without_judge per run (9 + 1 on 30 Nov across 547, 632 and 1071: 547 publish-dataset e2-e6, 632 publish-dataset e1 and e4, 1071 research e1 and publish-dataset e3; 1071 build-tool e1); 0 is the done-when"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guards 334 341 repair_rules reasons",
+      "script": "scripts/repair_rules.py detect --only reasons",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "a receipt or health row whose cause says no reason was recorded while its step's judgement or LESSONS line has one (reason_dropped); a judgement that failed on the reason it set aside as another play's (failed_for_other_play) (row 141 and the first fix). Its fixtures are required in the fixtures step",
+        "metric": "reason_dropped + failed_for_other_play per run (5 + 0 on 30 Nov across 547, 632 and 1071: the three ESCALATED pay-outside rows, 547 publish-dataset e2 and 632's publish-dataset row)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guard 344 repair_rules rests",
+      "script": "scripts/repair_rules.py detect --only rests",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "a 'rests until' line in an agent's LESSONS.md whose reason is not a real-risk class: money or the spend cap, security, identity, a shared wallet, the kill switch (row 146)",
+        "metric": "minor-cause rests per run (2 on 30 Nov: 547 research on a duplicate subject, 1071 publish-dataset on tool_no_data); 0 for 72 h is the done-when"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guard 345 repair_rules parks",
+      "script": "scripts/repair_rules.py detect --only parks",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-12-07",
+        "check": "a reopened (.reopen.json or .relabel.json) open repair whose delivery is still unknown 2 h after the reopen; a PARKED repair with no attempt in 48 h and no funds pause; a receipt released on a test-edit-only pass with no reopen or relabel beside it (row 147)",
+        "metric": "reopened_delivery_unknown + stale_park + test_edit_released per run (1 + 0 + 3 on 30 Nov: 547 fixprotocol; 547 gfx950 e1, 547 opp-824 e2, 632 uniswap e4)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

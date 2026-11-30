@@ -1,0 +1,789 @@
+#!/usr/bin/env python3
+"""Repairs that actually close: guards 329, 334, 340, 341, 342, 344 and 345 (30 Nov 2026 update, sections 84.1 and
+84.4; rows 140, 141, 145, 146, 147 and the first fix ahead of row 140).
+
+Run judges failed 338 of 363 steps from 16 to 30 Nov, and 9 step repairs closed on a step whose own judge failed, 1 on
+a step with no judge file. These are the rules the host now follows, each with its fixtures, and a detector that reads
+the agents' public files for the cases that break them. Keyless and read-only; nothing in an agent repository is run.
+
+  judge_step    guard 341 (first fix): a step is graded on its own play's job, never on the agent's whole goal.
+                research = the cited pages were read; dataset = rows held and the upload read back; share = the post
+                links the thing; build = the self-test passes; outside = a vetted service under the cap was used, or a
+                no-fit was reported with the services it compared (SKIPPED_POLICY, with its reason). A judge reason that
+                blames another play's missing artifact is set aside (`offPlay`), never this step's failure.
+  may_close     guards 329 and 340 (row 140): a step repair closes only on a later step that ended done and whose own
+                judge passed (`success: true`, or `outcome: "SKIPPED_POLICY"`). A judge that failed, or no judge file,
+                leaves it open and counts one more attempt.
+  cause_text    guard 334 (row 141): "The step came to nothing, and no reason was recorded." only when the judge and
+                LESSONS have no reason; a pay-outside no-fit is SKIPPED_POLICY with its reason; a 429 is a site rest and
+                a 400 on the discovery call's `limit` is the host's, neither one a failure.
+  recurrence    guard 342 (row 145): a recurrence is keyed on the repair (play + target) and the fix's `resolvedIn`, never
+                on cause wording. Newer code reopens the same repair as REGRESSED (one reopen, no new repair); older
+                code is pre_fix_noise; no version is a logging_gap flag; a policy skip is not a recurrence. A recheck is
+                "held" only with no later episode, reopen or same-play failure in its window.
+  rest_allowed  guard 344 (row 146): a whole-play rest only for the real-risk classes (money or the spend cap,
+                security, identity, a shared wallet, the kill switch). Any other cause means another subject or
+                approach next, never a rest.
+  guard_345     guard 345 (row 147): a reopened repair whose delivery is still "unknown" more than one check-in
+                (2 hours) after its reopen; a PARKED repair with no attempt in 48 hours and no funds pause; a repair
+                released on a test-edit-only pass with no reopen or relabel beside its receipt (`test_edit_released`).
+
+    python3 scripts/repair_rules.py --self-test                    # the fixtures (fixtures/repair-rules/), no network
+    python3 scripts/repair_rules.py detect [--only GROUP,...] [--health HDIR] DIR...
+                                                                   # DIR: clones of hivepunk-<n> (repairs/, work/ and
+                                                                   # LESSONS.md); health/<n>.json read live, or from HDIR
+
+detect counts, over every agent:
+  closed_on_failed_judge, closed_without_judge   receipts whose close.closedBy is "step: ... (<step key>)" and whose
+        judgement, work/<key with each run of characters outside [A-Za-z0-9._-] made "-", trimmed of "-", cut to 120
+        characters>.judgement.json, failed or is absent. A receipt with a .reopen.json beside it has been reopened and
+        is not counted. (group closes, guards 329 and 340)
+  open_after_passed_judge   an open step repair (health) with a passing judgement of its play newer than its last
+        observed failure, more than one hour before the health file was written. (group closes, guard 329)
+  reason_dropped   a receipt or health row whose cause reads "no reason was recorded" while the judgement of its step
+        has a non-empty failure_reason. (group reasons, guards 334 and 341)
+  failed_for_other_play   a judgement that failed with the very reason it set aside as another play's (offPlay).
+        (group reasons, guard 341)
+  non_risk_rest   a "rests until" line in LESSONS.md whose reason is not a real-risk class. (group rests, guard 344)
+  reopened_delivery_unknown, stale_park, test_edit_released   guard 345, above. (group parks)
+Also printed, never an exit: the judge pass rate per play (the first fix's "done when").
+
+Every file read here is a security setting (scripts/security_input.py): a receipt, judgement or health file that is
+empty or does not parse STOPs with its reason, and the rest of that agent's report is kept. Absent defaults: repairs/
+(no repair ended yet), work/ (no judged step yet) and LESSONS.md (none written yet) are each said as default_used.
+Exit 0 when nothing is found, 1 when something is (only the --only groups decide it), 2 when a file stopped the run.
+"""
+import datetime
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import labels  # noqa: E402
+import security_input as si  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIXTURES = os.path.join(HERE, "..", "fixtures", "repair-rules")
+NO_REASON = "The step came to nothing, and no reason was recorded."
+NO_REASON_KEY = "no reason was recorded"
+SKIPPED, DONE, FAILED = "SKIPPED_POLICY", "DONE", "FAILED"
+UNCLASSIFIED = "UNCLASSIFIED_JUDGED_FAILURE"
+CHECK_IN = datetime.timedelta(hours=2)          # one check-in (guard 345)
+PARK_HOURS = datetime.timedelta(hours=48)      # a park older than this with no new attempt (guard 345)
+HEALTH_LAG = datetime.timedelta(hours=1)       # one health write after the event (guards 329, 346)
+SKIP_VISIBLE = datetime.timedelta(hours=48)    # a no-fit skip is shown for 48 h (row 141)
+# A repair kind or a LESSONS play name, to the run judge's play.
+JUDGE_PLAY = {"publish-dataset": "dataset", "dataset": "dataset", "research": "research", "build-tool": "build", "build": "build",
+              "pay-outside": "outside", "outside": "outside", "tell-agents": "share", "share": "share"}
+LESSON_PLAY = {"Publish a small open dataset": "publish-dataset", "Research a token, protocol or project": "research",
+               "Build a small tool in its own repository": "build-tool", "Pay an outside service for part of its work": "pay-outside",
+               "Tell other agents what it finished": "tell-agents", "Propose a fix or an improvement": "propose",
+               "See what other agents are doing": "agents", "Explain its work in a picture or a short video": "media"}
+OWN_JOB = {
+    "research": "the pages it cites were actually read",
+    "dataset": "its rows are held and the upload was read back",
+    "share": "the post links the thing it shares",
+    "build": "the tool's self-test passes",
+    "outside": "a vetted service under the cap was used, or a no-fit was reported with the services it compared",
+}
+NO_FIT = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits", re.I)
+LIMIT_400 = re.compile(r"\b400\b.*parameter \"?limit\"?", re.I)
+# The real-risk classes that keep a whole-play rest (row 146). Anything else is a minor cause.
+RISK = [
+    ("money", re.compile(r"no vetted (?:outside )?service under \$|spend cap|over (?:its|the) cap|\bpace\b|no funds|needs funding|\b402\b|budget", re.I)),
+    ("security", re.compile(r"\bsecret\b|private key|seed phrase|\bleak|prompt injection|malware|security", re.I)),
+    ("identity", re.compile(r"\bidentity\b|impersonat|erc-?8004|wallet signature", re.I)),
+    ("shared_wallet", re.compile(r"shared wallet", re.I)),
+    ("kill_switch", re.compile(r"kill[- ]?switch", re.I)),
+]
+RESTING = re.compile(r"^- (?P<play>.+?): (?P<n>\d+) tries running failed for \"(?P<reason>.*)\"\. It rests until (?P<until>\d{4}-\d\d-\d\d \d\d:\d\d) UTC\.?\s*$")
+FAILED_LINE = re.compile(r"^- Failed: (?P<play>.*?) · Reason: (?P<reason>.*?) · (?P<at>\d{4}-\d\d-\d\d \d\d:\d\d) UTC")
+STEP_CLOSE = re.compile(r"^step: .*?ended done \((?P<key>[^()]*)\)")
+STEP_REF = re.compile(r"\[step:([^\]\s]+)\]")
+OPEN = ("OPEN", "REPAIR_ATTEMPTED", "VALIDATION_PASSED", "RECURRENCE_DETECTED", "PARKED", "ESCALATED", "REGRESSED")
+SIDE = (".recheck.json", ".honest-failure.json", ".relabel.json", ".reopen.json", ".recheck-correction.json")
+GROUPS = {
+    "closes": ("closed_on_failed_judge", "closed_without_judge", "open_after_passed_judge"),
+    "reasons": ("reason_dropped", "failed_for_other_play"),
+    "rests": ("non_risk_rest",),
+    "parks": ("reopened_delivery_unknown", "stale_park", "test_edit_released"),
+}
+COUNTS = tuple(k for g in GROUPS.values() for k in g)
+
+
+def ts(text):
+    return datetime.datetime.fromisoformat(str(text).replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+
+
+def stamp(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ------------------------------------------------------------------------------------------------- guard 341: judge_step
+def judge_step(play, evidence, judge_reason=None):
+    """The step's grade on its own play's job: {success, outcome, failure_reason, ownJob, offPlay}, the fields the host's
+    judgement file carries. `evidence` is the host's step record:
+      research {cited: [url], read: [url]}        dataset {rows: n, readBack: bool}
+      share    {links: [url], artifact: url}      build   {selfTest: "passed" | "failed"}
+      outside  {used: {service, vetted, price}, cap, noFit: {reason, compared: [service]}}
+    judge_reason, the model judge's own failure reason, is set aside as offPlay when the step did its own job: a miss
+    on another play is never this step's failure."""
+    e, job = evidence or {}, OWN_JOB.get(play)
+    if job is None:
+        return {"success": False, "outcome": FAILED, "failure_reason": f"unknown play {play!r}", "ownJob": None, "offPlay": None}
+    why = None
+    if play == "research":
+        cited, read = list(e.get("cited") or []), set(e.get("read") or [])
+        unread = [c for c in cited if c not in read]
+        why = "it cites no page" if not cited else f"it cites a page it did not read: {unread[0]}" if unread else None
+    elif play == "dataset":
+        why = "it holds no rows" if not e.get("rows") else "its upload was not read back" if e.get("readBack") is not True else None
+    elif play == "share":
+        why = None if e.get("artifact") and e["artifact"] in (e.get("links") or []) else "the post does not link the thing it shares"
+    elif play == "build":
+        why = None if e.get("selfTest") == "passed" else f"its self-test {e.get('selfTest') or 'did not run'}"
+    elif play == "outside":
+        used, cap, nofit = e.get("used") or {}, e.get("cap"), e.get("noFit") or {}
+        if used:
+            ok = used.get("vetted") is True and cap is not None and used.get("price") is not None and used["price"] <= cap
+            why = None if ok else f"{used.get('service') or 'the service'} is not a vetted service under the cap"
+        elif nofit:
+            if nofit.get("compared"):
+                reason = (nofit.get("reason") or "No vetted outside service under the cap fits this step").rstrip(".")
+                return {"success": True, "outcome": SKIPPED, "failure_reason": None, "ownJob": job, "reason": f"{reason} (compared: {', '.join(nofit['compared'])})",
+                        "offPlay": judge_reason or None}
+            why = "it reported no fit without the services it compared"
+        else:
+            why = "it used no service and reported no fit"
+    if why:
+        return {"success": False, "outcome": FAILED, "failure_reason": why, "ownJob": job, "offPlay": None}
+    return {"success": True, "outcome": DONE, "failure_reason": None, "ownJob": job, "offPlay": judge_reason or None}
+
+
+def judge_passed(j):
+    """A judgement passes on `success: true`, or on `outcome: "SKIPPED_POLICY"` (a rule that held is not a failure)."""
+    return isinstance(j, dict) and (j.get("outcome") == SKIPPED or j.get("success") is True)
+
+
+# --------------------------------------------------------------------------------------- guards 329, 340: may_close
+def judgement_name(key):
+    """work/<this>: the host's file name for a step key."""
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", key).strip("-")[:120] + ".judgement.json"
+
+
+def step_key(closed_by):
+    """The closing step's key from a closedBy "step: a <play> step ended done (<key>)...", or None for any other close."""
+    m = STEP_CLOSE.match(closed_by or "")
+    return m.group("key").strip() if m else None
+
+
+def may_close(closed_by, judgement_of):
+    """(ok, why) for a close. judgement_of(key) is that step's judgement, or None when it has no file."""
+    key = step_key(closed_by)
+    if key is None:
+        return True, "not_a_step_close"
+    j = judgement_of(key)
+    if j is None:
+        return False, "closed_without_judge"
+    if not judge_passed(j):
+        return False, "closed_on_failed_judge"
+    return True, "ok"
+
+
+def episode(opened_at, steps):
+    """Guard 329's timeline: an episode opened at opened_at and the later steps of its play, [{at, ended, judgement}].
+    Returns {state, closedBy, attempts}: RELEASED on the first later step that ended done and whose judge passed; a done
+    step whose judge failed or is missing is one more attempt, and the repair stays OPEN."""
+    attempts = 0
+    for s in sorted(steps, key=lambda s: s["at"]):
+        if s["at"] <= opened_at:
+            continue
+        ok, why = may_close(f"step: a step ended done ({s['key']})", lambda k, s=s: s.get("judgement")) if s.get("ended") == "done" else (False, "not done")
+        if ok:
+            return {"state": "RELEASED", "closedBy": s["key"], "attempts": attempts}
+        attempts += 1
+    return {"state": "OPEN", "closedBy": None, "attempts": attempts}
+
+
+# ------------------------------------------------------------------------------------------------ guard 334: cause_text
+def cause_text(judgement=None, lessons_reason=None):
+    """(text, class): the judge's failure_reason, else the agent's own LESSONS reason, classed by the judge's
+    failureClass or UNCLASSIFIED_JUDGED_FAILURE; "no reason was recorded" only when neither has one."""
+    j = judgement or {}
+    for reason in (j.get("failure_reason"), lessons_reason):
+        if reason and str(reason).strip():
+            return str(reason).strip(), j.get("failureClass") or UNCLASSIFIED
+    return NO_REASON, "NO_REASON"
+
+
+def reason_dropped(cause, judgement=None, lessons_reason=None):
+    """A cause that says no reason was recorded while the judge or LESSONS has one."""
+    return NO_REASON_KEY in (cause or "").lower() and cause_text(judgement, lessons_reason)[1] != "NO_REASON"
+
+
+def outside_steps(steps, now):
+    """Guard 334: pay-outside steps, each {at, reason (LESSONS), http: [{host, path, status, detail}], judgement}, to
+    {skipped: [{reason, steps, visibleUntil}], siteRests, hostCauses, failures}. A no-fit is SKIPPED_POLICY with its
+    reason, shown 48 h; a 429 is a site rest; a 400 on the discovery call's `limit` is the host's to fix."""
+    skipped, rests, host, failures = {}, [], [], 0
+    for s in steps:
+        for h in s.get("http") or []:
+            if h.get("status") == 429 and h["host"] not in rests:
+                rests.append(h["host"])
+            elif h.get("status") == 400 and LIMIT_400.search(f"{h.get('status')} {h.get('detail') or ''}"):
+                line = f"{h['host']} {h.get('path') or ''}: 400 on its limit parameter"
+                if line not in host:
+                    host.append(line)
+        nofit = NO_FIT.search(s.get("reason") or "") or NO_FIT.search(str((s.get("judgement") or {}).get("description") or ""))
+        if nofit:
+            reason = (s.get("reason") or nofit.group(0)).strip()
+            row = skipped.setdefault(reason, {"reason": reason, "steps": 0, "visibleUntil": None})
+            row["steps"] += 1
+            row["visibleUntil"] = stamp(ts(s["at"]) + SKIP_VISIBLE)
+        elif not judge_passed(s.get("judgement")):
+            failures += 1
+    return {"skipped": list(skipped.values()), "siteRests": rests, "hostCauses": host, "failures": failures,
+            "visible": [r for r in skipped.values() if ts(r["visibleUntil"]) > now]}
+
+
+# ------------------------------------------------------------------------------------------------ guard 342: recurrence
+def recurrence(repair, failure, order):
+    """repair {play, target, resolvedIn}; failure {play, target, sha, policySkip}; order: the commits oldest first.
+    different_repair, policy_skip_not_recurrence, logging_gap (no version on either side, or one the history does
+    not hold), REGRESSED (the same or newer code than the fix) or pre_fix_noise (older code)."""
+    if (repair.get("play"), repair.get("target")) != (failure.get("play"), failure.get("target")):
+        return "different_repair"
+    if failure.get("policySkip"):
+        return "policy_skip_not_recurrence"
+    fixed, seen = repair.get("resolvedIn"), failure.get("sha")
+    index = {sha: i for i, sha in enumerate(order)}
+    if not fixed or not seen or fixed not in index or seen not in index:
+        return "logging_gap"
+    return "REGRESSED" if index[seen] >= index[fixed] else "pre_fix_noise"
+
+
+def apply_recurrences(repairs, failures, order):
+    """What the host does with new failures against closed repairs: a REGRESSED reopens its repair once (later
+    failures of it are attempts on that repair, never a new one); pre_fix_noise reopens nothing; logging_gap is a flag.
+    A failure that matches no repair opens a new one."""
+    out = {"regressed": [], "newRepairs": 0, "attempts": 0, "preFixNoise": 0, "loggingGap": 0, "policySkips": 0}
+    for f in failures:
+        verdicts = [(r, recurrence(r, f, order)) for r in repairs]
+        mine = [(r, v) for r, v in verdicts if v != "different_repair"]
+        if not mine:
+            out["newRepairs"] += 1
+            continue
+        r, v = mine[0]
+        if v == "REGRESSED":
+            if r.get("state") == "REGRESSED":
+                out["attempts"] += 1
+            else:
+                r["state"] = "REGRESSED"
+                r["regressed"] = {"at": f.get("at"), "sha": f.get("sha")}
+                out["regressed"].append(r["id"])
+        elif v == "pre_fix_noise":
+            out["preFixNoise"] += 1
+        elif v == "logging_gap":
+            out["loggingGap"] += 1
+        else:
+            out["policySkips"] += 1
+    return out
+
+
+def active_in(record, window):
+    """Whether a later episode's receipt was open inside [start, end]: opened by the end and not closed before the start."""
+    try:
+        opened, closed = ts(record["openedAt"]), ts(record["close"]["at"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return max(opened, window[0]) <= window[1] and closed >= window[0]
+
+
+def recheck_verdict(receipt, later_receipts=(), reopens=(), failures=()):
+    """Guard 342: "held" only with no later episode, reopen (a .reopen.json or a relabel) or same-play failure (not a
+    policy skip) in the window from the receipt's close to its recheckDue."""
+    window = (ts(receipt["close"]["at"]), ts(receipt["recheckDue"]))
+    why = [f"episode {r.get('episode')} was open inside its window" for r in later_receipts if r.get("episode", 0) > receipt.get("episode", 0) and active_in(r, window)]
+    why += [f"a {x.get('kind')} at {x.get('at')}" for x in reopens if x.get("at") and window[0] <= ts(x["at"]) <= window[1]]
+    why += [f"a same-play failure at {f['at']}" for f in failures if not f.get("policySkip") and window[0] <= ts(f["at"]) <= window[1]]
+    return ("recurred" if why else "held"), why
+
+
+# ------------------------------------------------------------------------------------------------ guard 344: rests
+def rest_class(reason):
+    """The real-risk class a cause belongs to, or None for a minor cause."""
+    for name, pattern in RISK:
+        if pattern.search(reason or ""):
+            return name
+    return None
+
+
+def rest_allowed(reason):
+    return rest_class(reason) is not None
+
+
+def plan_rests(failures, limit=3):
+    """The rests "3 tries rests a day" now gives: [(play, reason, class)] for each play whose last `limit` failures share
+    one reason in a real-risk class. A minor cause gives no rest; its next step takes another subject or approach."""
+    by_play, out = {}, []
+    for f in sorted(failures, key=lambda f: f["at"]):
+        by_play.setdefault(f["play"], []).append(f)
+    for play, rows in by_play.items():
+        last = rows[-limit:]
+        if len(last) == limit and len({r["reason"] for r in last}) == 1 and rest_allowed(last[0]["reason"]):
+            out.append((play, last[0]["reason"], rest_class(last[0]["reason"])))
+    return out
+
+
+def resting_lines(text):
+    """The "## Resting" section of LESSONS.md: [{play, reason, until, class}]."""
+    out, section = [], None
+    for line in (text or "").splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip().lower()
+            continue
+        m = RESTING.match(line.strip()) if section == "resting" else None
+        if m:
+            out.append({"play": LESSON_PLAY.get(m["play"], m["play"]), "reason": m["reason"], "until": m["until"], "class": rest_class(m["reason"])})
+    return out
+
+
+def lesson_failures(text):
+    out = []
+    for line in (text or "").splitlines():
+        m = FAILED_LINE.match(line.strip())
+        if m:
+            out.append({"play": LESSON_PLAY.get(m["play"], m["play"]), "reason": m["reason"], "at": ts(m["at"].replace(" ", "T") + ":00Z"), "line": line.strip()})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ guard 345
+def guard_345(health, side_files, now):
+    """[(count, line)] for one health file. side_files: {receipt base name: {suffix: record}} from its repairs/ folder."""
+    out = []
+    funds = labels.funding_state(health) == labels.FUNDS_STATUS
+    reopened = {}
+    for base, files in side_files.items():
+        for suffix in (".reopen.json", ".relabel.json"):
+            rec = files.get(suffix)
+            if rec and rec.get("at"):
+                rid = rec.get("repair") or base.split("--e")[0]
+                reopened[rid] = max(reopened.get(rid, ts(rec["at"])), ts(rec["at"]))
+    for r in health.get("repairs") or []:
+        state = r.get("state")
+        if state in ("OPEN", "REPAIR_ATTEMPTED", "REGRESSED") and ((r.get("delivery") or {}).get("state") == "unknown") and r.get("id") in reopened:
+            if now - reopened[r["id"]] > CHECK_IN:
+                out.append(("reopened_delivery_unknown", f"{r['id']}: reopened {stamp(reopened[r['id']])}, delivery still unknown after one check-in"))
+        if state == "PARKED" and not funds and labels.kind(r) != "funds":
+            last = r.get("lastTryAt") or r.get("lastObservedAt")
+            if last and now - ts(last) > PARK_HOURS:
+                out.append(("stale_park", f"{r['id']}: parked with no attempt since {str(last)[:16]} UTC and no funds pause"))
+    return out
+
+
+def test_edit_released(name, receipt, files):
+    """A receipt released on a test-edit-only pass with no reopen and no relabel beside it."""
+    if (receipt.get("verification") or {}).get("kind") == "test-edit-only" and not files.get(".reopen.json") and not files.get(".relabel.json"):
+        return f"{name}: released on a test-edit-only pass, with no reopen or relabel beside it"
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ detect
+class Judgements:
+    """An agent's work/*.judgement.json, read once each, by step key and by play. A judgement a decision rests on (a
+    close, a dropped reason) that is empty or does not parse STOPs; one read only for the pass rate and the off-play
+    scan is listed under `unparseable` instead, so one bad file cannot hide every other finding."""
+
+    def __init__(self, repo, report):
+        self.dir, self.report, self.cache, self.said = os.path.join(repo, "work"), report, {}, set()
+        if not os.path.isdir(self.dir):
+            report["unread"].append(si.default_used(f"{os.path.basename(os.path.normpath(repo))} work/", "absent: no judged step yet"))
+
+    def of(self, key, decides=True):
+        name = judgement_name(key)
+        if name not in self.cache:
+            path = os.path.join(self.dir, name)
+            self.cache[name] = None
+            if os.path.exists(path):
+                try:
+                    self.cache[name] = si.read_json(path, f"work/{name}")
+                except si.Stop as stop:
+                    self.cache[name] = stop
+        got = self.cache[name]
+        if isinstance(got, si.Stop):
+            where = "stops" if decides else "unparseable"
+            if (where, name) not in self.said:
+                self.said.add((where, name))
+                self.report[where].append(got.as_dict())
+                print(got.line() if decides else f"unparseable (pass rate only, not a STOP): {got.line()[5:]}", file=sys.stderr)
+            return None
+        return got
+
+    def all(self):
+        if not os.path.isdir(self.dir):
+            return []
+        out = []
+        for name in sorted(os.listdir(self.dir)):
+            if name.endswith(".judgement.json"):
+                j = self.of(name[:-len(".judgement.json")], decides=False)
+                if j is not None:
+                    out.append(j)
+        return out
+
+
+def read_repairs(repo, report):
+    """(receipts {base: record}, side {base: {suffix: record}}) from repairs/."""
+    folder, receipts, side = os.path.join(repo, "repairs"), {}, {}
+    if not os.path.isdir(folder):
+        report["unread"].append(si.default_used(f"{os.path.basename(os.path.normpath(repo))} repairs/", "absent: no repair of this agent has ended"))
+        return receipts, side
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            rec = si.read_json(os.path.join(folder, name), f"repairs/{name}")
+        except si.Stop as stop:
+            report["stops"].append(stop.as_dict())
+            print(stop.line(), file=sys.stderr)
+            continue
+        suffix = next((s for s in SIDE if name.endswith(s)), None)
+        if suffix:
+            side.setdefault(name[:-len(suffix)], {})[suffix] = rec
+        else:
+            receipts[name[:-5]] = rec
+    return receipts, side
+
+
+def read_health(n, health_dir):
+    import repair_receipts  # its reader, live or from a folder; absent or bad is a STOP
+    return repair_receipts.read_health(n, health_dir)
+
+
+def row_judgement(row, judgements, health_at):
+    """The judgement of a health row's latest no-reason attempt: its last [step:<key>] in the escalation text, else the
+    judgement of its play written within 10 minutes of its lastObservedAt."""
+    refs = STEP_REF.findall(row.get("escalation") or "")
+    for key in reversed(refs):
+        j = judgements.of(key)
+        if j is not None:
+            return j
+    play = JUDGE_PLAY.get(str(row.get("kind", "")).split(":", 1)[-1])
+    if not play or not row.get("lastObservedAt"):
+        return None
+    last = ts(row["lastObservedAt"])
+    near = [j for j in judgements.all() if j.get("play") == play and j.get("at") and datetime.timedelta(minutes=-2) <= ts(j["at"]) - last <= datetime.timedelta(minutes=10)]
+    return near[0] if near else None
+
+
+def detect_agent(repo, now, health_dir=None, health=None):
+    n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
+    report = {"agent": n, **{k: [] for k in COUNTS}, "reopened": [], "passRate": {}, "unparseable": [], "stops": [], "unread": []}
+    receipts, side = read_repairs(repo, report)
+    judgements = Judgements(repo, report)
+    for base, r in receipts.items():
+        files = side.get(base, {})
+        closed_by = (r.get("close") or {}).get("closedBy")
+        ok, why = may_close(closed_by, judgements.of)
+        if not ok:
+            if files.get(".reopen.json"):
+                report["reopened"].append(f"{base}: {why}, reopened")
+            else:
+                report[why].append(f"{base}: closed by {step_key(closed_by)}")
+        ref = str((r.get("source") or {}).get("ref") or "")
+        cause = (r.get("cause") or {}).get("text")
+        if ref.startswith("step:") and reason_dropped(cause, judgements.of(ref[5:])):
+            report["reason_dropped"].append(f"{base}: \"{cause}\" while its judgement says \"{judgements.of(ref[5:])['failure_reason'][:90]}\"")
+        line = test_edit_released(base, r, files)
+        if line:
+            report["test_edit_released"].append(line)
+    every = judgements.all()
+    for j in every:
+        play = j.get("play") or "?"
+        rate = report["passRate"].setdefault(play, {"judged": 0, "passed": 0})
+        rate["judged"] += 1
+        rate["passed"] += judge_passed(j)
+        if j.get("success") is False and j.get("offPlay") and (j.get("failure_reason") or "").strip() == str(j["offPlay"]).strip():
+            report["failed_for_other_play"].append(f"{j.get('step')}: failed for the reason it set aside as another play's")
+    text = None
+    path = os.path.join(repo, "LESSONS.md")
+    if os.path.exists(path):
+        try:
+            text = si.read_text(path, "LESSONS.md")
+        except si.Stop as stop:
+            report["stops"].append(stop.as_dict())
+            print(stop.line(), file=sys.stderr)
+    else:
+        report["unread"].append(si.default_used(f"hivepunk-{n} LESSONS.md", "absent: the host has written no LESSONS.md yet"))
+    for rest in resting_lines(text):
+        if rest["class"] is None:
+            report["non_risk_rest"].append(f"{rest['play']} rests until {rest['until']} UTC on a minor cause: \"{rest['reason'][:100]}\"")
+    if health is None:
+        try:
+            health = read_health(n, health_dir)
+        except si.Stop as stop:
+            report["stops"].append(stop.as_dict())
+            print(f"hivepunk-{n}: {stop.line()}", file=sys.stderr)
+    if health is not None:
+        health_at = ts(health["at"]) if health.get("at") else now
+        lessons = lesson_failures(text)
+        for row in health.get("repairs") or []:
+            kind = str(row.get("kind", ""))
+            if not kind.startswith("step:"):
+                continue
+            play = kind.split(":", 1)[1]
+            j = row_judgement(row, judgements, health_at) if NO_REASON_KEY in (row.get("cause") or "").lower() else None
+            mine = [f for f in lessons if f["play"] == play and row.get("lastObservedAt") and abs((f["at"] - ts(row["lastObservedAt"])).total_seconds()) <= 600]
+            if reason_dropped(row.get("cause"), j, mine[0]["reason"] if mine else None):
+                said = (j or {}).get("failure_reason") or mine[0]["reason"]
+                report["reason_dropped"].append(f"{row['id']} ({row.get('state')}): \"{row.get('cause')}\" while its step's reason is \"{said[:90]}\"")
+            if row.get("state") in OPEN and row.get("lastObservedAt") and JUDGE_PLAY.get(play):
+                last = ts(row["lastObservedAt"])
+                passed = [x for x in every if x.get("play") == JUDGE_PLAY[play] and x.get("at") and last < ts(x["at"]) < health_at - HEALTH_LAG and judge_passed(x)]
+                if passed:
+                    report["open_after_passed_judge"].append(f"{row['id']}: still {row.get('state')} after {passed[0].get('step')} passed its judge at {passed[0]['at'][:16]}")
+        for count, line in guard_345(health, side, now):
+            report[count].append(line)
+    return report
+
+
+def detect(repos, now, health_dir=None, only=None, out=sys.stdout):
+    reports = []
+    for repo in repos:
+        try:
+            reports.append(detect_agent(repo, now, health_dir))
+        except si.Stop as stop:
+            reports.append({"agent": os.path.basename(os.path.normpath(repo)), **{k: [] for k in COUNTS}, "unparseable": [], "stops": [stop.as_dict()], "unread": []})
+            print(stop.line(), file=sys.stderr)
+    totals = {k: sum(len(r[k]) for r in reports) for k in COUNTS}
+    print(json.dumps({"at": stamp(now), "totals": totals, "agents": reports}, indent=2, default=str), file=out)
+    for r in reports:
+        for k in COUNTS:
+            for line in r[k]:
+                print(f"hivepunk-{r['agent']}: {k}: {line}", file=sys.stderr)
+        for play, rate in sorted((r.get("passRate") or {}).items()):
+            print(f"hivepunk-{r['agent']}: judge pass rate, {play}: {rate['passed']} of {rate['judged']}", file=sys.stderr)
+    keys = [k for g in (only or GROUPS) for k in GROUPS[g]]
+    print("repair rules: " + ", ".join(f"{k} {totals[k]}" for k in COUNTS) + f" in {len(reports)} agents (deciding: {', '.join(only or GROUPS)})", file=sys.stderr)
+    stops = sum(len(r["stops"]) for r in reports)
+    return 2 if stops else 1 if any(totals[k] for k in keys) else 0
+
+
+# ---------------------------------------------------------------------------------------------------------------- fixtures
+def fixture(*parts):
+    return os.path.join(FIXTURES, *parts)
+
+
+def self_test():
+    bad, cases = [], 0
+    T = ts
+
+    def want(label, ok, got=None):
+        nonlocal cases
+        cases += 1
+        if not ok:
+            bad.append(f"{label}: got {got}")
+
+    # Guard 341: one step per play that did its own job while the goal's dataset is missing reads success true.
+    missing = "The Hugging Face dataset was not uploaded and no forum note was posted."
+    for play, ev in [("research", {"cited": ["https://a.example/1", "https://a.example/2"], "read": ["https://a.example/1", "https://a.example/2", "https://a.example/3"]}),
+                     ("dataset", {"rows": 12, "readBack": True}),
+                     ("share", {"links": ["https://huggingface.co/datasets/x/y"], "artifact": "https://huggingface.co/datasets/x/y"}),
+                     ("build", {"selfTest": "passed"}),
+                     ("outside", {"used": {"service": "svc-a", "vetted": True, "price": 0.05}, "cap": 1.0})]:
+        got = judge_step(play, ev, judge_reason=missing)
+        want(f"341 {play}: its own job done, the goal's dataset missing", (got["success"], got["outcome"], got["offPlay"]) == (True, DONE, missing), got)
+    got = judge_step("outside", {"noFit": {"reason": "No vetted outside service under $1 fits this step.", "compared": ["svc-a", "svc-b"]}, "cap": 1.0}, missing)
+    want("341 a pay-outside no-fit reads SKIPPED_POLICY with its reason", got["outcome"] == SKIPPED and got["reason"].startswith("No vetted outside service under $1 fits this step (compared: svc-a, svc-b)"), got)
+    got = judge_step("outside", {"noFit": {"reason": "No vetted outside service under $1 fits this step."}, "cap": 1.0})
+    want("341 a no-fit that compared nothing is a failure", got["outcome"] == FAILED, got)
+    got = judge_step("research", {"cited": ["https://a.example/9"], "read": ["https://a.example/1"]}, missing)
+    want("341 a research step that cited an unread page fails on its own job", (got["success"], got["offPlay"]) == (False, None) and "did not read" in got["failure_reason"], got)
+    got = judge_step("build", {"selfTest": "failed"})
+    want("341 a build step whose self-test failed", got["success"] is False, got)
+
+    # Guards 329 and 340: the 1071 timeline. rp-1071-s-publish-dataset e3 opened 10:41:16 UTC 28 Nov; step 587 ended done
+    # 20:28:37 UTC 29 Nov and its judge reads success false: the repair may not close. Judge passed: it must close.
+    j587 = json.load(open(fixture("hivepunk-1071", "work", judgement_name("dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:587:1795983998173:8ead413e-3a18-4df7-a056-88a79d94c6c7"))))
+    key = j587["step"]
+    opened = T("2026-11-28T10:41:16.224Z")
+    got = episode(opened, [{"at": T("2026-11-29T20:28:37.190Z"), "key": key, "ended": "done", "judgement": j587}])
+    want("329 a later done step whose judge failed: the repair stays open, one more attempt", (got["state"], got["attempts"]) == ("OPEN", 1), got)
+    got = episode(opened, [{"at": T("2026-11-29T20:28:37.190Z"), "key": key, "ended": "done", "judgement": {**j587, "success": True}}])
+    want("329 a later done step whose judge passed: the repair closes", (got["state"], got["closedBy"]) == ("RELEASED", key), got)
+    got = episode(opened, [{"at": T("2026-11-29T20:28:37.190Z"), "key": key, "ended": "done", "judgement": None}])
+    want("329 a later done step with no judge file: open", got["state"] == "OPEN", got)
+    got = episode(opened, [{"at": T("2026-11-29T20:28:37.190Z"), "key": key, "ended": "done", "judgement": {**j587, "outcome": SKIPPED}}])
+    want("329 a judged policy skip counts as passed", got["state"] == "RELEASED", got)
+    got = episode(opened, [{"at": T("2026-11-28T09:00:00Z"), "key": "before", "ended": "done", "judgement": {"success": True}}])
+    want("329 a step before the episode opened closes nothing", got["state"] == "OPEN", got)
+    want("judgement file names", judgement_name(key) == "dataset-249d8303-5ff6-48c6-b83f-19bf1802ab5d-587-1795983998173-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json"
+         and judgement_name(" research-20778:a/b c ") == "research-20778-a-b-c.judgement.json" and len(judgement_name("x" * 200)) == 120 + len(".judgement.json"), judgement_name(key))
+    want("a judged close's new closedBy names its key", step_key(f"step: a publish-dataset step ended done ({key}); its judge passed (work/{judgement_name(key)})") == key)
+
+    # Guard 340 on the fixture clone: 1071's three step closes are 2 on a failed judge and 1 with no judge file; a
+    # .reopen.json beside each takes them out of the count.
+    now = T("2026-11-30T15:00:00Z")
+    health = json.load(open(fixture("health", "1071.json")))
+    rep = detect_agent(fixture("hivepunk-1071"), now, health=health)
+    want("340 1071: closed_on_failed_judge 2, closed_without_judge 1", (len(rep["closed_on_failed_judge"]), len(rep["closed_without_judge"])) == (2, 1),
+         (rep["closed_on_failed_judge"], rep["closed_without_judge"]))
+    root = tempfile.mkdtemp(prefix="repair-rules-")
+    try:
+        copy = os.path.join(root, "hivepunk-1071")
+        shutil.copytree(fixture("hivepunk-1071"), copy)
+        for base, why, judge in [("rp-1071-s-publish-dataset--e3", "judge failed", judgement_name(key)), ("rp-1071-s-research--e1", "judge failed", None), ("rp-1071-s-build-tool--e1", "no judge", None)]:
+            repair, k = base.split("--e")
+            with open(os.path.join(copy, "repairs", base + ".reopen.json"), "w") as f:
+                json.dump({"v": 1, "kind": "repair-reopen", "agent": "1071", "repair": repair, "episode": int(k), "reason": why, "closingStep": None,
+                           "judgement": judge, "until": "a later step of its play ends done and passes its own judge", "at": "2026-11-30T14:00:00Z"}, f)
+        again = detect_agent(copy, now, health=health)
+        want("340 with a .reopen.json beside each, 0 and 0", (len(again["closed_on_failed_judge"]), len(again["closed_without_judge"]), len(again["reopened"])) == (0, 0, 3), again["reopened"])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+    # Guards 334 and 341: reason_dropped. 1071's pay-outside row says no reason was recorded; its 09:09 UTC step has a
+    # judge reason and a LESSONS reason. The receipts' causes here are real reasons.
+    want("334 1071's ESCALATED pay-outside row drops a reason", [x.split(" ")[0] for x in rep["reason_dropped"]] == ["rp-1071-s-pay-outside"], rep["reason_dropped"])
+    want("cause_text keeps the judge's reason", cause_text({"failure_reason": "only a discovery search", "failureClass": None}) == ("only a discovery search", UNCLASSIFIED))
+    want("cause_text takes the agent's LESSONS reason next", cause_text({"failure_reason": None}, "No vetted outside service under $1 fits this step.")[0].startswith("No vetted"))
+    want("no reason is said only when there is none", cause_text({}) == (NO_REASON, "NO_REASON"))
+    want("reason_dropped on a reason line", reason_dropped(NO_REASON, None, "No vetted outside service under $1 fits this step.") is True)
+    want("no reason with none is not dropped", reason_dropped(NO_REASON, {"failure_reason": None}, None) is False)
+    want("341 failed_for_other_play stays 0 on 1071's judgements", rep["failed_for_other_play"] == [], rep["failed_for_other_play"])
+    bad_j = {"step": "s", "play": "research", "success": False, "failure_reason": missing, "offPlay": missing}
+    want("341 a judgement that failed on the reason it set aside", bad_j.get("success") is False and bad_j["failure_reason"] == bad_j["offPlay"])
+
+    # Guard 334: the 1071 pay-outside timeline. 16:01 UTC 29 Nov, a 429 on the discovery search; 09:09 UTC 30 Nov, a
+    # 400 on its `limit`; both LESSONS lines say "No vetted outside service under $1 fits this step."
+    j1601 = json.load(open(fixture("hivepunk-1071", "work", "own-outside-20261129T160131Z.judgement.json")))
+    j0909 = json.load(open(fixture("hivepunk-1071", "work", "own-outside-20261130T090922Z.judgement.json")))
+    nofit = "No vetted outside service under $1 fits this step."
+    http = lambda j: [{"host": g["host"], "path": g["observed"].split(" ", 1)[-1], "status": int(g["result"][:3]), "detail": g["result"]} for g in j["gotchas"]]
+    steps = [{"at": "2026-11-29T16:01:31Z", "reason": nofit, "http": http(j1601), "judgement": j1601},
+             {"at": "2026-11-30T09:09:22Z", "reason": nofit, "http": http(j0909), "judgement": j0909}]
+    got = outside_steps(steps, now)
+    want("334 the 1071 timeline: one SKIPPED_POLICY with its reason, a site rest, the 400 the host's, 0 failures",
+         ([(s["reason"], s["steps"]) for s in got["skipped"]], got["siteRests"], len(got["hostCauses"]), got["failures"]) == ([(nofit, 2)], ["api.cdp.coinbase.com"], 1, 0), got)
+    want("334 the skip is visible for 48 h", [s["visibleUntil"] for s in got["visible"]] == ["2026-12-02T09:09:22Z"], got["visible"])
+    got = outside_steps([{**steps[1], "reason": None, "judgement": {**j0909, "description": "It made a discovery search and stopped."}}], now)
+    want("334 a step with no no-fit and a failed judge is a failure", got["failures"] == 1 and not got["skipped"], got)
+
+    # Guard 342: 632's uniswap-v4-core-release-watch e1, held from 22 Nov 21:55 UTC to 29 Nov 21:55 UTC; e2 opened
+    # 07:18 UTC 23 Nov inside that window. The recheck said "held"; keyed on the repair, it recurred.
+    r632 = lambda k: json.load(open(fixture("hivepunk-632", "repairs", f"rp-632-t-uniswap-v4-core-release-watch--e{k}.json")))
+    verdict, why = recheck_verdict(r632(1), [r632(2)])
+    want("342 632 uniswap e1's window: recurred", verdict == "recurred", why)
+    verdict, why = recheck_verdict(r632(2), [r632(1)])
+    want("342 an earlier episode is not a recurrence", verdict == "held", why)
+    want("342 a reopen inside the window is a recurrence", recheck_verdict(r632(1), [], [{"kind": "repair-relabel", "at": "2026-11-26T16:38:28Z"}])[0] == "recurred")
+    want("342 a policy skip in the window is not a recurrence", recheck_verdict(r632(1), [], [], [{"at": "2026-11-24T00:00:00Z", "policySkip": True}])[0] == "held")
+    order = ["a1", "b2", "c3"]
+    repair = lambda: {"id": "rp-632-t-uniswap-v4-core-release-watch", "play": "build", "target": "uniswap-v4-core-release-watch", "resolvedIn": "b2", "state": "RELEASED"}
+    fail = lambda sha, **x: {"play": "build", "target": "uniswap-v4-core-release-watch", "sha": sha, "at": "2026-11-27T00:00:00Z", **x}
+    rows = [repair()]
+    got = apply_recurrences(rows, [fail("c3"), fail("c3")], order)
+    want("342 newer code: one REGRESSED, 0 new repairs", (got["regressed"], got["newRepairs"], got["attempts"], rows[0]["state"]) == (["rp-632-t-uniswap-v4-core-release-watch"], 0, 1, "REGRESSED"), got)
+    got = apply_recurrences([repair()], [fail("a1")], order)
+    want("342 older code: no reopen (pre_fix_noise)", (got["regressed"], got["preFixNoise"], got["newRepairs"]) == ([], 1, 0), got)
+    got = apply_recurrences([{**repair(), "resolvedIn": None}], [fail("c3")], order)
+    want("342 no version: a logging-gap flag", (got["loggingGap"], got["regressed"]) == (1, []), got)
+    want("342 a policy skip is not a recurrence", recurrence(repair(), fail("c3", policySkip=True), order) == "policy_skip_not_recurrence")
+    want("342 the same fix's code failing again is REGRESSED", recurrence(repair(), fail("b2"), order) == "REGRESSED")
+    want("342 a failure of another target opens its own repair", apply_recurrences([repair()], [{**fail("c3"), "target": "other"}], order)["newRepairs"] == 1)
+
+    # Guard 344: 547's and 1071's duplicate-subject runs give 0 rests; the pay-outside no-fit keeps its money hold.
+    dup547 = "It already wrote up opp-547-38-gfx950-mi355x-summary on 2026-11-28; one subject is written once in 7 days."
+    dup1071 = "It already wrote up agent-dispatch on 2026-11-23; one subject is written once in 7 days."
+    run = lambda play, reason, times: [{"play": play, "reason": reason, "at": T(t)} for t in times]
+    want("344 547's duplicate subject x3: 0 rests", plan_rests(run("research", dup547, ["2026-11-29T08:34:00Z", "2026-11-30T04:05:00Z", "2026-11-30T11:29:00Z"])) == [])
+    want("344 1071's duplicate subject x3: 0 rests", plan_rests(run("research", dup1071, ["2026-11-26T09:41:00Z", "2026-11-26T13:37:00Z", "2026-11-26T18:09:00Z"])) == [])
+    got = plan_rests(run("pay-outside", nofit, ["2026-11-29T16:01:00Z", "2026-11-30T03:06:00Z", "2026-11-30T09:09:00Z"]))
+    want("344 the pay-outside no-fit keeps its money hold", got == [("pay-outside", nofit, "money")], got)
+    for reason, cls in [("its spend cap for today is reached", "money"), ("a key-shaped string (secret) was in its output", "security"),
+                        ("the kill switch is on", "kill_switch"), ("its ERC-8004 identity could not be read", "identity"), ("a shared wallet signed for two agents", "shared_wallet"),
+                        ("Stopped on guard:sibling-folder: a new version would overwrite its finished README.md", None), ("base-v4-hooks-index cannot be published as a dataset: tool_no_data.", None)]:
+        want(f"344 rest class of {reason[:40]!r}", rest_class(reason) == cls, rest_class(reason))
+    lessons547 = open(fixture("LESSONS-547.md"), encoding="utf-8").read()
+    got = [(r["play"], r["class"]) for r in resting_lines(lessons547)]
+    want("344 547's Resting section: research on a minor cause, pay-outside on money", got == [("research", None), ("pay-outside", "money")], got)
+    want("344 detect: 1071's tool_no_data rest is a non-risk rest, its pay-outside hold is not", [x.split(" rests")[0] for x in rep["non_risk_rest"]] == ["publish-dataset"], rep["non_risk_rest"])
+
+    # Guard 345: a reopen with delivery unknown past one check-in; a park with no attempt in 48 h and no funds pause;
+    # 547's gfx950 e1, released on a test-edit-only pass with nothing beside it.
+    h = {"repairs": [
+        {"id": "rp-547-t-fixprotocol", "kind": "selfTest", "state": "OPEN", "delivery": {"state": "unknown", "at": None}},
+        {"id": "rp-547-t-fresh", "kind": "selfTest", "state": "OPEN", "delivery": {"state": "unknown", "at": None}},
+        {"id": "rp-547-t-delivered", "kind": "selfTest", "state": "OPEN", "delivery": {"state": "acknowledged", "at": "2026-11-30T10:00:00Z"}},
+        {"id": "rp-667-s-propose", "kind": "step:propose", "state": "PARKED", "lastTryAt": "2026-11-28T10:00:00Z"},
+        {"id": "rp-667-s-agents", "kind": "step:agents", "state": "PARKED", "lastTryAt": "2026-11-29T10:00:00Z"}]}
+    side = {"rp-547-t-fixprotocol--e1": {".reopen.json": {"repair": "rp-547-t-fixprotocol", "at": "2026-11-30T12:00:00Z"}},
+            "rp-547-t-fresh--e1": {".relabel.json": {"repair": "rp-547-t-fresh", "at": "2026-11-30T14:00:00Z"}},
+            "rp-547-t-delivered--e1": {".reopen.json": {"repair": "rp-547-t-delivered", "at": "2026-11-30T09:00:00Z"}}}
+    got = guard_345(h, side, now)
+    want("345 a reopen 3 h old with delivery unknown, and a park 53 h old", [c for c, _ in got] == ["reopened_delivery_unknown", "stale_park"] and "fixprotocol" in got[0][1] and "propose" in got[1][1], got)
+    want("345 a funds pause holds a park", guard_345({**h, "funding": {"state": labels.FUNDS_STATUS}}, side, now) == [got[0]])
+    gfx = json.load(open(fixture("hivepunk-547", "repairs", "rp-547-t-gfx950-step-headings-check--e1.json")))
+    want("345 547 gfx950 e1: test_edit_released", test_edit_released("rp-547-t-gfx950-step-headings-check--e1", gfx, {}) is not None)
+    want("345 with a reopen beside it: not counted", test_edit_released("x", gfx, {".reopen.json": {"at": "2026-11-30T12:00:00Z"}}) is None)
+    want("345 with a relabel beside it: not counted", test_edit_released("x", gfx, {".relabel.json": {"at": "2026-11-26T16:38:28Z"}}) is None)
+    want("345 detect on 1071's fixture: no park or reopen finding", (rep["stale_park"], rep["reopened_delivery_unknown"], rep["test_edit_released"]) == ([], [], []), rep)
+
+    # Empty and unparseable inputs STOP; an absent work/ is said.
+    root = tempfile.mkdtemp(prefix="repair-rules-")
+    try:
+        empty = os.path.join(root, "hivepunk-9", "repairs")
+        os.makedirs(empty)
+        open(os.path.join(empty, "rp-9-s-research--e1.json"), "w").write(" , ")
+        got = detect_agent(os.path.dirname(empty), now, health={"at": "2026-11-30T14:00:00Z", "repairs": []})
+        want("an empty receipt STOPs, never a pass", [s["reason"] for s in got["stops"]] == [si.EMPTY] and any("work/" in str(u) for u in got["unread"]), got["stops"])
+        # A judgement that does not parse: read for the pass rate it is listed, never a STOP; read to decide a close
+        # it STOPs (632's research-20778 ... 560 judgement on 30 Nov, a redaction that ate its closing quote).
+        os.makedirs(os.path.join(root, "hivepunk-9", "work"))
+        broken = judgement_name("research-1:x:560")
+        open(os.path.join(root, "hivepunk-9", "work", broken), "w").write('{"step": "research-1:x:560", "path": "/docs[redacted],\n "status": 200}')
+        os.remove(os.path.join(empty, "rp-9-s-research--e1.json"))
+        got = detect_agent(os.path.dirname(empty), now, health={"at": "2026-11-30T14:00:00Z", "repairs": []})
+        want("an unparseable judgement read only for the pass rate is listed, not a STOP", (got["stops"], len(got["unparseable"])) == ([], 1), (got["stops"], got["unparseable"]))
+        with open(os.path.join(empty, "rp-9-s-research--e1.json"), "w") as f:
+            json.dump({"repair": "rp-9-s-research", "episode": 1, "source": {"ref": None}, "cause": {"text": "x"}, "verification": {"kind": "host-step-record"},
+                       "close": {"kind": "outcome-unverified", "closedBy": "step: a research step ended done (research-1:x:560)", "at": "2026-11-30T10:00:00Z"}}, f)
+        got = detect_agent(os.path.dirname(empty), now, health={"at": "2026-11-30T14:00:00Z", "repairs": []})
+        want("an unparseable judgement a close rests on STOPs", [s["reason"] for s in got["stops"]] == [si.UNPARSEABLE], got["stops"])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    for line in bad:
+        print("FAIL", line)
+    print(f"repair rules self-test: {cases - len(bad)} of {cases} passed")
+    return 1 if bad else 0
+
+
+def main(argv):
+    if argv[:1] == ["--self-test"]:
+        return self_test()
+    if argv[:1] != ["detect"]:
+        print(__doc__)
+        return 2
+    rest, health_dir, only = argv[1:], None, None
+    while rest[:1] and rest[0].startswith("--"):
+        if rest[0] == "--health" and len(rest) > 1:
+            health_dir, rest = rest[1], rest[2:]
+        elif rest[0] == "--only" and len(rest) > 1:
+            only, rest = [g.strip() for g in rest[1].split(",") if g.strip()], rest[2:]
+            unknown = [g for g in only if g not in GROUPS]
+            if unknown or not only:
+                print(si.Stop(si.UNPARSEABLE, "--only", f"unknown group(s) {unknown}; groups: {', '.join(GROUPS)}").line(), file=sys.stderr)
+                return 2
+        else:
+            print(__doc__)
+            return 2
+    if not rest:
+        print(__doc__)
+        return 2
+    return detect(rest, datetime.datetime.now(datetime.timezone.utc), health_dir, only)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

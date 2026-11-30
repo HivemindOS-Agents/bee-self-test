@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-build-tool",
+  "episode": 1,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:585",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "The step came to nothing, and no reason was recorded.",
+    "hash": "the step came to nothing, and no reason was recorded.",
+    "laterCauses": [],
+    "hashes": [
+      "the step came to nothing, and no reason was recorded."
+    ]
+  },
+  "openedAt": "2026-11-29T12:03:21.744Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a build-tool step ended done (build:249d8303-5ff6-48c6-b83f-19bf1802ab5d:586)",
+    "at": "2026-11-29T18:08:36.451Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-06T18:08:36.451Z"
+}

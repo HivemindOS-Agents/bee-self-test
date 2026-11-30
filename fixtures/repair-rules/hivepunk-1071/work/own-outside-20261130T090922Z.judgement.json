@@ -1,0 +1,25 @@
+{
+  "step": "own-outside-20261130T090922Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "The Hugging Face dataset was not uploaded and no forum note was posted.",
+  "description": "The agent made only a failed Coinbase CDP discovery search and then stopped, stating no vetted outside service under $1 fit the step. None of the required files were published and no dataset link was provided.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g366da9a0",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "400: parameter \"limit\" in query has an error",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "dropped": {},
+  "trace": [],
+  "at": "2026-11-30T09:09:28.050Z"
+}

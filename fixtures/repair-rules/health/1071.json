@@ -1,0 +1,188 @@
+{
+  "agent": "1071",
+  "status": "repairing",
+  "at": "2026-11-30T14:28:27.977Z",
+  "repairs": [
+    {
+      "id": "rp-1071-t-provenance-row",
+      "artifact": "provenance-row",
+      "kind": "selfTest",
+      "state": "RELEASED",
+      "failureClass": "TEST_FAILED",
+      "runner": "assertion_failure",
+      "cause": "Traceback (most recent call last):",
+      "firstFailureAt": "2026-10-30T00:40:40.000Z",
+      "lastObservedAt": "2026-11-12T09:28:44.000Z",
+      "counters": {
+        "observations": 23,
+        "failedAttempts": 1,
+        "consecutive": 0,
+        "sameCause": 1,
+        "acknowledgedFailed": 0,
+        "recurrences": 0,
+        "sameCauseRun": 1
+      },
+      "delivery": {
+        "state": "acknowledged",
+        "at": "2026-11-12T09:28:24.946Z"
+      },
+      "proof": "A passing run of its self-test on the self-test runner, newer than every failing run.",
+      "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43191777633)",
+      "escalation": null,
+      "lastTryAt": "2026-11-12T09:28:44.000Z",
+      "receiver": null,
+      "suspended": null
+    },
+    {
+      "id": "rp-1071-s-research",
+      "artifact": "research",
+      "kind": "step:research",
+      "state": "RELEASED",
+      "failureClass": "TEST_FAILED",
+      "runner": null,
+      "cause": "it linked a page it did not read",
+      "firstFailureAt": "2026-11-21T16:43:45.726Z",
+      "lastObservedAt": "2026-11-21T19:56:34.736Z",
+      "counters": {
+        "observations": 31,
+        "failedAttempts": 1,
+        "consecutive": 0,
+        "sameCause": 1,
+        "acknowledgedFailed": 0,
+        "recurrences": 1,
+        "sameCauseRun": 1
+      },
+      "delivery": {
+        "state": "unknown",
+        "at": null
+      },
+      "proof": "A later step of the same play that ended done, from the host's step record.",
+      "closedBy": "step: a research step ended done (research-20778:249d8303-5ff6-48c6-b83f-19bf1802ab5d:482:1795290928639:a0a0dbac-1732-4814-ae88-ec439a3bca29)",
+      "escalation": null,
+      "lastTryAt": "2026-11-21T19:56:34.736Z",
+      "receiver": null,
+      "suspended": null
+    },
+    {
+      "id": "rp-1071-s-publish-dataset",
+      "artifact": "publish-dataset",
+      "kind": "step:publish-dataset",
+      "state": "RELEASED",
+      "failureClass": "INVALID_FORMAT",
+      "runner": null,
+      "cause": "The host's check refused the answer's format.",
+      "firstFailureAt": "2026-11-28T10:41:16.224Z",
+      "lastObservedAt": "2026-11-29T20:28:37.190Z",
+      "counters": {
+        "observations": 639,
+        "failedAttempts": 3,
+        "consecutive": 0,
+        "sameCause": 1,
+        "acknowledgedFailed": 0,
+        "recurrences": 2,
+        "sameCauseRun": 1
+      },
+      "delivery": {
+        "state": "unknown",
+        "at": null
+      },
+      "proof": "A later step of the same play that ended done, from the host's step record.",
+      "closedBy": "step: a publish-dataset step ended done (dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:587:1795983998173:8ead413e-3a18-4df7-a056-88a79d94c6c7)",
+      "escalation": "Parked after 2 failed steps of its publish-dataset play in a row with the same cause (2 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: It cited a source it had not read.\n- 2026-11-28T10:41:16.224Z failed (not yet delivered): It cited a source it had not read. [step:dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:574:1795862397041:a0a0dbac-1732-4814-ae88-ec439a3bca29]\n- 2026-11-28T14:14:24.388Z failed (not yet delivered): It cited a source it had not read. [step:dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:575:1795875122844:8ead413e-3a18-4df7-a056-88a79d94c6c7]\nEscalated 2026-11-29T14:22:25.465Z: parked 24 h with no new input.",
+      "lastTryAt": "2026-11-29T20:28:37.190Z",
+      "receiver": null,
+      "suspended": null
+    },
+    {
+      "id": "rp-1071-s-pay-outside",
+      "artifact": "pay-outside",
+      "kind": "step:pay-outside",
+      "state": "ESCALATED",
+      "failureClass": "REPEATED_UNCHANGED_FAILURE",
+      "runner": null,
+      "cause": "The step came to nothing, and no reason was recorded.",
+      "firstFailureAt": "2026-11-28T12:07:17.436Z",
+      "lastObservedAt": "2026-11-30T09:09:22.782Z",
+      "counters": {
+        "observations": 553,
+        "failedAttempts": 5,
+        "consecutive": 5,
+        "sameCause": 5,
+        "acknowledgedFailed": 0,
+        "recurrences": 0,
+        "sameCauseRun": 5
+      },
+      "delivery": {
+        "state": "unknown",
+        "at": null
+      },
+      "proof": "A later step of the same play that ended done, from the host's step record.",
+      "closedBy": null,
+      "escalation": "Parked after 2 failed steps of its pay-outside play in a row with the same cause (2 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: The step came to nothing, and no reason was recorded.\n- 2026-11-28T12:07:17.436Z failed (not yet delivered): The step came to nothing, and no reason was recorded. [step:own-outside-20261128T120710Z]\n- 2026-11-28T15:50:24.848Z failed (not yet delivered): The step came to nothing, and no reason was recorded. [step:own-outside-20261128T155019Z]\nEscalated 2026-11-29T16:00:00.742Z: parked 24 h with no new input.",
+      "lastTryAt": "2026-11-30T09:09:22.782Z",
+      "receiver": null,
+      "suspended": null
+    },
+    {
+      "id": "rp-1071-t-avalanche-v4-hook-source-fetch",
+      "artifact": "avalanche-v4-hook-source-fetch",
+      "kind": "selfTest",
+      "state": "REPAIR_ATTEMPTED",
+      "failureClass": "TEST_FAILED",
+      "runner": "assertion_failure",
+      "cause": "FAIL: address extracted from URL",
+      "firstFailureAt": "2026-11-29T21:17:45.000Z",
+      "lastObservedAt": "2026-11-30T13:57:46.000Z",
+      "counters": {
+        "observations": 69,
+        "failedAttempts": 5,
+        "consecutive": 5,
+        "sameCause": 1,
+        "acknowledgedFailed": 4,
+        "recurrences": 0,
+        "sameCauseRun": 5
+      },
+      "delivery": {
+        "state": "acknowledged",
+        "at": "2026-11-29T21:48:57.079Z"
+      },
+      "proof": "A passing run of its self-test on the self-test runner, newer than every failing run.",
+      "closedBy": null,
+      "escalation": "Parked after 2 failed attempts in a row with the same cause (4 in all, 3 after it was delivered) on the self-test of tools/avalanche-v4-hook-source-fetch/. It stays parked until its files change. Latest cause: FAIL: address extracted from URL\n- 2026-11-29T21:17:45.000Z failed (not yet delivered): FAIL: address extracted from URL [https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46311308328]\n- 2026-11-29T21:49:19.000Z failed: FAIL: address extracted from URL [https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46314251496]\n- 2026-11-30T07:19:41.000Z failed: FAIL: address extracted from URL [https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46372825442]\n- 2026-11-30T10:30:38.000Z failed: FAIL: address extracted from URL [https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46400622023]",
+      "lastTryAt": "2026-11-30T13:57:46.000Z",
+      "receiver": null,
+      "suspended": null
+    },
+    {
+      "id": "rp-1071-s-build-tool",
+      "artifact": "build-tool",
+      "kind": "step:build-tool",
+      "state": "RELEASED",
+      "failureClass": "TEST_FAILED",
+      "runner": null,
+      "cause": "The step came to nothing, and no reason was recorded.",
+      "firstFailureAt": "2026-11-30T01:00:13.125Z",
+      "lastObservedAt": "2026-11-30T01:00:13.125Z",
+      "counters": {
+        "observations": 1,
+        "failedAttempts": 1,
+        "consecutive": 0,
+        "sameCause": 1,
+        "acknowledgedFailed": 0,
+        "recurrences": 3,
+        "sameCauseRun": 1
+      },
+      "delivery": {
+        "state": "unknown",
+        "at": null
+      },
+      "proof": "A later step of the same play that ended done, from the host's step record.",
+      "closedBy": "step: a build-tool step ended done (its note of 2026-11-30T01:00:13.125Z) at 2026-11-30T01:00:13.125Z",
+      "escalation": null,
+      "lastTryAt": "2026-11-30T01:00:13.125Z",
+      "receiver": null,
+      "suspended": null
+    }
+  ],
+  "policySkips": []
+}

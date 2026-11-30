@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "1071",
+  "repair": "rp-1071-s-publish-dataset",
+  "episode": 3,
+  "repairKind": "step:publish-dataset",
+  "artifact": "publish-dataset",
+  "source": {
+    "type": "host-step",
+    "ref": "step:dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:574:1795862397041:a0a0dbac-1732-4814-ae88-ec439a3bca29",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/1071.json"
+  },
+  "cause": {
+    "text": "It cited a source it had not read.",
+    "hash": "it cited a source it had not read.",
+    "laterCauses": [
+      "The host's check refused the answer's format."
+    ],
+    "hashes": [
+      "it cited a source it had not read.",
+      "the hosts check refused the answers format."
+    ]
+  },
+  "openedAt": "2026-11-28T10:41:16.224Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its publish-dataset play in a row with the same cause (2 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: It cited a source it had not read.\n- 2026-11-28T10:41:16.224Z failed (not yet delivered): ",
+    "at": "2026-11-29T14:22:25.465Z",
+    "receiver": null
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a publish-dataset step ended done (dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:587:1795983998173:8ead413e-3a18-4df7-a056-88a79d94c6c7)",
+    "at": "2026-11-29T20:28:37.190Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-06T20:28:37.190Z"
+}

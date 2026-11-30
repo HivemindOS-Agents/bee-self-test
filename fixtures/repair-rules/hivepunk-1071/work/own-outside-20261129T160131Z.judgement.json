@@ -1,0 +1,25 @@
+{
+  "step": "own-outside-20261129T160131Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Task not completed; no fetcher script, self_test, README, COMMIT, or ARTIFACTS entry was produced.",
+  "description": "The agent only attempted a Coinbase x402 discovery search that returned 429 and then declared no vetted outside service under $1 fits, without creating any of the requested files in tools/avalanche-v4-hook-source-fetch.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd5b25de4",
+      "host": "api.cdp.coinbase.com",
+      "observed": "GET /platform/v2/x402/discovery/search",
+      "result": "429",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "dropped": {},
+  "trace": [],
+  "at": "2026-11-29T16:01:37.720Z"
+}

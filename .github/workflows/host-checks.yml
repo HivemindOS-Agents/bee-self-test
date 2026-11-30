@@ -28,6 +28,12 @@
 #                                  edited; an escalation names its receiver within 24 hours; an open step repair's
 #                                  counters follow LESSONS.md; every LESSONS failure names its one bucket. An
 #                                  honest-failure row is kept_rules.py's, not a receipt (HB-067 D, one owner a file kind)
+#   scripts/repair_rules.py        Guards 329, 334, 340, 341, 342, 344 and 345 (30 Nov 2026 update, sections 84.1 and 84.4,
+#                                  rows 140, 141, 145, 146, 147): a step is judged on its own play's job; a step repair
+#                                  closes only on a later done step whose own judge passed; no reason is ever dropped and a
+#                                  pay-outside no-fit is a policy skip; recurrence keyed on the repair and resolvedIn; a
+#                                  whole-play rest only for a real-risk cause; stale reopens and parks. Its fixtures are
+#                                  required here; its live `detect` reports until its decide-by date
 #   scripts/labels.py              22 Nov update, sections 3 and 4: "paused: needs funding" and "blocked: host limit",
 #                                  recognised in one place; every reader above and below leaves both out of its failure
 #                                  counts and repeat flags and says each on its own line per agent (its contract test
@@ -120,7 +126,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**"]
 permissions: {}
 jobs:
   fixtures:
@@ -155,6 +161,7 @@ jobs:
           python3 scripts/base_check.py --self-test
           python3 scripts/source_match.py --self-test
           python3 scripts/repair_receipts.py --self-test
+          python3 scripts/repair_rules.py --self-test
           python3 scripts/rule_stops.py --self-test
           python3 scripts/kept_rules.py --self-test
           python3 scripts/labels.py --self-test
@@ -228,9 +235,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/receipts"
           for n in 547 632 667 1071 86; do
             { git clone --quiet --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/hivepunk-${n}.git" "$RUNNER_TEMP/receipts/hivepunk-${n}" \
-              && git -C "$RUNNER_TEMP/receipts/hivepunk-${n}" sparse-checkout set repairs watchdog; } || python3 scripts/live_gate.py unread "HB-065 repair_receipts" "hivepunk-${n}"
+              && git -C "$RUNNER_TEMP/receipts/hivepunk-${n}" sparse-checkout set repairs watchdog work; } || python3 scripts/live_gate.py unread "HB-065 repair_receipts" "hivepunk-${n}"
           done
           python3 scripts/live_gate.py run "HB-065 repair_receipts" -- python3 scripts/repair_receipts.py "$RUNNER_TEMP"/receipts/hivepunk-*
+      - name: Live, guards 329, 334, 340, 341, 344 and 345 repairs that actually close, reasons kept, rests only for real risk, stale reopens and parks (report-only until their decide-by dates)
+        run: |
+          python3 scripts/live_gate.py run "guards 329 340 repair_rules closes" -- python3 scripts/repair_rules.py detect --only closes "$RUNNER_TEMP"/receipts/hivepunk-*
+          python3 scripts/live_gate.py run "guards 334 341 repair_rules reasons" -- python3 scripts/repair_rules.py detect --only reasons "$RUNNER_TEMP"/receipts/hivepunk-*
+          python3 scripts/live_gate.py run "guard 344 repair_rules rests" -- python3 scripts/repair_rules.py detect --only rests "$RUNNER_TEMP"/receipts/hivepunk-*
+          python3 scripts/live_gate.py run "guard 345 repair_rules parks" -- python3 scripts/repair_rules.py detect --only parks "$RUNNER_TEMP"/receipts/hivepunk-*
       - name: Live, HB-061 kept rules against the judgement files they cite, and honest-failure rows (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-061 kept_rules" -- python3 scripts/kept_rules.py "$RUNNER_TEMP"/receipts/hivepunk-*

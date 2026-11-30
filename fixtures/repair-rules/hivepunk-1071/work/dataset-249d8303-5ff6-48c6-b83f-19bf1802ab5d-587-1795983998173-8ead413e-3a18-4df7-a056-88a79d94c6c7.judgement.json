@@ -1,0 +1,37 @@
+{
+  "step": "dataset:249d8303-5ff6-48c6-b83f-19bf1802ab5d:587:1795983998173:8ead413e-3a18-4df7-a056-88a79d94c6c7",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "success": false,
+  "failure_reason": "Agent published a Hugging Face dataset instead of building the requested local four-file tool, with no evidence the script, self-test, README, or ARTIFACTS were created.",
+  "description": "The trace shows research browsing followed by creating and committing a public Hugging Face dataset, and the final output announces that publication. This is the opposite of the requested offline four-file build with no upload or publish.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "gde42e3da",
+      "host": "stackoverflow.com",
+      "observed": "GET /questions/70230747/:id",
+      "result": "403: 'Just a moment...' challenge page",
+      "evidence": "t1"
+    },
+    {
+      "id": "g3e8b7275",
+      "host": "github.com",
+      "observed": "GET /sjoerd1999/Avalanche-Python-API/blob/main/AvalancheAPI.py",
+      "result": "503: Unicorn error page",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "stackoverflow.com"
+  ],
+  "dropped": {
+    "bot-block-recovery": 1,
+    "page-instruction": 1
+  },
+  "trace": [],
+  "at": "2026-11-29T20:29:24.821Z"
+}
