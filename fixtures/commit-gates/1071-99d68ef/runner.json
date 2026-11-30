@@ -1,0 +1,10 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "avalanche-v4-hook-source-fetch",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "99d68ef0a42557eb5f1de1775ade77c9d1245bd2",
+  "at": "2026-11-30T07:19:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46372825442",
+  "tail": "FAIL: address extracted from URL\nFAIL: parsed address matches URL\nusage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 38/40 checks passed"
+}

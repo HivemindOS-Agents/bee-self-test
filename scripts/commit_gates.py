@@ -23,6 +23,14 @@ daily, every folder on Mondays). Everything is read from git at one commit; noth
                                   is not at that commit and never was in the repository's history. A sentence that says
                                   the file was not committed does not count.
 
+  fixed_before_pass (rule 3, "claim before pass"; the 30 Nov 2026 update's live case joins guard 304's fixtures)
+                                  A commit message, or a work note the commit adds, says "fixed" for a tool (a tools/
+                                  folder it names, or one the commit changes) while this repository's first runner record
+                                  of that tool at or after the commit (the one that tested that commit, else the next) did
+                                  not pass. Until the runner passes, a note says "tried". "Not fixed" does not count, and
+                                  a tool with no record yet is pending, never a finding. Read from this repository's own
+                                  history of results/<repo>/<tool>.json (--runner, default this checkout).
+
 The replays the pack's "Done when" names (fixtures/commit-gates/ holds their files, so --self-test needs no network):
 hivepunk-632 at f22b7fd fires D1 for fixtures/missing-why.txt and fixtures/unlabelled-claim.txt; hivepunk-547 at
 a22aa8b fires D5 for `dedent`; hivepunk-1071 at cfd9bc1 fires D22 for tools/glb-pad-cases/release_card.py.
@@ -31,6 +39,7 @@ a22aa8b fires D5 for `dedent`; hivepunk-1071 at cfd9bc1 fires D22 for tools/glb-
     python3 scripts/commit_gates.py REPO [--commit SHA] [--tool NAME] [--pregate] [--json OUT]
                                                    # REPO: a clone with full history (blobless is fine)
     python3 scripts/commit_gates.py --sweep [--all] REPO...   # each REPO at HEAD; changed folders in 24 h, or --all
+    python3 scripts/commit_gates.py --fixed-claims [--runner DIR] REPO...   # rule 3 over the 48 h up to each REPO's HEAD
 
 Exit 0: nothing found. 1: a finding (with --pregate, only a D1 refusal). 2: a repository or pyflakes could not be
 read, never a pass.
@@ -304,6 +313,85 @@ def d22(tree, tool=None):
     return out
 
 
+# ------------------------------------------------------------------------------- rule 3: "fixed" before the runner passed
+FIXED = re.compile(r"\bfixed\b", re.I)
+NOT_FIXED = re.compile(r"\b(?:not|never|n't|isn't|wasn't|nothing)\s+(?:been\s+|yet\s+|really\s+)?fixed\b", re.I)
+
+
+def says_fixed(text):
+    """Whether a message or note claims a fix: "fixed" in a sentence that does not say it was not fixed."""
+    for m in FIXED.finditer(text or ""):
+        start = max(text.rfind(". ", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
+        end = text.find(". ", m.end())
+        if not NOT_FIXED.search(text[start:end if end > 0 else None]):
+            return True
+    return False
+
+
+def fixed_claims(tree, hours=48):
+    """[{commit, at, tools, where}] for commits in the `hours` up to the tree's commit whose message, or a work note
+    they add, says "fixed"; tools: the tools/ folders the text names or the commit changes."""
+    since = tree.at - datetime.timedelta(hours=hours)
+    out = []
+    log = git(tree.repo, "log", f"--since={since.isoformat()}", "--format=%x01%H%x00%cI%x00%B%x02", "--name-only", tree.commit)
+    for entry in log.split("\x01")[1:]:
+        head, _, names = entry.partition("\x02")
+        sha, at, body = (head.split("\x00") + ["", ""])[:3]
+        files = [n for n in names.split() if n]
+        texts = [("commit " + sha[:7], body)]
+        for path in files:
+            if NOTE_NAME.match(path):
+                try:
+                    texts.append((path, git(tree.repo, "show", f"{sha}:{path}")))
+                except subprocess.CalledProcessError:
+                    continue
+        claimed = [(where, text) for where, text in texts if says_fixed(text)]
+        if not claimed:
+            continue
+        tools = sorted({t for _, text in texts for t in TOOL_DIR.findall(text)} | {p.split("/")[1] for p in files if p.startswith("tools/") and p.count("/") >= 2})
+        if tools:
+            out.append({"commit": sha, "at": datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(datetime.timezone.utc), "tools": tools, "where": claimed[0][0]})
+    return out
+
+
+def passed(record):
+    """A runner record that passed: its HivemindOS verdict when it has one, else the run's own result."""
+    return record.get("verdict") == "passed" if record.get("verdict") else record.get("result") == "success"
+
+
+def fixed_before_pass(claims, runs_for):
+    """[{commit, tool, at, run, ranAt, tail}] for each claimed fix whose deciding runner record did not pass.
+    runs_for(tool) -> [{at, sha, result, verdict?, tail, run}]; the deciding record is the one that tested the
+    claim's commit, else the first written at or after it."""
+    out = []
+    for c in claims:
+        for tool in c["tools"]:
+            runs = sorted(runs_for(tool), key=lambda r: r["at"])
+            own = [r for r in runs if r.get("sha") and (r["sha"].startswith(c["commit"][:7]) or c["commit"].startswith(r["sha"][:7]))]
+            later = [r for r in runs if datetime.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) >= c["at"]]
+            deciding = (own or later or [None])[0]
+            if deciding is None or passed(deciding):
+                continue
+            first = next((l for l in (deciding.get("tail") or "").splitlines() if l.startswith("FAIL")), (deciding.get("tail") or "").strip().splitlines()[:1] or [""])
+            out.append({"commit": c["commit"][:7], "tool": tool, "at": c["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "where": c["where"], "ranAt": deciding["at"],
+                        "run": deciding.get("run"), "tail": first if isinstance(first, str) else first[0]})
+    return out
+
+
+def runner_runs(runner_repo, repo_name, tool, since):
+    """This repository's records of one tool's runs since `since`, from the history of results/<repo>/<tool>.json."""
+    path = f"results/{repo_name}/{tool}.json"
+    out = []
+    for sha in git(runner_repo, "log", f"--since={since.isoformat()}", "--format=%H", "--", path).split():
+        try:
+            record = json.loads(git(runner_repo, "show", f"{sha}:{path}"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        if isinstance(record, dict) and record.get("at"):
+            out.append(record)
+    return out
+
+
 # -------------------------------------------------------------------------------------------------------------- runs
 def tool_folders(tree):
     return sorted({p.split("/")[1] for p in tree.paths if p.startswith("tools/") and p.count("/") >= 2})
@@ -440,6 +528,30 @@ def self_test():
         ("2026-11-15T03:15:47Z", "note", {note: fixture("1071-cfd9bc1", "note.md")})])
     got = d22(Tree(repo))
     want("a file that once was in history does not fire D22", got == [], got)
+    # Rule 3's live case (30 Nov 2026, joins guard 304's fixtures): hivepunk-1071's 99d68ef at 07:19:21 UTC says "Fixed
+    # the two fetcher failures"; the runner record of avalanche-v4-hook-source-fetch at 07:19:41 UTC failed.
+    note = "work/2026-11-30-0719-fixed-the-two-fetcher-failures-url-address-extraction-strict.md"
+    run = json.loads(fixture("1071-99d68ef", "runner.json"))
+    tool = "tools/avalanche-v4-hook-source-fetch/fetch_avalanche_hook_sources.py"
+    repo = build(root, "hivepunk-1071-99d68ef", [
+        ("2026-11-30T07:19:14Z", "avalanche-v4-hook-source-fetch: fetch_avalanche_hook_sources.py", {tool: "print('fetch')\n"}),
+        ("2026-11-30T07:19:21Z", "Work note: Fixed the two fetcher failures (URL address extraction, stric", {note: fixture("1071-99d68ef", "note.md")})])
+    tree = Tree(repo)
+    earlier = {**run, "at": "2026-11-29T21:49:19Z", "sha": "0" * 40}
+    got = fixed_before_pass(fixed_claims(tree), lambda t: [earlier, run] if t == "avalanche-v4-hook-source-fetch" else [])
+    want("rule 3, 1071 99d68ef: 'Fixed' while its runner record failed", [(g["tool"], g["ranAt"], g["tail"]) for g in got] == [("avalanche-v4-hook-source-fetch", "2026-11-30T07:19:41Z", "FAIL: address extracted from URL")], got)
+    own = {**run, "sha": tree.commit, "at": "2026-11-30T08:00:00Z"}
+    got = fixed_before_pass(fixed_claims(tree), lambda t: [{**run, "result": "success", "sha": "1" * 40}, own])
+    want("rule 3: the record that tested the claim's own commit decides, before an earlier pass of another", [g["ranAt"] for g in got] == ["2026-11-30T08:00:00Z"], got)
+    got = fixed_before_pass(fixed_claims(tree), lambda t: [{**run, "result": "success"}])
+    want("rule 3: once the runner passes, 'fixed' stands", got == [], got)
+    got = fixed_before_pass(fixed_claims(tree), lambda t: [{**run, "result": "success", "verdict": "does_not_count"}])
+    want("rule 3: a success HivemindOS does not count is not a pass", len(got) == 1, got)
+    got = fixed_before_pass(fixed_claims(tree), lambda t: [])
+    want("rule 3: no record yet is pending, not a finding", got == [], got)
+    want("rule 3: 'tried' is no claim", not says_fixed("Tried the two fetcher failures (URL address extraction); the runner decides."), "a claim")
+    want("rule 3: 'not fixed' is no claim", not says_fixed("The address parse is not fixed yet. It tries again next."), "a claim")
+    want("rule 3: 'fixed' in a later sentence after a 'not fixed' one is a claim", says_fixed("The parse is not fixed. Fixed the URL check."), "no claim")
     for line in bad:
         print("FAIL:", line)
     print(f"commit gates self-test: {cases - len(bad)} of {cases} passed")
@@ -474,6 +586,34 @@ def main(argv):
         print(json.dumps(reports, indent=2))
         print(f"commit gates ({'every folder' if every else 'folders changed in 24 h'}): {found} findings in "
               f"{sum(r['tools'] for r in reports)} tool folders of {len(reports)} repositories", file=sys.stderr)
+        return 2 if unread else 1 if found else 0
+    if argv[:1] == ["--fixed-claims"]:
+        rest, runner = argv[1:], os.path.join(HERE, "..")
+        if rest[:1] == ["--runner"] and len(rest) > 1:
+            runner, rest = rest[1], rest[2:]
+        if not rest:
+            print(__doc__)
+            return 2
+        found, unread = [], 0
+        for repo in rest:
+            name = os.path.basename(os.path.normpath(repo))
+            if not os.path.isdir(os.path.join(runner, "results", name)):
+                # A clone named otherwise than its results/ folder would read as "no record yet" for every claim.
+                unread += 1
+                print(f"STOP empty_security_setting: {repo}: no runner records at results/{name}/ in {runner}", file=sys.stderr)
+                continue
+            try:
+                tree = Tree(repo)
+                claims = fixed_claims(tree)
+                since = tree.at - WINDOW - datetime.timedelta(days=1)
+                for f in fixed_before_pass(claims, lambda tool: runner_runs(runner, name, tool, since)):
+                    found.append({"repo": name, **f})
+                    print(f"{name}: fixed_before_pass: {f['commit']} ({f['where']}) says fixed for {f['tool']} at {f['at']}; its runner record at {f['ranAt']} did not pass: {f['tail']} ({f['run']})", file=sys.stderr)
+            except (OSError, subprocess.SubprocessError) as error:
+                unread += 1
+                print(f"STOP empty_security_setting: {repo}: could not be read: {error}", file=sys.stderr)
+        print(json.dumps(found, indent=2))
+        print(f"commit gates, rule 3: {len(found)} notes say fixed before the runner passed, in {len(rest)} repositories", file=sys.stderr)
         return 2 if unread else 1 if found else 0
     if not argv or argv[0].startswith("-"):
         print(__doc__)
