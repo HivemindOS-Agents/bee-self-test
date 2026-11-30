@@ -1,0 +1,12 @@
+{
+  "note": "Guard 331 (30 Nov 2026 update, section 81.6): hivepunk-547 as read at 12:51 UTC 30 Nov 2026. Its newest checked receipt is 70cdfe8 (04:20 UTC); GitHub main's head ad5a96f was committed 12:49:53, minutes old, while the oldest of the 52 commits the receipt lacks, 7370393, was committed 06:00:22, almost 7 h earlier. The compare answer is cut to its first and last commit.",
+  "now": "2026-11-30T12:51:35Z",
+  "receipt": {"schema": "hive.twigpine-mirror-receipt.v1", "at": "2026-11-30T04:20:07Z", "repo": "hivepunk-547",
+              "twigpine": {"certId": "a9330727951a15574a11836f1393113a70a0ae04cb75ed677a77bfbd23848ddc", "newSha": "70cdfe8ce7fd16ae2de980bfc343f6aab2ada172"},
+              "verified": true},
+  "head": {"sha": "ad5a96fa0256359ea9b9771317c53745807f5f4c", "commit": {"committer": {"date": "2026-11-30T12:49:53Z"}}},
+  "compare": {"status": "ahead", "ahead_by": 52, "commits": [
+    {"sha": "73703936083fe2e34811e6eb554abdd7e15841b3", "commit": {"committer": {"date": "2026-11-30T06:00:22Z"}}},
+    {"sha": "ad5a96fa0256359ea9b9771317c53745807f5f4c", "commit": {"committer": {"date": "2026-11-30T12:49:53Z"}}}
+  ]}
+}

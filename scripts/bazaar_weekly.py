@@ -31,6 +31,7 @@ import argparse, base64, collections, datetime, glob, hashlib, json, os, pathlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chains  # noqa: E402
+import fail_closed  # noqa: E402
 
 HIVE_NETWORK = chains.caip2(chains.HIVE_PAYMENTS)
 FIXTURE_SHA256 = "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6"
@@ -141,7 +142,11 @@ def http_get(url, timeout=40):
     except urllib.error.HTTPError as e:
         return e.code, {k.lower(): v for k, v in (e.headers or {}).items()}, e.read(4_000_000) if e.fp else b""
     except (urllib.error.URLError, TimeoutError, OSError) as e:
-        return 0, {}, str(e).encode()
+        # Row 135 (guard 320): a certificate that does not verify is never retried, and never retried weaker.
+        return 0, {}, CERT_FAILED if fail_closed.cert_failed(e) else str(e).encode()
+
+
+CERT_FAILED = b"certificate did not verify (never retried)"
 
 
 def body_json(body):
@@ -167,6 +172,8 @@ def get_json_200(get, sleep, url):
         if status == 200 and isinstance(data, dict):
             return data, attempt + 1
         last = f"HTTP {status}" if status else f"no answer ({body[:120].decode('utf-8', 'replace')})"
+        if not status and body == CERT_FAILED:
+            raise Incomplete(f"{url}: {last}")
         if attempt < RETRIES:
             sleep(retry_after(headers) or RETRY_WAIT[attempt])
     raise Incomplete(f"{url}: {last} after {RETRIES} retries")
@@ -306,6 +313,9 @@ def inspect_one(fx, url, get, sleep, pace):
         data = body_json(body)
         code = (data.get("error") or {}).get("code") if isinstance(data, dict) and isinstance(data.get("error"), dict) else None
         last = f"HTTP {status}" + (f" {code}" if code else "") if status else "no answer"
+        if not status and body == CERT_FAILED:
+            last = CERT_FAILED.decode()
+            break
         wait = retry_after(headers)
         if status == 429 and wait and waits < 5:
             waits += 1
@@ -315,7 +325,7 @@ def inspect_one(fx, url, get, sleep, pace):
         if attempt <= RETRIES:
             sleep(wait or RETRY_WAIT[attempt - 1])
     return {"url": url, "host": host(url), "status": NOT_READ, "httpStatus": status, "quote": None,
-            "reason": f"{last} after {RETRIES} retries", "fetchedAt": fetched_at, "requestId": headers.get("x-at-request-id")}
+            "reason": last if body == CERT_FAILED else f"{last} after {RETRIES} retries", "fetchedAt": fetched_at, "requestId": headers.get("x-at-request-id")}
 
 
 def previous_index(out_dir, date):

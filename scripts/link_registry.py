@@ -28,6 +28,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import git_history  # noqa: E402
 import chains  # noqa: E402
+import fail_closed  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REGISTRY = os.path.join(HERE, "..", "link_registry.json")
@@ -111,6 +112,9 @@ def fetch(url):
         except urllib.error.HTTPError as error:
             got = (error.code, clean(error.geturl() or url) != clean(url), error.geturl(), None)
         except (OSError, ValueError) as error:
+            if fail_closed.cert_failed(error):
+                # Row 135 (guard 320): a certificate that does not verify is never asked again, by any method.
+                return (None, False, url, "certificate did not verify")
             got = (None, False, url, str(error)[:120])
         if got[0] == 200:
             return got

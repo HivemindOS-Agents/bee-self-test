@@ -8,6 +8,9 @@ checkable copy of `main` that keeps running during a GitHub pause.
   twigpine_mirror.py check [--out DIR] [--expect-live [--pushed RECEIPTS]]
                                                      read-only: GitHub `main` against the latest Twigpine certificate,
                                                      each certificate's signature checked against the pinned node DID
+  twigpine_mirror.py lag [--results DIR] [--out F]  guard 331, read-only: each mirrored repository's newest checked
+                                                     receipt (results/<repo>/) against GitHub `main`; a commit left
+                                                     unmirrored for more than 2 h fails
   twigpine_mirror.py push --repo NAME [--out DIR]    push GitHub `main` to Twigpine and write its receipt
   twigpine_mirror.py bootstrap --repo NAME [--yes]   once per repository: register, create, protect `main`
   twigpine_mirror.py bootstrap --repo NAME --yes --attended
@@ -39,6 +42,15 @@ workflow records it as results/<repo>/twigpine-mirror.json (the latest) and appe
 results/<repo>/twigpine-mirror.jsonl. Nothing is ever committed to an agent repository's `main` (a receipt there would
 change the SHA it certifies).
 
+Guard 331 (30 Nov 2026 update, section 81.6; leftover B-59r): a mirror that lags is not an off-GitHub record. `lag`
+fails a mirrored repository whose newest checked receipt is not GitHub `main`'s head while a commit it lacks is more than
+2 h old. The section's wording is "whose head is more than 2 h old"; that never fires on a repository that commits every
+few minutes (547, 632 and 1071 on 30 Nov were 8 h behind with a head minutes old), so the clock starts at the OLDEST
+commit the receipt lacks (GET /repos/<repo>/compare/<receipt>...main), which is the head itself on a quiet repository.
+When the receipt's SHA is not an ancestor of `main` (a rewrite), the head's own age decides. The cause found on 30 Nov:
+GitHub ran the hourly cron below every 5 to 7 h (it drops scheduled runs); the agents Worker now sends the
+`twigpine-mirror` repository_dispatch from its own hourly cron, and the cron stays as the fallback.
+
 Inert until switched on: `push` and `bootstrap` refuse to run unless TWIGPINE_MIRROR=on.
 
 Exit 0: all hold. 1: one does not. 2: something could not be read, or a refusal (never a pass). Python 3 standard
@@ -46,6 +58,9 @@ library only.
 """
 import argparse, base64, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, \
     urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fail_closed  # noqa: E402  (cert_failed: one rule for every HTTP helper here)
 
 FIXTURE = "fixtures/twigpine-mirror/mirrors.json"
 RECEIPT_SCHEMA = "hive.twigpine-mirror-receipt.v1"
@@ -335,14 +350,20 @@ class Stop(Exception):
 
 # ---- reads --------------------------------------------------------------------------------------------------------------
 
-def http_get(url, timeout=30):
+def http_get(url, timeout=30, token=None):
+    """(status, body). A certificate that does not verify is a Stop: never retried, never retried weaker (row 135,
+    guard 320). The token, when given, rides this request only, never a redirect."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    if token:
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read()
     except urllib.error.HTTPError as e:
         return e.code, e.read()
     except (urllib.error.URLError, OSError) as e:
+        if fail_closed.cert_failed(e):
+            raise Stop(f"{url}: the certificate did not verify; not asked again")
         return None, str(e).encode()
 
 
@@ -488,6 +509,97 @@ def check_exit(report, expect_live, pushed=None):
     return EXIT_OK
 
 
+# ---- guard 331: a commit left unmirrored for more than 2 h ----------------------------------------------------------
+
+LAG_SCHEMA = "hive.twigpine-mirror-lag.v1"
+LAG_LIMIT = datetime.timedelta(hours=2)
+
+
+def parse_time(text):
+    return datetime.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+
+
+def receipt_checked(rec):
+    # "checked" is row 159's word for it; receipts written before 30 Nov carry only "verified".
+    return bool(rec.get("checked", rec.get("verified")))
+
+
+def latest_receipt(results, repo):
+    """The newest checked receipt in results/<repo>/: the log's last checked line, else the latest file. None if none."""
+    recs = []
+    log, latest = os.path.join(results, repo, "twigpine-mirror.jsonl"), os.path.join(results, repo, "twigpine-mirror.json")
+    try:
+        if os.path.exists(log):
+            for line in open(log):
+                try:
+                    recs.append(json.loads(line)) if line.strip() else None
+                except ValueError:
+                    continue
+        elif os.path.exists(latest):
+            recs.append(json.load(open(latest)))
+    except (OSError, ValueError):
+        return None
+    ok = [r for r in recs if isinstance(r, dict) and receipt_checked(r)
+          and SHA1.match(str((r.get("twigpine") or {}).get("newSha", "")))]
+    return ok[-1] if ok else None
+
+
+def mirror_lag(receipt_sha, head_sha, oldest_unmirrored, now_at, limit=LAG_LIMIT):
+    """in-sync, within-grace or stale. oldest_unmirrored: the commit time of the oldest commit the receipt lacks."""
+    if receipt_sha == head_sha:
+        return "in-sync"
+    return "stale" if now_at - oldest_unmirrored > limit else "within-grace"
+
+
+def lag_repo(fx, r, rec, get, now_at):
+    row = {"repo": r["github"], "receiptSha": NOT_READ, "headSha": NOT_READ}
+    if rec is None:
+        return {**row, "state": "no-receipt", "why": "no checked receipt in results/: nothing off GitHub to stand on"}
+    sha = rec["twigpine"]["newSha"]
+    row.update({"receiptSha": sha, "receiptAt": rec.get("at")})
+    api = f"https://api.github.com/repos/{fx['githubOrg']}/{r['github']}"
+    status, head = get_json(get, f"{api}/commits/{fx['branch']}")
+    try:
+        head_sha, head_at = head["sha"], parse_time(head["commit"]["committer"]["date"])
+    except (TypeError, KeyError, ValueError):
+        return {**row, "state": NOT_READ, "why": f"GitHub {fx['branch']} read answered {status}"}
+    row["headSha"], row["headAt"] = head_sha, head_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+    oldest, basis = head_at, "head"
+    if head_sha != sha:
+        status, cmp = get_json(get, f"{api}/compare/{sha}...{head_sha}")
+        if status == 200 and isinstance(cmp, dict) and cmp.get("status") == "ahead":
+            try:
+                dates = [parse_time(c["commit"]["committer"]["date"]) for c in cmp.get("commits") or []]
+            except (TypeError, KeyError, ValueError):
+                return {**row, "state": NOT_READ, "why": "the compare answer has a commit with no date"}
+            if not dates:
+                return {**row, "state": NOT_READ, "why": "the compare answer lists no commit"}
+            oldest, basis = min(dates), "oldest-unmirrored"
+            row["unmirrored"] = cmp.get("ahead_by", len(dates))
+        elif status not in (200, 404):
+            return {**row, "state": NOT_READ, "why": f"compare answered {status}"}
+        # 404 (the receipt's SHA is not on GitHub) or diverged: the head's own age decides.
+    row.update({"since": oldest.strftime("%Y-%m-%dT%H:%M:%SZ"), "basis": basis,
+                "waitedHours": round((now_at - oldest).total_seconds() / 3600, 2)})
+    return {**row, "state": mirror_lag(sha, head_sha, oldest, now_at)}
+
+
+def lag(fx, results="results", get=None, now_at=None):
+    token = os.environ.get("GH_TOKEN")
+    get = get or (lambda url: http_get(url, token=token if url.startswith("https://api.github.com/") else None))
+    now_at = now_at or datetime.datetime.now(datetime.timezone.utc)
+    rows = [lag_repo(fx, r, latest_receipt(results, r["github"]), get, now_at) for r in fx["repos"] if r.get("did")]
+    return {"schema": LAG_SCHEMA, "at": now_at.strftime("%Y-%m-%dT%H:%M:%SZ"), "limitHours": LAG_LIMIT.total_seconds() / 3600,
+            "repos": rows}
+
+
+def lag_exit(report):
+    states = [r["state"] for r in report["repos"]]
+    if not states or NOT_READ in states:
+        return EXIT_STOP
+    return EXIT_FAIL if any(s in ("stale", "no-receipt") for s in states) else EXIT_OK
+
+
 # ---- push and bootstrap (inert unless TWIGPINE_MIRROR=on) ---------------------------------------------------------------
 
 def child_env(extra=None):
@@ -575,6 +687,7 @@ def wait_for_cert(fx, r, sha, get, sleep=time.sleep, tries=12):
 
 def receipt(fx, r, sha, cert, run_url):
     why = verify_cert(cert, fx["nodeDid"])
+    ok = why is None and cert["pusher_did"] == r["did"] and cert["new_sha"] == sha
     return {"schema": RECEIPT_SCHEMA, "at": now(), "repo": r["github"],
             "github": {"repo": f"{fx['githubOrg']}/{r['github']}", "ref": f"refs/heads/{fx['branch']}", "sha": sha},
             "twigpine": {"node": fx["node"], "owner": r["did"], "repo": r["twigpine"], "certId": cert["id"],
@@ -582,7 +695,10 @@ def receipt(fx, r, sha, cert, run_url):
                          "nodeDid": cert["node_did"], "issuedAt": cert["issued_at"], "signature": cert["signature"],
                          "version": cert.get("version"),
                          "certUrl": f"{repo_api(fx, r)}/certs/{cert['id']}", "explorerUrl": explorer_url(fx, r)},
-            "verified": why is None and cert["pusher_did"] == r["did"] and cert["new_sha"] == sha,
+            "verified": ok,
+            # Row 159 renames the label to "checked". "verified" stays, with the same value, so the readers that
+            # already take it (pushed_this_run, the receipt logs, bee-scouts and the site) keep working.
+            "checked": ok,
             "why": why, "run": run_url or NOT_READ}
 
 
@@ -798,6 +914,9 @@ def main(argv=None):
     s.add_argument("--attended", action="store_true", help="run in your own terminal; you answer any iCaptcha challenge")
     s.add_argument("--seed-env")
     sub.add_parser("keys")
+    s = sub.add_parser("lag")
+    s.add_argument("--results", default="results")
+    s.add_argument("--out")
     a = p.parse_args(argv)
     try:
         if a.self_test:
@@ -824,6 +943,17 @@ def main(argv=None):
                 write_json(os.path.join(a.out, "twigpine-mirror-check.json"), report)
             print(json.dumps(report, indent=2))
             return check_exit(report, a.expect_live, pushed_this_run(a.pushed) if a.pushed else None)
+        if a.cmd == "lag":
+            report = lag(fx, a.results)
+            if a.out:
+                write_json(a.out, report)
+            print(json.dumps(report, indent=2))
+            for row in report["repos"]:
+                if row["state"] != "in-sync":
+                    print(f"guard 331 {row['repo']}: {row['state']} (receipt {str(row['receiptSha'])[:7]}, head "
+                          f"{str(row['headSha'])[:7]}, waiting {row.get('waitedHours', '?')} h since {row.get('since', '?')})",
+                          file=sys.stderr)
+            return lag_exit(report)
         if a.cmd == "push":
             run_url = None
             if os.environ.get("GITHUB_RUN_ID"):

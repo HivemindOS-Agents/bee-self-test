@@ -1,5 +1,6 @@
 """B-59 / HB-021: the Twigpine mirror's checks, on canned node answers. No network, no key of any real repository."""
 import base64, copy, hashlib, json, os, shutil, stat, subprocess, sys, tempfile, unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -327,6 +328,110 @@ class Receipt(unittest.TestCase):
 
     def test_receipt_for_another_sha_is_not_verified(self):
         self.assertFalse(t.receipt(fixture(), fixture()["repos"][0], OLD, cert(), None)["verified"])
+
+    def test_receipt_carries_checked_beside_verified(self):
+        # Row 159 renames the label to "checked"; "verified" stays with the same value for the readers that take it.
+        for sha in (SHA, OLD):
+            rec = t.receipt(fixture(), fixture()["repos"][0], sha, cert(), None)
+            self.assertIn("checked", rec)
+            self.assertEqual(rec["checked"], rec["verified"])
+
+
+LAG = json.load(open(os.path.join(ROOT, "fixtures", "twigpine-mirror", "lag-547-2026-11-30.json")))
+
+
+class Lag(unittest.TestCase):
+    """Guard 331: a commit left unmirrored for more than 2 h fails host-checks, on canned GitHub answers."""
+
+    def setUp(self):
+        self.results = tempfile.mkdtemp(prefix="twigpine-lag-")
+        self.addCleanup(shutil.rmtree, self.results)
+        self.fx = dict(fixture(), repos=[dict(fixture()["repos"][0], github="hivepunk-547")])
+        self.now = t.parse_time(LAG["now"])
+        sleep = unittest.mock.patch.object(t.time, "sleep", lambda s: None)
+        sleep.start()
+        self.addCleanup(sleep.stop)
+
+    def write_receipts(self, *recs):
+        os.makedirs(os.path.join(self.results, "hivepunk-547"), exist_ok=True)
+        with open(os.path.join(self.results, "hivepunk-547", "twigpine-mirror.jsonl"), "w") as f:
+            for rec in recs:
+                f.write(json.dumps(rec) + "\n")
+
+    def api(self, head=None, compare=None, compare_status=200):
+        head, compare, seen = head or LAG["head"], compare or LAG["compare"], []
+
+        def get(url):
+            seen.append(url)
+            if "/commits/main" in url:
+                return 200, json.dumps(head).encode()
+            if "/compare/" in url:
+                return compare_status, json.dumps(compare).encode()
+            return 404, b"{}"
+        get.seen = seen
+        return get
+
+    def lag(self, get, now=None):
+        return t.lag(self.fx, self.results, get, now or self.now)
+
+    def test_547_on_30_nov_is_stale_though_its_head_is_minutes_old(self):
+        self.write_receipts(LAG["receipt"])
+        get = self.api()
+        report = self.lag(get)
+        row = report["repos"][0]
+        self.assertEqual(row["state"], "stale")
+        self.assertEqual((row["basis"], row["since"], row["unmirrored"]), ("oldest-unmirrored", "2026-11-30T06:00:22Z", 52))
+        self.assertIn(f"/compare/{LAG['receipt']['twigpine']['newSha']}...{LAG['head']['sha']}", get.seen[1])
+        self.assertEqual(t.lag_exit(report), t.EXIT_FAIL)
+
+    def test_a_commit_under_2_h_old_is_within_the_grace(self):
+        self.write_receipts(LAG["receipt"])
+        report = self.lag(self.api(), now=t.parse_time("2026-11-30T07:59:00Z"))
+        self.assertEqual(report["repos"][0]["state"], "within-grace")
+        self.assertEqual(t.lag_exit(report), t.EXIT_OK)
+
+    def test_in_sync_reads_no_compare(self):
+        self.write_receipts(dict(LAG["receipt"], twigpine=dict(LAG["receipt"]["twigpine"], newSha=LAG["head"]["sha"])))
+        get = self.api()
+        report = self.lag(get)
+        self.assertEqual(report["repos"][0]["state"], "in-sync")
+        self.assertEqual(len(get.seen), 1)
+        self.assertEqual(t.lag_exit(report), t.EXIT_OK)
+
+    def test_a_receipt_not_on_github_is_judged_by_the_head_age(self):
+        self.write_receipts(LAG["receipt"])
+        head = dict(LAG["head"], commit={"committer": {"date": "2026-11-30T10:00:00Z"}})
+        row = self.lag(self.api(head=head, compare={"message": "Not Found"}, compare_status=404))["repos"][0]
+        self.assertEqual((row["state"], row["basis"]), ("stale", "head"))
+
+    def test_the_newest_checked_receipt_counts_not_an_unchecked_one(self):
+        unchecked = dict(LAG["receipt"], verified=False, twigpine=dict(LAG["receipt"]["twigpine"], newSha=LAG["head"]["sha"]))
+        self.write_receipts(LAG["receipt"], unchecked)
+        self.assertEqual(self.lag(self.api())["repos"][0]["state"], "stale")
+        checked_only = dict(unchecked, verified=False, checked=True)
+        self.write_receipts(LAG["receipt"], checked_only)
+        self.assertEqual(self.lag(self.api())["repos"][0]["state"], "in-sync")
+
+    def test_no_receipt_fails_and_an_unread_head_stops(self):
+        report = self.lag(self.api())
+        self.assertEqual(report["repos"][0]["state"], "no-receipt")
+        self.assertEqual(t.lag_exit(report), t.EXIT_FAIL)
+        self.write_receipts(LAG["receipt"])
+        report = self.lag(lambda url: (502, b""))
+        self.assertEqual(report["repos"][0]["state"], t.NOT_READ)
+        self.assertEqual(t.lag_exit(report), t.EXIT_STOP)
+
+    def test_a_repository_with_no_key_is_not_mirrored_and_not_judged(self):
+        self.fx["repos"][0]["did"] = None
+        report = self.lag(self.api())
+        self.assertEqual(report["repos"], [])
+        self.assertEqual(t.lag_exit(report), t.EXIT_STOP)
+
+    def test_the_live_receipts_have_the_shape_lag_reads(self):
+        for r in json.load(open(FIXTURE))["repos"]:
+            rec = t.latest_receipt(os.path.join(ROOT, "results"), r["github"])
+            self.assertIsNotNone(rec, r["github"])
+            self.assertRegex(rec["twigpine"]["newSha"], "^[0-9a-f]{40}$")
 
 
 class AfterThePush(unittest.TestCase):

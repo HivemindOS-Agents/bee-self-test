@@ -1,0 +1,29 @@
+# Guard 320 (30 Nov 2026 update, row 135, section 81.1): no check ever fails open. On every push to main: no line that
+# turns TLS verification off in Python, Node or shell (scripts/fail_closed.py names each form) anywhere in this
+# repository outside test fixtures, and every outbound HTTP helper in scripts/ pointed at a
+# certificate that does not verify makes one request and stops: never a second, never a weaker one (nanobot's
+# GHSA-mxwj-93g9-cc5r shape). The same lint over every org repository's default branch is host-checks' daily step.
+# Required; it reads nothing outside this checkout and writes nothing.
+name: fail-closed
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Guard 320, no TLS-off line outside test fixtures (required)
+        run: python3 scripts/fail_closed.py --lint .
+      - name: Guard 320, the lint on its fixtures, and every HTTP helper on a bad certificate (required)
+        run: |
+          set -eu
+          python3 scripts/fail_closed.py --self-test
+          python3 -m unittest discover -s tests -p 'test_fail_closed.py' -v

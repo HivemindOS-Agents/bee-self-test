@@ -17,6 +17,11 @@
 #            missing, wrong, or behind what its own leg pushed goes red. A repository whose GitHub `main` moved again
 #            after its verified push this run passes (--pushed): the next hour pushes that.
 #
+# The hourly cron is the fallback, not the clock: on 29 and 30 Nov 2026 GitHub ran it every 5 to 7 h (it drops scheduled
+# runs), and every receipt was hours behind head. The agents Worker sends the `twigpine-mirror` repository_dispatch from
+# its own hourly cron, and host-checks' guard 331 (twigpine_mirror.py lag) fails when a mirrored repository has a commit
+# left off Twigpine for more than 2 h. Receipts carry `checked` (row 159's word) beside `verified`, with one value.
+#
 # Never a required check: an alpha network's outage must not block anyone's `main`.
 name: twigpine-mirror
 on:
