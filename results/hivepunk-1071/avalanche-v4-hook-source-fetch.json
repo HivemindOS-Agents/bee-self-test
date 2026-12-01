@@ -3,15 +3,15 @@
   "tool": "avalanche-v4-hook-source-fetch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f971ab9976dcded869a34438e78b643400ce7edd",
-  "tree": "59afb080c8ca6ed53dfb188f97d0fb25faa3e676",
+  "sha": "277a908ffd714eeda1396bd01233663ead224a42",
+  "tree": "1ff95f0391f1f71d7f4898567933d53a02ad1fdb",
   "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
-  "at": "2026-12-01T06:12:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46588541013",
+  "at": "2026-12-01T09:24:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46616024602",
   "tail": "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 40/40 checks passed",
   "gates": {
     "v": 1,
-    "commit": "f971ab9976dcded869a34438e78b643400ce7edd",
+    "commit": "277a908ffd714eeda1396bd01233663ead224a42",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46588541013",
-    "tested_sha": "f971ab9976dcded869a34438e78b643400ce7edd",
-    "check_from": "same-change",
-    "base_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46616024602",
+    "tested_sha": "277a908ffd714eeda1396bd01233663ead224a42",
+    "check_from": "base",
+    "base_sha": "f971ab9976dcded869a34438e78b643400ce7edd",
     "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
-    "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
-    ],
+    "check_edited": false,
+    "base_check": "unchanged",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-01T06:26:55Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
