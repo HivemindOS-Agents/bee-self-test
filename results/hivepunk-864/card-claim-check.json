@@ -3,15 +3,15 @@
   "tool": "card-claim-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "811fe827f0737331d7ab5b90e198d61ecadd134a",
-  "tree": "2c69959f0d840f70b59b891d8c29055563222a91",
+  "sha": "a4938f707e998888dce6cbed4dd5b642c0706311",
+  "tree": "47ccdb660767dd60b0531b358cd4b0604aaaa2ff",
   "check_sha256": "8f72cbb786e41e982200184aaca2af02d991e17f03b34efe938daeec07d32142",
-  "at": "2026-12-01T00:21:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46544517421",
+  "at": "2026-12-01T01:23:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46552905174",
   "tail": "[4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error\nPASS E -> UNKNOWN 500 (got UNKNOWN 500: HTTP 500 Internal Server Error)\nFAIL [redacted] seen as IP literal\nPASS pipe in cell escaped\nPASS csv has header + rows\nPASS json round-trips\nPASS CLI returns 0\nPASS CLI wrote output\nPASS CLI rejects non-list input with 2\nPASS CLI rejects missing file with 2\n--- 1 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "811fe827f0737331d7ab5b90e198d61ecadd134a",
+    "commit": "a4938f707e998888dce6cbed4dd5b642c0706311",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -19,8 +19,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46544517421",
-    "tested_sha": "811fe827f0737331d7ab5b90e198d61ecadd134a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46552905174",
+    "tested_sha": "a4938f707e998888dce6cbed4dd5b642c0706311",
     "check_from": "none",
     "base_sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
     "check_sha256": "8f72cbb786e41e982200184aaca2af02d991e17f03b34efe938daeec07d32142",
@@ -36,8 +36,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-01T00:51:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
