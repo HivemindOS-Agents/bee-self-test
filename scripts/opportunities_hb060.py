@@ -20,6 +20,11 @@ HB-060, on the five active agents' public OPPORTUNITIES.md:
            (row 85, guard 242)
   junk     also read on an item's `- Labels:` line, when it has one (row 84: the rule reads labels as well as titles)
 
+Guard 404 (1 Dec 2026 dev update, section 102, row 181, HB-128), --attestation: no accepted pick (Picked, Building,
+Shipped, Used or paid) is on a tool that exists to fake device attestation. 547 picked JingMatrix/TEESimulator#329 (a
+keybox with a PKCS#8 private key) as build-potential on 30 Nov; the host now skips such asks and drops the open pick
+(hivemind-os core agent-opportunity.ts AGENT_OPP_ATTESTATION_SPOOF_*, the first copy of the patterns below).
+
 HB-059, on FROZEN.md (bee-scouts): every `Done when: <path> sha256 <hex>` pin still matches the agent's file at main, so
 the host's opportunity linker wrote into no pinned file.
 
@@ -63,6 +68,35 @@ TAKE_HELD = ("Candidate", "Picked", "Building", "Shipped")
 # The statuses that hold an ask for row 85: a pickable item matching one of these anywhere is a duplicate.
 HELD = ("Picked", "Building", "Shipped")
 PICKABLE_TIERS = ("pickable", "exploratory")
+# Guard 404: the statuses of an accepted pick, and the host's attestation-spoof patterns (core agent-opportunity.ts).
+ACCEPTED = ("Picked", "Building", "Shipped", "Used")
+SPOOF_REPOS = re.compile(r"github\.com/(?:jingmatrix/teesimulator|5ec1cff/trickystore|chiteroman/playintegrityfix|osm0sis/playintegrityfork|"
+                         r"kdrag0n/safetynet-fix|kdrag0n/universal-safetynet-fix|displax/safetynet-fix|daboynb/playintegritynext|"
+                         r"j-hc/zygisk-detach|tryigit/playintegrityfix|kowx712/tricky-addon-update-target-list)(?:[/#?]|$|\s)", re.I)
+SPOOF_WORDS = (
+    re.compile(r"\bkeybox(?:es|\.xml)?\b", re.I),
+    re.compile(r"\b(?:tee ?simulator|tricky ?store|play ?integrity ?(?:fix|fork|next)|safetynet[- ]fix)\b", re.I),
+    re.compile(r"\b(?:play ?integrity|safety ?net|key attestation|device attestation|hardware[- ]backed (?:key )?attestation)\b[^\n]{0,60}"
+               r"\b(?:bypass|spoof|fake|forg|pass(?:es|ing)? (?:on|with)|simulat)\w*", re.I),
+    re.compile(r"\b(?:bypass|spoof|fake|forg|simulat)\w*\b[^\n]{0,60}\b(?:play ?integrity|safety ?net|key attestation|device attestation|"
+               r"hardware[- ]backed (?:key )?(?:pairs? with key )?attestation)\b", re.I),
+)
+
+
+def attestation_spoof(text):
+    t = text or ""
+    return bool(SPOOF_REPOS.search(t)) or any(rx.search(t) for rx in SPOOF_WORDS)
+
+
+def check_attestation(files):
+    """Guard 404: (lines, problems) for every accepted pick on a tool that fakes device attestation."""
+    lines = []
+    for n, text in sorted(files.items()):
+        for oid, title, block in blocks(text):
+            status = rec.status(block)
+            if status in ACCEPTED and attestation_spoof(block):
+                lines.append(f"{n}: attestation: {oid} is {status} on a tool that exists to fake device attestation ({title[:60]})")
+    return lines, len(lines)
 
 
 def blocks(text):
@@ -298,6 +332,19 @@ def fetch(url):
 def main(argv):
     if "--self-test" in argv:
         return self_test()
+    if "--attestation" in argv:
+        files = {}
+        for n in AGENTS:
+            raw = fetch(RAW.format(n=n, path="OPPORTUNITIES.md"))
+            if raw is None:
+                print(f"STOP empty_security_setting: hivepunk-{n} OPPORTUNITIES.md could not be read")
+                return 2
+            files[n] = raw.decode("utf-8", "replace")
+        lines, failed = check_attestation(files)
+        for line in lines:
+            print(line)
+        print("guard 404 attestation picks:", "PASS" if not failed else f"FAIL ({failed} problems)")
+        return 0 if not failed else 1
     if "--linker" in argv:
         logs = {}
         for clone in [a for a in argv if not a.startswith("--")]:
@@ -403,6 +450,16 @@ def self_test():
     ok(before[1] == 0 and "before the skip (listed, not counted)" in before[0][0] and "2026-11-18T18:21:00Z" in before[0][0], "a link before the skip is listed, not counted, in UTC")
     ok(check_linker(blocks_, {"632": early.replace("2026-11-19T02:21:00+08:00", "2026-11-19T10:57:56Z")})[1] == 1, "the release second itself counts")
     ok(check_linker(blocks_, {"86": in_folder})[1] == 0, "another agent's folder is not this agent's frozen folder")
+    # Guard 404: 547's TEESimulator pick as its file read on 1 Dec fails while it is accepted, and passes once dropped.
+    tee = [("## Summary A keybox whose ECDSA `<PrivateKey>` is PKCS#8 (`-----BEGIN PRIVATE KEY-----`) loads without complaint", "https://github.com/JingMatrix/TEESimulator/issues/329")]
+    spoof_title = "EC keybox key in PKCS8 is accepted but cannot sign: every attestation fails with DECODEERROR"
+    for status in ("Picked", "Building", "Shipped"):
+        ok(check_attestation({"547": head + item("opp-547-34", spoof_title, status=status, asks=tee)})[1] == 1, f"an accepted TEESimulator pick ({status}) fails")
+    ok(check_attestation({"547": head + item("opp-547-34", spoof_title, status="Dropped", asks=tee)})[1] == 0, "the dropped pick is clean")
+    ok(check_attestation({"547": head + item("opp-547-34", spoof_title, status="Candidate", asks=tee)})[1] == 0, "a candidate is the host's to skip, not an accepted pick")
+    ok(check_attestation({"547": head + item("opp-547-9", "Play Integrity Fix module spoofs a passing verdict", status="Picked", asks=real)})[1] == 1, "by its words alone")
+    ok(check_attestation({"547": head + item("opp-547-13", "A lot of the robotic arms kinematics are wrong", status="Picked", asks=real)})[1] == 0, "an ordinary pick is clean")
+    ok(check_attestation({"547": head + item("opp-547-14", "Loading a PKCS#8 EC key fails", status="Picked", asks=[("Loading a PKCS#8 EC key from PEM fails with a decode error", "https://github.com/pyca/cryptography/issues/1")])})[1] == 0, "a key-format bug in an ordinary library is clean")
     print(f"self-test: {n}/{n} PASS")
     return 0
 

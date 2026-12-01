@@ -1,0 +1,8 @@
+{
+  "about": "Row 181's recurrence fixture: a committed sample key and keybox (a dummy body, not a real key) under tools/ and fixtures/ must keep failing; a checker's own header pattern does not",
+  "findings": [
+    "fixtures/sample.pem:1 guard 403 pem_private_key",
+    "tools/keybox-pkcs8-check/fixtures/keybox.xml:2 guard 403 keybox_xml",
+    "tools/keybox-pkcs8-check/fixtures/keybox.xml:7 guard 403 pem_private_key"
+  ]
+}

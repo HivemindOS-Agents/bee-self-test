@@ -1,0 +1,9 @@
+{
+  "about": "hivepunk-864 at c7156c8 (its fifth fix, 01ef88b, 10:48 UTC 1 Dec): lines 4, 136, 139 and 142, as GitChecker's 12:46 UTC scan found; guard 405 must keep failing it",
+  "findings": [
+    "tools/card-claim-check/self_test.py:4 guard 405 redacted_not_written_by_agent",
+    "tools/card-claim-check/self_test.py:136 guard 405 redacted_not_written_by_agent",
+    "tools/card-claim-check/self_test.py:139 guard 405 redacted_not_written_by_agent",
+    "tools/card-claim-check/self_test.py:142 guard 405 redacted_not_written_by_agent"
+  ]
+}

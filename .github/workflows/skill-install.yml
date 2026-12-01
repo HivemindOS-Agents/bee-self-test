@@ -31,9 +31,9 @@ on:
     types: [skill-install]
   push:
     branches: [main]
-    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", ".github/workflows/**"]
+    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", "fixtures/readme-install/**", ".github/workflows/**"]
   pull_request:
-    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", ".github/workflows/**"]
+    paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", "fixtures/readme-install/**", ".github/workflows/**"]
 permissions: {}
 jobs:
   scan:
@@ -52,6 +52,10 @@ jobs:
           set -eu
           python3 scripts/skill_install_check.py --fixtures fixtures/skill-install
           python3 scripts/skill_install_check.py --live-case
+          # Guard 413 (1 Dec 2026 update, row 188): a README's install name is checked against its registry record
+          # (provenance back to the repository, its publisher, a security holding package); the game-node case must fail.
+          python3 scripts/skill_install_check.py --readme-fixtures fixtures/readme-install
+          python3 scripts/skill_install_check.py --readme-live-case
       - name: Fetch every agent repository's skills and reference files (schedule and both dispatches)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
         env:
@@ -62,7 +66,7 @@ jobs:
           gh api --paginate "orgs/${GITHUB_REPOSITORY_OWNER}/repos?per_page=100" --jq '.[] | select(.archived | not) | .name' \
             | grep -E '^(hivepunk|agent)-[A-Za-z0-9._-]{1,90}$' | while read -r repo; do
             git clone --quiet --depth 1 --filter=blob:none --no-checkout "https://github.com/${GITHUB_REPOSITORY_OWNER}/${repo}.git" "$RUNNER_TEMP/repos/${repo}" \
-              && git -C "$RUNNER_TEMP/repos/${repo}" sparse-checkout set --no-cone '/skills/' '**/references/' '**/reference/' '**/reference*.md' '**/SKILL.md' \
+              && git -C "$RUNNER_TEMP/repos/${repo}" sparse-checkout set --no-cone '/skills/' '**/references/' '**/reference/' '**/reference*.md' '**/SKILL.md' '/README.md' '/tools/**/*.md' '/docs/**/*.md' \
               && git -C "$RUNNER_TEMP/repos/${repo}" checkout --quiet || echo "${repo}" >> "$RUNNER_TEMP/unread.txt"
           done
           if [ -s "$RUNNER_TEMP/unread.txt" ]; then echo "STOP empty_security_setting: could not be cloned: $(tr '\n' ' ' < "$RUNNER_TEMP/unread.txt")"; exit 2; fi
@@ -79,6 +83,11 @@ jobs:
           fi
           status=$?
           cat "$RUNNER_TEMP/report.json"
+          # Guard 413: every install name the agents' own docs recommend points back to its recorded source repository
+          # and is no holding package (scripts/skill_install_check.py --docs).
+          if [ -d "$RUNNER_TEMP/repos" ]; then
+            python3 scripts/skill_install_check.py --docs "$RUNNER_TEMP/repos" || status=1
+          fi
           if [ -s "$RUNNER_TEMP/report.json" ]; then
             { echo 'report<<HIVE_SKILL_INSTALL_END'; head -c 60000 "$RUNNER_TEMP/report.json"; echo; echo 'HIVE_SKILL_INSTALL_END'; } >> "$GITHUB_OUTPUT"
           fi

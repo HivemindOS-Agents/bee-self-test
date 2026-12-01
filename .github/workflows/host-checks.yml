@@ -11,6 +11,8 @@
 #                                  count, a pickable item served by a take or matching a held or taken item on any agent
 #                                  fails, a Spotted record stands in for a quoted ask, and the junk rule reads labels
 #                                  (tests/test_opportunity_takes.py, with opp-547-430 / opp-1071-180 as fixtures)
+#                                  --attestation, guard 404 (1 Dec 2026 update, row 181): no accepted pick on a tool that
+#                                  exists to fake device attestation (547's TEESimulator#329 is its fixture)
 #   scripts/health_hb062.py        HB-062: a topic-filter refusal is a policy skip and does not hold health
 #   scripts/first_pass_replay.py   HB-058: a proof bundle's first-pass record worked out again from its listed steps
 #   scripts/rule_map_check.py      HB-063: the rule map is valid and matches AUTONOMY.md, rule for rule
@@ -115,6 +117,12 @@
 #                                  repository's default branch, read as one archive each through the API; and every HTTP
 #                                  helper in scripts/ stops on a certificate failure with no second request
 #                                  (tests/test_fail_closed.py)
+#   scripts/committed_code.py      Guards 403 and 405 (1 Dec 2026 update, section 102, rows 181 and 182; enforced): on every
+#                                  hivepunk-* and agent-* repository in the org's own listing, read as one archive each, no
+#                                  PEM private-key block or keybox XML under tools/ or fixtures/, and no tools/**/*.py line
+#                                  with a "[redacted]" its agent did not write (fixtures/committed-code/: 864 db93933 and
+#                                  c7156c8, 632's check_post.py label, a committed sample key, all failing; the same check
+#                                  runs on each tool before its self-test in self-test.yml)
 #   scripts/commit_gates.py        B-08r1 (the 15 Nov self-watchdog pack, S11): D1 a path the tool's files name is not in
 #                                  the commit, D5 an undefined name (pyflakes), D22 a file a note says it built and no
 #                                  commit ever held; replays of 632 f22b7fd, 547 a22aa8b and 1071 cfd9bc1. The same gates
@@ -173,7 +181,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py", "scripts/fixture_pins.py"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "scripts/committed_code.py", "fixtures/committed-code/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py", "scripts/fixture_pins.py"]
 permissions: {}
 jobs:
   fixtures:
@@ -240,6 +248,7 @@ jobs:
           python3 scripts/fail_closed.py --self-test
           python3 -m unittest discover -s tests -p 'test_fail_closed.py'
           python3 scripts/fail_closed.py --lint .
+          python3 scripts/committed_code.py --self-test
           python3 scripts/live_gate.py --self-test
           python3 scripts/launch_quotes.py --self-test
           python3 scripts/commit_gates.py --self-test
@@ -258,6 +267,9 @@ jobs:
       - name: Live, HB-060 and HB-059 (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-060 opportunities_hb060" -- python3 scripts/opportunities_hb060.py
+      - name: Live, guard 404 no accepted pick on a tool that fakes device attestation (report-only until the agents service release that drops 547's TEESimulator pick, by its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "guard 404 opportunity attestation picks" -- python3 scripts/opportunities_hb060.py --attestation
       - name: Live, HB-059 the linker's skip, from each agent repository's history (report-only until its decide-by date)
         run: |
           mkdir -p "$RUNNER_TEMP/history"
@@ -392,6 +404,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/live_gate.py run "guard 320 fail_closed org" -- python3 scripts/fail_closed.py --org "${GITHUB_REPOSITORY_OWNER}"
+      - name: Live, guards 403 and 405 no committed key material and no line the host's redaction rewrote, in any agent repository's default branch (enforced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guards 403 405 committed_code org" -- python3 scripts/committed_code.py --org "${GITHUB_REPOSITORY_OWNER}"
       - name: Live, guard 305 no holder step in bee-scouts' MONITOR.md and templates (enforced), nor in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files (report-only until its decide-by date)
         run: |
           { git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-wording" \

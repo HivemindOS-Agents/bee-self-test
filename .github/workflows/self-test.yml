@@ -135,6 +135,16 @@ jobs:
             echo 'disclosure={"v":1,"applies":false,"result":"n/a","reasons":[]}' >> "$GITHUB_OUTPUT"
           fi
           exit $code
+      - name: No committed key material, and no line the host's redaction rewrote (guards 403 and 405, before any tool code)
+        # 1 Dec 2026 dev update rows 181 and 182: a PEM private-key block or keybox XML anywhere in the tool's folder fails
+        # the run (a tool for a key-handling ask makes throwaway keys inside its test at run time), and so does a .py line
+        # holding a "[redacted]" its agent did not write (864's self_test.py, db93933). Nothing in the folder is run.
+        if: steps.find.outputs.kind != 'none'
+        timeout-minutes: 1
+        run: |
+          set -o pipefail
+          if [ ! -f runner/scripts/committed_code.py ]; then echo "the runner's own checks could not be fetched: not run"; exit 0; fi
+          python3 -I runner/scripts/committed_code.py --lint work 2>&1 >/dev/null | tee -a "$RUNNER_TEMP/out.txt"
       - name: Compile its Python
         # Every .py in the folder is byte-compiled before the self-test runs (Based Elnen, 2026-11-12/13, living spec
         # L52): a SyntaxError fails the run at once, and its line is kept in the record, never a "finished" tool.

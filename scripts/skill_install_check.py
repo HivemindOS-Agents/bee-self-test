@@ -38,6 +38,22 @@ is checked); one that cannot be read fails.
   skill_install_check.py ROOT [--self DIR]   every agent repository ROOT/<repo>/, and bee-self-test at DIR; prints the
                                              JSON report; exit 1 on any failure (guard 394), 2 on a STOP
 
+Guard 413 (1 Dec 2026 dev update, section 102, row 188, HB-129): an install name a README or doc names is checked
+against its registry record before anyone runs or recommends it. On 30 Nov npm took @game-node/d.a.t.a-plugin down as
+malware (GHSA-g8r8-q4h4-jv3f, MAL-2026-20783: a security holding package, 0.0.1-security, maintainer npm-support) while
+game-by-virtuals/game-node's own plugin README still said to install it. A name passes only when its registry record
+points back to the repository whose README names it (its source repository), its publisher is a maintainer of that
+repository's other packages the same README names (when it names others), and it is not a security holding package,
+quarantined, or unpublished. An agent's own docs publish no package, so a name they recommend must point back to the
+source repository scripts/install-sources.json records for it (fixtures-only stays the default for what is run).
+
+  skill_install_check.py --readme-fixtures DIR      DIR/<case>/: README.md, repo.txt (owner/name), responses.json and
+                                                    want.json; the game-node case must fail (guard 413)
+  skill_install_check.py --readme-live-case         the same README line against npm now must fail
+  skill_install_check.py --readme FILE --repo O/N   one README, live
+  skill_install_check.py --docs ROOT                every agent repository ROOT/<repo>/: each Markdown file under tools/
+                                                    or docs/ and its README.md (exit 1 on a failing name, 2 on a STOP)
+
 Zero is not clean (scripts/security_input.py): a ROOT with no repository, or no skill file read at all, stops the run
 (STOP empty_security_setting) and prints no report. Only reads text and registry metadata: nothing is installed or run."""
 import json, os, pathlib, re, shlex, sys, urllib.error, urllib.parse, urllib.request
@@ -645,6 +661,153 @@ def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text,
     return report
 
 
+# ---- Guard 413: install names in a README, against the repository that names them ----------------------------------
+
+HOLDING_DESCRIPTION = re.compile(r"\bsecurity holding package\b", re.I)
+
+
+def npm_record(name, version, fetch):
+    """(problems, source repositories, publisher, maintainers) of one npm package at its pin or its latest version."""
+    status, meta = fetch("https://registry.npmjs.org/" + name.replace("/", "%2f"))
+    if status != 200 or not isinstance(meta, dict):
+        return [f"{name}: not on npm ({status})"], set(), None, set()
+    latest = (meta.get("dist-tags") or {}).get("latest") or ""
+    want = version or latest
+    one = (meta.get("versions") or {}).get(want)
+    maintainers = {m.get("name") for m in meta.get("maintainers") or [] if isinstance(m, dict) and m.get("name")}
+    problems = []
+    holder = (HOLDING_DESCRIPTION.search(str(meta.get("description") or "")) or latest.endswith("-security")
+              or "npm/security-holder" in json.dumps(meta.get("repository") or "") or maintainers == {"npm-support"})
+    if holder:
+        problems.append(f"{name}: a security holding package on npm ({latest or 'no version'}, maintainer "
+                        f"{', '.join(sorted(maintainers)) or 'none'}): npm took the name down, so the install is refused")
+    if one is None:
+        problems.append(f"{name}@{want or '?'}: not a published version on npm")
+    publisher = ((one or {}).get("_npmUser") or {}).get("name") if isinstance(one, dict) else None
+    found = set() if holder else repos_in((one or {}).get("repository") or "", meta.get("repository") or "")
+    return problems, found, publisher, maintainers
+
+
+def readme_rows(text, repo, fetch):
+    """[{line, command, name, problems, publisher, maintainers, npm}] for every install a README names, read against
+    `repo` (owner/name, the repository whose README it is; or a function of (ecosystem, name) giving the repository a
+    name must point back to, None for none). No pin is asked of another project's README: the record is what is
+    checked."""
+    repo_of = repo if callable(repo) else (lambda _eco, _name, r=(repo or "").strip().lower(): r)
+    rows = []
+    for n, line in markdown_lines(text):
+        for manager, spec in installs_in(tokens_of(line)):
+            eco, name, version, kind = parse_spec(manager, spec)
+            if kind == "local":
+                continue
+            repo = (repo_of(eco, name) or "").lower()
+            row = {"line": n, "command": line.strip()[:160], "name": name, "problems": [], "publisher": None, "maintainers": set(), "npm": False}
+            if not repo:
+                row["problems"].append(f"{name}: no source repository recorded for {eco}:{pypi_name(name) if eco == 'pypi' else name} in scripts/install-sources.json")
+                rows.append(row)
+                continue
+            if kind == "url":
+                row["problems"].append(f"{name}: an install from a download URL has no registry record to check")
+            elif kind == "git":
+                found = repos_in(name)
+                if repo not in found:
+                    row["problems"].append(f"{name}: a source install from {', '.join(sorted(found)) or 'another host'}, not {repo}")
+            else:
+                found = set()
+                try:
+                    if eco == "npm":
+                        more, found, row["publisher"], row["maintainers"] = npm_record(name, version, fetch)
+                        row["npm"] = True
+                    elif eco == "pypi":
+                        more, found = check_pypi(name, version, fetch)
+                    elif eco == "cargo":
+                        more, found = check_crate(name, version, fetch)
+                    elif eco == "go":
+                        more, found = check_go(name, version, fetch)
+                    else:
+                        more = [f"{spec}: an ecosystem this check does not read"]
+                except Unreadable as error:
+                    more = [f"{name}: its registry could not be read, so it fails closed ({error})"]
+                row["problems"] += more
+                if not more and not found:
+                    row["problems"].append(f"{name}: its registry record names no source repository: no provenance back to {repo}")
+                elif found and repo not in found:
+                    row["problems"].append(f"{name}: its registry names source {', '.join(sorted(found))}, not {repo}: no provenance back to the repository whose README names it")
+            rows.append(row)
+    # The publisher: one of the maintainers of the repository's other packages this README names, when it names others.
+    good = [r for r in rows if r["npm"] and not r["problems"]]
+    for r in good:
+        others = [o for o in good if o is not r and o["name"] != r["name"]]
+        if not others or not r["publisher"]:
+            continue
+        allowed = set().union(*[o["maintainers"] | ({o["publisher"]} if o["publisher"] else set()) for o in others])
+        if r["publisher"] not in allowed:
+            r["problems"].append(f"{r['name']}: published by {r['publisher']}, not by a maintainer of the repository's other packages ({', '.join(sorted(allowed))[:120]})")
+    return rows
+
+
+def readme_fixtures(folder):
+    """Guard 413's cases: each README.md read against repo.txt with the recorded registry answers; want.json says
+    whether it fails and what a failure must say."""
+    bad, cases = 0, sorted(p for p in folder.iterdir() if p.is_dir())
+    if not cases:
+        raise si.Stop(si.EMPTY, folder, "no regression case")
+    for case in cases:
+        want = si.read_json(case / "want.json", want=dict)
+        recording = si.read_json(case / "responses.json", want=dict) if (case / "responses.json").exists() else {}
+        rows = readme_rows(si.read_text(case / "README.md"), si.read_text(case / "repo.txt").strip(), recorded_fetch(recording))
+        problems = [p for r in rows for p in r["problems"]]
+        ok = bool(rows) and bool(problems) == want["fails"] and all(x in " | ".join(problems) for x in want.get("reasons", []))
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {case.name}: {'fails' if problems else 'passes'}" + (f" ({'; '.join(problems)})" if problems else ""))
+    return 1 if bad else 0
+
+
+GAME_NODE_LINE = "npm install @game-node/d.a.t.a-plugin"
+
+
+def readme_live_case():
+    """Guard 413 against npm now: the official game-node plugin README's install line must fail."""
+    rows = readme_rows(f"```bash\n{GAME_NODE_LINE}\n```\n", "game-by-virtuals/game-node", live_fetch)
+    problems = [p for r in rows for p in r["problems"]]
+    print("\n".join(problems) or "PASSED (wrong)")
+    return 0 if problems else 1
+
+
+def docs_files(repo_dir):
+    """An agent repository's docs: its README.md, and every Markdown file under tools/ or docs/."""
+    out = []
+    for path in sorted(p for p in repo_dir.rglob("*.md") if p.is_file() and ".git" not in p.parts):
+        rel = path.relative_to(repo_dir)
+        if rel.as_posix() == "README.md" or (rel.parts and rel.parts[0] in ("tools", "docs")):
+            out.append(rel)
+    return out
+
+
+def docs_scan(root, fetch=live_fetch, sources=None):
+    """Every install line in the agents' own docs. An agent's repository publishes no package, so a name it names must
+    point back to the source repository scripts/install-sources.json records for it (read from the registry page and
+    the repository before it is added: the same positive match as guard 394), and pass the holding, quarantine and
+    publisher checks; a name with no recorded source fails."""
+    sources = load_sources() if sources is None else sources
+    repo_of = lambda eco, name: sources.get(f"{eco}:{pypi_name(name) if eco == 'pypi' else name}")
+    if not root.is_dir():
+        raise si.Stop(si.EMPTY, root, "the scan root is absent")
+    repos = sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("."))
+    if not repos:
+        raise si.Stop(si.EMPTY, root, "the scan root holds no repository")
+    report = {"repos": [r.name for r in repos], "files": 0, "commands": 0, "failures": []}
+    for directory in repos:
+        for rel in docs_files(directory):
+            report["files"] += 1
+            for row in readme_rows((directory / rel).read_text(encoding="utf-8", errors="replace"), repo_of, fetch):
+                report["commands"] += 1
+                report["failures"] += [{"at": f"{directory.name}:{rel.as_posix()}:{row['line']}", "command": row["command"], "reason": p} for p in row["problems"]]
+    if report["files"] == 0:
+        raise si.Stop(si.EMPTY, root, "no README or doc was read in any repository: 0 files is not clean")
+    return report
+
+
 # ---- Regression cases -----------------------------------------------------------------------------------------------
 
 def fixtures(folder):
@@ -693,6 +856,18 @@ if __name__ == "__main__":
             sys.exit(fixtures(pathlib.Path(args[1])))
         if args == ["--live-case"]:
             sys.exit(live_fixture())
+        if args[:1] == ["--readme-fixtures"] and len(args) == 2:
+            sys.exit(readme_fixtures(pathlib.Path(args[1])))
+        if args == ["--readme-live-case"]:
+            sys.exit(readme_live_case())
+        if args[:1] == ["--readme"] and len(args) == 4 and args[2] == "--repo":
+            rows = readme_rows(si.read_text(pathlib.Path(args[1])), args[3], live_fetch)
+            print(json.dumps([{k: v for k, v in r.items() if k not in ("maintainers", "npm")} for r in rows], indent=2))
+            sys.exit(1 if any(r["problems"] for r in rows) else 0)
+        if args[:1] == ["--docs"] and len(args) == 2:
+            report = docs_scan(pathlib.Path(args[1]))
+            print(json.dumps(report, separators=(",", ":"))[:58_000])
+            sys.exit(1 if report["failures"] else 0)
         if not args or args[0].startswith("-") and args[0] != "--self":
             raise si.Stop(si.EMPTY, "ROOT", "no scan root named")
         own = pathlib.Path(args[args.index("--self") + 1]) if "--self" in args else None

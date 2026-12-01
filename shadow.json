@@ -718,6 +718,19 @@
         "metric": "held-path commits on paused agents in the last 2 days. 1 Dec: 27 since 29 Nov (86 16, 667 11): GOAL.md and PLAYBOOK.md, rule_map.json, AUTONOMY.md, the Evidence Lab claim file, OPPORTUNITIES.md, LESSONS.md and its lesson sweep, reviews/, the launch intent. The agents service holds every one from its next release (guard 127 fix, 1 Dec)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 404 opportunity attestation picks",
+      "script": "scripts/opportunities_hb060.py --attestation",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "no accepted pick (Picked, Building, Shipped, Used or paid) on a tool that exists to fake device attestation (1 Dec 2026 update, row 181, guard 404)",
+        "metric": "accepted attestation-spoof picks across the five agents' OPPORTUNITIES.md; 1 on 1 Dec (547's opp-547-34, TEESimulator#329), dropped by the agents service release that carries the skip"
+      },
+      "decisions": []
     }
   ],
   "rules": [
