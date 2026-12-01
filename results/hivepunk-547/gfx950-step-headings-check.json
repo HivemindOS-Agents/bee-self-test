@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "gfx950-step-headings-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
-  "tree": "d2233e74a422dc608f53fbe053599c3603cbf2e8",
+  "sha": "ccea6781619866b002f249ca720b9363b55f58e8",
+  "tree": "aa69f75aebd8a34708868cb82f0d0cafbc026030",
   "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
-  "at": "2026-12-01T19:42:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46729220367",
-  "tail": "FAIL: 1 problem(s)\nFAIL: 1 problem(s)\nFAIL: 6 problem(s)\nFAIL: 1 problem(s)\n  Step 2  ## Step 2 - kernel path\n    labels: DERIVED, UNKNOWN\n  Step 3  ## Step 3 - throughput\n    labels: DERIVED, UNKNOWN\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nself-test: all checks passed\nREAL_SUMMARY: SKIPPED (not found: /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md)",
+  "at": "2026-12-01T22:54:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46764556037",
+  "tail": "FAIL: good sample has no errors: ['Step 1 carries 2 labels (FACT, DERIVED); exactly one FACT/DERIVED/UNKNOWN label is required', 'Step 2 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/U\nFAIL: Step 1 has all four requirement tokens\nFAIL: Step 2 has all four requirement tokens\nFAIL: Step 3 has all four requirement tokens\n  Step 3  ## Step 3 - throughput\n    missing: one-label\n    labels: DERIVED, UNKNOWN\nFAIL: 3 problem(s)\n  - Step 1 carries 2 labels (FACT, DERIVED); exactly one FACT/DERIVED/UNKNOWN label is required\n  - Step 2 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/UNKNOWN label is required\n  - Step 3 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/UNKNOWN label is required\nREAL_SUMMARY: SKIPPED (not found: /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md)",
   "gates": {
     "v": 1,
-    "commit": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
+    "commit": "ccea6781619866b002f249ca720b9363b55f58e8",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46729220367",
-    "tested_sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
-    "check_from": "base",
-    "base_sha": "abfffe0c2bc124aa1e2af2e16c0cb64d0f31dad8",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46764556037",
+    "tested_sha": "ccea6781619866b002f249ca720b9363b55f58e8",
+    "check_from": "none",
+    "base_sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
     "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
     "check_edited": false,
-    "base_check": "unchanged",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-01T19:57:34Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
