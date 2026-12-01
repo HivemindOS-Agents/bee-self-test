@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "gfx950-step-headings-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ccea6781619866b002f249ca720b9363b55f58e8",
-  "tree": "aa69f75aebd8a34708868cb82f0d0cafbc026030",
+  "sha": "3a6a3331589b9d508560196e7c7e2462f0da43cd",
+  "tree": "da455a8762d8155bbca759092dcb201b99708739",
   "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
-  "at": "2026-12-01T22:54:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46764556037",
-  "tail": "FAIL: good sample has no errors: ['Step 1 carries 2 labels (FACT, DERIVED); exactly one FACT/DERIVED/UNKNOWN label is required', 'Step 2 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/U\nFAIL: Step 1 has all four requirement tokens\nFAIL: Step 2 has all four requirement tokens\nFAIL: Step 3 has all four requirement tokens\n  Step 3  ## Step 3 - throughput\n    missing: one-label\n    labels: DERIVED, UNKNOWN\nFAIL: 3 problem(s)\n  - Step 1 carries 2 labels (FACT, DERIVED); exactly one FACT/DERIVED/UNKNOWN label is required\n  - Step 2 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/UNKNOWN label is required\n  - Step 3 carries 2 labels (DERIVED, UNKNOWN); exactly one FACT/DERIVED/UNKNOWN label is required\nREAL_SUMMARY: SKIPPED (not found: /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md)",
+  "at": "2026-12-01T23:26:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46769735896",
+  "tail": "FAIL: 1 problem(s)\nFAIL: 1 problem(s)\nFAIL: 6 problem(s)\nFAIL: 1 problem(s)\n  Step 2  ## Step 2 - kernel path\n    labels: UNKNOWN\n  Step 3  ## Step 3 - throughput\n    labels: DERIVED\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nself-test: all checks passed\nREAL_SUMMARY: SKIPPED (not found: /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md)",
   "gates": {
     "v": 1,
-    "commit": "ccea6781619866b002f249ca720b9363b55f58e8",
+    "commit": "3a6a3331589b9d508560196e7c7e2462f0da43cd",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46764556037",
-    "tested_sha": "ccea6781619866b002f249ca720b9363b55f58e8",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46769735896",
+    "tested_sha": "3a6a3331589b9d508560196e7c7e2462f0da43cd",
+    "check_from": "base",
     "base_sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
     "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
     "check_edited": false,
-    "base_check": "not-run",
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-01T23:09:47Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
