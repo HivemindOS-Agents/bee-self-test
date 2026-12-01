@@ -12,6 +12,10 @@ on:
   schedule:
     - cron: "50 6 * * *"
   workflow_dispatch:
+  # Guard 414 (1 Dec 2026 dev update, section 104): GitHub's crons here run 9 to 13 hours late and drop slots, so the
+  # agents service dispatches this daily at 06:50 UTC too (repository_dispatch "runtime-verdict"); the cron is the fallback.
+  repository_dispatch:
+    types: [runtime-verdict]
   push:
     branches: [main]
     paths: ["scripts/runtime_verdict.py", "outside/results/**", "outside/checks/**", "rescores/**", "cross-reruns/**", "results/**", "lift/**", ".github/workflows/runtime-verdict.yml"]

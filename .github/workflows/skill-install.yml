@@ -23,6 +23,12 @@ on:
   schedule:
     - cron: "35 5 * * *"
   workflow_dispatch:
+  # Guard 414 (1 Dec 2026 dev update, section 104): GitHub starts this repository's crons 9 to 13 hours late and drops
+  # most hourly slots (twigpine-mirror: 2 scheduled runs of 24 on 30 Nov), so this cron had not fired by 14:22 UTC on its
+  # first day. The agents service dispatches it daily at 05:35 UTC (repository_dispatch "skill-install"), as it does
+  # twigpine-mirror and bazaar-weekly; the cron stays as the fallback. A dispatch does the scheduled run's work.
+  repository_dispatch:
+    types: [skill-install]
   push:
     branches: [main]
     paths: ["scripts/**", "outside/seed.json", "outside/*.yml", "fixtures/skill-install/**", ".github/workflows/**"]
@@ -46,8 +52,8 @@ jobs:
           set -eu
           python3 scripts/skill_install_check.py --fixtures fixtures/skill-install
           python3 scripts/skill_install_check.py --live-case
-      - name: Fetch every agent repository's skills and reference files (schedule and dispatch)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Fetch every agent repository's skills and reference files (schedule and both dispatches)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -79,7 +85,7 @@ jobs:
           exit $status
   record:
     needs: scan
-    if: always() && needs.scan.outputs.report != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: always() && needs.scan.outputs.report != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

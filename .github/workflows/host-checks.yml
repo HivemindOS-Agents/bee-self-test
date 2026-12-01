@@ -173,7 +173,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py", "scripts/fixture_pins.py"]
 permissions: {}
 jobs:
   fixtures:
@@ -224,6 +224,7 @@ jobs:
           python3 scripts/check_strength.py --self-test
           python3 scripts/compile_sweep.py --self-test
           python3 scripts/workflow_age.py --self-test
+          python3 scripts/fixture_pins.py --self-test
           python3 -m unittest discover -s tests -p 'test_feed_freshness.py'
           python3 -m unittest discover -s tests -p 'test_x402_encoded_paths.py'
           python3 -m unittest discover -s tests -p 'test_lift_run.py'
@@ -265,6 +266,9 @@ jobs:
               || python3 scripts/live_gate.py unread "agent history" "hivepunk-${n}"
           done
           python3 scripts/live_gate.py run "HB-059 linker skip" -- python3 scripts/opportunities_hb060.py --linker "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, guard 412 every pinned fixture names its source_url, retrieved_at (UTC) and sha256, none is overwritten in place, and a keyless re-read that disagrees is flagged as a drift (enforced; a drift is a flag, never a failure)
+        run: |
+          python3 scripts/live_gate.py run "guard 412 fixture_pins" -- python3 scripts/fixture_pins.py --refetch "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, HB-063 what followed each stop on a rule, from each agent repository's history (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-063 rule_stops 24-hour rule" -- python3 scripts/rule_stops.py --judge-days 7 "$RUNNER_TEMP"/history/hivepunk-*
@@ -333,6 +337,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/live_gate.py run "HB-074 workflow_age" -- python3 scripts/workflow_age.py "$GITHUB_REPOSITORY" .github/workflows
+      - name: Live, guard 414 skill-install and runtime-verdict each had a successful scheduled run, by GitHub's cron or the agents service's daily dispatch (report-only until 2026-12-08, then blocking)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 414 workflow_age scheduled" -- python3 scripts/workflow_age.py --guard-414 "$GITHUB_REPOSITORY" .github/workflows
       - name: Live, L52 every Python file under tools/ compiles, frozen tools included (report-only until 2026-11-30, then blocking)
         run: |
           python3 scripts/live_gate.py run "L52 compile_sweep" -- python3 scripts/compile_sweep.py "$RUNNER_TEMP"/history/hivepunk-*

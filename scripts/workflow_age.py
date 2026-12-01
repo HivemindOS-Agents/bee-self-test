@@ -12,6 +12,16 @@ and a label on a workflow that has a schedule is `label_contradicts_schedule`; b
 
     python3 scripts/workflow_age.py --self-test                # the fixtures only, no network
     python3 scripts/workflow_age.py OWNER/REPO [WORKFLOW_DIR]  # needs GH_TOKEN for the Actions API
+    python3 scripts/workflow_age.py --guard-414 OWNER/REPO [WORKFLOW_DIR]
+
+Guard 414 (1 Dec 2026 dev update, section 104; HB-123 and HB-124): skill-install.yml and runtime-verdict.yml also run
+on every push, and a push run of skill-install checks only this repository's own lines, so "a run of any event" above
+said ok while neither had ever done its scheduled work. For the workflows in SCHEDULED_WORK, --guard-414 counts only a
+successful run started by a clock: GitHub's `schedule`, or the agents service's daily `repository_dispatch` (its own
+clock, used because this repository's crons start 9 to 13 hours late and drop slots). A push, a pull request or a
+person's dispatch is not one. Past its first due time plus the grace with no such run: no_scheduled_success; one before,
+but none since the newest settled slot: scheduled_success_late. Either fails the check: a repair for the host, never a
+stop for an agent.
 
 A run of any event counts as a run: a dispatch that did the work is the work done. States: ok, not_due_yet, late (it ran
 before, not within its period plus the grace), late_never_ran (due, past the grace, and no run ever), unsupported (a cron
@@ -101,6 +111,26 @@ def manual_state(name, has_schedule, dispatched, last_run, now):
 
 PROBLEMS = ("late", "late_never_ran", "unlabelled_manual", "label_contradicts_schedule")
 
+# Guard 414: workflows whose push runs do not do the scheduled run's work, and the events that count as that work.
+SCHEDULED_WORK = ("skill-install.yml", "runtime-verdict.yml")
+SCHEDULED_EVENTS = ("schedule", "repository_dispatch")
+GUARD_414_PROBLEMS = ("no_scheduled_success", "scheduled_success_late")
+
+
+def newest_scheduled_success(runs):
+    """The newest successful run started by a clock, from Actions API run objects, or None."""
+    times = [parse_time(r["created_at"]) for r in runs
+             if r.get("event") in SCHEDULED_EVENTS and r.get("conclusion") == "success" and r.get("created_at")]
+    return max(times) if times else None
+
+
+def scheduled_state(expr, added, last_ok, now):
+    """Guard 414: one schedule's state, timed on its newest successful clock-started run only."""
+    got = dict(state_of(expr, added, last_ok, now))
+    got["lastScheduledSuccess"] = got.pop("lastRun", None)
+    got["state"] = {"late_never_ran": "no_scheduled_success", "late": "scheduled_success_late"}.get(got["state"], got["state"])
+    return {**got, "guard": 414}
+
 
 def gh(path):
     out = subprocess.run(["gh", "api", path], capture_output=True, check=True, timeout=60, text=True)
@@ -110,6 +140,14 @@ def gh(path):
 def newest_run(repo, name):
     runs = gh(f"repos/{repo}/actions/workflows/{name}/runs?per_page=1").get("workflow_runs") or []
     return parse_time(runs[0]["created_at"]) if runs else None
+
+
+def scheduled_runs(repo, name):
+    """The newest successful run of each clock event (guard 414), as run objects."""
+    out = []
+    for event in SCHEDULED_EVENTS:
+        out += gh(f"repos/{repo}/actions/workflows/{name}/runs?event={event}&status=success&per_page=1").get("workflow_runs") or []
+    return out
 
 
 def added_at(path):
@@ -158,7 +196,25 @@ def self_test():
         want(label, got, state)
     if manual_state("host-checks", True, False, None, now) is not None:
         bad.append("a scheduled workflow with no label is timed, not labelled")
-    total = 18
+    # Guard 414, on skill-install's own dates: added 30 Nov 17:24 UTC, cron 05:35, so first due 1 Dec 05:35.
+    install, added414 = "35 5 * * *", t("2026-11-30T17:24:03Z")
+    push = {"event": "push", "conclusion": "success", "created_at": "2026-12-01T09:00:00Z"}
+    person = {"event": "workflow_dispatch", "conclusion": "success", "created_at": "2026-12-01T14:22:00Z"}
+    red = {"event": "repository_dispatch", "conclusion": "failure", "created_at": "2026-12-01T05:36:00Z"}
+    host = {"event": "repository_dispatch", "conclusion": "success", "created_at": "2026-12-01T05:36:00Z"}
+    cron = {"event": "schedule", "conclusion": "success", "created_at": "2026-12-01T15:10:00Z"}
+    if newest_scheduled_success([push, person, red]) is not None:
+        bad.append("guard 414: a push, a person's dispatch or a failed run counted as the scheduled run")
+    if iso(newest_scheduled_success([push, host, cron])) != "2026-12-01T15:10:00Z":
+        bad.append("guard 414: the newest clock-started success is the one timed")
+    want("guard 414: 14:22 on its first day is inside the grace", scheduled_state(install, added414, None, t("2026-12-01T14:22:00Z")), "not_due_yet")
+    want("guard 414: past the grace with pushes only", scheduled_state(install, added414, newest_scheduled_success([push, person]), t("2026-12-01T18:00:00Z")), "no_scheduled_success")
+    want("guard 414: the host's dispatch is the scheduled run", scheduled_state(install, added414, newest_scheduled_success([host]), t("2026-12-01T18:00:00Z")), "ok")
+    want("guard 414: GitHub's late cron is the scheduled run", scheduled_state(install, added414, newest_scheduled_success([cron]), t("2026-12-01T18:00:00Z")), "ok")
+    want("guard 414: a day with no clock-started success after one", scheduled_state(install, added414, newest_scheduled_success([host]), t("2026-12-02T18:00:00Z")), "scheduled_success_late")
+    if scheduled_state(install, added414, None, t("2026-12-01T18:00:00Z")).get("guard") != 414:
+        bad.append("guard 414: its rows are marked as guard 414's")
+    total = 26
     for line in bad:
         print("FAIL:", line)
     print(f"workflow age self-test: {total - len(bad)} of {total} passed")
@@ -168,6 +224,8 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
+    if argv[:1] == ["--guard-414"]:
+        return guard_414(argv[1:])
     if not argv:
         print(__doc__)
         return 2
@@ -210,6 +268,35 @@ def main(argv):
     print(f"workflow age: {sum(1 for r in late if 'cron' in r)} late of {len(timed)} schedules; "
           f"{len(manual)} manual-only, never counted as observed ({', '.join(manual) or 'none'}); "
           f"{sum(1 for r in late if 'cron' not in r)} label problems", file=sys.stderr)
+    return 2 if unread else 1 if late else 0
+
+
+def guard_414(argv):
+    """Guard 414: each SCHEDULED_WORK workflow has a successful clock-started run since its newest settled slot."""
+    if not argv:
+        print(__doc__)
+        return 2
+    repo, folder = argv[0], argv[1] if len(argv) > 1 else ".github/workflows"
+    now, rows, unread = dt.datetime.now(UTC), [], 0
+    for name in SCHEDULED_WORK:
+        path = os.path.join(folder, name)
+        try:
+            crons = CRON.findall(open(path, encoding="utf-8").read())
+            added, runs = added_at(path), scheduled_runs(repo, name)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            unread += 1
+            print(f"could not read {name}: {error}", file=sys.stderr)
+            continue
+        if not crons or added is None:
+            unread += 1
+            print(f"{name}: no schedule, or no date it was added", file=sys.stderr)
+            continue
+        rows += [{"workflow": name, **scheduled_state(expr, added, newest_scheduled_success(runs), now)} for expr in crons]
+    print(json.dumps({"at": iso(now), "guard": 414, "graceHours": GRACE.total_seconds() / 3600, "counts": list(SCHEDULED_EVENTS), "workflows": rows}, indent=2))
+    late = [r for r in rows if r["state"] in GUARD_414_PROBLEMS]
+    for r in late:
+        print(f"guard 414 repair: {r['workflow']}: {r['state']} (cron {r['cron']}, due {r['lastDue']}, last scheduled success {r['lastScheduledSuccess']})", file=sys.stderr)
+    print(f"guard 414: {len(late)} of {len(rows)} schedules without a successful scheduled run since their newest settled slot", file=sys.stderr)
     return 2 if unread else 1 if late else 0
 
 

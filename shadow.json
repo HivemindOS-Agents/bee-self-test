@@ -260,6 +260,19 @@
       "decisions": []
     },
     {
+      "id": "guard 414 workflow_age scheduled",
+      "script": "scripts/workflow_age.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "skill-install.yml and runtime-verdict.yml each had a successful run started by a clock (GitHub's schedule or the agents service's daily repository_dispatch) since their newest slot past a 12-hour grace; push, pull-request and manual runs do not count (1 Dec 2026 dev update guard 414, HB-123, HB-124). Report-only for a week because skill-install's first full run (46666773292, 1 Dec 14:23 UTC) found 81 unpinned or unmatched install lines in pinned upstream skills (huggingface/skills@fabc634, BankrBot/skills@7a06e93 polygraph): a real finding, not a schedule fault, to be triaged before the guard blocks",
+        "metric": "no_scheduled_success and scheduled_success_late schedules per run"
+      },
+      "decisions": []
+    },
+    {
       "id": "HB-056 opportunities_48h",
       "script": "scripts/opportunities_48h.py",
       "owner": "bee-self-test host-checks",
