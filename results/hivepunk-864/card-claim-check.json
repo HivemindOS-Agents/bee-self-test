@@ -3,41 +3,43 @@
   "tool": "card-claim-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
-  "tree": "72bc1b7f6077003693e0df3f5d54c42c57300024",
-  "check_sha256": "74a171ddf90d997ace39ff22208319a906d06ff59216dd9e41f41337dcca8d0c",
-  "at": "2026-12-01T14:03:52Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063",
+  "sha": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182",
+  "tree": "52ad2b47acd417de270fe94b3fd2d835a053e045",
+  "check_sha256": "0dd7bb96225736afb4331cadaa607c064c1388afd1841c720947919b6bffa72b",
+  "at": "2026-12-01T17:14:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46700769930",
   "tail": "[4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error\nPASS E -> UNKNOWN 500 (got UNKNOWN 500: HTTP 500 Internal Server Error)\nPASS pipe in cell escaped\nPASS csv has header + rows\nPASS json round-trips\nPASS CLI returns 0\nPASS CLI wrote output\nPASS CLI rejects non-list input with 2\nPASS CLI rejects missing file with 2\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
+    "commit": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063",
-    "tested_sha": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
-    "check_from": "same-change",
-    "base_sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
-    "check_sha256": "74a171ddf90d997ace39ff22208319a906d06ff59216dd9e41f41337dcca8d0c",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46700769930",
+    "tested_sha": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182",
+    "check_from": "base",
+    "base_sha": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
+    "check_sha256": "0dd7bb96225736afb4331cadaa607c064c1388afd1841c720947919b6bffa72b",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "passed",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-01T14:18:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
