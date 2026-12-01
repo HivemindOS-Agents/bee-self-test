@@ -3,15 +3,15 @@
   "tool": "avalanche-v4-hook-source-fetch",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
-  "tree": "70c3755413c9f5d73bbd6409acb27896e2ec7165",
+  "sha": "16106374e869fb905f37ec2f8dc1ba30437e688a",
+  "tree": "75fa755e74a3f48ac177ddc31d7bfe3a3923d176",
   "check_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
-  "at": "2026-12-01T00:08:54Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46542689719",
+  "at": "2026-12-01T03:04:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46565723036",
   "tail": "FAIL: address extracted from URL\nFAIL: parsed address matches URL\nusage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 38/40 checks passed",
   "gates": {
     "v": 1,
-    "commit": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
+    "commit": "16106374e869fb905f37ec2f8dc1ba30437e688a",
     "refused": false,
     "d1": [
       {
@@ -30,8 +30,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46542689719",
-    "tested_sha": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46565723036",
+    "tested_sha": "16106374e869fb905f37ec2f8dc1ba30437e688a",
     "check_from": "none",
     "base_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
     "check_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-01T00:23:50Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
