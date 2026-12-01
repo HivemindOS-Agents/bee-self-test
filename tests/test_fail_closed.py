@@ -159,6 +159,7 @@ HELPERS = [
     ("cross_rerun_intake", lambda m: m.ByteReader(token="t").zip(U), "ByteReader.zip"),
     ("fail_closed", lambda m: m.open_archive("o/r", "main"), "open_archive"),
     ("feed_freshness", lambda m: m.read_feed(U), "read_feed"),
+    ("fixture_pins", lambda m: m.fetch(U), "fetch (guard 412's keyless re-read of a pin; a failure is unknown, never a value)"),
     ("health_hb062", lambda m: m.load("547"), "load"),
     ("holder_wording", lambda m: m.read_org("o"), "read_org (guard 335's org listing)"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
