@@ -1,0 +1,585 @@
+{
+ "read": "bee-scouts health/<n>.json at 8dfb2e6 (main, 1 Dec 2026 14:11 UTC); rows trimmed to the fields triage and the launch gate read",
+ "agents": {
+  "547": {
+   "status": "repairing",
+   "reasons": [
+    "rp-547-t-fixprotocol-modifyliquidities-nonreentrant",
+    "rp-547-s-pay-outside",
+    "rp-547-s-publish-dataset",
+    "rp-547-t-gfx950-step-headings-check"
+   ],
+   "funding": null,
+   "repairs": [
+    {
+     "id": "rp-547-t-fixprotocol-modifyliquidities-nonreentrant",
+     "artifact": "fixprotocol-modifyliquidities-nonreentrant",
+     "kind": "selfTest",
+     "state": "OPEN",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": "assertion_failure",
+     "cause": "Closed fixed-verified on a runner pass that its own fix's test edit made green (e1). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-21T03:11:27.000Z",
+     "lastObservedAt": "2026-11-27T09:51:37.119Z",
+     "lastTryAt": "2026-11-30T17:02:02.713Z",
+     "suspended": null,
+     "delivery": {
+      "state": "delivered",
+      "at": "2026-11-30T17:02:02.713Z"
+     },
+     "counters": {
+      "observations": 192,
+      "failedAttempts": 12,
+      "consecutive": 0,
+      "sameCause": 2,
+      "acknowledgedFailed": 11,
+      "recurrences": 0,
+      "sameCauseRun": 12
+     }
+    },
+    {
+     "id": "rp-547-s-pay-outside",
+     "artifact": "pay-outside",
+     "kind": "step:pay-outside",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": null,
+     "cause": "No reason was recorded for this failure of its pay-outside play: its judge, its notes and its step record gave none.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-28T12:19:32.194Z",
+     "lastObservedAt": "2026-11-28T12:19:32.194Z",
+     "lastTryAt": "2026-11-28T12:19:32.194Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 83,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1,
+      "policySkips": 6
+     }
+    },
+    {
+     "id": "rp-547-s-publish-dataset",
+     "artifact": "publish-dataset",
+     "kind": "step:publish-dataset",
+     "state": "ESCALATED",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": null,
+     "cause": "No reason was recorded for this failure of its publish-dataset play: its judge, its notes and its step record gave none.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-29T10:59:32.905Z",
+     "lastObservedAt": "2026-12-01T07:41:14.667Z",
+     "lastTryAt": "2026-12-01T07:41:14.667Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 606,
+      "failedAttempts": 6,
+      "consecutive": 6,
+      "sameCause": 3,
+      "acknowledgedFailed": 0,
+      "recurrences": 7,
+      "sameCauseRun": 3,
+      "policySkips": 2
+     }
+    },
+    {
+     "id": "rp-547-t-gfx950-step-headings-check",
+     "artifact": "gfx950-step-headings-check",
+     "kind": "selfTest",
+     "state": "OPEN",
+     "failureClass": "TEST_FAILED",
+     "runner": "assertion_failure",
+     "cause": "Closed on a runner pass that its own fix's test edit made green (e3). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-30T07:32:47.000Z",
+     "lastObservedAt": "2026-11-30T17:53:16.417Z",
+     "lastTryAt": "2026-11-30T18:55:45.164Z",
+     "suspended": null,
+     "delivery": {
+      "state": "delivered",
+      "at": "2026-11-30T18:55:45.164Z"
+     },
+     "counters": {
+      "observations": 1,
+      "failedAttempts": 1,
+      "consecutive": 0,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    }
+   ]
+  },
+  "632": {
+   "status": "repairing",
+   "reasons": [
+    "rp-632-s-publish-dataset"
+   ],
+   "funding": null,
+   "repairs": [
+    {
+     "id": "rp-632-s-publish-dataset",
+     "artifact": "publish-dataset",
+     "kind": "step:publish-dataset",
+     "state": "PARKED",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": null,
+     "cause": "No reason was recorded for this failure of its publish-dataset play: its judge, its notes and its step record gave none.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-28T22:30:44.155Z",
+     "lastObservedAt": "2026-12-01T10:00:25.139Z",
+     "lastTryAt": "2026-12-01T10:00:25.139Z",
+     "suspended": null,
+     "reopened": {
+      "at": "2026-11-30T17:07:06.850Z",
+      "why": "reopened: judge failed (row 140, 30 Nov 2026)"
+     },
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 266,
+      "failedAttempts": 6,
+      "consecutive": 5,
+      "sameCause": 3,
+      "acknowledgedFailed": 0,
+      "recurrences": 5,
+      "sameCauseRun": 3
+     }
+    },
+    {
+     "id": "rp-632-s-pay-outside",
+     "artifact": "pay-outside",
+     "kind": "step:pay-outside",
+     "state": "SKIPPED_POLICY",
+     "failureClass": "POLICY_SKIP",
+     "runner": null,
+     "cause": "No vetted outside service under $1 fits this step (compared: x402.opendata.best, denk.halowerk.com, tanod.dev).",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-29T18:25:26.989Z",
+     "lastObservedAt": "2026-12-01T12:26:47.234Z",
+     "lastTryAt": "2026-12-01T12:26:47.234Z",
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 6,
+      "failedAttempts": 0,
+      "consecutive": 0,
+      "sameCause": 0,
+      "sameCauseRun": 0,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "policySkips": 6
+     }
+    }
+   ]
+  },
+  "1071": {
+   "status": "repairing",
+   "reasons": [
+    "rp-1071-s-publish-dataset",
+    "rp-1071-t-avalanche-v4-hook-source-fetch",
+    "rp-1071-t-llmd-component-version-gap"
+   ],
+   "funding": null,
+   "repairs": [
+    {
+     "id": "rp-1071-s-publish-dataset",
+     "artifact": "publish-dataset",
+     "kind": "step:publish-dataset",
+     "state": "ESCALATED",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": null,
+     "cause": "No reason was recorded for this failure of its publish-dataset play: its judge, its notes and its step record gave none.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-28T10:41:16.224Z",
+     "lastObservedAt": "2026-12-01T14:07:10.447Z",
+     "lastTryAt": "2026-12-01T14:07:10.447Z",
+     "suspended": null,
+     "reopened": {
+      "at": "2026-11-30T17:04:15.835Z",
+      "why": "reopened: judge failed (row 140, 30 Nov 2026)"
+     },
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 1192,
+      "failedAttempts": 10,
+      "consecutive": 7,
+      "sameCause": 3,
+      "acknowledgedFailed": 0,
+      "recurrences": 2,
+      "sameCauseRun": 3
+     }
+    },
+    {
+     "id": "rp-1071-t-avalanche-v4-hook-source-fetch",
+     "artifact": "avalanche-v4-hook-source-fetch",
+     "kind": "selfTest",
+     "state": "OPEN",
+     "failureClass": "TEST_FAILED",
+     "runner": "assertion_failure",
+     "cause": "Closed on a runner pass that its own fix's test edit made green (e2). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-29T21:17:45.000Z",
+     "lastObservedAt": "2026-12-01T09:54:42.394Z",
+     "lastTryAt": "2026-12-01T09:54:52.017Z",
+     "suspended": null,
+     "delivery": {
+      "state": "delivered",
+      "at": "2026-12-01T09:54:52.017Z"
+     },
+     "counters": {
+      "observations": 131,
+      "failedAttempts": 7,
+      "consecutive": 0,
+      "sameCause": 1,
+      "acknowledgedFailed": 6,
+      "recurrences": 0,
+      "sameCauseRun": 7
+     }
+    },
+    {
+     "id": "rp-1071-t-llmd-component-version-gap",
+     "artifact": "llmd-component-version-gap",
+     "kind": "selfTest",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": "assertion_failure",
+     "cause": "FAIL: four pins found",
+     "closedBy": null,
+     "firstFailureAt": "2026-12-01T12:31:14.000Z",
+     "lastObservedAt": "2026-12-01T12:31:14.000Z",
+     "lastTryAt": "2026-12-01T12:31:14.000Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 9,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    },
+    {
+     "id": "rp-1071-s-pay-outside",
+     "artifact": "pay-outside",
+     "kind": "step:pay-outside",
+     "state": "SKIPPED_POLICY",
+     "failureClass": "POLICY_SKIP",
+     "runner": null,
+     "cause": "No vetted outside service under $1 fits this step (compared: agent-data-tools.revmesh2074.workers.dev, x402.agentindex.world).",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-29T16:01:31.874Z",
+     "lastObservedAt": "2026-12-01T14:09:55.496Z",
+     "lastTryAt": "2026-12-01T14:09:55.496Z",
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 6,
+      "failedAttempts": 0,
+      "consecutive": 0,
+      "sameCause": 0,
+      "sameCauseRun": 0,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "policySkips": 6
+     }
+    }
+   ]
+  },
+  "86": {
+   "status": "needs_funding",
+   "reasons": [
+    "no_funds"
+   ],
+   "funding": {
+    "state": "needs_funding"
+   },
+   "repairs": [
+    {
+     "id": "rp-86-s-research",
+     "artifact": "research",
+     "kind": "step:research",
+     "state": "PARKED",
+     "failureClass": "TEST_FAILED",
+     "runner": null,
+     "cause": "the thinking call failed",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-21T04:06:13.032Z",
+     "lastObservedAt": "2026-11-21T04:06:13.032Z",
+     "lastTryAt": "2026-11-21T04:06:13.032Z",
+     "suspended": {
+      "state": "precondition_unmet",
+      "reason": "play precondition unmet: no_funds: balance 6270 < quote 110000 micro-USDC",
+      "since": "2026-11-25T15:51:19.551Z",
+      "held": "REPAIR_ATTEMPTED"
+     },
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 748,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 2,
+      "sameCauseRun": 1
+     }
+    }
+   ]
+  },
+  "667": {
+   "status": "needs_funding",
+   "reasons": [
+    "no_funds"
+   ],
+   "funding": {
+    "state": "needs_funding"
+   },
+   "repairs": [
+    {
+     "id": "rp-667-s-propose",
+     "artifact": "propose",
+     "kind": "step:propose",
+     "state": "PARKED",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": null,
+     "cause": "its answer could not be read (cut off or not JSON)",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-17T00:07:13.747Z",
+     "lastObservedAt": "2026-11-20T06:17:44.280Z",
+     "lastTryAt": "2026-11-20T06:17:44.280Z",
+     "suspended": {
+      "state": "precondition_unmet",
+      "reason": "play precondition unmet: no_funds: balance 4780 < quote 110000 micro-USDC",
+      "since": "2026-11-25T16:05:14.159Z",
+      "held": "ESCALATED"
+     },
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 1212,
+      "failedAttempts": 7,
+      "consecutive": 7,
+      "sameCause": 3,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 3
+     }
+    },
+    {
+     "id": "rp-667-s-agents",
+     "artifact": "agents",
+     "kind": "step:agents",
+     "state": "PARKED",
+     "failureClass": "REPEATED_UNCHANGED_FAILURE",
+     "runner": null,
+     "cause": "Nothing came of it this time.",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-16T00:20:50.997Z",
+     "lastObservedAt": "2026-11-22T00:17:57.425Z",
+     "lastTryAt": "2026-11-22T00:17:57.425Z",
+     "suspended": {
+      "state": "precondition_unmet",
+      "reason": "play precondition unmet: no_funds: paused for funding, so no play is offered (balance 4780 micro-USDC)",
+      "since": "2026-11-25T16:05:14.159Z",
+      "held": "ESCALATED"
+     },
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 1217,
+      "failedAttempts": 6,
+      "consecutive": 6,
+      "sameCause": 6,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 6
+     }
+    }
+   ]
+  },
+  "864": {
+   "status": "repairing",
+   "reasons": [
+    "rp-864-t-card-claim-check",
+    "rp-864-t-herdr-5799-repro-checklist",
+    "rp-864-l-card-claim-check",
+    "rp-864-l-herdr-5799-repro-checklist",
+    "rp-864-s-pay-outside",
+    "failing: card-claim-check x6",
+    "failing: herdr-5799-repro-checklist x2"
+   ],
+   "funding": null,
+   "repairs": [
+    {
+     "id": "rp-864-t-card-claim-check",
+     "artifact": "card-claim-check",
+     "kind": "selfTest",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": "assertion_failure",
+     "cause": "FAIL [redacted] seen as IP literal",
+     "closedBy": null,
+     "firstFailureAt": "2026-11-30T19:35:29.000Z",
+     "lastObservedAt": "2026-12-01T10:48:45.000Z",
+     "lastTryAt": "2026-12-01T10:48:45.000Z",
+     "suspended": null,
+     "delivery": {
+      "state": "acknowledged",
+      "at": "2026-11-30T20:08:25.263Z"
+     },
+     "counters": {
+      "observations": 44,
+      "failedAttempts": 6,
+      "consecutive": 6,
+      "sameCause": 1,
+      "acknowledgedFailed": 5,
+      "recurrences": 0,
+      "sameCauseRun": 3
+     }
+    },
+    {
+     "id": "rp-864-t-herdr-5799-repro-checklist",
+     "artifact": "herdr-5799-repro-checklist",
+     "kind": "selfTest",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": "assertion_failure",
+     "cause": "FAIL detail of R-01 appears in Markdown",
+     "closedBy": null,
+     "firstFailureAt": "2026-12-01T04:34:42.000Z",
+     "lastObservedAt": "2026-12-01T07:40:26.000Z",
+     "lastTryAt": "2026-12-01T07:40:26.000Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 23,
+      "failedAttempts": 2,
+      "consecutive": 2,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    },
+    {
+     "id": "rp-864-l-card-claim-check",
+     "artifact": "card-claim-check",
+     "kind": "lab",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": null,
+     "cause": "HiveOS Evidence Lab: the tool card-claim-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today \u00b7 fresh until 2026-12-08 \u00b7 checked once another operator re-runs it.",
+     "closedBy": null,
+     "firstFailureAt": "2026-12-01T07:07:09.640Z",
+     "lastObservedAt": "2026-12-01T13:25:01.294Z",
+     "lastTryAt": "2026-12-01T07:07:09.640Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 20,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    },
+    {
+     "id": "rp-864-l-herdr-5799-repro-checklist",
+     "artifact": "herdr-5799-repro-checklist",
+     "kind": "lab",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": null,
+     "cause": "HiveOS Evidence Lab: the tool herdr-5799-repro-checklist is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today \u00b7 fresh until 2026-12-08 \u00b7 checked once another operator re-runs it.",
+     "closedBy": null,
+     "firstFailureAt": "2026-12-01T07:07:09.640Z",
+     "lastObservedAt": "2026-12-01T13:25:01.294Z",
+     "lastTryAt": "2026-12-01T07:07:09.640Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 20,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    },
+    {
+     "id": "rp-864-s-pay-outside",
+     "artifact": "pay-outside",
+     "kind": "step:pay-outside",
+     "state": "REPAIR_ATTEMPTED",
+     "failureClass": "TEST_FAILED",
+     "runner": null,
+     "cause": "No vetted service was used under the cap, and the output did not report none fits with the services compared; it only reported a price mismatch for one service with nothing paid.",
+     "closedBy": null,
+     "firstFailureAt": "2026-12-01T13:26:52.188Z",
+     "lastObservedAt": "2026-12-01T13:26:52.188Z",
+     "lastTryAt": "2026-12-01T13:26:52.188Z",
+     "suspended": null,
+     "delivery": {
+      "state": "unknown",
+      "at": null
+     },
+     "counters": {
+      "observations": 1,
+      "failedAttempts": 1,
+      "consecutive": 1,
+      "sameCause": 1,
+      "acknowledgedFailed": 0,
+      "recurrences": 0,
+      "sameCauseRun": 1
+     }
+    }
+   ]
+  }
+ }
+}
