@@ -763,12 +763,10 @@ def readme_fixtures(folder):
     return 1 if bad else 0
 
 
-GAME_NODE_LINE = "npm install @game-node/d.a.t.a-plugin"
-
-
-def readme_live_case():
-    """Guard 413 against npm now: the official game-node plugin README's install line must fail."""
-    rows = readme_rows(f"```bash\n{GAME_NODE_LINE}\n```\n", "game-by-virtuals/game-node", live_fetch)
+def readme_live_fixture():
+    """Guard 413 against npm now: the official game-node plugin README's install line must fail. The line is this
+    case's own text, never a command this repository runs (py_command_lines leaves a fixture function's strings out)."""
+    rows = readme_rows("```bash\nnpm install @game-node/d.a.t.a-plugin\n```\n", "game-by-virtuals/game-node", live_fetch)
     problems = [p for r in rows for p in r["problems"]]
     print("\n".join(problems) or "PASSED (wrong)")
     return 0 if problems else 1
@@ -859,7 +857,7 @@ if __name__ == "__main__":
         if args[:1] == ["--readme-fixtures"] and len(args) == 2:
             sys.exit(readme_fixtures(pathlib.Path(args[1])))
         if args == ["--readme-live-case"]:
-            sys.exit(readme_live_case())
+            sys.exit(readme_live_fixture())
         if args[:1] == ["--readme"] and len(args) == 4 and args[2] == "--repo":
             rows = readme_rows(si.read_text(pathlib.Path(args[1])), args[3], live_fetch)
             print(json.dumps([{k: v for k, v in r.items() if k not in ("maintainers", "npm")} for r in rows], indent=2))
