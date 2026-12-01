@@ -3,26 +3,31 @@
   "tool": "gfx950-step-headings-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "abfffe0c2bc124aa1e2af2e16c0cb64d0f31dad8",
-  "tree": "be57abdb7e39e91c08c4fe78630fc009ba344a08",
+  "sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
+  "tree": "d2233e74a422dc608f53fbe053599c3603cbf2e8",
   "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
-  "at": "2026-11-30T17:36:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46475139360",
+  "at": "2026-12-01T19:42:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46729220367",
   "tail": "FAIL: 1 problem(s)\nFAIL: 1 problem(s)\nFAIL: 6 problem(s)\nFAIL: 1 problem(s)\n  Step 2  ## Step 2 - kernel path\n    labels: DERIVED, UNKNOWN\n  Step 3  ## Step 3 - throughput\n    labels: DERIVED, UNKNOWN\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nOK: STEPS 1 2 3 - gfx950/MI355X/ROCm/vLLM on every step, FACT/DERIVED/UNKNOWN present\nself-test: all checks passed\nREAL_SUMMARY: SKIPPED (not found: /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-38-gfx950-mi355x-summary/SUMMARY.md)",
   "gates": {
     "v": 1,
-    "commit": "abfffe0c2bc124aa1e2af2e16c0cb64d0f31dad8",
+    "commit": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46475139360",
-    "tested_sha": "abfffe0c2bc124aa1e2af2e16c0cb64d0f31dad8",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46729220367",
+    "tested_sha": "bb45786fe3f4f33241c4e3584cb28a6e4e54c11b",
     "check_from": "base",
-    "base_sha": "7afe3547309dd5ba0ebf517fa0d0250b95d0f654",
+    "base_sha": "abfffe0c2bc124aa1e2af2e16c0cb64d0f31dad8",
     "check_sha256": "43597dd2bb331fc92d106d5da4129e7e4c5fbdebbb99d87a8181b87587ec024f",
     "check_edited": false,
     "base_check": "unchanged",
@@ -34,8 +39,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-11-30T17:51:39Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
