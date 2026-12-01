@@ -27,3 +27,5 @@ jobs:
           set -eu
           python3 scripts/fail_closed.py --self-test
           python3 -m unittest discover -s tests -p 'test_fail_closed.py' -v
+      - name: Row 183, the runner's disclosure check fails closed (guard 407; required)
+        run: python3 -m unittest discover -s tests -p 'test_disclosure_check.py' -v
