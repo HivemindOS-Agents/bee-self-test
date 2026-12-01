@@ -630,7 +630,14 @@ class Rescore(unittest.TestCase):
         self.assertEqual(lr.checked_problems(out["lift"]), ["no input-swap run (guard 326)"])
         for path in sorted((ROOT / "lift/tx-explain/runs").glob("*.json")):
             lift = lr.load_json(path)["lift"]
-            self.assertIn("no input-swap run (guard 326)", lr.checked_problems(lift), path.name)
+            problems = lr.checked_problems(lift)
+            if (lift.get("inputSwap") or {}).get("state") in (None, "missing"):
+                self.assertIn("no input-swap run (guard 326)", problems, path.name)
+            else:
+                # A run made after guard 326 (2026-12-01 on) carries its own swap: it is not missing one, and it still
+                # backs no checked line while it is partial or its task set is unreviewed.
+                self.assertNotIn("no input-swap run (guard 326)", problems, path.name)
+                self.assertTrue(problems, path.name)
 
 
 class InputSwap(unittest.TestCase):
