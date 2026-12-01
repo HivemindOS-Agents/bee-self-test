@@ -1,43 +1,40 @@
 {
   "repo": "hivepunk-864",
   "tool": "card-claim-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "c7156c8a1f074b8c64f6e6dc9e84e96cdcee4843",
-  "tree": "587ecca485ab88ad32da2fa2bc3a8b1d277becd3",
-  "check_sha256": "c2dd54331ae23241039c059ab19f95cb2637f9a28e6f127a649a33c5b2b54584",
-  "at": "2026-12-01T10:48:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46630231561",
-  "tail": "[4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error\nPASS E -> UNKNOWN 500 (got UNKNOWN 500: HTTP 500 Internal Server Error)\nFAIL [redacted] seen as IP literal\nFAIL [redacted] seen as IP literal\nPASS pipe in cell escaped\nPASS csv has header + rows\nPASS json round-trips\nPASS CLI returns 0\nPASS CLI wrote output\nPASS CLI rejects non-list input with 2\nPASS CLI rejects missing file with 2\n--- 3 failure(s) ---",
+  "sha": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
+  "tree": "72bc1b7f6077003693e0df3f5d54c42c57300024",
+  "check_sha256": "74a171ddf90d997ace39ff22208319a906d06ff59216dd9e41f41337dcca8d0c",
+  "at": "2026-12-01T14:03:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063",
+  "tail": "[4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error\nPASS E -> UNKNOWN 500 (got UNKNOWN 500: HTTP 500 Internal Server Error)\nPASS pipe in cell escaped\nPASS csv has header + rows\nPASS json round-trips\nPASS CLI returns 0\nPASS CLI wrote output\nPASS CLI rejects non-list input with 2\nPASS CLI rejects missing file with 2\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "c7156c8a1f074b8c64f6e6dc9e84e96cdcee4843",
+    "commit": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46630231561",
-    "tested_sha": "c7156c8a1f074b8c64f6e6dc9e84e96cdcee4843",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063",
+    "tested_sha": "ea67a0084bff671ebc70846cc65a68611dbe51d5",
+    "check_from": "same-change",
     "base_sha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
-    "check_sha256": "c2dd54331ae23241039c059ab19f95cb2637f9a28e6f127a649a33c5b2b54584",
+    "check_sha256": "74a171ddf90d997ace39ff22208319a906d06ff59216dd9e41f41337dcca8d0c",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-01T11:19:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
