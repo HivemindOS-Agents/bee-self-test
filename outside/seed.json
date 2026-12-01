@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "about": "The HiveOS Evidence Lab's outside seed (dev update 2026-11-27 row 134): public repos we read ourselves, read-only, each run only through its own tests in a sandbox. x402scan (Merit-Systems/x402scan) was left out: it has no licence (criterion 3). The 10th, caiovicentino/jev-risk-check-provider, was picked on 30 Nov 2026 from batch 1's shortlist (question 142: a dry run of scripts/outside_batch.py on 30 Nov passed 9; this one has the longest history and 52 test files), and is listed in batch 0, so the Wednesday batch still adds up to 10.",
+  "about": "The HiveOS Evidence Lab's outside seed (dev update 2026-11-27 row 134): public repos we read ourselves, read-only, each run only through its own tests in a sandbox. x402scan (Merit-Systems/x402scan) was left out: it has no licence (criterion 3). The 10th, caiovicentino/jev-risk-check-provider, was picked on 30 Nov 2026 from batch 1's shortlist (question 142: a dry run of scripts/outside_batch.py on 30 Nov passed 9; this one has the longest history and 52 test files), and is listed in batch 0, so the Wednesday batch still adds up to 10. Row 187 (1 Dec 2026): an entry's `official` (handle, host, the page on the project's own site or repository they were read from, and when) is written by the host from that page only, never from a directory or a third-party slug; the Lab names a project only with it, or with the handle and site its GitHub organisation sets on its own profile.",
   "entries": [
     {
       "repo": "coinbase/agentkit",
@@ -11,7 +11,13 @@
       "test": "pnpm --filter @coinbase/agentkit test",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
-      "batch": 0
+      "batch": 0,
+      "official": {
+        "handle": "@coinbasedev",
+        "host": "coinbase.com",
+        "source": "https://docs.cdp.coinbase.com/agent-kit/welcome",
+        "read_at": "2026-12-01T14:40:00Z"
+      }
     },
     {
       "repo": "coinbase/x402",
@@ -22,7 +28,13 @@
       "test": "pnpm --filter @x402/core test",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
-      "batch": 0
+      "batch": 0,
+      "official": {
+        "handle": "@coinbasedev",
+        "host": "coinbase.com",
+        "source": "https://docs.cdp.coinbase.com/x402/welcome",
+        "read_at": "2026-12-01T14:40:00Z"
+      }
     },
     {
       "repo": "valory-xyz/mech",
@@ -44,7 +56,13 @@
       "test": "npm test",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
-      "batch": 0
+      "batch": 0,
+      "official": {
+        "handle": "@apibase_pro",
+        "host": "apibase.pro",
+        "source": "https://apibase.pro/",
+        "read_at": "2026-12-01T14:40:00Z"
+      }
     },
     {
       "repo": "base-buzz/paystage",
@@ -55,7 +73,13 @@
       "test": "npm test",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
-      "batch": 0
+      "batch": 0,
+      "official": {
+        "handle": "@paystage_xyz",
+        "host": "paystage.xyz",
+        "source": "https://paystage.xyz/",
+        "read_at": "2026-12-01T14:40:00Z"
+      }
     },
     {
       "repo": "epistemedeus/x402-url-extractor",
