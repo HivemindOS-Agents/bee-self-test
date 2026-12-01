@@ -825,6 +825,32 @@
         "metric": "open repairs missing from the age line, and the weekly note's age"
       },
       "decisions": []
+    },
+    {
+      "id": "B-05r1 health_lessons",
+      "script": "scripts/health_lessons.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "B-05r1 (16 Nov checklist B-05): a bee-scouts health/log line reads ok while that agent's LESSONS.md has 3 or more step failures in the 24 hours before it (a failure that went to policy_skip or stopped_on_rule is a rule that held and is not counted)",
+        "metric": "ok lines beside 3+ failures across the last two days' logs (1 Dec 2026: 109 log lines read, 23 ok, 0 beside 3+ failures)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-38r1 opportunities_two_authors",
+      "script": "scripts/opportunities_two_authors.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-01",
+        "decideBy": "2026-12-08",
+        "check": "B-38r1 (16 Nov checklist B-38; HB-050 section 10): each funded agent (547, 632, 1071) has at least one pickable item (Tier pickable, or Picked or Building) whose demand line reads 2 or more distinct outside authors in its OPPORTUNITIES.md",
+        "metric": "funded agents with such an item (1 Dec 2026: 0 of 3; 86 and 667 also 0 of 2; every pickable item had 1 outside author, as D11 admits one since 25 Nov)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

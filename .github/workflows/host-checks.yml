@@ -14,6 +14,8 @@
 #                                  --attestation, guard 404 (1 Dec 2026 update, row 181): no accepted pick on a tool that
 #                                  exists to fake device attestation (547's TEESimulator#329 is its fixture)
 #   scripts/health_hb062.py        HB-062: a topic-filter refusal is a policy skip and does not hold health
+#   scripts/health_lessons.py      B-05r1: a health log line never reads ok beside 3+ LESSONS.md failures in 24 h
+#   scripts/opportunities_two_authors.py  B-38r1: each funded agent has a pickable item 2+ outside authors asked for
 #   scripts/first_pass_replay.py   HB-058: a proof bundle's first-pass record worked out again from its listed steps
 #   scripts/rule_map_check.py      HB-063: the rule map is valid and matches AUTONOMY.md, rule for rule
 #   scripts/eval_seal.py           guard 280 (row 116): re-runs sealed before they ran, graded mechanically, spend published
@@ -212,6 +214,8 @@ jobs:
           python3 scripts/opportunities_hb060.py --self-test
           python3 -m unittest discover -s tests -p 'test_opportunity_takes.py'
           python3 scripts/health_hb062.py --self-test
+          python3 scripts/health_lessons.py --self-test
+          python3 scripts/opportunities_two_authors.py --self-test
           python3 scripts/first_pass_replay.py --self-test
           python3 scripts/rule_map_check.py --self-test
           python3 scripts/outside_bodies.py --self-test
@@ -294,6 +298,12 @@ jobs:
       - name: Live, HB-062 health (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-062 health_hb062" -- python3 scripts/health_hb062.py
+      - name: Live, B-05r1 a health log line never reads ok beside 3 or more LESSONS.md failures in the 24 hours before it (report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "B-05r1 health_lessons" -- python3 scripts/health_lessons.py
+      - name: Live, B-38r1 each funded agent has a pickable item 2 or more outside authors asked for (report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "B-38r1 opportunities_two_authors" -- python3 scripts/opportunities_two_authors.py
       - name: Live, HB-058 first-pass replay on the five agents' proof bundles (report-only until its decide-by date)
         run: |
           mkdir -p "$RUNNER_TEMP/repos"
