@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-avalanche-v4-hook-source-fetch-1610637",
+  "result": "REPRODUCED",
+  "observed": "failed, 38/40",
+  "scorerCommit": "16106374e869fb905f37ec2f8dc1ba30437e688a",
+  "peer": "104",
+  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
+  "at": "2026-12-01T03:25:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46568408086",
+  "set_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
+  "sealed_at": "2026-12-01T03:04:12Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
