@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "avalanche-v4-hook-source-fetch",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "16106374e869fb905f37ec2f8dc1ba30437e688a",
-  "tree": "75fa755e74a3f48ac177ddc31d7bfe3a3923d176",
-  "check_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
-  "at": "2026-12-01T03:04:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46565723036",
-  "tail": "FAIL: address extracted from URL\nFAIL: parsed address matches URL\nusage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 38/40 checks passed",
+  "sha": "f971ab9976dcded869a34438e78b643400ce7edd",
+  "tree": "59afb080c8ca6ed53dfb188f97d0fb25faa3e676",
+  "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
+  "at": "2026-12-01T06:12:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46588541013",
+  "tail": "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 40/40 checks passed",
   "gates": {
     "v": 1,
-    "commit": "16106374e869fb905f37ec2f8dc1ba30437e688a",
+    "commit": "f971ab9976dcded869a34438e78b643400ce7edd",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "d22": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46565723036",
-    "tested_sha": "16106374e869fb905f37ec2f8dc1ba30437e688a",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46588541013",
+    "tested_sha": "f971ab9976dcded869a34438e78b643400ce7edd",
+    "check_from": "same-change",
     "base_sha": "31627dca8368724f7e64f4f8a57de215aa66c203",
-    "check_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
+    "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-01T03:18:59Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
