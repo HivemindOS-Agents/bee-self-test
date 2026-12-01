@@ -161,6 +161,7 @@ HELPERS = [
     ("feed_freshness", lambda m: m.read_feed(U), "read_feed"),
     ("fixture_pins", lambda m: m.fetch(U), "fetch (guard 412's keyless re-read of a pin; a failure is unknown, never a value)"),
     ("health_hb062", lambda m: m.load("547"), "load"),
+    ("health_lessons", lambda m: m.fetch(U), "fetch (B-05r1's health and LESSONS reads)"),
     ("holder_wording", lambda m: m.read_org("o"), "read_org (guard 335's org listing)"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
     ("launch_fix_guards", lambda m: m.get(U), "get"),
@@ -171,6 +172,7 @@ HELPERS = [
     ("link_registry", lambda m: m.fetch(U), "fetch (HEAD, then GET on other answers)"),
     ("opportunities_48h", lambda m: m.fetch("547"), "fetch"),
     ("opportunities_hb060", lambda m: m.fetch(U), "fetch"),
+    ("opportunities_two_authors", lambda m: m.main(["547"]), "main (one agent's OPPORTUNITIES.md; unread on a bad certificate)"),
     ("outside_batch", lambda m: m.Reader(token="t").get(U), "Reader.get"),
     ("outside_bodies", lambda m: m.get(U), "get"),
     ("paused_commits", lambda m: m.read_health("86", None), "read_health (guard 127's health files)"),
@@ -189,6 +191,7 @@ HELPERS = [
     ("workflow_replay", lambda m: m.get(U), "get"),
     ("x402_encoded_paths", lambda m: m.send_live("get", U), "send_live"),
     ("x402_encoded_paths", lambda m: m.main(["--openapi", U]), "main (openapi.json)"),
+    ("repair_heal", lambda m: m.fetch(U), "fetch (rows 189-197 host check)"),
 ]
 
 
