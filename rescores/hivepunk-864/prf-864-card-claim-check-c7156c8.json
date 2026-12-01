@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-864",
+  "bundle": "prf-864-card-claim-check-c7156c8",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "c7156c8a1f074b8c64f6e6dc9e84e96cdcee4843",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-01T11:22:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46635810139",
+  "set_sha256": "c2dd54331ae23241039c059ab19f95cb2637f9a28e6f127a649a33c5b2b54584",
+  "sealed_at": "2026-12-01T10:48:45Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
