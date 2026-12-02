@@ -1,0 +1,37 @@
+# The HiveOS Evidence Lab's pre-seed guards (2 Dec 2026 update, row 207, HB-148; guards 438 and 439). Weekly, and on the
+# morning of the Monday seed rerun: scripts/lab_preseed.py --check reads the live Lab (robots.txt, sitemap.xml, the main
+# pages and index.v2.json) and this repository's results, and fails while a Lab page is indexable or in the sitemap before
+# the announcement, the open index names a could-not-run entry, a hold flipped to counts with no recorded first note, a
+# note went out before the announcement or above 5 a day, or two notes share a text. Reads public pages only.
+name: lab-preseed
+on:
+  schedule:
+    - cron: "30 8 * * 1"
+    - cron: "30 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/lab_preseed.py", ".github/workflows/lab-preseed.yml"]
+permissions: {}
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/lab_preseed.py --self-test
+  check:
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/lab_preseed.py --check
