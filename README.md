@@ -258,6 +258,24 @@ catalog record), and not token promotion. A listed or withdrawn repository is ne
 added. Each run writes one line to `outside/batches.jsonl` with what it considered, refused (by criterion) and read,
 then dispatches `outside-seed` for each new entry. Results files carry the entry's `added` as `listed_at`.
 
+The screen, since dev update 2026-12-02d row 208 (guard 440):
+
+- Sources also include GitHub's own search: repository topics (`topic:x402`, `topic:erc-8004`, `topic:mcp-server x402`,
+  `topic:agent x402`) and code search for x402 and ERC-8004 markers (code search only with the workflow's token). Each
+  line records `repos_by_source`, so a source that answers with no GitHub link says 0.
+- No candidate cap by count. Every refusal is kept with its reason and day in `outside/refused.json` and skipped for 14
+  days; every candidate's wait is kept in `outside/candidates.json`; candidates are screened oldest-waiting first, then
+  in an order that is a hash of the repository and the day. Reads are counted per host on each line (`calls`) and the
+  screen stops before 600 reads of api.github.com or 600 of raw.githubusercontent.com in one run (12 of any catalog).
+- "not readable" is split into 404, private, archived and read error; a rate limit stops the screen and is never a
+  refusal. A licence GitHub cannot name (NOASSERTION) is read from the LICENSE file at the pinned commit; Business
+  Source, SSPL, Elastic, Commons Clause, PolyForm and Functional Source terms are refused as "licence: not open". A
+  fork is refused and its upstream screened in the same run. At most 1 repository per owner is added a batch.
+- Each run first re-screens the listed entries with the same function (a `rescreen` line; nothing is removed by it).
+  `workflow_dispatch` with `mode: rescreen` does only that. `outside_batch.py --check` (after every run and on Mondays)
+  fails when one owner holds over 20% of the listed entries, a candidate waited unscreened for 3 batches, or a run read
+  a host past the line.
+
     python3 scripts/outside_batch.py --self-test
 
 ### Remove this listing, at the source (row 134)

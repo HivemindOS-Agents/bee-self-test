@@ -5,13 +5,26 @@
 # public API only (no outside code runs here), appends at most 10 passing repositories to outside/seed.json pinned at
 # their default branch's head, writes a line to outside/batches.jsonl, and the new entries are then run by
 # outside-seed.yml like any other. A withdrawn repository is never re-added.
+#
+# Row 208 (dev update 2026-12-02d, guard 440): each run re-screens the listed entries first (a "rescreen" line, never a
+# removal), keeps every refusal for 14 days in outside/refused.json and every candidate's wait in
+# outside/candidates.json, adds at most 1 repository per owner, and reads each host at most CALLS_PER_BATCH times (the
+# published line). The check job runs `outside_batch.py --check` after every run and on Mondays: one owner over 20% of
+# the listed entries, a candidate unscreened for 3 batches, or a run past the read line fails it. workflow_dispatch with
+# mode "rescreen" re-screens the listed entries only.
 name: outside-batch
 on:
   schedule:
     - cron: "0 9 * * 3"
+    - cron: "0 12 * * 1"
   repository_dispatch:
     types: [outside-batch]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "batch (screen the catalogs) or rescreen (the listed entries only)"
+        required: false
+        default: batch
   push:
     branches: [main]
     paths: ["scripts/outside_batch.py", "fixtures/outside-batch/**", ".github/workflows/outside-batch.yml"]
@@ -31,27 +44,31 @@ jobs:
       - run: python3 scripts/outside_batch.py --self-test
   batch:
     needs: selftest
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && github.event.schedule != '0 12 * * 1'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: write
       actions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Screen the catalogs and add this week's entries
+      - name: Screen the catalogs and add this week's entries (or re-screen the listed entries only)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/outside_batch.py run --out-new "$RUNNER_TEMP/new.txt"
+          MODE: ${{ github.event.inputs.mode || 'batch' }}
+        run: |
+          : > "$RUNNER_TEMP/new.txt"
+          if [ "$MODE" = rescreen ]; then python3 scripts/outside_batch.py rescreen; else python3 scripts/outside_batch.py run --out-new "$RUNNER_TEMP/new.txt"; fi
       - name: Commit the batch
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add outside/seed.json
-          if [ -e outside/batches.jsonl ]; then git add outside/batches.jsonl; fi
+          for f in outside/batches.jsonl outside/refused.json outside/candidates.json; do if [ -e "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
-          git commit -q -m "outside-batch: $(wc -l < "$RUNNER_TEMP/new.txt" | tr -d ' ') new entries"
+          if [ "${{ github.event.inputs.mode || 'batch' }}" = rescreen ]; then msg="outside-batch: re-screen of the listed entries"; else msg="outside-batch: $(wc -l < "$RUNNER_TEMP/new.txt" | tr -d ' ') new entries"; fi
+          git commit -q -m "$msg"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
           exit 1
       - name: Run each new entry
@@ -63,3 +80,17 @@ jobs:
             gh workflow run outside-seed.yml --repo "$GITHUB_REPOSITORY" -f repo="$repo"
             sleep 2
           done < "$RUNNER_TEMP/new.txt"
+  check:
+    needs: [selftest, batch]
+    if: always() && needs.selftest.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: main
+      - name: Guard 440 (owner share, unscreened candidates, reads per host)
+        run: python3 scripts/outside_batch.py --check

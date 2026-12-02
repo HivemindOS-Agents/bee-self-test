@@ -117,6 +117,72 @@
    "truncated": false
   }
  },
+ "https://api.github.com/repos/bsl/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 payments MCP on Base",
+   "full_name": "bsl/x",
+   "license": {
+    "spdx_id": "NOASSERTION"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
+ "https://api.github.com/repos/bsl/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/bsl/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    },
+    {
+     "path": "LICENSE.md",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/forky/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 on Base",
+   "fork": true,
+   "full_name": "forky/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "parent": {
+    "full_name": "upstream/real"
+   },
+   "private": false,
+   "source": {
+    "full_name": "upstream/real"
+   },
+   "topics": []
+  }
+ },
  "https://api.github.com/repos/good-org/pay-mcp": {
   "body": {
    "archived": false,
@@ -325,6 +391,19 @@
    "truncated": false
   }
  },
+ "https://api.github.com/repos/priv/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "Base x402",
+   "full_name": "priv/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": true,
+   "topics": []
+  }
+ },
  "https://api.github.com/repos/promo/x": {
   "body": {
    "archived": false,
@@ -374,7 +453,7 @@
    "description": "x402 helpers",
    "full_name": "solo/x402-tools",
    "license": {
-    "spdx_id": "MIT"
+    "spdx_id": "NOASSERTION"
    },
    "private": false,
    "topics": [
@@ -405,6 +484,10 @@
     },
     {
      "path": "pay.py",
+     "type": "blob"
+    },
+    {
+     "path": "LICENSE",
      "type": "blob"
     }
    ],
@@ -453,10 +536,74 @@
    "truncated": false
   }
  },
+ "https://api.github.com/repos/topicpromo/x": {
+  "body": {
+   "archived": false,
+   "default_branch": "main",
+   "description": "x402 tools on Base",
+   "full_name": "topicpromo/x",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": [
+    "pumpfun",
+    "memecoin"
+   ]
+  }
+ },
+ "https://api.github.com/repos/topicpromo/x/commits/main": {
+  "body": {
+   "commit": {
+    "committer": {
+     "date": "2026-11-30T10:00:00Z"
+    }
+   },
+   "sha": "1111111111111111111111111111111111111111"
+  }
+ },
+ "https://api.github.com/repos/topicpromo/x/git/trees/1111111111111111111111111111111111111111?recursive=1": {
+  "body": {
+   "tree": [
+    {
+     "path": "package.json",
+     "type": "blob"
+    },
+    {
+     "path": "package-lock.json",
+     "type": "blob"
+    },
+    {
+     "path": "test/a.test.js",
+     "type": "blob"
+    }
+   ],
+   "truncated": false
+  }
+ },
+ "https://api.github.com/repos/upstream/real": {
+  "body": {
+   "archived": true,
+   "default_branch": "main",
+   "description": "x402 on Base",
+   "full_name": "upstream/real",
+   "license": {
+    "spdx_id": "MIT"
+   },
+   "private": false,
+   "topics": []
+  }
+ },
  "https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-9/1111111111111111111111111111111111111111/package.json": {
   "body": "{\"scripts\": {\"test\": \"jest\"}}"
  },
  "https://raw.githubusercontent.com/bin/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/bsl/x/1111111111111111111111111111111111111111/LICENSE.md": {
+  "body": "Business Source License 1.1\n\nLicensor: bsl\nChange Date: 2030-01-01\nChange License: Apache License, Version 2.0\n"
+ },
+ "https://raw.githubusercontent.com/bsl/x/1111111111111111111111111111111111111111/package.json": {
   "body": "{\"scripts\": {\"test\": \"jest\"}}"
  },
  "https://raw.githubusercontent.com/good-org/pay-mcp/1111111111111111111111111111111111111111/package.json": {
@@ -477,7 +624,13 @@
  "https://raw.githubusercontent.com/promo/x/1111111111111111111111111111111111111111/package.json": {
   "body": "{\"scripts\": {\"test\": \"jest\"}}"
  },
+ "https://raw.githubusercontent.com/solo/x402-tools/2222222222222222222222222222222222222222/LICENSE": {
+  "body": "MIT License\n\nCopyright (c) 2026 solo\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software ..."
+ },
  "https://raw.githubusercontent.com/stale/x/1111111111111111111111111111111111111111/package.json": {
+  "body": "{\"scripts\": {\"test\": \"jest\"}}"
+ },
+ "https://raw.githubusercontent.com/topicpromo/x/1111111111111111111111111111111111111111/package.json": {
   "body": "{\"scripts\": {\"test\": \"jest\"}}"
  },
  "https://registry.modelcontextprotocol.io/v0/servers?search=x402&limit=100": {
@@ -589,6 +742,42 @@
        "url": "https://github.com/listed/already"
       },
       "title": "la"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 on Base",
+      "repository": {
+       "url": "https://github.com/bsl/x"
+      },
+      "title": "bsl"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/priv/x"
+      },
+      "title": "priv"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/forky/x"
+      },
+      "title": "forky"
+     }
+    },
+    {
+     "server": {
+      "description": "x402 base",
+      "repository": {
+       "url": "https://github.com/topicpromo/x"
+      },
+      "title": "topicpromo"
      }
     }
    ]
