@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "asterdrive-718-migration-stack",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+  "tree": "065a2a4a7ce02170fb19f89e7b690b12b58226d6",
+  "check_sha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd",
+  "at": "2026-12-02T03:08:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/asterdrive-718-migration-stack/self_test.py\", line 16, in <module>\n    import migration_stack_check as chk  # noqa: E402  the tool under test\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'migration_stack_check'",
+  "gates": {
+    "v": 1,
+    "commit": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/asterdrive-718-migration-stack/src/migrations/mod.rs",
+        "namedIn": "tools/asterdrive-718-migration-stack/ARTIFACTS.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/asterdrive-718-migration-stack/sample/published_migrations.txt",
+        "namedIn": "tools/asterdrive-718-migration-stack/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
+    "tested_sha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
