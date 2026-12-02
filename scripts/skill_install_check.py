@@ -37,6 +37,16 @@ is checked); one that cannot be read fails.
   skill_install_check.py --live-case         one live read: `pip install graphql-cop` must fail against PyPI now
   skill_install_check.py ROOT [--self DIR]   every agent repository ROOT/<repo>/, and bee-self-test at DIR; prints the
                                              JSON report; exit 1 on any failure (guard 394), 2 on a STOP
+  skill_install_check.py --annotate REPORT [LABEL]   the report's failing lines as GitHub annotations: each with its
+                                             place and its status, "bad line" or "registry unreachable" (row 221,
+                                             guard 455), and the warnings as "registry ok"
+
+Upstream procedures (2 Dec 2026 dev update, section 116, row 221, HB-162): a line inside a procedure an agent pins is
+someone else's text at a commit (huggingface/skills, BankrBot/skills); nobody here can add a pin to it. So for those
+lines only, the host's pin in scripts/install-sources.json ({source, pin, vetted}) stands for the line's own, and the
+registry is read at that pin; a name the host has not vetted still fails, as does one whose registry names another
+source, or one quarantined or yanked. A placeholder name there (`<side-car>`, `git+…`) installs nothing and is a
+warning. Lines in an agent's own files and in this repository still need their own pin.
 
 Guard 413 (1 Dec 2026 dev update, section 102, row 188, HB-129): an install name a README or doc names is checked
 against its registry record before anyone runs or recommends it. On 30 Nov npm took @game-node/d.a.t.a-plugin down as
@@ -417,16 +427,28 @@ def parse_spec(manager, spec):
     return (manager, s, None, "registry")
 
 
-def check_package(manager, spec, sources, fetch):
-    """(problems, warnings) for one package an install line names."""
+# A name (never a version: `polygraphso@<version>` names polygraphso) that is a template, not a package.
+PLACEHOLDER = re.compile(r"[<>…]|\.\.\.|\{[A-Za-z_-]+\}")
+
+
+def check_package(manager, spec, sources, fetch, pins=None, upstream=False):
+    """(problems, warnings) for one package an install line names. `upstream`: the line is inside an upstream procedure
+    an agent pins (read at its commit; nobody here can edit it): a missing pin there is met by the host's pin in
+    scripts/install-sources.json, and a placeholder (`<side-car>`, `git+…`) installs nothing, so it is a warning. Every
+    other rule (a registry that answers, the recorded source repository, not quarantined or yanked) is the same."""
+    pins = pins or {}
     eco, name, version, kind = parse_spec(manager, spec)
     if kind == "local":
         return [], []
+    if upstream and PLACEHOLDER.search(re.sub(r"^git\+", "", name) if kind == "git" else name):
+        return [], [f"{spec}: a placeholder in an upstream procedure: it names no package, so nothing an agent could install as written"]
     if kind == "url":
         return [f"{name}: installed from a download URL, not a pinned registry release"], []
     if kind == "git":
         repos = repos_in(name)
-        problems = [] if version and SHA40.match(version) else [f"{name}: a source install not pinned to a 40-hex commit"]
+        host_pin = next((pins.get(f"git:{r}") for r in sorted(repos) if pins.get(f"git:{r}")), None) if upstream else None
+        pinned = (version and SHA40.match(version)) or (host_pin and SHA40.match(host_pin))
+        problems = [] if pinned else [f"{name}: a source install not pinned to a 40-hex commit" + (" (an upstream line, and the host records no pin for it in scripts/install-sources.json)" if upstream else "")]
         if not repos:
             problems.append(f"{name}: a source install from a host other than GitHub cannot be matched to its repository")
         return problems, []
@@ -435,9 +457,12 @@ def check_package(manager, spec, sources, fetch):
              "cargo": r"[A-Za-z0-9][A-Za-z0-9_-]*", "go": r"[a-z0-9.-]+\.[a-z]{2,}(?:/[A-Za-z0-9._~-]+)+"}.get(eco)
     if valid and not re.fullmatch(valid, name):
         return [f"{spec}: not a package name (a placeholder or a typo): the line installs nothing that can be checked"], []
-    if not version:
-        problems.append(f"{spec}: no version or commit pin")
     key = f"{eco}:{pypi_name(name) if eco == 'pypi' else name}"
+    if not version and upstream and pins.get(key):
+        # The upstream line names no version; the host's pin is the one an agent may install, so that is what is read.
+        version = pins[key] if eco != "go" or GO_VERSION.match(pins[key]) else None
+    if not version:
+        problems.append(f"{spec}: no version or commit pin" + (" (an upstream line, and the host records no pin for it in scripts/install-sources.json)" if upstream else ""))
     want = sources.get(key)
     try:
         if eco == "pypi":
@@ -477,9 +502,9 @@ def markdown_lines(text):
     return out
 
 
-def check_text(text, sources, fetch, lines=None, values=None):
+def check_text(text, sources, fetch, lines=None, values=None, pins=None, upstream=False):
     """[(line, command, problems, warnings)] for every install command in a text. `lines`: [(n, text)] to read
-    instead of every line (a Markdown file's commands, a .py file's strings)."""
+    instead of every line (a Markdown file's commands, a .py file's strings). `upstream`, `pins`: see check_package."""
     values = values if values is not None else assignments(text)
     out = []
     for n, line in (lines if lines is not None else enumerate(text.splitlines(), 1)):
@@ -492,7 +517,7 @@ def check_text(text, sources, fetch, lines=None, values=None):
                 out.append((n, stripped[:160], [f"{spec}: names a shell variable this check cannot read"], []))
                 continue
             for one in spellings:
-                problems, warnings = check_package(manager, one, sources, fetch)
+                problems, warnings = check_package(manager, one, sources, fetch, pins, upstream)
                 out.append((n, stripped[:160], problems, warnings))
     return out
 
@@ -600,15 +625,28 @@ def procedure_files(repo, commit, path, get_text, list_tree=None):
     return files
 
 
+def split_sources(data):
+    """(sources {ecosystem:name: owner/repo}, pins {ecosystem:name: exact version or 40-hex commit}) from an
+    install-sources map. An entry is the source repository, or {source, pin, vetted} (row 221)."""
+    entries = {k: v for k, v in data.items() if not k.startswith("_")}
+    sources = {k: (v.get("source") if isinstance(v, dict) else v) for k, v in entries.items()}
+    pins = {k: v["pin"] for k, v in entries.items() if isinstance(v, dict) and v.get("pin")}
+    return sources, pins
+
+
 def load_sources(path=SOURCES_FILE):
-    data = si.read_json(path, want=dict)
-    return {k: v for k, v in data.items() if not k.startswith("_")}
+    return split_sources(si.read_json(path, want=dict))[0]
 
 
-def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text, list_tree=None):
+def load_pins(path=SOURCES_FILE):
+    return split_sources(si.read_json(path, want=dict))[1]
+
+
+def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text, list_tree=None, pins=None):
     """The report: {files, skills, procedures, commands, packages, failures, warnings}. Raises si.Stop when nothing is
     read. Each pinned procedure an agent's SKILL.md names is read once at its pin and reported at every file naming it."""
     sources = load_sources() if sources is None else sources
+    pins = load_pins() if pins is None else pins
     repos = []
     if root is not None:
         if not root.is_dir():
@@ -619,7 +657,7 @@ def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text,
     targets = [(r.name, r, False) for r in repos] + ([("bee-self-test", own_dir, True)] if own_dir else [])
     report = {"files": 0, "skills": 0, "procedures": 0, "commands": 0, "packages": 0, "failures": [], "warnings": [],
               "repos": [name for name, _, _ in targets]}
-    read_once, named_by = {}, {}
+    read_once, named_by, reported = {}, {}, set()
     list_tree = list_tree or git_tree_lister()
     for name, directory, own in targets:
         for rel, kind in files_of(directory, own):
@@ -641,15 +679,21 @@ def scan(root, own_dir=None, fetch=live_fetch, sources=None, get_text=live_text,
                 if key not in read_once:
                     try:
                         files = procedure_files(repo, commit, path, get_text, list_tree)
-                        read_once[key] = [(f, row) for f, text in files.items() for row in check_text(text, sources, fetch, lines=markdown_lines(text))]
+                        read_once[key] = [(f, row) for f, text in files.items()
+                                          for row in check_text(text, sources, fetch, lines=markdown_lines(text), pins=pins, upstream=True)]
                         report["procedures"] += 1
                     except Unreadable as error:
                         read_once[key] = [(path, (0, "", [f"the pinned procedure could not be read, so it fails closed ({error})"], []))]
                 # A procedure's line is one finding, however many agents' copies name it: each copy is listed beside it.
+                # Every package on the line is checked (before 2 Dec 2026 only the first package of a line was reported:
+                # `pip install --upgrade pip boto3 awscli` said nothing of boto3 or awscli).
+                nth = {}
                 for f, (m, command, problems, warnings) in read_once[key]:
                     where = f"{repo}@{commit[:7]}/{f}:{m}"
-                    if where not in named_by:
-                        named_by[where] = []
+                    named_by.setdefault(where, [])
+                    nth[where] = nth.get(where, -1) + 1
+                    if (where, nth[where]) not in reported:
+                        reported.add((where, nth[where]))
                         report["packages"] += 1
                         report["failures"] += [{"at": where, "named_by": named_by[where], "command": command, "reason": p} for p in problems]
                         report["warnings"] += [{"at": where, "named_by": named_by[where], "command": command, "reason": w} for w in warnings]
@@ -806,6 +850,42 @@ def docs_scan(root, fetch=live_fetch, sources=None):
     return report
 
 
+# ---- Row 221: the failing line and its registry status, as public annotations ----------------------------------------
+
+UNREACHABLE = re.compile(r"could not be read|fails closed|is not in the recording|answered (?:5\d\d|429)|could not be cloned", re.I)
+ANNOTATION_LINES = 7  # GitHub keeps 10 error annotations a step: the summary, these lines, and the step shell's own
+
+
+def line_status(reasons):
+    """"unreachable" when any reason is a registry or a pinned file that did not answer (it fails closed, and the line
+    itself may be fine), else "bad line" (the registry answered, and the line breaks the rule)."""
+    return "unreachable" if any(UNREACHABLE.search(r) for r in reasons) else "bad line"
+
+
+def annotations(report, label="skill-install"):
+    """GitHub workflow commands for a report (scan or --docs): a summary that splits "registry unreachable" from "bad
+    line", one error a failing line (its place, its status, its command and reasons), and each warning as "registry ok".
+    Guard 455: every failed run's annotations hold a line and a status."""
+    def clean(text):
+        return re.sub(r"[\r\n]+", " ", str(text)).replace("%", "%25").replace("::", ": :")[:900]
+    by_line = {}
+    for f in report.get("failures") or []:
+        by_line.setdefault(f.get("at") or "?", {"command": f.get("command") or "", "reasons": []})["reasons"].append(f.get("reason") or "")
+    out = []
+    if by_line:
+        status = {at: line_status(v["reasons"]) for at, v in by_line.items()}
+        unreachable = sum(1 for v in status.values() if v == "unreachable")
+        first = next(iter(by_line))
+        more = f" (of {report['failures_total']} failures; the record keeps {report.get('failures_shown')})" if report.get("failures_total") else ""
+        out.append(f"::error title={label}: {len(by_line)} failing lines::{len(by_line) - unreachable} bad line, {unreachable} registry unreachable{more}. "
+                   f"First: line {clean(first)}: {status[first]}. Every line is in the step log and in results/skill-install.json.")
+        for at, v in list(by_line.items())[:ANNOTATION_LINES]:
+            out.append(f"::error title={label} line, registry {status[at]}::line {clean(at)}: {status[at]}: `{clean(v['command'])}`: {clean('; '.join(v['reasons']))}")
+    for w in (report.get("warnings") or [])[:5]:
+        out.append(f"::warning title={label} line, registry ok::line {clean(w.get('at'))}: registry ok: {clean(w.get('reason'))}")
+    return out
+
+
 # ---- Regression cases -----------------------------------------------------------------------------------------------
 
 def fixtures(folder):
@@ -817,9 +897,11 @@ def fixtures(folder):
     for case in cases:
         want = si.read_json(case / "want.json", want=dict)
         recording = si.read_json(case / "responses.json", want=dict) if (case / "responses.json").exists() else {}
-        sources = si.read_json(case / "sources.json", want=dict) if (case / "sources.json").exists() else load_sources()
+        sources, pins = split_sources(si.read_json(case / "sources.json", want=dict) if (case / "sources.json").exists() else si.read_json(SOURCES_FILE, want=dict))
+        # case.json {"upstream": true}: the SKILL.md stands for an upstream procedure an agent pins (row 221).
+        upstream = bool((si.read_json(case / "case.json", want=dict) if (case / "case.json").exists() else {}).get("upstream"))
         text = si.read_text(case / "SKILL.md")
-        rows = check_text(text, sources, recorded_fetch(recording), lines=markdown_lines(text))
+        rows = check_text(text, sources, recorded_fetch(recording), lines=markdown_lines(text), pins=pins, upstream=upstream)
         problems = [p for _, _, ps, _ in rows for p in ps]
         ok = bool(rows) and bool(problems) == want["fails"] and all(r in " | ".join(problems) for r in want.get("reasons", []))
         bad += not ok
@@ -836,7 +918,15 @@ def fixtures(folder):
     unread = expand("$NOPE==1", {})
     ok_vars = filled == ["@gitlawb/gl-a@0.8.1", "@gitlawb/gl-b@0.8.1"] and unread is None
     print(f"{'ok  ' if ok_vars else 'FAIL'} shell variables: filled from the file, or a failure")
-    return 1 if bad or not closed or any(quiet) or not ok_vars else 0
+    # Row 221 (guard 455): a bad line and an unreachable registry are each annotated with the line and their status.
+    report = {"failures": [{"at": "acme/skills@abc1234/SKILL.md:12", "command": "pip install left-pad", "reason": "left-pad: no version or commit pin"},
+                           {"at": "hivepunk-1:skills/x/SKILL.md:3", "command": "pip install pyyaml==6.0.2", "reason": "pyyaml: its registry could not be read, so it fails closed (x)"}]}
+    notes = annotations(report)
+    ok_notes = (len(notes) == 3 and "1 bad line, 1 registry unreachable" in notes[0]
+                and notes[1].startswith("::error title=skill-install line, registry bad line::line acme/skills@abc1234/SKILL.md:12: bad line")
+                and "line hivepunk-1:skills/x/SKILL.md:3: unreachable" in notes[2] and annotations({"failures": []}) == [])
+    print(f"{'ok  ' if ok_notes else 'FAIL'} a failing line is annotated with its place and its status (bad line or unreachable)")
+    return 1 if bad or not closed or any(quiet) or not ok_vars or not ok_notes else 0
 
 
 def live_fixture():
@@ -856,6 +946,17 @@ if __name__ == "__main__":
             sys.exit(live_fixture())
         if args[:1] == ["--readme-fixtures"] and len(args) == 2:
             sys.exit(readme_fixtures(pathlib.Path(args[1])))
+        if args[:1] == ["--annotate"] and len(args) in (2, 3):
+            text = pathlib.Path(args[1]).read_text(encoding="utf-8", errors="replace").strip() if pathlib.Path(args[1]).exists() else ""
+            try:
+                report = json.loads(text) if text else None
+            except ValueError:
+                report = None
+            if not isinstance(report, dict):
+                print(f"::error title={args[2] if len(args) == 3 else 'skill-install'}: no report::the check printed no report (a STOP): its reason is the line above in the step log, registry unreachable or nothing read")
+                sys.exit(0)
+            print("\n".join(annotations(report, args[2] if len(args) == 3 else "skill-install")))
+            sys.exit(0)
         if args == ["--readme-live-case"]:
             sys.exit(readme_live_fixture())
         if args[:1] == ["--readme"] and len(args) == 4 and args[2] == "--repo":

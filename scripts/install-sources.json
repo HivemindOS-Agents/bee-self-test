@@ -7,6 +7,111 @@
   "npm:@gitlawb/gl-linux-x64": "Twigpine/node",
   "npm:@gitlawb/gl-darwin-arm64": "Twigpine/node",
   "pypi:poetry": "python-poetry/poetry",
-  "pypi:huggingface-hub": "huggingface/huggingface_hub",
-  "pypi:datasets": "huggingface/datasets"
+  "pypi:huggingface-hub": {
+    "source": "huggingface/huggingface_hub",
+    "pin": "2.5.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:datasets": "huggingface/datasets",
+  "_upstream": "Row 221 (2 Dec 2026 dev update, section 116, HB-162; guard 455): an entry may be an object {source, pin, vetted}. `pin` is the exact version (or, for a git: entry, the 40-hex commit) the host allows for a package that an upstream skill an agent pins names without one: we cannot edit huggingface/skills or BankrBot/skills, so the pin lives here, where the host can. It is used only for lines inside an upstream procedure read at its pin (skill_install_check.py scan); a line in an agent's own files or in this repository must still carry its own pin. Each was added after reading the package's registry record (the source repository it names, read on 2 Dec 2026 16:59 UTC) and that repository on GitHub; `pin` is the registry's latest release that day.",
+  "pypi:sagemaker": {
+    "source": "aws/sagemaker-python-sdk",
+    "pin": "3.31.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:boto3": {
+    "source": "boto/boto3",
+    "pin": "1.44.17",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:awscli": {
+    "source": "aws/aws-cli",
+    "pin": "1.46.3",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:pip": {
+    "source": "pypa/pip",
+    "pin": "26.3",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:trackio": {
+    "source": "gradio-app/trackio",
+    "pin": "0.46.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:trl-jobs": {
+    "source": "huggingface/trl-jobs",
+    "pin": "0.4.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:torch": {
+    "source": "pytorch/pytorch",
+    "pin": "2.15.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:transformers": {
+    "source": "huggingface/transformers",
+    "pin": "5.25.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:trl": {
+    "source": "huggingface/trl",
+    "pin": "1.19.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:peft": {
+    "source": "huggingface/peft",
+    "pin": "0.22.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:sentence-transformers": {
+    "source": "huggingface/sentence-transformers",
+    "pin": "6.3.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:duckdb": {
+    "source": "duckdb/duckdb-python",
+    "pin": "2.0.1",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:wandb": {
+    "source": "wandb/wandb",
+    "pin": "0.31.2",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "pypi:optuna": {
+    "source": "optuna/optuna",
+    "pin": "5.1.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "npm:@huggingface/hub": {
+    "source": "huggingface/huggingface.js",
+    "pin": "2.18.1",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "npm:@huggingface/transformers": {
+    "source": "huggingface/transformers.js",
+    "pin": "4.3.2",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "npm:@huggingface/tokenizers": {
+    "source": "huggingface/tokenizers.js",
+    "pin": "0.2.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "npm:polygraphso": {
+    "source": "polygraphso/core",
+    "pin": "0.4.1",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "npm:@polygraphso/litmus": {
+    "source": "polygraphso/litmus",
+    "pin": "0.36.0",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  },
+  "git:graphdeco-inria/diff-gaussian-rasterization": {
+    "source": "graphdeco-inria/diff-gaussian-rasterization",
+    "pin": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+    "vetted": "2 Dec 2026: registry record names this repository; repository read on GitHub"
+  }
 }

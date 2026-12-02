@@ -18,6 +18,13 @@
 # 393), then one live read of the same case against PyPI. Required (guard 394): any failure fails the run, and on the
 # schedule and on dispatch the record still lands. Zero is not clean: no skill file read is a STOP (exit 2) with nothing
 # recorded. Nothing is installed and nothing in any repository is run: its files are only read.
+#
+# Row 221 (2 Dec 2026 dev update, section 116, HB-162; guard 455): every failing line is a public annotation with its
+# place and its status, "bad line" (the registry answered and the line breaks the rule) or "registry unreachable" (it
+# fails closed), and a step that stops is named by scripts/step_shell.sh. The daily run had failed since it began
+# (30 Nov), only on lines inside two upstream procedures the agents pin (huggingface/skills@fabc634, BankrBot/skills@
+# 7a06e93: `pip install sagemaker`, `npx polygraphso check`): 79 failures on 2 Dec, none in any agent's own files. Those
+# lines cannot be edited here, so the host's vetted pin in scripts/install-sources.json stands for them (see the script).
 name: skill-install
 on:
   schedule:
@@ -43,6 +50,9 @@ jobs:
       contents: read
     outputs:
       report: ${{ steps.scan.outputs.report }}
+    defaults:
+      run:
+        shell: bash --noprofile --norc scripts/step_shell.sh {0}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -69,7 +79,7 @@ jobs:
               && git -C "$RUNNER_TEMP/repos/${repo}" sparse-checkout set --no-cone '/skills/' '**/references/' '**/reference/' '**/reference*.md' '**/SKILL.md' '/README.md' '/tools/**/*.md' '/docs/**/*.md' \
               && git -C "$RUNNER_TEMP/repos/${repo}" checkout --quiet || echo "${repo}" >> "$RUNNER_TEMP/unread.txt"
           done
-          if [ -s "$RUNNER_TEMP/unread.txt" ]; then echo "STOP empty_security_setting: could not be cloned: $(tr '\n' ' ' < "$RUNNER_TEMP/unread.txt")"; exit 2; fi
+          if [ -s "$RUNNER_TEMP/unread.txt" ]; then echo "::error title=skill-install, registry unreachable::STOP empty_security_setting: could not be cloned: $(tr '\n' ' ' < "$RUNNER_TEMP/unread.txt")"; exit 2; fi
       - id: scan
         name: Every install line, against its registry
         run: |
@@ -83,10 +93,15 @@ jobs:
           fi
           status=$?
           cat "$RUNNER_TEMP/report.json"
+          # Row 221: each failing line, its place and its status (bad line or registry unreachable), as annotations.
+          python3 scripts/skill_install_check.py --annotate "$RUNNER_TEMP/report.json" skill-install
           # Guard 413: every install name the agents' own docs recommend points back to its recorded source repository
           # and is no holding package (scripts/skill_install_check.py --docs).
           if [ -d "$RUNNER_TEMP/repos" ]; then
-            python3 scripts/skill_install_check.py --docs "$RUNNER_TEMP/repos" || status=1
+            python3 scripts/skill_install_check.py --docs "$RUNNER_TEMP/repos" > "$RUNNER_TEMP/docs.json"
+            docs=$?
+            cat "$RUNNER_TEMP/docs.json"
+            [ "$docs" = 0 ] || { status=1; python3 scripts/skill_install_check.py --annotate "$RUNNER_TEMP/docs.json" "skill-install docs (guard 413)"; }
           fi
           if [ -s "$RUNNER_TEMP/report.json" ]; then
             { echo 'report<<HIVE_SKILL_INSTALL_END'; head -c 60000 "$RUNNER_TEMP/report.json"; echo; echo 'HIVE_SKILL_INSTALL_END'; } >> "$GITHUB_OUTPUT"
