@@ -15,12 +15,21 @@ What a file must hold:
      unless its state is STUCK_AFTER_SKIPS.
   2. A row with state SKIPPED_POLICY is not in `reasons`, has skips listed, and is younger than 48 h from its first skip.
   3. A row with state STUCK_AFTER_SKIPS is in `reasons`, and the file's status is not "ok".
-  4. Every entry of `policySkips` has a time, a reason and the filter "hb043:topic", and names a row of `repairs`.
+  4. Every entry of `policySkips` has a time, a reason and a filter the host writes, and names a row of `repairs`.
+     The filters: "hb043:topic" (the HB-043 topic refusal) and "hb141:no-fit" (pay-outside: no vetted outside service
+     under the cap fits the step; 2 Dec 2026 update, section 116, row 214). A no-fit skip that names nothing the host
+     compared ("(compared: a, b)", absent when the directory listed none under the cap) is counted in the summary as
+     `noFitUncompared`, never a problem here: whether it closes a repair is guard 454's question, not HB-062's.
   5. "ok" stands beside no reason; "repairing" or "degraded" names at least one.
+
+The 48-hour rule (2 and 3) is the topic refusal's: a row held only by no-fit skips is a policy hold however long it
+lasts, never STUCK_AFTER_SKIPS (row 214: "A hold that lasts over 48 hours is a policy hold"), because nothing the agent
+does turns a missing vetted service into a done step.
 """
 import datetime
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -31,6 +40,9 @@ AGENTS = ["547", "632", "667", "1071", "86"]
 RAW = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/health/{n}.json"
 TOPIC = "it was about hivemindos's own issues or self-tests, not something people outside need"
 FILTER = "hb043:topic"
+NO_FIT = "hb141:no-fit"
+FILTERS = (FILTER, NO_FIT)
+COMPARED = re.compile(r"\(compared:\s*([^)]*\S)\s*\)")
 STUCK_HOURS = 48
 
 
@@ -71,9 +83,10 @@ def check(doc, now):
         if state == "SKIPPED_POLICY":
             if rid in reasons:
                 problems.append(f"{rid}: SKIPPED_POLICY is named in reasons")
+            topic = [s for s in mine if s.get("filter") != NO_FIT]
             if not mine:
                 problems.append(f"{rid}: SKIPPED_POLICY with no skip listed")
-            elif (now - min(ts(s["at"]) for s in mine)).total_seconds() >= STUCK_HOURS * 3600:
+            elif topic and (now - min(ts(s["at"]) for s in topic)).total_seconds() >= STUCK_HOURS * 3600:
                 problems.append(f"{rid}: skipped for {STUCK_HOURS} h with no done step, and not STUCK_AFTER_SKIPS")
         if state == "STUCK_AFTER_SKIPS":
             if rid not in reasons:
@@ -81,7 +94,7 @@ def check(doc, now):
             if status == "ok":
                 problems.append(f"{rid}: STUCK_AFTER_SKIPS beside status ok")
     for s in skips:
-        if not s.get("at") or not s.get("reason") or s.get("filter") != FILTER:
+        if not s.get("at") or not s.get("reason") or s.get("filter") not in FILTERS:
             problems.append(f"a policy skip without its time, reason or filter: {json.dumps(s)[:120]}")
         elif s.get("repair") not in rows:
             problems.append(f"a policy skip names no row: {s.get('repair')}")
@@ -91,7 +104,8 @@ def check(doc, now):
         problems.append(f"status {status} with no reason")
     stuck = [rid for rid, row in rows.items() if row.get("state") == "STUCK_AFTER_SKIPS"]
     return problems, {"agent": str(doc.get("agent")), "status": status, "realBlocks": [r for r in reasons if r not in stuck and not labels.kind({"reason": r})],
-                      "stuckAfterSkips": stuck, "policySkips": len(skips), "notices": doc.get("notices") or [], "paused": labels.paused_line([], doc)}
+                      "stuckAfterSkips": stuck, "policySkips": len(skips),
+                      "noFitUncompared": sum(1 for s in skips if s.get("filter") == NO_FIT and not COMPARED.search(s.get("reason") or "")), "notices": doc.get("notices") or [], "paused": labels.paused_line([], doc)}
 
 
 def load(src):
@@ -135,6 +149,13 @@ def self_test():
     recent = [skip("2026-11-19T18:03:59.108Z"), skip("2026-11-19T23:41:20.000Z")]
     old = [skip("2026-11-18T10:00:00.000Z"), skip("2026-11-18T15:00:00.000Z")]
     rows_failure = "it described a dataset instead of holding its rows"
+    pay = "rp-1-s-pay-outside"
+    nofit_row = {"id": pay, "artifact": "pay-outside", "kind": "step:pay-outside", "state": "SKIPPED_POLICY", "failureClass": "POLICY_SKIP",
+                 "cause": "No vetted outside service under $1 fits this step (compared: denk.halowerk.com, x402.freeq.one)."}
+
+    def nofit(at, reason="No vetted outside service under $1 fits this step (compared: denk.halowerk.com)."):
+        return {"repair": pay, "play": "pay-outside", "at": at, "reason": reason, "filter": NO_FIT}
+
     funding = {"state": "needs_funding", "label": "paused: needs funding", "since": "2026-11-21T06:14:08.559Z", "heldPlays": ["publish-dataset", "propose", "research"]}
     cases = [
         # A topic refusal alone: health ok, the skips listed.
@@ -165,13 +186,22 @@ def self_test():
         ("no_funds with no funding block", doc("needs_funding", ["no_funds"], []), 1),
         ("needs_funding that does not name no_funds", doc("needs_funding", [], [], funding=funding), 1),
         ("a host limit named in reasons", doc("repairing", ["host_limit"], []), 0),
+        # 2 Dec 2026 update, row 214: the no-fit filter the host writes for pay-outside is a policy skip too, and a
+        # hold on it alone stays a policy hold past 48 h. As 547, 632, 1071 and 864 published it on 2 Dec.
+        ("a no-fit skip reads ok", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z")]), 0),
+        ("a no-fit hold past 48 h is a policy hold", doc("ok", [], [nofit_row], [nofit("2026-11-17T00:15:27.771Z"), nofit("2026-11-20T11:44:10.008Z")]), 0),
+        ("a no-fit skip that compared nothing is counted, not a problem", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z", "No vetted outside service under $1 fits this step (the directory listed none under the cap).")]), 0),
+        ("an unknown filter", doc("ok", [], [nofit_row], [{**nofit("2026-11-20T00:15:27.771Z"), "filter": "agent:no-fit"}]), 1),
+        ("topic skips past 48 h beside no-fit skips still must say stuck", doc("ok", [], [row("SKIPPED_POLICY")], old + [{**nofit("2026-11-20T00:15:27.771Z"), "repair": rid}]), 1),
     ]
     for name, d, want in cases:
         problems, _summary = check(d, now)
         assert len(problems) == want, (name, problems)
-    assert check(cases[0][1], now)[1] == {"agent": "1", "status": "ok", "realBlocks": [], "stuckAfterSkips": [], "policySkips": 2, "notices": [], "paused": None}
+    assert check(cases[0][1], now)[1] == {"agent": "1", "status": "ok", "realBlocks": [], "stuckAfterSkips": [], "policySkips": 2, "noFitUncompared": 0, "notices": [], "paused": None}
     assert check(cases[6][1], now)[1]["stuckAfterSkips"] == [rid]
-    print(f"self-test: {len(cases) + 2}/{len(cases) + 2} PASS")
+    uncompared = next(d for n, d, _ in cases if n.startswith("a no-fit skip that compared nothing"))
+    assert check(uncompared, now)[1]["noFitUncompared"] == 1
+    print(f"self-test: {len(cases) + 3}/{len(cases) + 3} PASS")
     return 0
 
 
