@@ -3,24 +3,24 @@
   "tool": "avalanche-v4-hook-source-fetch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6",
-  "tree": "70041120f0f826cd4f3c836c73ad3112119e399f",
-  "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
-  "at": "2026-12-01T22:25:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46759492749",
-  "tail": "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 40/40 checks passed",
+  "sha": "14d242ba03651dbd341f06fec2b077fccf478287",
+  "tree": "b63bb85ad86bd898fd4ab7f07a5e95fff539c4cd",
+  "check_sha256": "66c2cf338f8ae253d6bbb3bc9cb0741845e333ba21a9b9836d8289160fc8ea6c",
+  "at": "2026-12-02T10:07:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432",
+  "tail": "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 41/41 checks passed",
   "gates": {
     "v": 1,
-    "commit": "b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6",
+    "commit": "14d242ba03651dbd341f06fec2b077fccf478287",
     "refused": false,
     "d1": [
       {
-        "path": "tools/avalanche-v4-hook-source-fetch/lib/Pool.sol",
+        "path": "tools/avalanche-v4-hook-source-fetch/sub/Hook.sol",
         "namedIn": "tools/avalanche-v4-hook-source-fetch/self_test.py",
         "refuses": false
       },
       {
-        "path": "tools/avalanche-v4-hook-source-fetch/libraries/Pool.sol",
+        "path": "tools/avalanche-v4-hook-source-fetch/lib/Util.sol",
         "namedIn": "tools/avalanche-v4-hook-source-fetch/self_test.py",
         "refuses": false
       }
@@ -35,23 +35,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46759492749",
-    "tested_sha": "b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857885432",
+    "tested_sha": "14d242ba03651dbd341f06fec2b077fccf478287",
     "check_from": "base",
-    "base_sha": "87be42532ab9526c98781057efdbd6d19ba564f0",
-    "check_sha256": "d28f978d565cc6fffe59f2148f9e151c5c98c06fc1c6a33d5b0a6a01c2c13504",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "b2dfac7ec07ee7dff79f96d0fa2c9bf27a5e6ed6",
+    "check_sha256": "66c2cf338f8ae253d6bbb3bc9cb0741845e333ba21a9b9836d8289160fc8ea6c",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-01T22:40:31Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
