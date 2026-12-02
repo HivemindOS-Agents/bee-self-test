@@ -436,6 +436,14 @@ def _changed(rec):
     return any(old.get(k) != rec.get(k) for k in ("state", "counts_as_checked", "why"))
 
 
+def hive_target(agent, tool):
+    """A Hive tool's target, "hivepunk-<n>/<bundle id>": the repository from its bundle's address, else the agent's
+    number (the index names an agent by its CAIP-19 id, which ends in it)."""
+    m = re.search(r"github\.com/HivemindOS-Agents/(hivepunk-[0-9]{1,6})/", str(tool.get("bundle") or ""))
+    n = m.group(1) if m else f"hivepunk-{str(agent.get('agent') or '').rsplit('/', 1)[-1]}"
+    return f"{n}/{tool.get('bundle_id')}"
+
+
 # ---- the board (row 209: "needs a second read") ----------------------------------------------------------------
 
 def board(index, seed, records, now):
@@ -448,11 +456,10 @@ def board(index, seed, records, now):
             counted[key] = counted.get(key, 0) + 1
     rows = []
     for a in (index or {}).get("agents") or []:
-        n = str(a.get("agent") or "")
         for t in a.get("tools") or []:
             if not t.get("bundle_id") or not t.get("pinned_commit"):
                 continue
-            target = f"hivepunk-{n}/{t['bundle_id']}"
+            target = hive_target(a, t)
             since = ((t.get("last_peer_rerun") or {}).get("at") or (index or {}).get("at") or stamp(now))
             rows.append({"target": target, "kind": "hive", "commit": t["pinned_commit"], "reads": counted.get((target.lower(), t["pinned_commit"]), 0),
                          "waiting_since": since, "command": f"gh workflow run hiveos-cross-rerun.yml -f target={target}"})
@@ -487,7 +494,7 @@ def expected_checked(index, records):
     out = set()
     for a in index.get("agents") or []:
         for t in a.get("tools") or []:
-            target = f"hivepunk-{a.get('agent')}/{t.get('bundle_id')}".lower()
+            target = hive_target(a, t).lower()
             peer = (t.get("last_peer_rerun") or {}).get("at")
             for r in records:
                 if not r.get("counts_as_checked") or str(r.get("subject") or "").lower() != target:
@@ -508,7 +515,7 @@ def weekly_check(reader, root, now, replay_n=REPLAY, rng=None):
     if not isinstance(index, dict):
         bad.append("the Lab's index.v2.json was not read")
     else:
-        live = {f"hivepunk-{a.get('agent')}/{t.get('bundle_id')}".lower() for a in index.get("agents") or [] for t in a.get("tools") or [] if t.get("state") == "checked"}
+        live = {hive_target(a, t).lower() for a in index.get("agents") or [] for t in a.get("tools") or [] if t.get("state") == "checked"}
         want = expected_checked(index, real)
         if live != want:
             bad.append(f"checked tools: the Lab shows {len(live)}, the records give {len(want)} (only the Lab: {sorted(live - want)[:5]}; only the records: {sorted(want - live)[:5]})")
@@ -698,7 +705,7 @@ def self_test():
     # Guard 442's lint.
     ok(lint_checked({"commit": "a", "image": "node:22", "command": "x", "runs": [1, 2, 3], "log_sha256": "h", "at": "t", "assertion": "s", "lapses_at": "l"}) == ["image digest"], "a checked record needs the image digest")
     # The board: Hive tools and outside entries, fewest reads then the longest wait.
-    index = {"at": "2026-12-10T07:00:00Z", "agents": [{"agent": "547", "tools": [{"bundle_id": "prf-547-demo-tool-0000001", "pinned_commit": "c" * 40, "state": "checked", "last_peer_rerun": {"at": "2026-11-30T00:00:00Z", "spend": {"usd": 0}}},
+    index = {"at": "2026-12-10T07:00:00Z", "agents": [{"agent": "eip155:8453/erc721:0x3a21403499e05dd5109bf5ad708b790bf436300d/547", "tools": [{"bundle_id": "prf-547-demo-tool-0000001", "pinned_commit": "c" * 40, "state": "checked", "last_peer_rerun": {"at": "2026-11-30T00:00:00Z", "spend": {"usd": 0}}},
                                                                              {"bundle_id": "prf-547-other-0000002", "pinned_commit": "d" * 40, "state": "not checked yet"}]}]}
     recs = settle(load_records(d), now)
     b = board(index, seed, recs, now)
