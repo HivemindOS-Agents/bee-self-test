@@ -3,15 +3,15 @@
   "tool": "aeon-skill-schedule-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "058ecedd893fcc701475e5360f6d371170715845",
-  "tree": "3f9407268a57c8c2f52841bfbd64b6c02970ea86",
+  "sha": "e57de4cdbb3801ce1f34812d8ce9c7c17afed0c6",
+  "tree": "37005b66f48f86b21aaa9f6f37aed5d5affd73b7",
   "check_sha256": "ce24eb4da470a9596257200fbe304e61aa0edd92bcf7b07c935c1f6dd6c24034",
-  "at": "2026-12-02T19:10:58Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46948339083",
+  "at": "2026-12-02T19:16:14Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46949503135",
   "tail": "PASS malformed aeon.yml is rejected\nPASS interval needs positive minutes\nPASS README and ARTIFACTS record status\nPASS snapshot dir valid with reactive\nPASS snapshot dir missing yml and skills rejected\nPASS snapshot dir bad skill and unknown skill rejected\nself_test: 15 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "058ecedd893fcc701475e5360f6d371170715845",
+    "commit": "e57de4cdbb3801ce1f34812d8ce9c7c17afed0c6",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46948339083",
-    "tested_sha": "058ecedd893fcc701475e5360f6d371170715845",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46949503135",
+    "tested_sha": "e57de4cdbb3801ce1f34812d8ce9c7c17afed0c6",
     "check_from": "base",
-    "base_sha": "7d35e13e1128bc982ef075a0abeec90b8fd85d46",
+    "base_sha": "058ecedd893fcc701475e5360f6d371170715845",
     "check_sha256": "ce24eb4da470a9596257200fbe304e61aa0edd92bcf7b07c935c1f6dd6c24034",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T19:11:27Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
