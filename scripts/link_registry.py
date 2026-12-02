@@ -11,7 +11,8 @@ with no token: "auth, allowed", as api.hivemindos.app/mcp is by design).
     python3 scripts/link_registry.py --self-test     # the fixtures only (fixtures/link-registry/), no network
     python3 scripts/link_registry.py DIR...          # clones of hivepunk-<n>: every hivemindos.app link in the tree
                                                      # at HEAD, mapped to its shape; one sample a shape is fetched
-                                                     # once (HEAD, then GET; redirects followed; 10 s timeout)
+                                                     # once (HEAD, then GET; redirects followed; 10 s timeout;
+                                                     # no answer at all is asked again, 3 tries)
 
 Problems: an unregistered shape (with how many files use it and one example), and a dead shape (a registered or
 unregistered shape whose sample does not answer what its kind says). A link link_registry.json `allowed`s in one exact
@@ -105,7 +106,22 @@ def answers(kind, status, redirected):
     return status == 200
 
 
-def fetch(url):
+def fetch(url, tries=3, pause=5):
+    """(final status, redirected, final url, error) for one sample, asked up to `tries` times when it gives no answer at
+    all (a timeout or a refused connection: on 2 Dec 2026 api.hivemindos.app/openapi.json timed out in one TLS handshake
+    on the runner and answered 200 in 1.5 s at once from elsewhere, and this enforced check failed host-checks on that one
+    miss). Any answer, a 404 included, is final at once; a certificate that does not verify is never asked again."""
+    import time
+    for attempt in range(tries):
+        got = _fetch_once(url)
+        if got[0] is not None or got[3] == "certificate did not verify":
+            return got
+        if attempt + 1 < tries:
+            time.sleep(pause * (attempt + 1))
+    return got[:3] + (f"{got[3]} ({tries} tries)",)
+
+
+def _fetch_once(url):
     """(final status, redirected, final url, error) for one sample: HEAD, and GET when HEAD does not answer 200 (an API
     may answer HEAD with 401 or 404 and GET with 200)."""
     got = (None, False, url, "no answer")

@@ -15,6 +15,9 @@ agent-stop.test.ts); guard 417's health side is HB-062's and the closes detector
            `cause_code` from the table below with that code's sentence as its public cause.
   requeue  guard 420: an open test-edit row reopened over 2 h ago has a queued repair step or a later attempt.
   queue    guard 421 (report): a tools/ folder first committed while an older repair the agent could fix was open.
+           Only folders first committed from QUEUE_FROM (1 Dec 2026, the day guard 421 was written) count: an agent
+           repository's history is never rewritten, so a folder opened before the rule could never stop counting and
+           the check could never pass (2 Dec 2026 update, section 116: never judge on a count that cannot fall).
   ages     guard 422: health/repair-ages.json lists every repair open over 24 h, and the newest health/weekly/ note
            is at most 8 days old.
 
@@ -38,6 +41,7 @@ ORG = "HivemindOS-Agents"
 RAW = "https://raw.githubusercontent.com/" + ORG + "/{repo}/main/{path}"
 API = "https://api.github.com/repos/" + ORG + "/{repo}/contents/{path}?ref=main"
 RECEIPTS_FROM = "2026-12-02"
+QUEUE_FROM = "2026-12-01T00:00:00Z"
 
 TABLE = {
     "selftest-assert-failed": ("defect", "A self-test assertion failed."),
@@ -196,10 +200,13 @@ def check_requeue(doc, now):
     return out
 
 
-def check_queue(doc, folders):
+def check_queue(doc, folders, since=None):
     out = []
     rows = doc.get("repairs") or []
+    since = since if since is not None else ts(QUEUE_FROM)
     for tool, at in folders:
+        if at < since:
+            continue
         for r in rows:
             if r.get("artifact") == tool or r.get("parkedExternal") or r.get("suspended") or row_class(r) != "defect" or r.get("state") in ("PARKED", "ESCALATED", "SKIPPED_POLICY"):
                 continue
@@ -379,6 +386,9 @@ def self_test():
     older = {"id": "rp-1-t-older", "artifact": "older", "state": "OPEN", "firstFailureAt": "2026-11-30T00:00:00Z", "cause_code": "selftest-assert-failed"}
     want("guard 421", len(check_queue({"repairs": [older]}, [("new-thing", ts("2026-12-01T00:00:00Z"))])) == 1)
     want("guard 421 earlier folder", check_queue({"repairs": [older]}, [("new-thing", ts("2026-11-29T00:00:00Z"))]) == [])
+    older_nov = {**older, "firstFailureAt": "2026-11-16T00:00:00Z"}
+    want("guard 421 a folder opened before the rule is history", check_queue({"repairs": [older_nov]}, [("new-thing", ts("2026-11-20T00:00:00Z"))]) == [])
+    want("guard 421 a folder opened after the rule counts", len(check_queue({"repairs": [older_nov]}, [("new-thing", ts("2026-12-02T00:00:00Z"))])) == 1)
     # Guard 422: an old open repair missing from the age line, and a late weekly note.
     docs = {"547": {"repairs": [{"id": "rp-547-s-pay-outside", "state": "REPAIR_ATTEMPTED", "firstFailureAt": "2026-11-28T12:19:32Z"}]}}
     want("guard 422 missing", len(check_ages(docs, {"rows": []}, [ts("2026-11-30T00:00:00Z")], now)) == 1)

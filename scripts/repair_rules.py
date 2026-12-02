@@ -48,6 +48,12 @@ detect counts, over every agent:
   reopened_delivery_unknown, stale_park, test_edit_released   guard 345, above. (group parks)
 Also printed, never an exit: the judge pass rate per play (the first fix's "done when").
 
+--judge-days N (2 Dec 2026 update, section 116, rows 217 and 218: "old receipts are never edited, so an all-time count
+cannot reach 0"): a receipt-level finding (a close, a dropped reason on a receipt, a test-edit release) counts only when
+its receipt closed (else opened) in the last N days. An older one is listed as `history` on every run and does not decide
+the exit; it can never be repaired, since a receipt is never rewritten. Health-row findings are the live state and always
+count. Without the flag every receipt counts, as before.
+
 Every file read here is a security setting (scripts/security_input.py): a receipt, judgement or health file that is
 empty or does not parse STOPs with its reason, and the rest of that agent's report is kept. Absent defaults: repairs/
 (no repair ended yet), work/ (no judged step yet) and LESSONS.md (none written yet) are each said as default_used.
@@ -481,27 +487,54 @@ def row_judgement(row, judgements, health_at):
     return near[0] if near else None
 
 
-def detect_agent(repo, now, health_dir=None, health=None):
+def receipt_time(r):
+    """When a receipt was settled: its close, else its opening; None when neither reads as a time."""
+    for value in ((r.get("close") or {}).get("at"), r.get("openedAt")):
+        try:
+            return ts(value) if value else None
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def detect_agent(repo, now, health_dir=None, health=None, since=None):
     n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
-    report = {"agent": n, **{k: [] for k in COUNTS}, "reopened": [], "passRate": {}, "unparseable": [], "stops": [], "unread": []}
+    report = {"agent": n, **{k: [] for k in COUNTS}, "reopened": [], "passRate": {}, "unparseable": [], "stops": [], "unread": [], "history": []}
     receipts, side = read_repairs(repo, report)
     judgements = Judgements(repo, report)
     for base, r in receipts.items():
-        files = side.get(base, {})
-        closed_by = (r.get("close") or {}).get("closedBy")
-        ok, why = may_close(closed_by, judgements.of)
-        if not ok:
-            if files.get(".reopen.json"):
-                report["reopened"].append(f"{base}: {why}, reopened")
-            else:
-                report[why].append(f"{base}: closed by {step_key(closed_by)}")
-        ref = str((r.get("source") or {}).get("ref") or "")
-        cause = (r.get("cause") or {}).get("text")
-        if ref.startswith("step:") and reason_dropped(cause, judgements.of(ref[5:])):
-            report["reason_dropped"].append(f"{base}: \"{cause}\" while its judgement says \"{judgements.of(ref[5:])['failure_reason'][:90]}\"")
-        line = test_edit_released(base, r, files)
-        if line:
-            report["test_edit_released"].append(line)
+        if since is not None:
+            when = receipt_time(r)
+            if when is not None and when < since:
+                old = {k: [] for k in COUNTS}
+                _receipt_findings(base, r, side.get(base, {}), judgements, old, [])
+                report["history"] += [f"{k}: {line} (settled {when.isoformat()[:16]}Z, before the window)" for k in COUNTS for line in old[k]]
+                continue
+        _receipt_findings(base, r, side.get(base, {}), judgements, report, report["reopened"])
+    _agent_rest(repo, n, now, health_dir, health, report, judgements, side)
+    return report
+
+
+def _receipt_findings(base, r, files, judgements, report, reopened):
+    """The findings of one receipt (closes, a dropped reason, a test-edit release) into report's lists."""
+    closed_by = (r.get("close") or {}).get("closedBy")
+    ok, why = may_close(closed_by, judgements.of)
+    if not ok:
+        if files.get(".reopen.json"):
+            reopened.append(f"{base}: {why}, reopened")
+        else:
+            report[why].append(f"{base}: closed by {step_key(closed_by)}")
+    ref = str((r.get("source") or {}).get("ref") or "")
+    cause = (r.get("cause") or {}).get("text")
+    if ref.startswith("step:") and reason_dropped(cause, judgements.of(ref[5:])):
+        report["reason_dropped"].append(f"{base}: \"{cause}\" while its judgement says \"{judgements.of(ref[5:])['failure_reason'][:90]}\"")
+    line = test_edit_released(base, r, files)
+    if line:
+        report["test_edit_released"].append(line)
+
+
+def _agent_rest(repo, n, now, health_dir, health, report, judgements, side):
+    """Judgements, LESSONS.md and the live health file: never windowed (the live state)."""
     every = judgements.all()
     for j in every:
         play = j.get("play") or "?"
@@ -549,14 +582,14 @@ def detect_agent(repo, now, health_dir=None, health=None):
                     report["open_after_passed_judge"].append(f"{row['id']}: still {row.get('state')} after {passed[0].get('step')} passed its judge at {passed[0]['at'][:16]}")
         for count, line in guard_345(health, side, now):
             report[count].append(line)
-    return report
 
 
-def detect(repos, now, health_dir=None, only=None, out=sys.stdout):
+def detect(repos, now, health_dir=None, only=None, out=sys.stdout, judge_days=None):
     reports = []
+    since = now - datetime.timedelta(days=judge_days) if judge_days is not None else None
     for repo in repos:
         try:
-            reports.append(detect_agent(repo, now, health_dir))
+            reports.append(detect_agent(repo, now, health_dir, since=since))
         except si.Stop as stop:
             reports.append({"agent": os.path.basename(os.path.normpath(repo)), **{k: [] for k in COUNTS}, "unparseable": [], "stops": [stop.as_dict()], "unread": []})
             print(stop.line(), file=sys.stderr)
@@ -566,6 +599,8 @@ def detect(repos, now, health_dir=None, only=None, out=sys.stdout):
         for k in COUNTS:
             for line in r[k]:
                 print(f"hivepunk-{r['agent']}: {k}: {line}", file=sys.stderr)
+        for line in r.get("history") or []:
+            print(f"hivepunk-{r['agent']}: history (not deciding): {line}", file=sys.stderr)
         for play, rate in sorted((r.get("passRate") or {}).items()):
             print(f"hivepunk-{r['agent']}: judge pass rate, {play}: {rate['passed']} of {rate['judged']}", file=sys.stderr)
     keys = [k for g in (only or GROUPS) for k in GROUPS[g]]
@@ -633,6 +668,16 @@ def self_test():
     rep = detect_agent(fixture("hivepunk-1071"), now, health=health)
     want("340 1071: closed_on_failed_judge 2, closed_without_judge 1", (len(rep["closed_on_failed_judge"]), len(rep["closed_without_judge"])) == (2, 1),
          (rep["closed_on_failed_judge"], rep["closed_without_judge"]))
+    # --judge-days (2 Dec 2026, row 217): of the same three closes, the two settled on 29 Nov count inside a 7-day window
+    # judged on 30 Nov and the one of 21 Nov is history (listed, not deciding); judged on 10 Dec all three are history.
+    # A receipt is never rewritten, so an all-time count could never reach 0.
+    inside = detect_agent(fixture("hivepunk-1071"), now, health=health, since=now - datetime.timedelta(days=7))
+    want("judge-days: inside the window they count", (len(inside["closed_on_failed_judge"]), len(inside["closed_without_judge"]), len(inside["history"])) == (1, 1, 1), inside["history"])
+    later = T("2026-12-10T15:00:00Z")
+    outside = detect_agent(fixture("hivepunk-1071"), later, health=health, since=later - datetime.timedelta(days=7))
+    want("judge-days: before the window they are history",
+         (len(outside["closed_on_failed_judge"]), len(outside["closed_without_judge"])) == (0, 0) and sum("closed_" in h for h in outside["history"]) == 3,
+         (outside["closed_on_failed_judge"], outside["history"]))
     root = tempfile.mkdtemp(prefix="repair-rules-")
     try:
         copy = os.path.join(root, "hivepunk-1071")
@@ -772,9 +817,11 @@ def main(argv):
     if argv[:1] != ["detect"]:
         print(__doc__)
         return 2
-    rest, health_dir, only = argv[1:], None, None
+    rest, health_dir, only, judge_days = argv[1:], None, None, None
     while rest[:1] and rest[0].startswith("--"):
-        if rest[0] == "--health" and len(rest) > 1:
+        if rest[0] == "--judge-days" and len(rest) > 1 and rest[1].isdigit():
+            judge_days, rest = int(rest[1]), rest[2:]
+        elif rest[0] == "--health" and len(rest) > 1:
             health_dir, rest = rest[1], rest[2:]
         elif rest[0] == "--only" and len(rest) > 1:
             only, rest = [g.strip() for g in rest[1].split(",") if g.strip()], rest[2:]
@@ -788,7 +835,7 @@ def main(argv):
     if not rest:
         print(__doc__)
         return 2
-    return detect(rest, datetime.datetime.now(datetime.timezone.utc), health_dir, only)
+    return detect(rest, datetime.datetime.now(datetime.timezone.utc), health_dir, only, judge_days=judge_days)
 
 
 if __name__ == "__main__":

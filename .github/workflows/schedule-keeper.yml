@@ -1,0 +1,33 @@
+# Row 217 (2 Dec 2026 dev update, section 116; HB-074): GitHub starts this repository's crons up to a day late and drops
+# slots. On 2 Dec HB-074 failed host-checks because cross-rerun-intake.yml's 1 Dec 07:40 slot never ran (its last run was
+# 30 Nov 20:29 UTC), and host-checks itself had no scheduled run on 1 Dec. The agents service already dispatches
+# twigpine-mirror every hour (repository_dispatch "twigpine-mirror"), and a repository_dispatch starts every workflow
+# that lists its type, so this one runs on that same clock. Each hour it starts, once, any daily or weekly schedule whose
+# newest slot is more than 10 hours old with no run since (scripts/workflow_age.py --keep): with repository_dispatch of
+# the workflow's own type when it has one (guard 414 counts that as its scheduled run), else workflow_dispatch. A
+# workflow whose dispatch needs an input (outside-seed) is never started here, and the log says so. Nothing else runs.
+name: schedule-keeper
+on:
+  repository_dispatch:
+    types: [twigpine-mirror]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: schedule-keeper
+  cancel-in-progress: false
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/workflow_age.py --self-test
+      - name: Start each schedule GitHub dropped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/workflow_age.py --keep "$GITHUB_REPOSITORY" .github/workflows

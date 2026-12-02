@@ -13,6 +13,7 @@ and a label on a workflow that has a schedule is `label_contradicts_schedule`; b
     python3 scripts/workflow_age.py --self-test                # the fixtures only, no network
     python3 scripts/workflow_age.py OWNER/REPO [WORKFLOW_DIR]  # needs GH_TOKEN for the Actions API
     python3 scripts/workflow_age.py --guard-414 OWNER/REPO [WORKFLOW_DIR]
+    python3 scripts/workflow_age.py --keep OWNER/REPO [WORKFLOW_DIR] [--dry-run]
 
 Guard 414 (1 Dec 2026 dev update, section 104; HB-123 and HB-124): skill-install.yml and runtime-verdict.yml also run
 on every push, and a push run of skill-install checks only this repository's own lines, so "a run of any event" above
@@ -22,6 +23,14 @@ clock, used because this repository's crons start 9 to 13 hours late and drop sl
 person's dispatch is not one. Past its first due time plus the grace with no such run: no_scheduled_success; one before,
 but none since the newest settled slot: scheduled_success_late. Either fails the check: a repair for the host, never a
 stop for an agent.
+
+--keep (2 Dec 2026 dev update, section 116, row 217: HB-074 failed on 2 Dec because GitHub dropped cross-rerun-intake's
+1 Dec slot, and host-checks itself got no scheduled run that day): run each hour by schedule-keeper.yml, which the
+agents service's hourly twigpine-mirror dispatch starts. A daily or weekly schedule whose newest slot is more than
+KEEP_AFTER (10 hours) old with no run since it is started once: by repository_dispatch with the workflow's own type (its file name)
+when it has one, which is a clock-started run for guard 414 too, else by workflow_dispatch. A workflow whose
+workflow_dispatch needs an input and has no type of its own name (outside-seed) is never started here, and says so.
+A later hour sees the run it started and does nothing. Exit 0 unless the Actions API could not be read (2).
 
 A run of any event counts as a run: a dispatch that did the work is the work done. States: ok, not_due_yet, late (it ran
 before, not within its period plus the grace), late_never_ran (due, past the grace, and no run ever), unsupported (a cron
@@ -132,6 +141,88 @@ def scheduled_state(expr, added, last_ok, now):
     return {**got, "guard": 414}
 
 
+# GitHub starts this repository's crons up to ~21 hours late (host-checks' 1 Dec 06:40 slot ran at 03:35 UTC on 2 Dec),
+# so the keeper waits 10 hours, inside HB-074's 12-hour grace: a slot GitHub merely delays is usually not started twice.
+KEEP_AFTER = dt.timedelta(hours=10)
+WORKFLOW_DISPATCH = re.compile(r"^\s*workflow_dispatch\s*:", re.M)
+DISPATCH_TYPES = re.compile(r"^\s*repository_dispatch\s*:\s*\n\s*types\s*:\s*\[([^\]]*)\]", re.M)
+
+
+def keep_how(name, text):
+    """How the keeper may start one workflow: ("repository_dispatch", type), ("workflow_dispatch", None) or (None, why)."""
+    stem = name.rsplit(".", 1)[0]
+    types = [t.strip().strip("\"'") for m in DISPATCH_TYPES.finditer(text) for t in m.group(1).split(",")]
+    if stem in types:
+        return "repository_dispatch", stem
+    found = WORKFLOW_DISPATCH.search(text)
+    if found:
+        block = text[found.end():]
+        block = block[:re.search(r"^\s{0,2}\S", block[1:], re.M).start() + 1] if re.search(r"^\s{0,2}\S", block[1:], re.M) else block
+        if re.search(r"required\s*:\s*true", block):
+            return None, "its workflow_dispatch needs an input and it has no dispatch type of its own name"
+        return "workflow_dispatch", None
+    return None, "it has no workflow_dispatch and no dispatch type of its own name"
+
+
+def keep_due(expr, last_run, now):
+    """The slot to start a schedule for, or None: its newest slot is over KEEP_AFTER old and nothing ran since."""
+    shape = cron_shape(expr)
+    if not shape:
+        return None
+    due = last_due(shape, now)
+    if now - due < KEEP_AFTER or (last_run and last_run >= due):
+        return None
+    return due
+
+
+def keep(argv):
+    """Start each schedule GitHub dropped (see --keep above)."""
+    dry = "--dry-run" in argv
+    argv = [a for a in argv if a != "--dry-run"]
+    if not argv:
+        print(__doc__)
+        return 2
+    repo, folder = argv[0], argv[1] if len(argv) > 1 else ".github/workflows"
+    now, unread, started = dt.datetime.now(UTC), 0, []
+    for path in sorted(glob.glob(os.path.join(folder, "*.yml"))):
+        text, name = open(path, encoding="utf-8").read(), os.path.basename(path)
+        crons = [c for c in CRON.findall(text) if cron_shape(c)]
+        if not crons or name == "schedule-keeper.yml":
+            continue
+        how, what = keep_how(name, text)
+        try:
+            # Guard 414's workflows: only a clock-started run (any conclusion) is their scheduled work; a push is not.
+            if name in SCHEDULED_WORK:
+                runs = [r for e in SCHEDULED_EVENTS for r in gh(f"repos/{repo}/actions/workflows/{name}/runs?event={e}&per_page=1").get("workflow_runs") or []]
+                last = max((parse_time(r["created_at"]) for r in runs), default=None)
+            else:
+                last = newest_run(repo, name)
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            unread += 1
+            print(f"could not read {name}: {error}", file=sys.stderr)
+            continue
+        due = min(filter(None, (keep_due(c, last, now) for c in crons)), default=None)
+        if due is None:
+            continue
+        if how is None:
+            print(f"{name}: no run since its slot {iso(due)}, and the keeper cannot start it: {what}")
+            continue
+        line = f"{name}: no run since its slot {iso(due)} (last {iso(last)}): started by {how}" + (f" {what}" if what else "")
+        if not dry:
+            cmd = (["gh", "api", "-X", "POST", f"repos/{repo}/dispatches", "-f", f"event_type={what}"] if how == "repository_dispatch"
+                   else ["gh", "workflow", "run", name, "--repo", repo, "--ref", "main"])
+            try:
+                subprocess.run(cmd, capture_output=True, check=True, timeout=60, text=True)
+            except subprocess.SubprocessError as error:
+                unread += 1
+                print(f"{name}: could not be started: {error}", file=sys.stderr)
+                continue
+        started.append(name)
+        print(line + (" (dry run)" if dry else ""))
+    print(f"schedule keeper: {len(started)} started ({', '.join(started) or 'none'})", file=sys.stderr)
+    return 2 if unread else 0
+
+
 def gh(path):
     out = subprocess.run(["gh", "api", path], capture_output=True, check=True, timeout=60, text=True)
     return json.loads(out.stdout)
@@ -214,7 +305,24 @@ def self_test():
     want("guard 414: a day with no clock-started success after one", scheduled_state(install, added414, newest_scheduled_success([host]), t("2026-12-02T18:00:00Z")), "scheduled_success_late")
     if scheduled_state(install, added414, None, t("2026-12-01T18:00:00Z")).get("guard") != 414:
         bad.append("guard 414: its rows are marked as guard 414's")
-    total = 26
+    # --keep (2 Dec 2026, row 217): cross-rerun-intake's 1 Dec 07:40 slot, dropped by GitHub (last run 30 Nov 20:29).
+    cross = "40 7 * * *"
+    if iso(keep_due(cross, t("2026-11-30T20:29:41Z"), t("2026-12-01T18:00:00Z"))) != "2026-12-01T07:40:00Z":
+        bad.append("keep: a slot with no run since it, 10 h past, is started")
+    if keep_due(cross, t("2026-11-30T20:29:41Z"), t("2026-12-01T17:00:00Z")) is not None:
+        bad.append("keep: inside the first 10 h GitHub's own late start is waited for")
+    if keep_due(cross, t("2026-12-01T18:00:05Z"), t("2026-12-01T19:00:00Z")) is not None:
+        bad.append("keep: a run since the slot (the keeper's own included) means nothing more is started")
+    for label, text, want_how in [
+        ("its own type", "on:\n  workflow_dispatch:\n  repository_dispatch:\n    types: [runtime-verdict]\n", ("repository_dispatch", "runtime-verdict")),
+        ("a plain dispatch", "on:\n  schedule:\n    - cron: \"40 7 * * *\"\n  workflow_dispatch:\n  push:\n", ("workflow_dispatch", None)),
+        ("an input it needs and a paid type", "on:\n  repository_dispatch:\n    types: [outside-check]\n  workflow_dispatch:\n    inputs:\n      repo:\n        required: true\n  schedule:\n", (None,)),
+    ]:
+        name = "runtime-verdict.yml" if "runtime-verdict" in text else "outside-seed.yml" if "outside-check" in text else "cross-rerun-intake.yml"
+        got = keep_how(name, text)
+        if got[:len(want_how)] != want_how:
+            bad.append(f"keep how, {label}: got {got}")
+    total = 32
     for line in bad:
         print("FAIL:", line)
     print(f"workflow age self-test: {total - len(bad)} of {total} passed")
@@ -226,6 +334,8 @@ def main(argv):
         return self_test()
     if argv[:1] == ["--guard-414"]:
         return guard_414(argv[1:])
+    if argv[:1] == ["--keep"]:
+        return keep(argv[1:])
     if not argv:
         print(__doc__)
         return 2

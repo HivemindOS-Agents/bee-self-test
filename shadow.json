@@ -244,7 +244,14 @@
         "check": "every Python file under tools/ in the five agent repositories compiles at HEAD, frozen tools included; compile() only, nothing is run",
         "metric": "broken files per run; 0 on the decide-by date makes it a failing step"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-02",
+          "by": "agent, on Liam's 2 Dec 2026 dev update rows 217 and 200 (question 175's default: fix first, never date alone)",
+          "reason": "Past its 30 Nov decide-by with no decision, which kept HB-067 A (enforced) red on every run since. It passed (exit 0) on every run read: 03:35 UTC and 16:43 UTC 2 Dec (runs 46803688939 and 46928128231), every Python file under tools/ in the five agents compiling. A file that does not compile now blocks the merge."
+        }
+      ]
     },
     {
       "id": "HB-074 workflow_age",
@@ -257,7 +264,14 @@
         "check": "every workflow with a schedule ran within its period plus a 12-hour grace, by the Actions API; a workflow with no schedule and no run in 14 days carries the manual-only label in its name and is never counted as observed (row 39, guard 129)",
         "metric": "late and late_never_ran schedules per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-02",
+          "by": "agent, on Liam's 2 Dec 2026 dev update rows 217 and 200 (question 175's default: fix first, never date alone)",
+          "reason": "Past its 30 Nov decide-by with no decision (HB-067 A red), and itself failing on 2 Dec 03:35 UTC (run 46803688939) because GitHub dropped cross-rerun-intake.yml's 1 Dec 07:40 slot: its last run was 30 Nov 20:29 UTC. The cause is GitHub's cron here (host-checks itself got no scheduled run on 1 Dec), not a workflow fault, so it is fixed at the cause: schedule-keeper.yml, started each hour by the agents service's twigpine-mirror dispatch, dispatches any scheduled workflow with no run since its newest slot plus 2 hours (scripts/workflow_age.py --keep). It passed at 16:43 UTC 2 Dec (run 46928128231). A late schedule now blocks the merge."
+        }
+      ]
     },
     {
       "id": "guard 414 workflow_age scheduled",
@@ -851,6 +865,46 @@
         "metric": "funded agents with such an item (1 Dec 2026: 0 of 3; 86 and 667 also 0 of 2; every pickable item had 1 outside author, as D11 admits one since 25 Nov)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 330 org branch rules",
+      "script": "scripts/security_hygiene.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-30",
+        "decideBy": "2026-11-30",
+        "check": "every repository in the org's own listing has non_fast_forward and deletion rules on its default branch (security_hygiene.py --org)",
+        "metric": "repositories whose default branch lacks either rule, per run"
+      },
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-02",
+          "by": "agent, on Liam's 2 Dec 2026 dev update rows 217 and 200 (question 175's default: fix first, never date alone)",
+          "reason": "It ran enforced from 30 Nov (its step says so) with no lifecycle here, so its annotation read 'no lifecycle in shadow.json' and named no decision; it is recorded now as the enforced check it is. It fails only on HivemindOS-Agents/agent-8baf3f-13 (created 1 Dec 00:21 UTC by the agents service with no ruleset: every other repository carries 'main: no force-push, no deletion (HB-071 C)'). That is a real gap, not a check fault: the fix is the ruleset on that repository and the agents service applying it to every repository it creates."
+        }
+      ]
+    },
+    {
+      "id": "HB-063 rule_map_check",
+      "script": "scripts/rule_map_check.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-11-26",
+        "decideBy": "2026-11-26",
+        "check": "the rule map against AUTONOMY.md both ways, and each of the five agents' rule_map.json equal to the template's (a funds-paused agent's copy held, not compared)",
+        "metric": "problems per run"
+      },
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-02",
+          "by": "agent, on Liam's 2 Dec 2026 dev update rows 217 and 200 (question 175's default: fix first, never date alone)",
+          "reason": "Enforced from the start (its step says so) but never listed here, so its 2 Dec 03:35 UTC failure read 'no lifecycle'. That failure was real: 667's and 86's rule_map.json were not the template's after their funds pause ended on 1 Dec; the host rewrote them and it passed at 16:43 UTC 2 Dec (run 46928128231) and locally at 16:50 UTC (43 entries, 24 rules)."
+        }
+      ]
     }
   ],
   "rules": [
