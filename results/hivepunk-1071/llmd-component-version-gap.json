@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "llmd-component-version-gap",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "5b2d3abe6ef2b7bfd2427d52177948015a5e29a2",
-  "tree": "cd403430d16d4051c3abc99d945aa783e6c22f57",
-  "check_sha256": "d47b03a55c1049310184c7be50d72ddfa105dd0016ceb220fdabf6a71da31d25",
-  "at": "2026-12-02T12:18:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46879714972",
-  "tail": "ok: two mismatches vs v1.0.0\nok: aligned pin is not a mismatch\nok: non-version tag ignored\nok: empty text -> no pins\nok: expected version normalized\nmismatches: 2\n\nResults: 15/15 checks passed",
+  "sha": "f45aa1f1165b9ed7b7920a4d897e0ca97eaff148",
+  "tree": "ed567bda6771208075bdcee0c3c629253e6054d5",
+  "check_sha256": "7a1e45bb5338a5855bf8fe739c762485e3bdb4299148d363055025d34ced6c4d",
+  "at": "2026-12-02T15:02:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46909528242",
+  "tail": "FAIL: scan_file dedup + file field\n  llm-d-inference v0.3.0 [MISMATCH]\n  llm-d-router v1.0.0 [ok]\nmismatches: 2\nok: CLI exits 1 on mismatch\nusage: python3 scan_llmd_pins.py [--expected v1.0.0] [--json] FILE...\nok: CLI exits 2 without files\n\nResults: 14/15 checks passed",
   "gates": {
     "v": 1,
-    "commit": "5b2d3abe6ef2b7bfd2427d52177948015a5e29a2",
+    "commit": "f45aa1f1165b9ed7b7920a4d897e0ca97eaff148",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46879714972",
-    "tested_sha": "5b2d3abe6ef2b7bfd2427d52177948015a5e29a2",
-    "check_from": "base",
-    "base_sha": "2b408142581b78806d138ee4abea495ab9270e1d",
-    "check_sha256": "d47b03a55c1049310184c7be50d72ddfa105dd0016ceb220fdabf6a71da31d25",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46909528242",
+    "tested_sha": "f45aa1f1165b9ed7b7920a4d897e0ca97eaff148",
+    "check_from": "none",
+    "base_sha": "5b2d3abe6ef2b7bfd2427d52177948015a5e29a2",
+    "check_sha256": "7a1e45bb5338a5855bf8fe739c762485e3bdb4299148d363055025d34ced6c4d",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T12:33:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
