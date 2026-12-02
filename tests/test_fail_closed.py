@@ -164,6 +164,7 @@ HELPERS = [
     ("health_lessons", lambda m: m.fetch(U), "fetch (B-05r1's health and LESSONS reads)"),
     ("holder_wording", lambda m: m.read_org("o"), "read_org (guard 335's org listing)"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
+    ("lab_preseed", lambda m: m.http_read(U), "http_read (guards 438, 439 and 444; an unread page reads as not read and fails the check)"),
     ("launch_fix_guards", lambda m: m.get(U), "get"),
     ("launch_quotes", lambda m: m.read_list(U), "read_list"),
     ("launch_quotes", lambda m: m.rpc_caller(U)("0x" + "0" * 40, "0x"), "rpc_caller"),
