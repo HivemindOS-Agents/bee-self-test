@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "llmd-component-version-gap",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "1c0ac02576d39e63bd98f502858d05b4ea8affe6",
-  "tree": "a34e1df7de3517d3741697c0c1cf9d06a4f684f8",
-  "check_sha256": "dd026842c821a54dced151da81abc6732caccc0faafa27f78d47ffe49659f16e",
-  "at": "2026-12-02T19:21:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46950716369",
-  "tail": "error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpgq5vylxc/nope.txt'\n  gateway-api (different): pins=v1.2.0 expected=v1.0.0\n  llm-d-inference (different): pins=v0.3.0 expected=v1.0.0\nok: CLI --expected exits 1 on mismatch\nok: --json output parses with mismatch count\nusage: python3 scan_llmd_pins.py [--json] KSERVE_FILE LLMD_FILE\nok: CLI exits 2 without files\n\nResults: 28/28 checks passed",
+  "sha": "75f375379e07973c3dad90c0bee8c4f4e79b9fc1",
+  "tree": "48c5b8687c52137d28b797e6fc5fe51aa00bcac9",
+  "check_sha256": "6c67905054ba703683c0c2186c509f43ce3b8f32e31dbbeea1afb047f3df7044",
+  "at": "2026-12-02T22:03:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46980872291",
+  "tail": "error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpwanlall2/nope.txt'\nFAIL: --dataset emits JSONL rows with sources\nok: --json parses with verdict\nok: supplied expected file stated per row\nusage: python3 llmd_component_version_gap.py [--json|--dataset] [--expected-file F] COMPONENTS_FILE\nok: CLI exits 2 without file\nok: dataset rows round-trip through JSON parsing\n\nResults: 25/26 checks passed",
   "gates": {
     "v": 1,
-    "commit": "1c0ac02576d39e63bd98f502858d05b4ea8affe6",
+    "commit": "75f375379e07973c3dad90c0bee8c4f4e79b9fc1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46950716369",
-    "tested_sha": "1c0ac02576d39e63bd98f502858d05b4ea8affe6",
-    "check_from": "same-change",
-    "base_sha": "f8817d409eaf1cc6d8e35b5978641678875825dc",
-    "check_sha256": "dd026842c821a54dced151da81abc6732caccc0faafa27f78d47ffe49659f16e",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46980872291",
+    "tested_sha": "75f375379e07973c3dad90c0bee8c4f4e79b9fc1",
+    "check_from": "none",
+    "base_sha": "1c0ac02576d39e63bd98f502858d05b4ea8affe6",
+    "check_sha256": "6c67905054ba703683c0c2186c509f43ce3b8f32e31dbbeea1afb047f3df7044",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T19:35:14Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
