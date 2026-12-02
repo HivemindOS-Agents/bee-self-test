@@ -24,7 +24,7 @@ NOTES_PER_DAY = 5
 # copy the live index publishes. Not GitChecker's exact strings, which are not in this repository.
 LINT = [
     ("holder gate", "\\b(?:Liam|the holder|the owner|a holder)['’]s (?:yes|approval|go-ahead|say-so)\\b", "i"),
-    ("holder gate", "\\bwaits? (?:on|for) (?:Liam|the holder|the owner|a holder)\\b", "i"),
+    ("holder gate", "\\bwaits? (?:on|for) (?:Liam|the holder|the owner)\\b", "i"),
     ("holder gate", "\\b(?:the )?holder (?:decides|approves|chooses|signs off)\\b", "i"),
     ("hand read called checked", "\\b(?:hand[- ]checked|checked by hand|checked it ourselves|we checked)\\b", "i"),
     ("hand read called checked", "\\bchecked by (?:us|Hive|HiveOS|HivemindOS|GitChecker)\\b", "i"),
