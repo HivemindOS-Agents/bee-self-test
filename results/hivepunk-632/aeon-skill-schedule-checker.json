@@ -3,15 +3,15 @@
   "tool": "aeon-skill-schedule-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "474f3fdac7700269c0409262a888d6052ee4b803",
-  "tree": "4aa37fd84d336e736577750b8a93e2d95d02ca25",
+  "sha": "226f44ea659afcae03685d3c2af0caa1df5ed967",
+  "tree": "f495d14da12370eda2468540fd560aa8b7c4d9dd",
   "check_sha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707",
-  "at": "2026-12-02T20:01:41Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46958606997",
+  "at": "2026-12-02T20:17:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46961681479",
   "tail": "PASS README and ARTIFACTS record status\nPASS snapshot dir valid with reactive\nPASS snapshot dir missing yml and skills rejected\nPASS snapshot dir bad skill and unknown skill rejected\nPASS report from fixtures is labelled\nPASS report from snapshot dir matches fixtures\nself_test: 17 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "474f3fdac7700269c0409262a888d6052ee4b803",
+    "commit": "226f44ea659afcae03685d3c2af0caa1df5ed967",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46958606997",
-    "tested_sha": "474f3fdac7700269c0409262a888d6052ee4b803",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46961681479",
+    "tested_sha": "226f44ea659afcae03685d3c2af0caa1df5ed967",
     "check_from": "base",
-    "base_sha": "263ec2df6b59d84d95a66fd1ad91b8e59dbd655d",
+    "base_sha": "474f3fdac7700269c0409262a888d6052ee4b803",
     "check_sha256": "f9c1483ff8581e54f26bf1f4e0bbeea8ca947fbaa3b4b18514349721b2e3d707",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T20:16:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
