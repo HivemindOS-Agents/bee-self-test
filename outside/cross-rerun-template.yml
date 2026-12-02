@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: HivemindOS-Agents/bee-self-test
-          ref: 2f76d59381930bda7590a0a11725d11990788282 # the bee-self-test commit whose scripts you run (keep it a full commit)
+          ref: 15663ffb8fc91450d303b7b4ec6215a6ecfc0d92 # the bee-self-test commit whose scripts you run (keep it a full commit)
           path: kit
           persist-credentials: false
       - name: Three runs in the pinned image
