@@ -710,6 +710,10 @@ def self_test():
     ok(len(PROMO.findall("Pump.fun degen giveaway")) == 3 and not PROMO.findall("x402 sniper trading bot token"), "criterion 8's words")
     for path in dirs:
         shutil.rmtree(path, ignore_errors=True)
+    # Guard 437 (2 Dec 2026 update, row 206): before the outside list widens, the sandbox's three refusal fixtures (an
+    # environment read, a socket, a write outside the folder) must each end "ran, refused", and the clean one must not.
+    import outside_sandbox
+    ok(outside_sandbox.self_test() == 0, "guard 437: an outside-sandbox fixture was not refused (or the clean one was)")
     for b in bad:
         print("FAIL", b)
     print(f"outside_batch self-test: {seen[0] - len(bad)} of {seen[0]}")

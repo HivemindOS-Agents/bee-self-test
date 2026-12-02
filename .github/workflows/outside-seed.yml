@@ -15,6 +15,12 @@
 # record job writes outside/checks/<check_id>.json with `completed`, which is all the agents service settles on, and
 # scripts/outside_record.py writes the public results file for a listed repository with the same function as a free
 # run, so paying never changes the public record (guard 297). HivemindOS's own repositories are refused here.
+#
+# The sandbox rule (2 Dec 2026 dev update, row 206, HB-147; guard 437) is written once, in scripts/outside_sandbox.py:
+# no secrets or wallet, install to package sources only, no network in the test step, 10-minute / 5 MB / 2 GB caps, the
+# runner pinned by its image label with the exact image version and the counts parser in every results file, and an
+# entry whose test step reads a secret-named variable or a key file, reaches for the network or writes outside its
+# folder is recorded "ran, refused" with the reason, never as passed. Its fixtures run in outside-batch.yml.
 name: outside-seed
 on:
   repository_dispatch:
@@ -28,7 +34,7 @@ on:
     - cron: "0 9 * * 1"
   push:
     branches: [main]
-    paths: ["scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "scripts/runtime_verdict.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
+    paths: ["scripts/outside_sandbox.py", "fixtures/outside-sandbox/**", "scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "scripts/runtime_verdict.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
 permissions: {}
 jobs:
   selftest:
@@ -43,6 +49,7 @@ jobs:
       - run: python3 scripts/outside_counts.py --self-test
       - run: python3 scripts/outside_detect.py --self-test
       - run: python3 scripts/outside_record.py --self-test
+      - run: python3 scripts/outside_sandbox.py --self-test
       - run: python3 scripts/runtime_verdict.py --self-test
   plan:
     if: github.event_name == 'schedule'
@@ -64,7 +71,8 @@ jobs:
           done
   run:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
-    runs-on: ubuntu-latest
+    # Pinned by its image label (rule 5); GitHub serves no older build of a label, so the exact version is recorded.
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
     permissions: {}
     outputs:
@@ -78,6 +86,9 @@ jobs:
       test_command: ${{ steps.result.outputs.test_command }}
       runtime_floor: ${{ steps.runtime.outputs.floor }}
       runtime_ran: ${{ steps.runtime.outputs.ran }}
+      refused: ${{ steps.result.outputs.refused }}
+      runner_image: ${{ steps.result.outputs.runner_image }}
+      parser: ${{ steps.result.outputs.parser }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -159,7 +170,9 @@ jobs:
           if [ "$code" != 0 ]; then echo "reason=couldn't run here: the install did not complete (exit $code)" >> "$RUNNER_TEMP/r.env"; exit 0; fi
           # The tests: a new network namespace with only loopback up, back as the runner user, a clean environment.
           me=$(id -u); grp=$(id -g)
-          sudo unshare -n bash -c "ip link set lo up && exec setpriv --reuid=$me --regid=$grp --init-groups env -i PATH='$PATH' HOME='$HOME' CI=1 timeout 600 bash '$RUNNER_TEMP/test.sh'" > "$RUNNER_TEMP/test.log" 2>&1
+          # scripts/outside_sandbox.py (row 206) builds the test step's environment from nothing, watches it under rule 6
+          # and holds the caps; -I: nothing in the clone is on its import path.
+          sudo unshare -n bash -c "ip link set lo up && exec setpriv --reuid=$me --regid=$grp --init-groups env -i PATH='$PATH' python3 -I '$GITHUB_WORKSPACE/scripts/outside_sandbox.py' run --root '$RUNNER_TEMP/t' --dir '$PWD' --cmd '$RUNNER_TEMP/test.sh' --log '$RUNNER_TEMP/test.log' --report '$RUNNER_TEMP/sandbox.json' --time 600" > "$RUNNER_TEMP/sandbox.out" 2>&1
           code=$?
           echo "code=$code" >> "$RUNNER_TEMP/r.env"
           if [ "$code" = 124 ]; then echo "reason=couldn't run here: the tests did not finish in 10 minutes" >> "$RUNNER_TEMP/r.env"; fi
@@ -178,15 +191,30 @@ jobs:
         name: Counts only
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, re
+          import json, os, re, sys
+          sys.path.insert(0, os.path.join(os.environ["GITHUB_WORKSPACE"], "scripts"))
+          import outside_sandbox
           r = dict(l.rstrip("\n").split("=", 1) for l in open(os.path.join(os.environ["RUNNER_TEMP"], "r.env")) if "=" in l)
+          # Rule 5: the exact runner image and the counts parser, in every record.
+          image, parser = outside_sandbox.image_and_parser()
+          print("runner_image=" + re.sub(r"[^A-Za-z0-9 ._-]", "", image)[:60])
+          print("parser=" + re.sub(r"[^A-Za-z0-9 ._:-]", "", parser)[:80])
+          # Rule 6: a test step the sandbox refused is "ran, refused" with its reason, never counted.
+          try:
+              sandbox = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "sandbox.json")))
+          except Exception:
+              sandbox = {}
+          refused = re.sub(r"[^A-Za-z0-9 ,.:()'-]", "", "; ".join(sandbox.get("reasons") or ["ran, refused"]))[:200] if sandbox.get("refused") else ""
+          print("refused=" + ("1" if refused else ""))
           try:
               c = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "counts.json")))
           except Exception:
               c = {"runner": None}
           reason = re.sub(r"[^A-Za-z0-9 ,.:()'-]", "", r.get("reason", ""))[:120]
           lock = r.get("lock", "") if re.fullmatch(r"[0-9a-f]{64}", r.get("lock", "")) else ""
-          if reason:
+          if refused:
+              state, reason = "ran, refused", refused
+          elif reason:
               state = "couldn't run"
           elif c.get("runner") and isinstance(c.get("total"), int) and c["total"] > 0:
               state = "ran"
@@ -226,6 +254,8 @@ jobs:
           TEST_COMMAND: ${{ needs.run.outputs.test_command }}
           RUNTIME_FLOOR: ${{ needs.run.outputs.runtime_floor }}
           RUNTIME_RAN: ${{ needs.run.outputs.runtime_ran }}
+          RUNNER_IMAGE: ${{ needs.run.outputs.runner_image }}
+          PARSER: ${{ needs.run.outputs.parser }}
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

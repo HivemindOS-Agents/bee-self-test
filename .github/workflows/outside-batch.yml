@@ -27,7 +27,7 @@ on:
         default: batch
   push:
     branches: [main]
-    paths: ["scripts/outside_batch.py", "fixtures/outside-batch/**", ".github/workflows/outside-batch.yml"]
+    paths: ["scripts/outside_batch.py", "fixtures/outside-batch/**", ".github/workflows/outside-batch.yml", "scripts/outside_sandbox.py", "fixtures/outside-sandbox/**", "scripts/outside_record.py"]
 permissions: {}
 concurrency:
   group: outside-batch
@@ -41,7 +41,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      # Guard 437 (row 206) is inside it: the outside-sandbox fixtures must each end refused before a batch widens the list.
       - run: python3 scripts/outside_batch.py --self-test
+      # Guard 437's weekly check: every results file written since the sandbox rule names its runner image and parser.
+      - run: python3 scripts/outside_sandbox.py --check-results outside/results
   batch:
     needs: selftest
     if: github.event_name != 'push' && github.event.schedule != '0 12 * * 1'

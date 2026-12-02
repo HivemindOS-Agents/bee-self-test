@@ -67,6 +67,9 @@ def load_withdrawn(root):
         return set()
 
 
+REFUSED = "ran, refused"  # row 206 (guard 437): the sandbox refused the test step; see scripts/outside_sandbox.py
+
+
 def first_note_at(notes, repo, commit):
     """The first note to `repo` about `commit` that opened an issue (the invitation ledger's rows), or None. A row with no
     commit (written before notes carried one) counts for any commit. Never a note that did not reach the project."""
@@ -107,8 +110,15 @@ def results_record(entry, outcome, before, now, run, notes=None, clock="note"):
            "ran_at": stamp, "run": run, "listing_source": "listed_by_hiveos", "network": "off while the tests ran", "keys": "none"}
     if entry.get("added"):
         rec["listed_at"] = entry["added"]
-    state = outcome.get("state") if outcome.get("state") in ("ran", "couldn't run") else "couldn't run"
-    if state == "ran":
+    # Row 206 (guard 437, rule 5): the exact runner image and the counts parser the run was read with.
+    for key in ("runner_image", "parser"):
+        if outcome.get(key):
+            rec[key] = re.sub(r"[^A-Za-z0-9 ._:-]", "", str(outcome[key]))[:80]
+    state = outcome.get("state") if outcome.get("state") in ("ran", "couldn't run", REFUSED) else "couldn't run"
+    if state == REFUSED:
+        # Rule 6: the sandbox refused its test step. Never counted, never passed, whatever its tests printed.
+        rec.update(state=REFUSED, reason=outcome.get("reason") or "ran, refused")
+    elif state == "ran":
         p, f, t = int(outcome.get("passed") or 0), int(outcome.get("failed") or 0), int(outcome.get("total") or 0)
         counts = {"passed": p, "failed": f, "total": t, "runner": re.sub(r"[^A-Za-z -]", "", str(outcome.get("runner") or ""))[:24]}
         if f == 0:
@@ -170,7 +180,7 @@ def write(env, root=".", now=None):
     seed = json.loads(seed_path.read_text())
     want = env.get("WANT", "")
     check_id = env.get("CHECK_ID", "")
-    outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK", "RUNTIME_FLOOR", "RUNTIME_RAN")}
+    outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK", "RUNTIME_FLOOR", "RUNTIME_RAN", "RUNNER_IMAGE", "PARSER")}
     run = env.get("RUN", "")
     notes = load_notes(env.get("NOTES_FILE", ""))
     entry = next((e for e in seed["entries"] if e["repo"] == want), None)
@@ -333,6 +343,15 @@ def self_test():
     ok(claim_nonce("Acme/Tool") == claim_nonce("acme/tool") and len(claim_nonce("a/b")) == len("hiveos-claim-") + 16, "the claim nonce")
     for b in bad:
         print("FAIL", b)
+    # Row 206 (guard 437): a refused test step is "ran, refused" with its reason and no counts, even when its tests
+    # printed a pass; every record carries the runner image and the parser; a refused paid check is not completed.
+    d = fresh()
+    write({**passed, "STATE": REFUSED, "REASON": "ran, refused: its test step reached for the network (1.1.1.1:443)", "WANT": "acme/tool", "RUN": "r",
+           "RUNNER_IMAGE": "ubuntu26 20261122.9.1", "PARSER": "aaaaaaaaaaaa outside_counts.py sha256:0123456789abcdef"}, d, t0)
+    rec = _read(d / res)
+    ok(rec.get("state") == REFUSED and "passed" not in rec and "reached for the network" in rec.get("reason", ""), "a refused test step is never counted as passed")
+    ok(rec.get("runner_image") == "ubuntu26 20261122.9.1" and rec.get("parser", "").endswith("sha256:0123456789abcdef"), "the runner image and the parser are in the record")
+    ok(check_record("elc-" + "5" * 24, rec)["completed"] is False, "a refused paid check is not completed")
     print(f"outside_record self-test: {seen[0] - len(bad)} of {seen[0]}")
     return 1 if bad else 0
 
