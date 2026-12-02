@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "selftest-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "088a7e4543a60e68076a4631bf68df1628fbe850",
+  "tree": "850d613fe822c56a7a21785e896437e9f99378f0",
+  "check_sha256": "45640ce95aab77267d45c94c3216927b373f88f28535f93f0b8a85d0d8859eb4",
+  "at": "2026-12-02T20:25:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46963142562",
+  "tail": "ok: text report shows summary\nok: --json parses, CLI exits 0 when all complete\nok: CLI exits 2 on unreadable/missing path\nok: duplicate supplied folders not double-counted in exit logic\nok: CLI exits 2 with no paths\nok: text report names the audited folder\n\nResults: 28/28 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "088a7e4543a60e68076a4631bf68df1628fbe850",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46963142562",
+    "tested_sha": "088a7e4543a60e68076a4631bf68df1628fbe850",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "45640ce95aab77267d45c94c3216927b373f88f28535f93f0b8a85d0d8859eb4",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
