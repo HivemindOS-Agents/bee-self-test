@@ -3,15 +3,15 @@
   "tool": "aeon-skill-schedule-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "196856562daf7e51035301ac0e66a6f3971b320c",
-  "tree": "3c7c09d7bb3a56b1bafa79f00797377520c1ab52",
+  "sha": "5571cc892a29f317276e7c73f68ec2350eb5e622",
+  "tree": "72296b4ba7ca2783e65ca40bbd0175a739bc6594",
   "check_sha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070",
-  "at": "2026-12-02T21:10:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46971327087",
+  "at": "2026-12-02T21:26:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46974274124",
   "tail": "PASS snapshot dir missing yml and skills rejected\nPASS snapshot dir bad skill and unknown skill rejected\nPASS report from fixtures is labelled\nPASS report from snapshot dir matches fixtures\nPASS dataset from fixtures has label and pinned commit\nPASS dataset CSV and JSONL round trip\nself_test: 19 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "196856562daf7e51035301ac0e66a6f3971b320c",
+    "commit": "5571cc892a29f317276e7c73f68ec2350eb5e622",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46971327087",
-    "tested_sha": "196856562daf7e51035301ac0e66a6f3971b320c",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46974274124",
+    "tested_sha": "5571cc892a29f317276e7c73f68ec2350eb5e622",
     "check_from": "base",
-    "base_sha": "2dfc31e5f12515bc8890388876657457ce829fee",
+    "base_sha": "196856562daf7e51035301ac0e66a6f3971b320c",
     "check_sha256": "2c6212649e1b1d36eb026b50c465ca7c411d5dd37c3b55957a8fa7a19ea4a070",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T21:25:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
