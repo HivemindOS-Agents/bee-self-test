@@ -10,7 +10,12 @@ evidence-lab-preseed.ts); this file keeps a copy of the patterns and fails when 
   lab_preseed.py --check            guard 438 and the notes half of 439, against the live Lab and this repository
   lab_preseed.py --lint-text FILE.. guard 439: the old holder-gate phrase, a hand read called "checked", a second
                                     chain's name; exit 1 on any hit (each printed with its file and line)
-  lab_preseed.py --self-test        fixtures for both
+  lab_preseed.py --disclosure       guard 444 (row 210): the newest batch line has every funnel count, no source is above
+                                    60% of the listed entries, a batch that added fewer than 10 with passed_not_added 0
+                                    and fewer than 3 sources giving repositories fails loudly with its refused counts, and
+                                    the pre-announcement reading prints the clean count against the minimum (25 clean, 10
+                                    with an official handle; question 182's default) and each entry's missing items
+  lab_preseed.py --self-test        fixtures for all of them
 
 The slight mentions (the Explorer's Lab link, the /agents page and the autonomy docs) are not checked here and are never
 required to go. Reads public pages only; runs no outside code."""
@@ -145,6 +150,81 @@ def notes_of(read):
     return rows
 
 
+SOURCE_SHARE_MOST = 0.6
+MINIMUM = {"clean": 25, "official": 10, "floor": 10}
+LANES = [("mcp-registry", r"mcp[ -]registry"), ("agentic-market", r"agentic[ .-]?market"), ("autonomo", r"autonomo"), ("bazaar", r"bazaar"),
+         ("github-topics", r"github[ -]topic|topic search"), ("github-code", r"github[ -]code|code search"), ("erc-8004", r"erc-?8004"), ("awesome-lists", r"awesome")]
+
+
+def lanes_of(source):
+    """The lanes a seed entry's `source` names (core evidence-lab-disclosure.ts evidenceLabDisclosureLanesOf, same list)."""
+    t = (source or "").lower()
+    found = [name for name, pat in LANES if re.search(pat, t)]
+    return found or ["not recorded"]
+
+
+def disclosure(root, read):
+    """Guard 444. Returns (problems, report lines)."""
+    root = pathlib.Path(root)
+    bad, out = [], []
+    seed = json.loads((root / "outside" / "seed.json").read_text()).get("entries", [])
+    lines = []
+    for l in (root / "outside" / "batches.jsonl").read_text().splitlines():
+        try:
+            lines.append(json.loads(l))
+        except ValueError:
+            continue
+    batches = [b for b in lines if b.get("kind") in (None, "batch") and not b.get("skipped") and isinstance(b.get("batch"), int)]
+    rescreens = [b for b in lines if b.get("kind") == "rescreen"]
+    if batches:
+        b = batches[-1]
+        missing = [k for k in ("considered", "added", "refused", "sources") if k not in b]
+        if missing:
+            bad.append(f"batch {b.get('batch')} ({b.get('at')}): funnel count missing: {', '.join(missing)}")
+        gave = [k for k, n in (b.get("repos_by_source") or {}).items() if isinstance(n, int) and n > 0]
+        if int(b.get("added") or 0) < 10 and int(b.get("passed_not_added") or 0) == 0 and len(gave) < 3:
+            bad.append(f"batch {b.get('batch')} added {b.get('added')} with none passed and left out, and {len(gave)} sources gave repositories "
+                       f"({', '.join(gave) or 'none recorded'}); refused: {json.dumps(b.get('refused'), sort_keys=True)}")
+    per = {}
+    for e in seed:
+        for lane in lanes_of(e.get("source")):
+            per[lane] = per.get(lane, 0) + 1
+    for lane, n in sorted(per.items(), key=lambda kv: -kv[1]):
+        share = n / max(1, len(seed))
+        out.append(f"source {lane}: {n} of {len(seed)} ({round(share * 100)}%)")
+        if share > SOURCE_SHARE_MOST:
+            bad.append(f"source {lane} holds {n} of {len(seed)} listed entries ({round(share * 100)}%), above {round(SOURCE_SHARE_MOST * 100)}%")
+    # The pre-announcement reading: each entry's missing items, from this repository and the Lab's index.
+    s, _, body = read(f"{LAB}/v1/watch/index.v2.json")
+    try:
+        listed = (json.loads(body).get("outside") or []) if s == 200 else []
+    except (ValueError, AttributeError):
+        listed = []
+    ci = {str(e.get("repo", "")).lower(): e.get("ci") for e in listed if isinstance(e, dict)}
+    # An official handle from the seed, or the one the Lab read from the project's own page (row 187).
+    handles = {str(e.get("repo", "")).lower() for e in listed if isinstance(e, dict) and e.get("official_handle")}
+    promo = (rescreens[-1].get("entries") or {}) if rescreens else {}
+    clean = official = 0
+    for e in seed:
+        repo = e["repo"]
+        try:
+            state = json.loads((root / "outside" / "results" / (repo.replace("/", "__") + ".json")).read_text()).get("state")
+        except (OSError, ValueError):
+            state = None
+        has_official = (isinstance(e.get("official"), dict) and bool(e["official"].get("handle"))) or repo.lower() in handles
+        c = ci.get(repo.lower())
+        missing = [m for m, ok in (("name and handle", has_official), ("run result", state == "ran"), ("CI line", bool(c) and c != "not read"),
+                                   ("criterion 8 reading", promo.get(repo) == "ok")) if not ok]
+        out.append(f"  {repo}: {'clean' if not missing else 'missing ' + ', '.join(missing)}")
+        if not missing:
+            clean += 1
+            official += 1 if has_official else 0
+    out.append(f"clean outside entries: {clean} (with an official handle: {official}); minimum before announcing: {MINIMUM['clean']} clean, "
+               f"{MINIMUM['official']} with a handle, never fewer than {MINIMUM['floor']} (question 182's default) -> "
+               f"{'meets it' if clean >= MINIMUM['clean'] and official >= MINIMUM['official'] else 'below it: the announcement step stays shut'}")
+    return bad, out
+
+
 def http_read(url):
     req = urllib.request.Request(url, headers={"user-agent": "bee-self-test-lab-preseed"})
     try:
@@ -217,6 +297,26 @@ def self_test():
     d = pathlib.Path(tempfile.mkdtemp(prefix="lab-lint-"))
     (d / "row.md").write_text("fine line\nthe holder decides when notes go\n")
     ok(lint_files([str(d / "row.md")]) == [f"{d / 'row.md'}:2: holder gate: 'the holder decides'"], f"file lint names file and line: {lint_files([str(d / 'row.md')])}")
+    # Guard 444.
+    d = pathlib.Path(tempfile.mkdtemp(prefix="lab-disclosure-"))
+    (d / "outside" / "results").mkdir(parents=True)
+    seed = {"entries": [{"repo": "a/one", "source": "MCP Registry x402 + Base screen, 2026-11-27", "official": {"handle": "@a"}},
+                        {"repo": "b/two", "source": "mcp-registry screen, 2026-12-02"}, {"repo": "c/three", "source": "bazaar screen, 2026-12-09"}]}
+    (d / "outside" / "seed.json").write_text(json.dumps(seed))
+    (d / "outside" / "results" / "a__one.json").write_text(json.dumps({"state": "ran"}))
+    (d / "outside" / "results" / "b__two.json").write_text(json.dumps({"state": "held"}))
+    (d / "outside" / "batches.jsonl").write_text("\n".join([
+        json.dumps({"at": "2026-12-09T09:00:00Z", "batch": 2, "considered": 40, "added": 2, "passed_not_added": 0, "refused": {"base": 38}, "sources": {"mcp-registry": "read"}, "repos_by_source": {"mcp-registry": 40, "bazaar": 0}}),
+        json.dumps({"at": "2026-12-09T09:10:00Z", "kind": "rescreen", "entries": {"a/one": "ok", "b/two": "ok", "c/three": "token promo"}})]) + "\n")
+    idx = {"outside": [{"repo": "a/one", "ci": {"succeeded": 1, "total": 1}}, {"repo": "b/two", "ci": "not read"}]}
+    r, out = disclosure(d, site(index=idx))
+    ok(any("source mcp-registry holds 2 of 3" in b for b in r), f"a source above 60% fails: {r}")
+    ok(any(b.startswith("batch 2 added 2 with none passed and left out, and 1 sources gave repositories (mcp-registry)") and '"base": 38' in b for b in r), f"a thin batch fails loudly with its refused counts: {r}")
+    ok("  a/one: clean" in out and "  b/two: missing name and handle, run result, CI line" in out and "  c/three: missing name and handle, run result, CI line, criterion 8 reading" in out, f"each entry's missing items: {out}")
+    ok(out[-1].startswith("clean outside entries: 1 (with an official handle: 1)") and out[-1].endswith("below it: the announcement step stays shut"), out[-1])
+    (d / "outside" / "batches.jsonl").write_text(json.dumps({"at": "2026-12-09T09:00:00Z", "batch": 2, "added": 2}) + "\n")
+    ok(any("funnel count missing: considered, refused, sources" in b for b in disclosure(d, site(index=idx))[0]), "a missing funnel count fails")
+    ok(lanes_of("mcp-registry + bazaar screen") == ["mcp-registry", "bazaar"] and lanes_of(None) == ["not recorded"], "lanes")
     for b in bad:
         print("FAIL", b)
     print(f"lab_preseed self-test: {seen[0] - len(bad)} of {seen[0]}")
@@ -231,6 +331,14 @@ def main(argv):
         for b in bad:
             print(b)
         print(f"lab_preseed lint: {len(argv) - 1} files, {len(bad)} hits")
+        return 1 if bad else 0
+    if argv[:1] == ["--disclosure"]:
+        bad, out = disclosure(".", http_read)
+        for line in out:
+            print(line)
+        for b in bad:
+            print("FAIL", b)
+        print(f"lab_preseed disclosure: {len(bad)} problems")
         return 1 if bad else 0
     if argv[:1] == ["--check"]:
         bad = check(http_read, ".", datetime.datetime.now(datetime.timezone.utc))

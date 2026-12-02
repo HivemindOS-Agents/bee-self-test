@@ -35,3 +35,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/lab_preseed.py --check
+  disclosure:
+    # Guard 444 (row 210): the funnel counts, the source shares and the clean count against the minimum. Red while one
+    # source holds over 60% of the listed entries; that is the point: more sources first, never a looser criterion.
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/lab_preseed.py --disclosure
