@@ -1,17 +1,21 @@
-# Cross-operator re-runs (dev update 2026-11-27 row 134, Phase 3): an outside operator re-runs a HivemindOS agent's
-# tool on their own runner with outside/cross-rerun-template.yml and opens a bee-scouts issue "HiveOS Evidence Lab
-# re-run: hivepunk-<n>/<bundle id>" with the run's address. Daily, scripts/cross_rerun_intake.py checks the run through
-# GitHub's public API (public and finished, not HivemindOS's, the workflow pins bee-self-test and names the bundle, the
-# artifact agrees) and records cross-reruns/<repo>/<bundle>--<operator>.json with operator_differs. Nothing of the
-# operator's runs here; the job reads JSON, one workflow file and the artifact's JSON.
+# Second reads by a different operator (dev update 2026-11-27 row 134 Phase 3; 2 Dec 2026 update, row 209, HB-150;
+# guards 441, 442 and 443). A re-runner copies the kit (outside/cross-rerun-template.yml) into a public repository they
+# own, runs it on a target from cross-reruns/board.json, and opens a bee-scouts issue "HiveOS Evidence Lab re-run:
+# <target>" with the run's address. Daily, scripts/cross_rerun_intake.py checks the run through GitHub's API (public,
+# finished and succeeded, owned by the account it names, the published kit at a pinned bee-self-test commit, the title
+# naming the target, the artifact's logs hashing to its results file), reads the operator cluster (owner, public
+# organisations or members, declared wallets), records cross-reruns/... with its state, and writes the board. Weekly,
+# --check recomputes the Lab's checked count from the records, holds every cluster to its share, lints every "checked"
+# record, replays 5 records through the API and writes the cost line. Nothing of the re-runner's runs here.
 name: cross-rerun-intake
 on:
   schedule:
     - cron: "40 7 * * *"
+    - cron: "50 7 * * 1"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/cross_rerun_intake.py", "scripts/runtime_verdict.py", "fixtures/cross-rerun/**", ".github/workflows/cross-rerun-intake.yml"]
+    paths: ["scripts/cross_rerun_intake.py", "scripts/second_read.py", "scripts/test_quality.py", "scripts/runtime_verdict.py", "outside/cross-rerun-template.yml", ".github/workflows/cross-rerun-intake.yml"]
 permissions: {}
 concurrency:
   group: cross-rerun-intake
@@ -25,29 +29,39 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - run: python3 scripts/test_quality.py --self-test
+      - run: python3 scripts/second_read.py --self-test
       - run: python3 scripts/cross_rerun_intake.py --self-test
   intake:
     needs: selftest
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
       actions: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Check each submitted re-run
+      - name: Check each submitted second read, then the board
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/cross_rerun_intake.py run
-      - name: Commit the records
+      - name: The weekly check (guards 441 to 443)
+        id: check
+        if: github.event.schedule == '50 7 * * 1' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/cross_rerun_intake.py --check
+      - name: Commit the records, the board and the cost line
         run: |
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p cross-reruns
-          if [ -e cross-reruns ]; then git add cross-reruns; fi
-          git diff --cached --quiet && exit 0
-          git commit -q -m "cross-rerun-intake: cross-operator re-runs recorded"
-          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
-          exit 1
+          git add cross-reruns
+          git diff --cached --quiet || git commit -q -m "cross-rerun-intake: second reads, board and cost line"
+          for i in 1 2 3 4 5; do git push -q && break; git pull -q --rebase; done
+      - name: Fail when the weekly check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

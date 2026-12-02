@@ -292,19 +292,32 @@ removing its withdrawal entry on purpose in the same commit that re-adds it.
 
     python3 scripts/outside_removals.py --self-test
 
-### Cross-operator re-runs (row 134, Phase 3)
+### Second reads by a different operator (row 134 Phase 3; 2 Dec 2026 row 209, guards 441 to 443)
 
-Anyone can re-run a HivemindOS agent's tool on their own runner: copy `outside/cross-rerun-template.yml` into a public
-repository you own, set `HIVE_BUNDLE`, run it, and open a bee-scouts issue titled
-"HiveOS Evidence Lab re-run: hivepunk-<n>/<bundle id>" with the run's address. It runs this repository's
-`verify_claims.py` at a pinned commit and uploads `hiveos-rerun.json` as the artifact `hiveos-rerun`.
-`cross-rerun-intake` (daily) checks each submission through GitHub's public API: a public, finished run in a
-repository HivemindOS does not own; a workflow file that pins bee-self-test at a full commit in its history, runs
-`verify_claims.py` and names the bundle; and an artifact that agrees. It records
-`cross-reruns/<repo>/<bundle>--<operator>.json` with `operator_differs: true`, once per operator and bundle, a
-DIFFERENT or UNABLE the same way as a REPRODUCED. It is kept apart from `rescores/`, whose readers expect a numeric
-Hive peer. Hive re-running outside repositories is `outside-seed` itself.
+Anyone can re-run a Hive agent's tool, or a listed outside entry's own tests, on their own runner: copy
+`outside/cross-rerun-template.yml` (the kit) unchanged to `.github/workflows/hiveos-cross-rerun.yml` of a public
+repository you own, run it with a target from `cross-reruns/board.json` (`gh workflow run hiveos-cross-rerun.yml -f
+target=<target>`), and open a bee-scouts issue titled "HiveOS Evidence Lab re-run: <target>" with the run's address. The
+kit runs this repository's `scripts/second_read.py` at a pinned commit, 3 times, in a digest-pinned image (an outside
+entry's tests with the network off), and uploads the results file and the logs as the artifact `hiveos-rerun`.
 
+`cross-rerun-intake` (daily) checks each submission through GitHub's API, never a string in the workflow: a public,
+finished, succeeded run in a repository owned by the account it names; the kit as published at the bee-self-test commit
+it pins; a run title naming the target; logs that hash to the results file. The operator is an owner cluster (the owner,
+its public organisations or members, any declared wallet, joined with earlier records that share one), stored as
+`operator_basis`; the target's own owner and HivemindOS never count. One record per cluster, target and commit, in
+`cross-reruns/<repo>/<bundle>--<cluster>.json` (Hive) or `cross-reruns/outside/<owner>__<repo>/<commit>--<cluster>.json`.
+A record reads "checked" only when it reproduced the Lab's own result on 3 of 3 runs, passes `scripts/test_quality.py`
+(at least 5 tests, none skipped, not trivial, not flaky, no key or network failure), carries every field (commit, image
+digest, command, 3 runs, counts, log hash, date, assertion line, lapse date), keeps its cluster within its share (one
+read while fewer than 5 count, then no cluster above 20%) and is under 30 days old (then "ran, not re-checked"; the
+row's default). A mixed result reads "Ran, mixed"; a results file pasted in an issue is "self-reported" and never
+counts. A held entry's re-run keeps no counts until the Lab's own show. The weekly `--check` recomputes the Lab's
+checked count from the records, holds the shares, lints every "checked" record, replays 5 through the API and writes
+`cross-reruns/cost.jsonl`.
+
+    python3 scripts/test_quality.py --self-test
+    python3 scripts/second_read.py --self-test
     python3 scripts/cross_rerun_intake.py --self-test
 
 ## Guard 280: an eval is sealed before it runs, graded mechanically, and its spend is published (row 116)

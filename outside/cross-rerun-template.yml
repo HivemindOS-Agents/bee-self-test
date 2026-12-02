@@ -1,49 +1,53 @@
-# Re-run a HivemindOS agent's tool yourself, and put it on the HiveOS Evidence Lab as a cross-operator re-run
-# (dev update 2026-11-27 row 134, Phase 3). Copy this file into .github/workflows/ of a PUBLIC repository you own, set
-# HIVE_BUNDLE to the agent repository and proof bundle you want to re-run (from the agent's proofs/ folder or its Lab
-# card), and run it from the Actions tab. It checks out HivemindOS-Agents/bee-self-test at the commit pinned below, runs
-# scripts/verify_claims.py on that bundle (it fetches only the tool's folder at the commit the bundle pins, checks the
-# self-test file's sha256, runs it, and says REPRODUCED, DIFFERENT or UNABLE), and uploads the result as the artifact
-# hiveos-rerun. Then open an issue in https://github.com/HivemindOS-Agents/bee-scouts titled
-#   HiveOS Evidence Lab re-run: <HIVE_BUNDLE>
-# with this run's address in the body. The Lab reads your run through GitHub's public API (that it is public and
-# finished, that this file pins bee-self-test and names the bundle, and the artifact), and records it in bee-self-test
-# cross-reruns/. A DIFFERENT or UNABLE is recorded the same way as a REPRODUCED. The tool's code runs on your runner,
-# with no secrets: this workflow has no permissions and passes no token to it.
+# The HiveOS Evidence Lab's second-read kit (2 Dec 2026 update, row 209, HB-150): re-run a Hive agent's tool, or a
+# listed outside entry's own tests, on YOUR runner, so the Lab can show it was re-run by a different operator.
+#
+# 1. Copy this file, unchanged, to .github/workflows/hiveos-cross-rerun.yml in a PUBLIC repository you own.
+# 2. Pick a target from the board (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/cross-reruns/board.json)
+#    and run:   gh workflow run hiveos-cross-rerun.yml --repo <you>/<your-repo> -f target=<target>
+#    A target is "hivepunk-<n>/prf-..." (a Hive tool's proof bundle) or "<owner>/<repo>" (a listed outside entry).
+# 3. Open an issue in https://github.com/HivemindOS-Agents/bee-scouts titled
+#      HiveOS Evidence Lab re-run: <target>
+#    with this run's address in the body.
+#
+# What it does: checks out HivemindOS-Agents/bee-self-test at the commit pinned below and runs its
+# scripts/second_read.py three times inside the digest-pinned image below. An outside entry is cloned at the commit the
+# Lab pinned and its own tests run with the network off; a Hive tool runs scripts/verify_claims.py on its bundle. The
+# results file (artifact hiveos-rerun) holds the commit, the image and its digest, this runner's image version, the
+# parser commit, the exact command, the 3 runs and their counts, the logs' sha256 and the date. No key, no token and no
+# secret reach the target's code: this workflow has no permissions.
+#
+# The Lab reads your run through GitHub's API only: this file must be this kit as published (only the pinned commit
+# line may differ), the run must be finished and public, in a repository its owner owns. It counts one read per
+# operator (an owner, its organisation's public members and any wallet it shares) for each target, never the target's
+# own owner, and a results file sent any other way is shown as self-reported and never counts. It re-runs only on a new
+# commit or after 30 days. Not a security review.
 name: hiveos-cross-rerun
+run-name: "HiveOS second read: ${{ inputs.target }}"
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "hivepunk-<n>/prf-... or <owner>/<repo>, from the board"
+        required: true
 permissions: {}
-env:
-  # The agent repository and proof bundle id, e.g. hivepunk-547/prf-547-agent-memory-lint-fixture-catalog-4de4aed
-  HIVE_BUNDLE: hivepunk-547/prf-547-agent-memory-lint-fixture-catalog-4de4aed
 jobs:
-  rerun:
+  read:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     permissions: {}
+    env:
+      TARGET: ${{ inputs.target }}
+      IMAGE: node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: HivemindOS-Agents/bee-self-test
-          ref: 680f694b08575ecd64dd895484aafc3e3af57723 # the bee-self-test commit whose verify_claims.py you run (keep it a full commit)
+          ref: 680f694b08575ecd64dd895484aafc3e3af57723 # the bee-self-test commit whose scripts you run (keep it a full commit)
+          path: kit
           persist-credentials: false
-      - name: Re-run the claim
-        run: |
-          set -u
-          repo="${HIVE_BUNDLE%%/*}"; bundle="${HIVE_BUNDLE#*/}"
-          [[ "$repo" =~ ^hivepunk-[1-9][0-9]{0,5}$ && "$bundle" =~ ^prf-[1-9][0-9]{0,5}-[a-z0-9-]{2,48}-[0-9a-f]{7}$ ]] || { echo "Not a Hive bundle."; exit 2; }
-          python3 scripts/verify_claims.py "https://raw.githubusercontent.com/HivemindOS-Agents/${repo}/main/proofs/${bundle}.json" --json "$RUNNER_TEMP/raw.json" || true  # lint-allowed: REPRODUCED, DIFFERENT or UNABLE is the result this run uploads
-          python3 - "$repo" "$bundle" <<'PY'
-          import json, os, sys
-          out = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "raw.json")))
-          rec = {"bundle": sys.argv[2], "repo": sys.argv[1], "result": out.get("result", "UNABLE"), "observed": out.get("observed", ""), "scorerCommit": out.get("scorerCommit"),
-                 # The runtime the claim needs and the one your runner ran it on (row 179): without them it reads inconclusive.
-                 "runtime_required": out.get("runtimeRequired"), "runtime_ran": out.get("runtimeRan")}
-          json.dump(rec, open("hiveos-rerun.json", "w"), indent=2)
-          print(rec)
-          PY
+      - name: Three runs in the pinned image
+        run: python3 kit/scripts/second_read.py "$TARGET" --image "$IMAGE" --out "$RUNNER_TEMP/hiveos-rerun"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: hiveos-rerun
-          path: hiveos-rerun.json
+          path: ${{ runner.temp }}/hiveos-rerun
