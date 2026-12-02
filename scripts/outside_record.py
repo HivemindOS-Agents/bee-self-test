@@ -10,12 +10,17 @@ the same commit and the same result produces the same public record as a free on
     agents service reads to settle or release the payment: `completed` is true only when the tests ran to a summary
     (state ran or held). When the repository is a seed entry, its results file is written by the same function and the
     entry's pinned commit in seed.json moves to the checked commit; an unlisted repository gets its checks file only.
-  - A non-pass is held 7 days on the same commit with no counts (the hold), in both files.
+  - A non-pass is held on the same commit with no counts (the hold), in both files. The hold's 7 days start on the
+    first note to the project about that commit (2 Dec 2026 update, row 207, HB-148, guard 438), never on the run day:
+    a listed entry with no note on record stays "Ran; counts held for the project to respond" at every rerun. Notes
+    are the invitation ledger the agents service keeps (bee-scouts outside/lab-invites.jsonl, one row per note that
+    opened an issue); the record job reads it into NOTES_FILE. An unlisted paid check (checks file only, never a Lab
+    card) keeps the old clock, 7 days from the run that first held it.
   - A check of HivemindOS's own work (owner HivemindOS-Agents or LiamVisionary) is refused: Hive work is checked free
     and never reaches the paid path. A withdrawn repository (outside/withdrawn.json) never gets a results file again.
 
   outside_record.py write        reads WANT, CHECK_ID, COMMIT, STATE, PASSED, FAILED, TOTAL, RUNNER, REASON, LOCK, RUN,
-                                 TEST_COMMAND from the environment; writes under the current directory
+                                 TEST_COMMAND and NOTES_FILE from the environment; writes under the current directory
   outside_record.py --self-test  paid and free give identical results files (but run and ran_at), and the other rules
 
 Runs no outside code."""
@@ -62,9 +67,40 @@ def load_withdrawn(root):
         return set()
 
 
-def results_record(entry, outcome, before, now, run):
+def first_note_at(notes, repo, commit):
+    """The first note to `repo` about `commit` that opened an issue (the invitation ledger's rows), or None. A row with no
+    commit (written before notes carried one) counts for any commit. Never a note that did not reach the project."""
+    at = [r["at"] for r in notes if isinstance(r, dict) and str(r.get("repo") or "").lower() == repo.lower() and r.get("issue")
+          and isinstance(r.get("at"), str) and (not r.get("commit") or r.get("commit") == commit)]
+    good = []
+    for a in at:
+        try:
+            good.append(stamp_of(parse(a)))
+        except ValueError:
+            continue
+    return min(good) if good else None
+
+
+def load_notes(path):
+    """The invitation ledger as rows (JSON lines). Unreadable or absent: no notes, so every hold stays held."""
+    rows = []
+    try:
+        text = pathlib.Path(path).read_text() if path else ""
+    except OSError:
+        return rows
+    for line in text.splitlines():
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue
+    return rows
+
+
+def results_record(entry, outcome, before, now, run, notes=None, clock="note"):
     """The public record of one run of `entry` (repo, name, commit, dir, test, added). `outcome`: state ("ran" or
-    "couldn't run"), passed, failed, total, runner, reason, lock. `before`: the previous record for the same file."""
+    "couldn't run"), passed, failed, total, runner, reason, lock. `before`: the previous record for the same file.
+    `notes`: the invitation ledger's rows; `clock` "note" (a listed entry: the hold's days start on the first note) or
+    "run" (an unlisted paid check: from the run that first held it)."""
     stamp = stamp_of(now)
     rec = {"v": 1, "kind": "outside-seed", "repo": entry["repo"], "name": entry.get("name") or entry["repo"], "commit": entry["commit"],
            "dir": entry.get("dir") or ".", "command": entry.get("test") or "", "lockfile_sha256": outcome.get("lock") or None,
@@ -79,10 +115,18 @@ def results_record(entry, outcome, before, now, run):
             rec.update(state="ran", **counts)
         else:
             held_at = before.get("held_at") if before.get("state") == "held" and before.get("commit") == entry["commit"] and before.get("held_at") else stamp
-            if (now - parse(held_at)).days >= HOLD_DAYS:
+            start = held_at if clock == "run" else first_note_at(notes or [], entry["repo"], entry["commit"])
+            if start and (now - parse(start)).days >= HOLD_DAYS:
                 rec.update(state="ran", held_from=held_at, **counts)
+                if clock != "run":
+                    rec["first_note_at"] = start
+            elif start:
+                rec.update(state="held", held_at=held_at, held_until=stamp_of(parse(start) + datetime.timedelta(days=HOLD_DAYS)))
+                if clock != "run":
+                    rec["first_note_at"] = start
             else:
-                rec.update(state="held", held_at=held_at, held_until=stamp_of(parse(held_at) + datetime.timedelta(days=HOLD_DAYS)))
+                # No note yet: held with no end date. The card reads "Ran; counts held for the project to respond".
+                rec.update(state="held", held_at=held_at, first_note_at=None)
     else:
         rec.update(state="couldn't run", reason=outcome.get("reason") or "couldn't run here")
     # Row 179 (guard 396): what the tests need (the seed entry's own runtime_required, with the checker's floor from
@@ -99,7 +143,8 @@ def check_record(check_id, rec):
     if rec["state"] == "ran":
         out.update({k: rec[k] for k in ("passed", "failed", "total", "runner")})
     elif rec["state"] == "held":
-        out["held_until"] = rec["held_until"]
+        out["held_at"] = rec.get("held_at")
+        out["held_until"] = rec.get("held_until")
     else:
         out["reason"] = rec.get("reason") or "couldn't run here"
     return out
@@ -127,13 +172,14 @@ def write(env, root=".", now=None):
     check_id = env.get("CHECK_ID", "")
     outcome = {k.lower(): env.get(k, "") for k in ("STATE", "PASSED", "FAILED", "TOTAL", "RUNNER", "REASON", "LOCK", "RUNTIME_FLOOR", "RUNTIME_RAN")}
     run = env.get("RUN", "")
+    notes = load_notes(env.get("NOTES_FILE", ""))
     entry = next((e for e in seed["entries"] if e["repo"] == want), None)
     written = []
     if not check_id:
         if not entry or withdrawn_hash(entry["repo"]) in load_withdrawn(root):
             return written
         path = root / "outside" / "results" / f"{entry['repo'].replace('/', '__')}.json"
-        _dump(path, results_record(entry, outcome, _read(path), now, run))
+        _dump(path, results_record(entry, outcome, _read(path), now, run, notes))
         return [str(path.relative_to(root))]
     commit = env.get("COMMIT", "")
     if not CHECK_ID.match(check_id) or not REPO.match(want) or not SHA.match(commit):
@@ -149,7 +195,7 @@ def write(env, root=".", now=None):
     if entry and moves and withdrawn_hash(want) not in load_withdrawn(root):
         listed = dict(entry, commit=commit)
         path = root / "outside" / "results" / f"{want.replace('/', '__')}.json"
-        rec = results_record(listed, outcome, _read(path), now, run)
+        rec = results_record(listed, outcome, _read(path), now, run, notes)
         _dump(path, rec)
         entry["commit"] = commit
         seed_path.write_text(json.dumps(seed, indent=2) + "\n")
@@ -160,8 +206,11 @@ def write(env, root=".", now=None):
         for p in sorted((root / "outside" / "checks").glob("elc-*.json")):
             prior = _read(p)
             if prior.get("repo") == want and prior.get("commit") == commit and prior.get("state") == "held":
-                before = {"state": "held", "commit": commit, "held_at": stamp_of(parse(prior["held_until"]) - datetime.timedelta(days=HOLD_DAYS))}
-        rec = results_record({"repo": want, "commit": commit, "test": env.get("TEST_COMMAND", "")}, outcome, before, now, run)
+                if isinstance(prior.get("held_at"), str):
+                    before = {"state": "held", "commit": commit, "held_at": prior["held_at"]}
+                elif isinstance(prior.get("held_until"), str):
+                    before = {"state": "held", "commit": commit, "held_at": stamp_of(parse(prior["held_until"]) - datetime.timedelta(days=HOLD_DAYS))}
+        rec = results_record({"repo": want, "commit": commit, "test": env.get("TEST_COMMAND", "")}, outcome, before, now, run, clock="run")
     _dump(check_path, check_record(check_id, rec))
     return written + [str(check_path.relative_to(root))]
 
@@ -200,13 +249,50 @@ def self_test():
             ok(a["state"] == "held" and "passed" not in chk and chk["state"] == "held", f"{name}: a non-pass is held with no counts")
         else:
             ok(chk.get("passed") == 12 and chk.get("total") == 12, f"{name}: counts on a pass")
-    # The same non-pass a week later on the same commit: counts, paid or free alike.
-    held = {"v": 1, "kind": "outside-seed", "repo": "acme/tool", "commit": "a" * 40, "state": "held", "held_at": stamp_of(t0), "held_until": stamp_of(t0 + datetime.timedelta(days=7))}
+    # Row 207 (guard 438): the hold's 7 days start on the first note, never on the run day. A 4 Dec hold rerun on Mon 7
+    # Dec with no note on record stays held, with no counts and no end date, paid or free alike.
+    held = {"v": 1, "kind": "outside-seed", "repo": "acme/tool", "commit": "a" * 40, "state": "held", "held_at": stamp_of(t0), "first_note_at": None}
     later = t0 + datetime.timedelta(days=7, hours=1)
     free, paid = fresh({res: held}), fresh({res: held})
     write(dict(failing, WANT="acme/tool", RUN="r1"), free, later)
     write(dict(failing, WANT="acme/tool", RUN="r2", CHECK_ID="elc-" + "2" * 24, COMMIT="a" * 40), paid, later)
-    ok(strip(_read(free / res)) == strip(_read(paid / res)) and _read(free / res)["state"] == "ran", "after the hold: same counts paid or free")
+    a = _read(free / res)
+    ok(a["state"] == "held" and "passed" not in a and a.get("first_note_at") is None and "held_until" not in a and a["held_at"] == stamp_of(t0),
+       f"no note: a week later the hold stays held, no counts, no end date: {a}")
+    ok(strip(a) == strip(_read(paid / res)), "no note: paid and free the same")
+    # An old record still carrying held_until from the run-day clock (the 27 Nov holds) does not flip on its date.
+    old = dict(held, held_until=stamp_of(t0 + datetime.timedelta(days=7)))
+    old.pop("first_note_at")
+    d = fresh({res: old})
+    write(dict(failing, WANT="acme/tool", RUN="r1"), d, t0 + datetime.timedelta(days=10))
+    ok(_read(d / res)["state"] == "held", "an old held_until is not a note: still held")
+    # A note that opened an issue: held until 7 days after it, then counts, paid or free alike.
+    notes_dir = pathlib.Path(tempfile.mkdtemp(prefix="outside-notes-"))
+    note_at = t0 + datetime.timedelta(days=2)
+    (notes_dir / "n.jsonl").write_text(json.dumps({"repo": "Acme/Tool", "at": stamp_of(note_at), "issue": "https://github.com/acme/tool/issues/9", "commit": "a" * 40}) + "\n"
+                                       + json.dumps({"repo": "acme/tool", "at": stamp_of(t0), "issue": None}) + "\nnot json\n")
+    nf = str(notes_dir / "n.jsonl")
+    d = fresh({res: held})
+    write(dict(failing, WANT="acme/tool", RUN="r1", NOTES_FILE=nf), d, note_at + datetime.timedelta(days=3))
+    a = _read(d / res)
+    ok(a["state"] == "held" and a.get("first_note_at") == stamp_of(note_at) and a.get("held_until") == stamp_of(note_at + datetime.timedelta(days=7)),
+       f"a note three days ago: held until 7 days after it: {a}")
+    later = note_at + datetime.timedelta(days=7, hours=1)
+    free, paid = fresh({res: held}), fresh({res: held})
+    write(dict(failing, WANT="acme/tool", RUN="r1", NOTES_FILE=nf), free, later)
+    write(dict(failing, WANT="acme/tool", RUN="r2", NOTES_FILE=nf, CHECK_ID="elc-" + "2" * 24, COMMIT="a" * 40), paid, later)
+    a = _read(free / res)
+    ok(a["state"] == "ran" and a.get("passed") == 10 and a.get("first_note_at") == stamp_of(note_at) and a.get("held_from") == stamp_of(t0),
+       f"7 days after the note: counts, with the note on record: {a}")
+    ok(strip(a) == strip(_read(paid / res)), "after the note's 7 days: same counts paid or free")
+    # A note about another commit, or one whose issue never opened, is not a note about this commit.
+    (notes_dir / "o.jsonl").write_text(json.dumps({"repo": "acme/tool", "at": stamp_of(t0), "issue": "https://x/1", "commit": "e" * 40}) + "\n")
+    d = fresh({res: held})
+    write(dict(failing, WANT="acme/tool", RUN="r1", NOTES_FILE=str(notes_dir / "o.jsonl")), d, t0 + datetime.timedelta(days=30))
+    ok(_read(d / res)["state"] == "held", "a note about another commit does not start this commit's clock")
+    d = fresh({res: held})
+    write(dict(failing, WANT="acme/tool", RUN="r1", NOTES_FILE=str(notes_dir / "missing.jsonl")), d, t0 + datetime.timedelta(days=30))
+    ok(_read(d / res)["state"] == "held", "an unreadable ledger: no note, still held")
     # A paid check of the repository's current head moves the seed's pin.
     d = fresh()
     write(dict(passed, WANT="acme/tool", RUN="r", CHECK_ID="elc-" + "3" * 24, COMMIT="c" * 40, HEAD_COMMIT="c" * 40), d, t0)

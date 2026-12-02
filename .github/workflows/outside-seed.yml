@@ -6,8 +6,8 @@
 # One entry per run (workflow_dispatch with its repo name; the Monday schedule dispatches every entry). As in
 # rescore.yml, the job that runs outside code has no permissions, and its output never reaches the public log: the test
 # output goes to a file, and only counts leave the job. The record job runs no outside code. A non-pass is written as
-# "held" with no counts until a run at least 7 days later on the same commit (the 7-day hold); a run that could not
-# finish says why in a few words. No line of anyone's output is published, and nothing here is a score.
+# "held" with no counts until a run at least 7 days after the first note to the project about that commit (the hold;
+# row 207: with no note sent, it stays held); a run that could not finish says why in a few words. No line of anyone's output is published, and nothing here is a score.
 #
 # A paid outside check (row 133, guard 310) comes as repository_dispatch "outside-check" from the agents service, with
 # {repo, commit, check_id}. It is the same run: a listed repository keeps its seed.json commands (at the checked
@@ -211,7 +211,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Record the run, holding a non-pass for 7 days (scripts/outside_record.py, the same for a free run and a paid check)
+      - name: Record the run, holding a non-pass until 7 days after the first note (scripts/outside_record.py, the same for a free run and a paid check)
         env:
           WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
           CHECK_ID: ${{ github.event.client_payload.check_id }}
@@ -236,6 +236,11 @@ jobs:
           if [ -n "${CHECK_ID:-}" ] && printf '%s' "$WANT" | grep -Eq '^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$'; then
             export HEAD_COMMIT="$(curl -fsS -m 15 -H "authorization: Bearer ${GH_TOKEN}" -H "accept: application/vnd.github+json" "https://api.github.com/repos/${WANT}/commits/HEAD" | python3 -I -c "import json,re,sys; s=json.load(sys.stdin).get('sha',''); print(s if re.fullmatch('[0-9a-f]{40}', s) else '')" || true)"
           fi
+          # Row 207 (guard 438): the hold's 7 days start on the first note to the project, so the record reads the notes
+          # the agents service has sent (its invitation ledger, public in bee-scouts). Absent or unreadable: no note, and a
+          # held entry stays held with no counts.
+          curl -fsS -m 15 "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/outside/lab-invites.jsonl" -o "$RUNNER_TEMP/notes.jsonl" || : > "$RUNNER_TEMP/notes.jsonl"
+          export NOTES_FILE="$RUNNER_TEMP/notes.jsonl"
           python3 scripts/outside_record.py write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
