@@ -6,9 +6,9 @@
   "sha": "7d319f9a743d4988814c11a4c67611d362882c1c",
   "tree": "eee7762fb17a1c9d45432350f4806752e0c92b07",
   "check_sha256": "6c666832078ea3223555b6dff8b9b9ea19dc84d1bfbe52e961e60e7bb5909669",
-  "at": "2026-12-02T19:05:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46947165120",
-  "tail": "  error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp_j9ajo7f/nope.log'\nattempts_seen: none\nlast_evidence: none - evidence missing, status UNKNOWN\nok: CLI exits 2 on unknown file\nok: --json on sample JSONL parses, COMPLETED, last_attempt 3\nusage: python3 cursor_restore_diag.py [--json] FILE...\nok: CLI exits 2 without files\n\nResults: 35/35 checks passed",
+  "at": "2026-12-02T19:13:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46948958638",
+  "tail": "  error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmps_9doyre/nope.log'\nattempts_seen: none\nlast_evidence: none - evidence missing, status UNKNOWN\nok: CLI exits 2 on unknown file\nok: --json on sample JSONL parses, COMPLETED, last_attempt 3\nusage: python3 cursor_restore_diag.py [--json] FILE...\nok: CLI exits 2 without files\n\nResults: 35/35 checks passed",
   "gates": {
     "v": 1,
     "commit": "7d319f9a743d4988814c11a4c67611d362882c1c",
@@ -24,7 +24,7 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46947165120",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46948958638",
     "tested_sha": "7d319f9a743d4988814c11a4c67611d362882c1c",
     "check_from": "base",
     "base_sha": "dd0704790a6eae45312f693ed3c1cf7d8a4caaf1",
