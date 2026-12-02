@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-opp-547-824-uniswap-v4-upgrade-watch-1aaa433",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1aaa433a9f586fe1940ac060f0d5a809d82944a9",
+  "peer": "65",
+  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
+  "at": "2026-12-02T22:23:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46984378976",
+  "set_sha256": "4edf09555ab4109547ed11557cd11f55ac7bf5c665ecdc630ff92179a9b10dca",
+  "sealed_at": "2026-12-02T21:39:05Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
