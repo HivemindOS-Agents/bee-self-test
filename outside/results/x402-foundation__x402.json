@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "x402-foundation/x402",
+  "name": "x402 reference SDK",
+  "commit": "c0b465d57feaa53422ab92b835f8e50b32be836d",
+  "dir": "typescript",
+  "command": "pnpm --filter @x402/core test",
+  "lockfile_sha256": "dae38662d19a83b5bebd618f984812201bbe4f252ccbe8167a718f772ca64cad",
+  "ran_at": "2026-12-02T17:34:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46933773712",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-11-27",
+  "runner_image": "ubuntu26 20261122.9.1",
+  "parser": "d006fa013a96 outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its test step reached for the network (registry.npmjs.org:443)",
+  "runtime_required": "none",
+  "runtime_ran": "node-22",
+  "runtime_verdict": "matches"
+}
