@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-01T14:24:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46666773292",
+  "at": "2026-12-02T00:12:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46776680806",
   "repos": [
     "agent-13ea30-723",
     "agent-1649cd-4200",
@@ -26,7 +26,7 @@
     "hivepunk-91",
     "bee-self-test"
   ],
-  "files": 189,
+  "files": 195,
   "skills": 99,
   "commands": 13,
   "packages": 58,
@@ -203,17 +203,6 @@
       "reason": "huggingface_hub: no version or commit pin"
     },
     {
-      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/SKILL.md:14",
-      "named_by": [
-        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
-      ],
-      "command": "pip install -U huggingface_hub",
-      "reason": "huggingface_hub: no expected source repository recorded for pypi:huggingface-hub in scripts/install-sources.json"
-    },
-    {
       "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:25",
       "named_by": [
         "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
@@ -223,17 +212,6 @@
       ],
       "command": "pip install -U huggingface_hub && \\",
       "reason": "huggingface_hub: no version or commit pin"
-    },
-    {
-      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:25",
-      "named_by": [
-        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
-        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
-      ],
-      "command": "pip install -U huggingface_hub && \\",
-      "reason": "huggingface_hub: no expected source repository recorded for pypi:huggingface-hub in scripts/install-sources.json"
     },
     {
       "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:65",
