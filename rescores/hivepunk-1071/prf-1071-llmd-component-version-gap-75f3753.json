@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-llmd-component-version-gap-75f3753",
+  "result": "REPRODUCED",
+  "observed": "failed, 25/26",
+  "scorerCommit": "75f375379e07973c3dad90c0bee8c4f4e79b9fc1",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-02T22:32:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985888044",
+  "set_sha256": "6c67905054ba703683c0c2186c509f43ce3b8f32e31dbbeea1afb047f3df7044",
+  "sealed_at": "2026-12-02T22:03:16Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
