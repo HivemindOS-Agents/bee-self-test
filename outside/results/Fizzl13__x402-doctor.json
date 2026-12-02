@@ -7,16 +7,17 @@
   "dir": ".",
   "command": "npm test",
   "lockfile_sha256": "723a24d3584356502267a97f58bf0b84a6357a5bfedcd91c016952e1127ed125",
-  "ran_at": "2026-12-02T06:05:31Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46821594114",
+  "ran_at": "2026-12-02T17:18:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46932713666",
   "listing_source": "listed_by_hiveos",
   "network": "off while the tests ran",
   "keys": "none",
   "listed_at": "2026-12-02",
-  "state": "held",
-  "held_at": "2026-12-02T06:05:31Z",
+  "runner_image": "ubuntu26 20261122.9.1",
+  "parser": "ee4303795d2d outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its test step read a key file (tmphive-sandbox-2ozg0k7phome.npmrc)",
   "runtime_required": "node-24",
   "runtime_ran": "node-22",
-  "runtime_verdict": "inconclusive",
-  "first_note_at": null
+  "runtime_verdict": "inconclusive"
 }
