@@ -36,6 +36,9 @@ import subprocess
 import sys
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import labels  # noqa: E402
+
 AGENTS = ["547", "632", "1071", "86", "667"]
 ORG = "HivemindOS-Agents"
 RAW = "https://raw.githubusercontent.com/" + ORG + "/{repo}/main/{path}"
@@ -91,11 +94,22 @@ def row_class(row):
     return TABLE[code][0] if code in TABLE else None
 
 
+def funds_paused(doc):
+    """Whether a health file says, in any of the ways the host writes it, that the agent is paused for funding (core
+    agent-funds-hold.ts agentFundsHealth: status "needs_funding", reasons[0] "no_funds", label "paused: needs funding",
+    and the `funding` block's state; a health-loop "paused" agent keeps status "paused" with the funding block beside
+    it). Any one of them is enough: a file that says it in one place and not another is never read as clear."""
+    funding = doc.get("funding") if isinstance(doc.get("funding"), dict) else {}
+    return (doc.get("status") == labels.FUNDS_STATUS or funding.get("state") == labels.FUNDS_STATUS
+            or str(doc.get("label") or "").strip().lower() == labels.FUNDS_LABEL or str(funding.get("label") or "").strip().lower() == labels.FUNDS_LABEL
+            or any(labels.kind({"reason": r}) == "funds" for r in doc.get("reasons") or []))
+
+
 def launch_rule(doc):
-    """(clear, blocking ids) worked out again from the file's own rows."""
+    """(clear, blocking ids) worked out again from the file's own rows. This is bee-self-test's roll-up of one health file
+    (guard 415); guard 430 (2 Dec 2026 update, row 199): a funds pause never rolls up as clear, however it is written."""
     blocking = []
-    funding = doc.get("funding") or {}
-    if doc.get("status") == "needs_funding" or funding.get("state") == "needs_funding":
+    if funds_paused(doc):
         blocking.append("needs_funding")
     if doc.get("status") == "paused":
         blocking.append("paused")
@@ -352,6 +366,22 @@ def self_test():
         want(f"#{n} clear", launch_rule({**live["agents"][n], "repairs": [{**r, "cause_code": None} for r in live["agents"][n]["repairs"]]})[0])
     for n in ("86", "667"):
         want(f"#{n} needs funding", launch_rule(live["agents"][n])[1] == ["needs_funding"])
+    # Guard 430 (row 199): a needs_funding health file never rolls up as clear. The first shape is exactly what core
+    # agent-funds-hold.ts agentFundsHealth writes; the second is a health-loop "paused" agent with the funding block
+    # beside it; the last three say it in one place only (a reason, the label, the block's label) and were read as clear
+    # before 2 Dec 2026 (launch_rule then looked at status and funding.state only).
+    block = {"state": "needs_funding", "label": "paused: needs funding", "since": "2026-11-22T00:16:58.208Z", "balance": 1200, "smallestQuote": 10000,
+             "heldPlays": ["research"], "skips": 3, "refusals": 1, "resumedAt": None, "unit": "micro-USDC"}
+    for label, doc in [
+        ("agentFundsHealth's own shape", {"status": "needs_funding", "reasons": ["no_funds"], "label": "paused: needs funding", "repairs": [], "funding": block}),
+        ("paused, with the funding block", {"status": "paused", "reasons": [], "repairs": [], "funding": block}),
+        ("only reasons[0] no_funds", {"status": "ok", "reasons": ["no_funds"], "repairs": []}),
+        ("only the label", {"status": "ok", "reasons": [], "label": "paused: needs funding", "repairs": []}),
+        ("only the block's label", {"status": "ok", "reasons": [], "repairs": [], "funding": {"state": "ok", "label": "paused: needs funding"}}),
+    ]:
+        clear, blocking = launch_rule(doc)
+        want(f"guard 430: {label} never rolls up as clear", not clear and "needs_funding" in blocking, (clear, blocking))
+    want("guard 430: a funded file with a past pause stays clear", launch_rule({"status": "ok", "reasons": [], "repairs": [], "funding": {**block, "state": "ok", "label": None, "resumedAt": "2026-12-01T14:31:51.303Z"}})[0])
     spend = {"status": "repairing", "repairs": [{"id": "rp-1-t-spend-cap-check", "kind": "selfTest", "state": "OPEN", "cause": "FAIL: spend cap exceeded", "cause_code": "selftest-assert-failed", "cause_line": TABLE["selftest-assert-failed"][1]}], "reasons": ["rp-1-t-spend-cap-check"]}
     want("a real spend-cap repair blocks", launch_rule(spend) == (False, ["rp-1-t-spend-cap-check"]))
     want("a launchHealth that disagrees fails", len(check_launch({**spend, "launchHealth": {"clear": True}})) == 1)
