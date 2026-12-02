@@ -3,15 +3,15 @@
   "tool": "aeon-skill-schedule-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "c6d76c6fd29bebc8e480a75eb57597d1d9a5a088",
-  "tree": "d7a8f882e73cbac36744cf1c98ba0fb46eacae0d",
+  "sha": "9488f36b6ccff9b8c733d8482671e03d51a8b3be",
+  "tree": "4661764bdf19015069d317849cc937d07ff488d6",
   "check_sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
-  "at": "2026-12-02T22:15:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46982981060",
+  "at": "2026-12-02T22:31:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985854808",
   "tail": "PASS snapshot dir bad skill and unknown skill rejected\nPASS report from fixtures is labelled\nPASS report from snapshot dir matches fixtures\nPASS dataset from fixtures has label and pinned commit\nPASS dataset CSV and JSONL round trip\nPASS dataset validator accepts good and rejects tampered\nself_test: 20 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "c6d76c6fd29bebc8e480a75eb57597d1d9a5a088",
+    "commit": "9488f36b6ccff9b8c733d8482671e03d51a8b3be",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46982981060",
-    "tested_sha": "c6d76c6fd29bebc8e480a75eb57597d1d9a5a088",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46985854808",
+    "tested_sha": "9488f36b6ccff9b8c733d8482671e03d51a8b3be",
     "check_from": "base",
-    "base_sha": "958e20185f6652c1d90a64150437a590556f06b5",
+    "base_sha": "c6d76c6fd29bebc8e480a75eb57597d1d9a5a088",
     "check_sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T22:30:37Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
