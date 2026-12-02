@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "aeon-skill-schedule-checker",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b19d9ecd8a7bd17c9fcb68dbfaab6018ebb862ab",
+  "tree": "37fa4c370a38f66a6f8754cb43f5ed8213294ea9",
+  "check_sha256": "fb22f51bb4f976a5a2cbc02ff449893cbb8b2676ff971ab6d2508cf34b8c14cb",
+  "at": "2026-12-02T18:13:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936788856",
+  "tail": "PASS duplicate skill is rejected\nPASS skill missing description is rejected\nPASS SKILL.md frontmatter parses\nPASS malformed aeon.yml is rejected\nPASS interval needs positive minutes\nPASS README and ARTIFACTS record status\nself_test: 12 check(s), 0 failed\nEXIT=0",
+  "gates": {
+    "v": 1,
+    "commit": "b19d9ecd8a7bd17c9fcb68dbfaab6018ebb862ab",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46936788856",
+    "tested_sha": "b19d9ecd8a7bd17c9fcb68dbfaab6018ebb862ab",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "fb22f51bb4f976a5a2cbc02ff449893cbb8b2676ff971ab6d2508cf34b8c14cb",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
