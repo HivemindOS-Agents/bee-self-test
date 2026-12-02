@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "oak-release-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4a06163660c49369127c07bb33d408ecc5804eca",
+  "tree": "2737d36de6b1a048437cecdecd55a0155506820b",
+  "check_sha256": "281f2a5909e23938f441b5bad88a9fdd4b9a56efe1364a9ddcee92e476259bec",
+  "at": "2026-12-02T19:53:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46957081563",
+  "tail": "error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpgxcmjn2s/nope.json'\nok: unreadable file -> UNKNOWN report, no crash\nok: --json parses with verdict and disclosure\nok: CLI --expected-commit override can yield MISMATCH\nusage: python3 oak_release_check.py [--json] SAVED_FILE\nUNOFFICIAL CHECKER: This is an unofficial, offline checker. It is not affiliated with, endorsed by, or published by OakAgentKit. It does not fetch live data and does not prove a published release is o\nok: CLI exits 2 without saved file\n\nResults: 32/32 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "4a06163660c49369127c07bb33d408ecc5804eca",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46957081563",
+    "tested_sha": "4a06163660c49369127c07bb33d408ecc5804eca",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "281f2a5909e23938f441b5bad88a9fdd4b9a56efe1364a9ddcee92e476259bec",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
