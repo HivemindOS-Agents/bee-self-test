@@ -287,8 +287,10 @@ def licence_of(reader, repo, sha, meta, files):
     return None if seen_open else "licence"
 
 
-def screen(reader, repo, hit, hive_wallets, now):
-    """(None, entry) when it passes, else (the first criterion it fails, extra). Raises RateLimited."""
+def screen(reader, repo, hit, hive_wallets, now, listed=None):
+    """(None, entry) when it passes, else (the first criterion it fails, extra). Raises RateLimited. `listed`: a seed
+    entry being re-screened; its own install and test commands (written for it, in its own folder) stand for
+    outside_detect's pick in criterion 4, and its test files still have to be in the tree."""
     status, meta = gh_read(reader, f"{GH}/repos/{repo}")
     if meta is None:
         return ("not readable: 404" if status in (404, 451) else "not readable: private" if status == 403 else "not readable: read error"), None
@@ -330,6 +332,8 @@ def screen(reader, repo, hit, hive_wallets, now):
         return "token promo", None
     if not tests:
         return "self-test", None
+    if listed and listed.get("install") and listed.get("test"):
+        return None, {"repo": repo, "commit": sha}
     got = outside_detect.detect(files, lambda path: (lambda r: r[1] if r[0] == 200 else None)(reader.get(f"{RAW}/{repo}/{sha}/{path}")) if path in files else None)
     if "install" not in got:
         return "self-test", None
@@ -396,9 +400,9 @@ def rescreen(reader, root=".", now=None, found=None, write=True):
     seed = json.loads((root / "outside" / "seed.json").read_text())
     withdrawn = outside_record.load_withdrawn(root)
     hive_wallets = _hive_wallets(root)
+    before = dict(reader.calls)
     if found is None:
         found = candidates(reader)[0]
-    before = dict(reader.calls)
     out, stopped = {}, None
     for e in seed["entries"]:
         if outside_record.withdrawn_hash(e["repo"]) in withdrawn:
@@ -407,7 +411,7 @@ def rescreen(reader, root=".", now=None, found=None, write=True):
             out[e["repo"]] = "not screened: " + stopped
             continue
         try:
-            why, extra = screen(reader, e["repo"], _listed_hit(found, e), hive_wallets, now)
+            why, extra = screen(reader, e["repo"], _listed_hit(found, e), hive_wallets, now, listed=e)
         except RateLimited:
             stopped = "rate limit"
             out[e["repo"]] = "not screened: rate limit"
@@ -616,6 +620,13 @@ def self_test():
     # The re-screen of the listed entries came first, as its own line, and removes nothing.
     lines = _lines(d)
     ok(lines[0].get("kind") == "rescreen" and lines[0]["entries"].get("listed/already") == "not readable: 404", f"the re-screen line: {lines[0]}")
+    # A listed entry's own commands stand for criterion 4's pick (a monorepo whose tests sit in a folder).
+    mono = dict(fixtures)
+    mono[f"{RAW}/good-org/pay-mcp/{'1' * 40}/package.json"] = {"body": {"name": "root", "private": True}}
+    d9 = fresh(seed_data={"v": 1, "entries": [{"repo": "good-org/pay-mcp", "commit": "1" * 40, "dir": "typescript", "install": "npm ci", "test": "npm test"}]})
+    ok(rescreen(Reader(mono), d9, now)["entries"] == {"good-org/pay-mcp": "ok"}, "a listed entry's own commands pass criterion 4")
+    ok(screen(Reader(mono), "good-org/pay-mcp", {"sources": ["mcp-registry"], "text": "x402 Base", "wallets": set(), "title": ""}, set(), now)[0] == "self-test", "a candidate with no pickable command is refused")
+    ok(_lines(d9)[-1]["calls"].get("registry.modelcontextprotocol.io") == 1, "the re-screen line counts its catalog reads")
     # Refusals are remembered, the transient ones are not.
     refused = _load(d, "refused.json", {})
     ok("nolic/x" in refused["entries"] and refused["entries"]["nolic/x"]["reason"] == "licence", f"a refusal is kept: {sorted(refused['entries'])}")
