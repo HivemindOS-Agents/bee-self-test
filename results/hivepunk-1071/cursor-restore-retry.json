@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "cursor-restore-retry",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "dd0704790a6eae45312f693ed3c1cf7d8a4caaf1",
+  "tree": "50260eeb9f79ad8b85e40c4ce3385a7990a174c8",
+  "check_sha256": "391f0af7271980612b070078981b93f1d960daaab378576ea96099c86968543e",
+  "at": "2026-12-02T18:14:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937262312",
+  "tail": "restore_completed: False (2 attempt(s))\nok: CLI exits 1 when real command fails\nusage: python3 cursor_restore_retry.py [--max-attempts N] [--timeout S] [--delay S] [--log PATH] -- CMD [ARG...]\nok: CLI exits 2 without command\nerror: max_attempts must be an int >= 1\nok: CLI exits 2 on bad max-attempts\n\nResults: 22/22 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "dd0704790a6eae45312f693ed3c1cf7d8a4caaf1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937262312",
+    "tested_sha": "dd0704790a6eae45312f693ed3c1cf7d8a4caaf1",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "391f0af7271980612b070078981b93f1d960daaab378576ea96099c86968543e",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
