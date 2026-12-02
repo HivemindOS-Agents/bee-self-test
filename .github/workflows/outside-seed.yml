@@ -204,7 +204,7 @@ jobs:
               sandbox = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "sandbox.json")))
           except Exception:
               sandbox = {}
-          refused = re.sub(r"[^A-Za-z0-9 ,.:()'-]", "", "; ".join(sandbox.get("reasons") or ["ran, refused"]))[:200] if sandbox.get("refused") else ""
+          refused = re.sub(r"[^A-Za-z0-9 ,.:()'_/-]", "", "; ".join(sandbox.get("reasons") or ["ran, refused"]))[:200] if sandbox.get("refused") else ""
           print("refused=" + ("1" if refused else ""))
           try:
               c = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "counts.json")))

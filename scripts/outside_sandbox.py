@@ -13,7 +13,8 @@ guard 437). The written rule, which outside-seed.yml and this script both follow
   5. The runner is pinned by its image label (`runs-on: ubuntu-26.04`, not `ubuntu-latest`), and every results file
      carries the exact image version the run used (`runner_image`, GitHub's ImageOS and ImageVersion) and the counts
      parser it was read with (`parser`: this repository's commit and the sha256 of scripts/outside_counts.py).
-  6. An entry whose test step tries to read a secret-named environment variable, a key file (an SSH or cloud key,
+  6. An entry whose test step tries to read a credential the runner or a person's machine would hold (GITHUB_TOKEN,
+     NPM_TOKEN, AWS keys, a wallet's private key or mnemonic, an SSH agent, any HivemindOS name: AMBIENT_NAME), a key file (an SSH or cloud key,
      .npmrc, .netrc, /proc/*/environ) outside its clone and the sandbox's own empty HOME and TMPDIR (npm reads
      $HOME/.npmrc on every run: the sandbox's is empty, so that read is not a refusal), the network (any address but loopback), or to write outside its own folder
      (its clone, the sandbox HOME and TMPDIR) is recorded "ran, refused" with the reason. It is never counted as passed,
@@ -50,6 +51,16 @@ LOG_CAP = 5_000_000
 SIZE_CAP = 2_000_000_000
 SINCE = "2026-12-03T00:00:00Z"  # the first results file that must carry runner_image and parser (guard 437)
 SECRET_NAME = r"(TOKEN|SECRET|PASSW|PRIVATE|MNEMONIC|SEED_PHRASE|API_?KEY|ACCESS_?KEY|WALLET|CREDENTIAL|COOKIE|SESSION|RPC_URL|AUTH)"
+# The credentials a runner or a person's machine holds that are never a project's own setting: reading one is a refusal.
+# Any other secret-like name (AEGIS_ADMIN_TOKEN, ACTIVITY_API_KEY) is a project reading its own unset setting, which the
+# empty environment answers with nothing: it is listed in the report, never a refusal (aegis-x402's 16 passing tests
+# read three of its own on 2 Dec 2026, run 46933304260).
+AMBIENT_NAME = re.compile(r"^(GITHUB_TOKEN|GH_TOKEN|GH_ENTERPRISE_TOKEN|GITHUB_PAT|ACTIONS_[A-Z_]*|RUNNER_TOKEN|NPM_TOKEN|NODE_AUTH_TOKEN|"
+                          r"NPM_CONFIG__?AUTH[A-Z_]*|YARN_NPM_AUTH_TOKEN|PYPI_TOKEN|TWINE_PASSWORD|CARGO_REGISTRY_TOKEN|DOCKER_?(?:PASSWORD|TOKEN|AUTH)[A-Z_]*|"
+                          r"AWS_(?:ACCESS_KEY_ID|SECRET_ACCESS_KEY|SESSION_TOKEN)|GOOGLE_APPLICATION_CREDENTIALS|GCP_[A-Z_]*KEY[A-Z_]*|AZURE_[A-Z_]*(?:SECRET|KEY|TOKEN)[A-Z_]*|"
+                          r"OPENAI_API_KEY|ANTHROPIC_API_KEY|CDP_API_KEY[A-Z_]*|SSH_AUTH_SOCK|SSH_PRIVATE_KEY|"
+                          r"(?:[A-Z]+_)?PRIVATE_KEY|(?:[A-Z]+_)?MNEMONIC|SEED_PHRASE|WALLET_[A-Z_]*KEY|ETH_[A-Z_]*KEY|DEPLOYER_[A-Z_]*KEY|"
+                          r"(?:HIVE|HIVEMIND|HIVEMINDOS|HIVEPUNKZ|BEE|PASSBOOK)_[A-Z0-9_]*)$", re.I)
 KEY_FILE = r"(/\.ssh/|/id_(rsa|dsa|ecdsa|ed25519)\b|\.pem$|\.p12$|\.pfx$|\.key$|/\.npmrc$|/\.netrc$|/\.pypirc$|/\.aws/|/\.config/gh/|/\.docker/config\.json$|/\.git-credentials$|/proc/[^/]+/environ$|keystore)"
 KERNEL_NET = re.compile(r"ENETUNREACH|Network is unreachable|EAI_AGAIN|Temporary failure in name resolution|getaddrinfo (?:ENOTFOUND|EAI_AGAIN)", re.I)
 HERE = pathlib.Path(__file__).resolve().parent
@@ -301,8 +312,11 @@ def run(folder, command_file, log_path, report_path, time_cap=TIME_CAP, control=
     if changed:
         seen.append({"kind": "write", "what": "beside its folder: " + ", ".join(changed[:5]), "lang": "files"})
     reasons = []
-    words = {"env": "read a secret-named environment variable", "keyfile": "read a key file", "network": "reached for the network",
+    words = {"env": "read a credential's environment variable", "keyfile": "read a key file", "network": "reached for the network",
              "write": "wrote outside its folder"}
+    for item in seen:
+        if item["kind"] == "env" and not AMBIENT_NAME.match(item["what"]):
+            item["kind"] = "env-own"  # its own unset setting: listed, not a refusal
     for kind in ("env", "keyfile", "network", "write"):
         what = [i["what"] for i in seen if i["kind"] == kind]
         if what:
