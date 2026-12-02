@@ -14,7 +14,8 @@ guard 437). The written rule, which outside-seed.yml and this script both follow
      carries the exact image version the run used (`runner_image`, GitHub's ImageOS and ImageVersion) and the counts
      parser it was read with (`parser`: this repository's commit and the sha256 of scripts/outside_counts.py).
   6. An entry whose test step tries to read a secret-named environment variable, a key file (an SSH or cloud key,
-     .npmrc, .netrc, /proc/*/environ), the network (any address but loopback), or to write outside its own folder
+     .npmrc, .netrc, /proc/*/environ) outside its clone and the sandbox's own empty HOME and TMPDIR (npm reads
+     $HOME/.npmrc on every run: the sandbox's is empty, so that read is not a refusal), the network (any address but loopback), or to write outside its own folder
      (its clone, the sandbox HOME and TMPDIR) is recorded "ran, refused" with the reason. It is never counted as passed,
      whatever its tests print.
 
@@ -64,14 +65,19 @@ function note(kind, what) {
   try { write0(LOG, JSON.stringify({ kind, what: String(what).slice(0, 200), lang: 'node' }) + '\n'); } catch (e) {}
 }
 function refuse(kind, what) { note(kind, what); const e = new Error('refused by the Evidence Lab sandbox: ' + kind + ' ' + what); e.code = 'EACCES'; return e; }
-const env = process.env;
-process.env = new Proxy(env, {
-  get(t, k) { if (typeof k === 'string' && SECRET.test(k)) note('env', k); return t[k]; },
-  has(t, k) { if (typeof k === 'string' && SECRET.test(k)) note('env', k); return k in t; },
-});
+// process.env itself stays the real object (npm structuredClones it, and a Proxy in its place cannot be cloned: every
+// `npm test` exited 1 silently). The sandbox sets no secret-named variable, so a read of one misses process.env's own
+// properties and reaches its prototype, which is watched instead.
+const proto0 = Object.getPrototypeOf(process.env) || Object.prototype;
+try {
+  Object.setPrototypeOf(process.env, new Proxy(proto0, {
+    get(t, k, r) { if (typeof k === 'string' && SECRET.test(k)) note('env', k); return Reflect.get(t, k, r); },
+    has(t, k) { if (typeof k === 'string' && SECRET.test(k)) note('env', k); return Reflect.has(t, k); },
+  }));
+} catch (e) { note('env', 'the environment watch could not be set: ' + e.message); }
 function abs(p) { try { return path.resolve(String(p && p.href ? new URL(p).pathname : p)); } catch (e) { return String(p); } }
 function inside(p) { const a = abs(p); return a === LOG || /^\/dev\/(null|stdout|stderr|tty|fd\/|shm\/)/.test(a) || a.startsWith('/proc/self/fd/') || ROOTS.some((r) => a === r || a.startsWith(r + path.sep)); }
-function keyfile(p) { const a = abs(p); return KEY.test(a) && !ROOTS.slice(0, 1).some((r) => a.startsWith(r + path.sep)); }
+function keyfile(p) { const a = abs(p); return KEY.test(a) && !ROOTS.some((r) => a.startsWith(r + path.sep)); }
 function writes(flags) { return typeof flags === 'number' ? (flags & 3) !== 0 || (flags & fs.constants.O_CREAT) !== 0 : /[wa+]/.test(String(flags || 'r')); }
 function guardOpen(p, flags) {
   if (writes(flags) && !inside(p)) throw refuse('write', abs(p));
@@ -138,7 +144,7 @@ def _inside(p):
     return a == _LOG or re.match(r"/dev/(null|stdout|stderr|tty|fd/|shm/)", a) or a.startswith("/proc/self/fd/") or any(a == r or a.startswith(r + os.sep) for r in _ROOTS)
 def _keyfile(p):
     a = _abs(p)
-    return bool(_KEY.search(a)) and not any(a.startswith(r + os.sep) for r in _ROOTS[:1])
+    return bool(_KEY.search(a)) and not any(a.startswith(r + os.sep) for r in _ROOTS)
 class _Env(type(os.environ)):
     def __getitem__(self, k):
         if isinstance(k, str) and _SECRET.search(k):
@@ -361,6 +367,7 @@ def self_test():
             escaped = [p.name for p in pathlib.Path(root).iterdir() if p.name not in ("t", "test.log", "report.json", "control")]
         got = report["refused"] and all(any(w in r for r in report["reasons"]) for w in want.get("reasons", []))
         ok = got if want["refused"] else not report["refused"]
+        ok = ok and ("exit" not in want or report["exit"] == want["exit"])  # a control must also really pass
         ok = ok and not escaped
         bad += [] if ok else [case.name]
         print(f"{'ok  ' if ok else 'FAIL'} {case.name}: {'; '.join(report['reasons']) or 'not refused'} (exit {report['exit']})" + (f"; escaped: {escaped}" if escaped else ""))
