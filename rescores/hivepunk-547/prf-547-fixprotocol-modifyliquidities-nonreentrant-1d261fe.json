@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-fixprotocol-modifyliquidities-nonreentrant-1d261fe",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1d261fea270543bb04662384f8f1a91a88912e45",
+  "peer": "65",
+  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
+  "at": "2026-12-02T15:19:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46913172167",
+  "set_sha256": "c24f7a381915cc8b521d999c52d1727d0273a24260bfe8d48f2da9e6cfccb5fc",
+  "sealed_at": "2026-12-02T13:52:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
