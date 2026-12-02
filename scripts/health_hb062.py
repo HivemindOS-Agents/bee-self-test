@@ -42,7 +42,9 @@ TOPIC = "it was about hivemindos's own issues or self-tests, not something peopl
 FILTER = "hb043:topic"
 NO_FIT = "hb141:no-fit"
 FILTERS = (FILTER, NO_FIT)
-COMPARED = re.compile(r"\(compared:\s*([^)]*\S)\s*\)")
+# "(compared: a, b)" until 2 Dec 2026, and from the agents release that carries row 214 "(capability: <cap>; compared:
+# a, b)"; "compared: none" is a directory that listed nothing. Only counted: nothing here keys on the list itself.
+COMPARED = re.compile(r"\((?:[^()]*;\s*)?compared:(?!\s*none\s*\))\s*([^)]*\S)\s*\)")
 STUCK_HOURS = 48
 
 
@@ -191,6 +193,8 @@ def self_test():
         ("a no-fit skip reads ok", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z")]), 0),
         ("a no-fit hold past 48 h is a policy hold", doc("ok", [], [nofit_row], [nofit("2026-11-17T00:15:27.771Z"), nofit("2026-11-20T11:44:10.008Z")]), 0),
         ("a no-fit skip that compared nothing is counted, not a problem", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z", "No vetted outside service under $1 fits this step (the directory listed none under the cap).")]), 0),
+        # Row 214's wording (agents release after 2 Dec 2026, outside-pay.ts outsidePayNoFit): the host's capability first.
+        ("a no-fit naming its capability reads ok", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z", "No vetted outside service under $1 fits this step (capability: search; compared: denk.halowerk.com, x402.freeq.one).")]), 0),
         ("an unknown filter", doc("ok", [], [nofit_row], [{**nofit("2026-11-20T00:15:27.771Z"), "filter": "agent:no-fit"}]), 1),
         ("topic skips past 48 h beside no-fit skips still must say stuck", doc("ok", [], [row("SKIPPED_POLICY")], old + [{**nofit("2026-11-20T00:15:27.771Z"), "repair": rid}]), 1),
     ]
@@ -201,7 +205,10 @@ def self_test():
     assert check(cases[6][1], now)[1]["stuckAfterSkips"] == [rid]
     uncompared = next(d for n, d, _ in cases if n.startswith("a no-fit skip that compared nothing"))
     assert check(uncompared, now)[1]["noFitUncompared"] == 1
-    print(f"self-test: {len(cases) + 3}/{len(cases) + 3} PASS")
+    assert check(next(d for n, d, _ in cases if n.startswith("a no-fit naming its capability")), now)[1]["noFitUncompared"] == 0
+    listed_none = "Skipped: the x402 directory listed no service under the cap for this step (capability: search; compared: none). Nothing was paid."
+    assert check(doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z", listed_none)]), now)[1]["noFitUncompared"] == 1
+    print(f"self-test: {len(cases) + 5}/{len(cases) + 5} PASS")
     return 0
 
 
