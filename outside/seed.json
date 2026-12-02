@@ -20,21 +20,16 @@
       }
     },
     {
-      "repo": "coinbase/x402",
+      "repo": "x402-foundation/x402",
       "name": "x402 reference SDK",
-      "commit": "0e6e8c55d86b4f14234fb6e49a4052074fb93e57",
+      "commit": "c0b465d57feaa53422ab92b835f8e50b32be836d",
       "dir": "typescript",
       "install": "corepack enable && pnpm install --frozen-lockfile",
       "test": "pnpm --filter @x402/core test",
-      "source": "MCP Registry x402 + Base screen, 2026-11-27",
+      "source": "MCP Registry x402 + Base screen, 2026-11-27, as coinbase/x402; re-pinned to its upstream 2026-12-02",
       "added": "2026-11-27",
       "batch": 0,
-      "official": {
-        "handle": "@coinbasedev",
-        "host": "coinbase.com",
-        "source": "https://docs.cdp.coinbase.com/x402/welcome",
-        "read_at": "2026-12-01T14:40:00Z"
-      }
+      "replaces": "coinbase/x402 (a fork of x402-foundation/x402, 3 commits ahead and 920 behind at its pin 0e6e8c5)"
     },
     {
       "repo": "valory-xyz/mech",
@@ -52,8 +47,8 @@
       "name": "APIbase",
       "commit": "6ed44be7de99a3e180138f7a052f70e96b351d90",
       "dir": ".",
-      "install": "npm ci",
-      "test": "npm test",
+      "install": "npm ci --ignore-scripts --legacy-peer-deps && node_modules/.bin/prisma generate",
+      "test": "npm test -- --ci --maxWorkers=2",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
       "batch": 0,
@@ -62,7 +57,8 @@
         "host": "apibase.pro",
         "source": "https://apibase.pro/",
         "read_at": "2026-12-01T14:40:00Z"
-      }
+      },
+      "commands_note": "The project's own CI install and test steps (.github/workflows/test.yml); plain npm ci did not complete (exit 1). Its DB suites need Postgres and Redis, which the sandbox does not have."
     },
     {
       "repo": "base-buzz/paystage",
@@ -87,10 +83,11 @@
       "commit": "259004f677d868903736fa4a882bec98cf23d80d",
       "dir": ".",
       "install": "npm ci",
-      "test": "npm test",
+      "test": "npm run test:nonlive",
       "source": "MCP Registry x402 + Base screen, 2026-11-27",
       "added": "2026-11-27",
-      "batch": 0
+      "batch": 0,
+      "commands_note": "The project's own non-live suite (21 files); npm test runs 171 files and did not finish in the sandbox's 10 minutes."
     },
     {
       "repo": "ausrine-labs/x402-atlas",
@@ -208,10 +205,11 @@
       "commit": "3dc96133094f52e02b52ddc323f5a973f3dce9a1",
       "dir": ".",
       "install": "npm ci",
-      "test": "npm test",
+      "test": "node --import tsx --test tests/e2e.test.ts",
       "source": "mcp-registry screen, 2026-12-02",
       "added": "2026-12-02",
-      "batch": 1
+      "batch": 1,
+      "commands_note": "npm test runs tests/e2e.test.ts as a plain script with no summary; the same file under node's test runner, which counts the file as one test."
     },
     {
       "repo": "brunopompeo1/brazil-ai-fiscal-apis-x402",
@@ -219,10 +217,11 @@
       "commit": "e660e28020fef27a886658cb50ffd7d6f943bbac",
       "dir": ".",
       "install": "npm ci",
-      "test": "npm test",
+      "test": "node --test test/smoke.mjs",
       "source": "mcp-registry screen, 2026-12-02",
       "added": "2026-12-02",
-      "batch": 1
+      "batch": 1,
+      "commands_note": "npm test runs test/smoke.mjs as a plain script with no summary; the same file under node's test runner, which counts the file as one test."
     }
   ]
 }
