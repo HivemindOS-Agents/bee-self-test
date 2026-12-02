@@ -3,19 +3,24 @@
   "tool": "oak-release-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2c42e200c33c615c774abf06c90387a948ce85ba",
-  "tree": "b1d278e99460351cd85d314e3860f2e7aeded610",
+  "sha": "2866f4e6d14f51c77d5f59f8dc0ebf312e86726e",
+  "tree": "a8df6703d14be617c9cd83079253e3eb542b9204",
   "check_sha256": "281f2a5909e23938f441b5bad88a9fdd4b9a56efe1364a9ddcee92e476259bec",
-  "at": "2026-12-02T21:30:52Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46975044240",
-  "tail": "error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpr8ns41kq/nope.json'\nok: unreadable file -> UNKNOWN report, no crash\nok: --json parses with verdict and disclosure\nok: CLI --expected-commit override can yield MISMATCH\nusage: python3 oak_release_check.py [--json] SAVED_FILE\nUNOFFICIAL CHECKER: This is an unofficial, offline checker. It is not affiliated with, endorsed by, or published by OakAgentKit. It does not fetch live data and does not prove a published release is o\nok: CLI exits 2 without saved file\n\nResults: 32/32 checks passed",
+  "at": "2026-12-02T21:47:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977993152",
+  "tail": "error: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpst4ule2b/nope.json'\nok: unreadable file -> UNKNOWN report, no crash\nok: --json parses with verdict and disclosure\nok: CLI --expected-commit override can yield MISMATCH\nusage: python3 oak_release_check.py [--json] SAVED_FILE\nUNOFFICIAL CHECKER: This is an unofficial, offline checker. It is not affiliated with, endorsed by, or published by OakAgentKit. It does not fetch live data and does not prove a published release is o\nok: CLI exits 2 without saved file\n\nResults: 32/32 checks passed",
   "gates": {
     "v": 1,
-    "commit": "2c42e200c33c615c774abf06c90387a948ce85ba",
+    "commit": "2866f4e6d14f51c77d5f59f8dc0ebf312e86726e",
     "refused": false,
     "d1": [],
     "d5": [],
-    "d22": []
+    "d22": [
+      {
+        "path": "tools/oak-release-check/ARTIFACTS.md",
+        "claimedIn": "work/2026-12-02-2146-committed-goal-md-self-test-py-artifacts-md-was-named-but-no.md"
+      }
+    ]
   },
   "disclosure": {
     "result": "n/a",
@@ -24,10 +29,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46975044240",
-    "tested_sha": "2c42e200c33c615c774abf06c90387a948ce85ba",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977993152",
+    "tested_sha": "2866f4e6d14f51c77d5f59f8dc0ebf312e86726e",
     "check_from": "base",
-    "base_sha": "457c62c6779266103ee7b7a37e8c9a28ad1eab29",
+    "base_sha": "2c42e200c33c615c774abf06c90387a948ce85ba",
     "check_sha256": "281f2a5909e23938f441b5bad88a9fdd4b9a56efe1364a9ddcee92e476259bec",
     "check_edited": false,
     "base_check": "unchanged",
@@ -39,8 +44,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T21:45:48Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
