@@ -3,15 +3,15 @@
   "tool": "avalanche-v4-hook-source-fetch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "04fab10319f3f4c23d5694c1bdc8b815a2465292",
-  "tree": "7224067047436f4c5296f4431241979830e23094",
+  "sha": "a6f6ce3931cc8bc37a64b6423df25eecad81623f",
+  "tree": "90e68a6837d290edf9178321bcad915616dd0117",
   "check_sha256": "66c2cf338f8ae253d6bbb3bc9cb0741845e333ba21a9b9836d8289160fc8ea6c",
-  "at": "2026-12-02T10:40:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46863443496",
+  "at": "2026-12-02T10:56:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46866224538",
   "tail": "usage: python3 fetch_avalanche_hook_sources.py --url URL [--out DIR]\nok: CLI exits 2 without url/address\nerror: only https URLs are fetched: 'http://insecure.example/x'\nok: CLI exits 1 on http URL\nerror: not an EVM address: 'bad'\nok: CLI exits 1 on bad address\n\nResults: 41/41 checks passed",
   "gates": {
     "v": 1,
-    "commit": "04fab10319f3f4c23d5694c1bdc8b815a2465292",
+    "commit": "a6f6ce3931cc8bc37a64b6423df25eecad81623f",
     "refused": false,
     "d1": [
       {
@@ -35,10 +35,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46863443496",
-    "tested_sha": "04fab10319f3f4c23d5694c1bdc8b815a2465292",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46866224538",
+    "tested_sha": "a6f6ce3931cc8bc37a64b6423df25eecad81623f",
     "check_from": "base",
-    "base_sha": "a62aa9bfeab3dd2c636910197baf2c9d9f9f37d0",
+    "base_sha": "04fab10319f3f4c23d5694c1bdc8b815a2465292",
     "check_sha256": "66c2cf338f8ae253d6bbb3bc9cb0741845e333ba21a9b9836d8289160fc8ea6c",
     "check_edited": false,
     "base_check": "unchanged",
@@ -50,8 +50,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T10:55:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
