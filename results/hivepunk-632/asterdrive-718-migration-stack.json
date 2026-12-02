@@ -3,15 +3,15 @@
   "tool": "asterdrive-718-migration-stack",
   "result": "success",
   "file": "self_test.py",
-  "sha": "76d9087d47563fdd3920765c7db3f3d482a3bec4",
-  "tree": "d9e99a0fd6aab1b6c2b663efd60fd86fc2a7ed15",
+  "sha": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
+  "tree": "fccb96f459c9fb7b3ce0c7fec06d7c32153c59bd",
   "check_sha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
-  "at": "2026-12-02T09:16:55Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46849362736",
+  "at": "2026-12-02T10:04:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857444629",
   "tail": "PASS sample published migration list is unchanged\nPASS patch header declares itself untested\nPASS README keeps FACT/DERIVED/UNKNOWN labels and links\nPASS a hunk with no body is rejected\nPASS a diff with no headers is rejected\nPASS ARTIFACTS records the untested patch\nself_test: 10 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "76d9087d47563fdd3920765c7db3f3d482a3bec4",
+    "commit": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46849362736",
-    "tested_sha": "76d9087d47563fdd3920765c7db3f3d482a3bec4",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46857444629",
+    "tested_sha": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
     "check_from": "base",
-    "base_sha": "ac6ec4a2e4c2b958720bcdf5829bfb8b81e0c5a5",
+    "base_sha": "76d9087d47563fdd3920765c7db3f3d482a3bec4",
     "check_sha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T09:32:00Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
