@@ -1,27 +1,22 @@
 {
   "repo": "hivepunk-632",
   "tool": "asterdrive-718-migration-stack",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
-  "tree": "065a2a4a7ce02170fb19f89e7b690b12b58226d6",
-  "check_sha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd",
-  "at": "2026-12-02T03:08:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/asterdrive-718-migration-stack/self_test.py\", line 16, in <module>\n    import migration_stack_check as chk  # noqa: E402  the tool under test\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'migration_stack_check'",
+  "sha": "946b6d26cde15dc5ec1f6f11ed4dd4e5e8edbf8e",
+  "tree": "f45298182993376afd48996ea7cfa5dd7f2be335",
+  "check_sha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
+  "at": "2026-12-02T03:40:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46804226751",
+  "tail": "PASS sample published migration list is unchanged\nPASS patch header declares itself untested\nPASS README keeps FACT/DERIVED/UNKNOWN labels and links\nPASS a hunk with no body is rejected\nPASS a diff with no headers is rejected\nPASS ARTIFACTS records the untested patch\nself_test: 10 check(s), 0 failed\nEXIT=0",
   "gates": {
     "v": 1,
-    "commit": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "commit": "946b6d26cde15dc5ec1f6f11ed4dd4e5e8edbf8e",
     "refused": false,
     "d1": [
       {
         "path": "tools/asterdrive-718-migration-stack/src/migrations/mod.rs",
         "namedIn": "tools/asterdrive-718-migration-stack/ARTIFACTS.md",
-        "refuses": false
-      },
-      {
-        "path": "tools/asterdrive-718-migration-stack/sample/published_migrations.txt",
-        "namedIn": "tools/asterdrive-718-migration-stack/self_test.py",
         "refuses": false
       }
     ],
@@ -34,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46800320115",
-    "tested_sha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "3eeaf5cb57a16daf0f944c8a81081400b34b9f9e48b08d1ca4cf6f35a896d2dd",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46804226751",
+    "tested_sha": "946b6d26cde15dc5ec1f6f11ed4dd4e5e8edbf8e",
+    "check_from": "same-change",
+    "base_sha": "e4d7123ebad9f84694028dee326b02abbde00b9a",
+    "check_sha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-02T03:23:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
