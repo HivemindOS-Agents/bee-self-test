@@ -3,39 +3,43 @@
   "tool": "opp-547-824-uniswap-v4-upgrade-watch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
-  "tree": "a92dbd8f11fa62411ae53cd703ec8b7ddb81d7b0",
-  "check_sha256": "ae99dc95780f02c6ac25e0f2d8855b70eff1df511b61ac159825fc230b74b738",
-  "at": "2026-12-01T09:32:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46617461142",
-  "tail": "network: blocked (socket.connect raises)\nREAL_SUMMARY: PASS\nself-test: all checks passed",
+  "sha": "e1bbf7a479380a87b38f948424913f5568f6cc41",
+  "tree": "81175b2462db550ccb13bec2e59bd331f13be8ee",
+  "check_sha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0",
+  "at": "2026-12-02T18:14:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937087320",
+  "tail": "PASS: step3-proposed\nPASS: all-three-labels-present got=['DERIVED', 'FACT', 'UNKNOWN']\nPASS: sources-section\nPASS: sources-name-rocm-and-vllm\nPASS: sources-have-links\nPASS: no-measured-claim\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
+    "commit": "e1bbf7a479380a87b38f948424913f5568f6cc41",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46617461142",
-    "tested_sha": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46937087320",
+    "tested_sha": "e1bbf7a479380a87b38f948424913f5568f6cc41",
     "check_from": "base",
-    "base_sha": "be1ef10c52215ab758485c2fc374dbaa3bbfb5a7",
-    "check_sha256": "ae99dc95780f02c6ac25e0f2d8855b70eff1df511b61ac159825fc230b74b738",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
+    "check_sha256": "1163675d91da7b35b6abf435860062a733fdaea6f66bd7b3e8c790ba280cf0a0",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-01T09:47:39Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
