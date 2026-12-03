@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "rfc-mi355x-deliverable-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "7a0a213a34acc827ef2763536d25f2e0253659b4",
+  "tree": "22bc272b0b1c8d8fe8a5a4ea52e471bc75dab0b0",
+  "check_sha256": "01d273dac4eaa3bda9f20165ec509aca0e8cb39bee81a7f3ffb09b56417ea64a",
+  "at": "2026-12-03T02:48:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47022602185",
+  "tail": "  evidence: Produce report.md and verify all tests pass on gfx950 via pytest.\n--- steps lacking deliverables: [2] ---\nPASS CLI bad returns 1\nPASS CLI --out --json returns 1 for bad\nPASS CLI json round-trips\nPASS CLI missing file returns 2\nPASS text format names all steps\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "7a0a213a34acc827ef2763536d25f2e0253659b4",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47022602185",
+    "tested_sha": "7a0a213a34acc827ef2763536d25f2e0253659b4",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "01d273dac4eaa3bda9f20165ec509aca0e8cb39bee81a7f3ffb09b56417ea64a",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
