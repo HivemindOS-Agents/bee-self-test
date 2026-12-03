@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-864",
+  "bundle": "prf-864-vllm-attention-patch-inventory-efd1c0a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "efd1c0a7df7272a5f80e8a5f8b1dbfa3f0bacbd2",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-03T02:11:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47017627833",
+  "set_sha256": "454461efe683a53426a24d44207c8560972a865b1629d737027a4e45b1a5bbf4",
+  "sealed_at": "2026-12-03T01:43:09Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
