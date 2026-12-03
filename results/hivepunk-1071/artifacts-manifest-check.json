@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "artifacts-manifest-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "60e5060d974377089ed022474f6a8f224ce031f2",
+  "tree": "ce235f226a99c0c359395c5e4069e110bcb0b5f1",
+  "check_sha256": "7778be6318d19f29ed8bb05c23bfd1f2c9721fa77fe1c852a29777e102fd1231",
+  "at": "2026-12-03T07:34:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47058997200",
+  "tail": "ok: check_text None raises ValueError\nFAIL: CLI missing file exits 1\nok: invalid UTF-8 error\nok: CLI --json findings parse and exit 1\nok: CLI prints file:line findings\nok: CLI exits 2 without path\nok: CLI exits 2 with two paths\nok: CLI exits 2 on unknown flag\n\nResults: 23/24 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "60e5060d974377089ed022474f6a8f224ce031f2",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/artifacts-manifest-check/no/such.md",
+        "namedIn": "tools/artifacts-manifest-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47058997200",
+    "tested_sha": "60e5060d974377089ed022474f6a8f224ce031f2",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "7778be6318d19f29ed8bb05c23bfd1f2c9721fa77fe1c852a29777e102fd1231",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
