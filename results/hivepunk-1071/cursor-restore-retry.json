@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "cursor-restore-retry",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
-  "tree": "3062aa2fce142e5dcdba274f5ae70351fb7ee22a",
-  "check_sha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
-  "at": "2026-12-03T08:56:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47071092954",
-  "tail": "FAIL: succeeds after two retries\nFAIL: log records failed attempts and retry delays\nok: empty command raises ValueError\nok: attempts=0 raises ValueError\nok: CLI exits 2 with no args\nok: CLI exits 2 on attempts=0\nok: CLI exits 2 on non-numeric attempts\nok: CLI exits 2 on unknown option\nok: CLI exits 2 on --attempts without value\nok: CLI treats args after -- as the command, not options\n\nResults: 25/27 checks passed",
+  "sha": "2444b5cef80cb035c07db5c01e245dd9377a0d58",
+  "tree": "e6a24b4c9d936a8d47dd6001798264335d8c384c",
+  "check_sha256": "787d9db6c86c883fddcc54d97929754c8ee65f3fc3654ca093fae5dc474fc6d1",
+  "at": "2026-12-03T09:12:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47073719786",
+  "tail": "ok: empty command raises ValueError\nok: attempts=0 raises ValueError\nok: non-int attempts raises ValueError\nok: negative backoff raises ValueError\nok: CLI exits 2 with no args\nok: CLI exits 2 on attempts=0\nok: CLI exits 2 on non-numeric attempts\nok: CLI exits 2 on unknown option\nok: CLI exits 2 on --attempts without value\nok: CLI treats args after -- as the command, not options\n\nResults: 27/27 checks passed",
   "gates": {
     "v": 1,
-    "commit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
+    "commit": "2444b5cef80cb035c07db5c01e245dd9377a0d58",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47071092954",
-    "tested_sha": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47073719786",
+    "tested_sha": "2444b5cef80cb035c07db5c01e245dd9377a0d58",
+    "check_from": "base",
     "base_sha": "3c0bde8c4c8fbedea2643929be3c3131858c9047",
-    "check_sha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
+    "check_sha256": "787d9db6c86c883fddcc54d97929754c8ee65f3fc3654ca093fae5dc474fc6d1",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T09:11:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
