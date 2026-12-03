@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "oak-release-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "b8c57f2b7ca827392ba6759c55fc6c2317afe013",
-  "tree": "35b4a816a5c6a1ebcffd8708d3ed90c0171c3856",
-  "check_sha256": "af943216108b1284206c9bd232e687aed0a192141b0ab471002daec665d2d0f8",
-  "at": "2026-12-03T04:50:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038158725",
-  "tail": "ok: CLI match exits 0\nok: CLI mismatch exits 1, --json parses\nok: CLI exits 2 without paths\nok: CLI exits 2 with one path\nok: CLI exits 2 on unknown flag\nok: CLI unreadable exits 1, not match\n\nResults: 18/18 checks passed",
+  "sha": "669a6a668b41924ab09bda5f7177eb3a37b490e7",
+  "tree": "7b6ea657e2b7277e00c1f1d3c72c4316442560bb",
+  "check_sha256": "d4addef142dbd6ac8032eb6c26e3844cb1a7eaaeb98ce0d5988dc3100e1533e0",
+  "at": "2026-12-03T06:45:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47052392128",
+  "tail": "ok: None expected raises ValueError\nok: int expected raises ValueError\nok: saved without disclosure raises ValueError\nFAIL: CLI missing expected disclosure exits 1\nok: CLI exits 2 without --disclosure-file\nok: CLI exits 2 without path\nok: CLI exits 2 with two paths\nok: CLI exits 2 on --disclosure-file without value\nFAIL: CLI --commit override exits 0 on matching text read\nok: CLI exits 2 on unknown flag\n\nResults: 31/33 checks passed",
   "gates": {
     "v": 1,
-    "commit": "b8c57f2b7ca827392ba6759c55fc6c2317afe013",
+    "commit": "669a6a668b41924ab09bda5f7177eb3a37b490e7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,26 +28,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038158725",
-    "tested_sha": "b8c57f2b7ca827392ba6759c55fc6c2317afe013",
-    "check_from": "same-change",
-    "base_sha": "a1b0f2056d8ee91449e6dfb1d4886f166ba6f2c4",
-    "check_sha256": "af943216108b1284206c9bd232e687aed0a192141b0ab471002daec665d2d0f8",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47052392128",
+    "tested_sha": "669a6a668b41924ab09bda5f7177eb3a37b490e7",
+    "check_from": "none",
+    "base_sha": "b8c57f2b7ca827392ba6759c55fc6c2317afe013",
+    "check_sha256": "d4addef142dbd6ac8032eb6c26e3844cb1a7eaaeb98ce0d5988dc3100e1533e0",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T05:05:40Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
