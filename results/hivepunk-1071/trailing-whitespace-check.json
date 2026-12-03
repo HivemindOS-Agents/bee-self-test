@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "trailing-whitespace-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "dfd475990649c25f3625f9adc9e2598b29b643b1",
+  "tree": "ffb72e4899ddbeecf5c85ab88ca068a6329e42f5",
+  "check_sha256": "f596ada5f156c0232fef3b4fb6f7bbc5f6488a272af89df04b350f5ca1d8dc95",
+  "at": "2026-12-03T05:23:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042175908",
+  "tail": "ok: non-text input raises ValueError\nok: CLI clean exits 0\nok: CLI findings exit 1 with file:line\nok: CLI --json parses, aggregates\nok: CLI unreadable exits 1\nok: CLI exits 2 without path\nok: CLI exits 2 on unknown flag\n\nResults: 26/26 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "dfd475990649c25f3625f9adc9e2598b29b643b1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042175908",
+    "tested_sha": "dfd475990649c25f3625f9adc9e2598b29b643b1",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f596ada5f156c0232fef3b4fb6f7bbc5f6488a272af89df04b350f5ca1d8dc95",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
