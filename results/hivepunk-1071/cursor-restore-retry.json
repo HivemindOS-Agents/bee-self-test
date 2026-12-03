@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "cursor-restore-retry",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
-  "tree": "55ad3d09d0446e33f48df4cab4703a2119ee670e",
-  "check_sha256": "22c9e09c4f50655e9ae699d54cb6541f42f29dee55dcdea8fecb225c97e2cb1e",
-  "at": "2026-12-03T12:14:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47103625776",
-  "tail": "ok: CLI exits 2 on zero timeout\nok: CLI exits 2 on duplicated --json\nok: run_check raises ValueError for empty command\nok: run_check raises ValueError for attempts=0\nok: run_check raises ValueError for timeout too large\nok: run_check raises ValueError for negative delay\n\nResults: 27/27 checks passed",
+  "sha": "cf8cf253f8bf5f5e16517250f22f98c18d127dc1",
+  "tree": "a8c5cbb54f66b9d0c56a0be4a58c0b1a587a5050",
+  "check_sha256": "88e3c78e4cd6567ecff80a6651f20f598bb132355a2011f5d09d7c04ddfdf95a",
+  "at": "2026-12-03T17:40:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47165033398",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/cursor-restore-retry/self_test.py\", line 81, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/cursor-restore-retry/self_test.py\", line 42, in main\n    check(p[\"completed\"] is True and p[\"retry_count\"] == 2 and p[\"max_attempt\"] == 2 and p[\"last_marker\"] == \"sync-done\" and p[\"source\"].startswith(\"saved-export\"), \"parse completed fixture\")\n                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'startswith'",
   "gates": {
     "v": 1,
-    "commit": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
+    "commit": "cf8cf253f8bf5f5e16517250f22f98c18d127dc1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47103625776",
-    "tested_sha": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
-    "check_from": "base",
-    "base_sha": "5f392b68c9064f996db8b6335cf16e387f0e200a",
-    "check_sha256": "22c9e09c4f50655e9ae699d54cb6541f42f29dee55dcdea8fecb225c97e2cb1e",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47165033398",
+    "tested_sha": "cf8cf253f8bf5f5e16517250f22f98c18d127dc1",
+    "check_from": "none",
+    "base_sha": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
+    "check_sha256": "88e3c78e4cd6567ecff80a6651f20f598bb132355a2011f5d09d7c04ddfdf95a",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T12:29:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
