@@ -3,15 +3,15 @@
   "tool": "uniswap-v4-hook-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
-  "tree": "0c216e9bddc3456dd46913ca5174eff5ea318ece",
-  "check_sha256": "20f8b081bfc9604869344e1382664c4c9f6bf9b2a7f4ba16304bdfb4a9608ba4",
-  "at": "2026-12-03T04:19:16Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47034320210",
-  "tail": "ok   missing directory rejected\nok   no scannable files rejected\nok   CLI text mode on full fixture\nok   --fail-if-missing exits 1 when points absent\nok   CLI --json mode parses with 9 points\nok   CLI missing dir exits 2\n\nSELF-TEST PASSED (10 check(s))",
+  "sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
+  "tree": "c2650a595c287578e7e71ad13db318bb70eb681e",
+  "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
+  "at": "2026-12-03T04:35:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47036352598",
+  "tail": "ok   CLI text mode on full fixture\nok   --fail-if-missing exits 1 when points absent\nok   CLI --json mode parses with 14 points, no compliance key\nok   CLI --compliance --json: 7 covered points\nok   CLI --compliance text mode shows gaps on empty fixture\nok   CLI missing dir exits 2\n\nSELF-TEST PASSED (16 check(s))",
   "gates": {
     "v": 1,
-    "commit": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "commit": "562efae8b7ecbf5e320618c2741c3f358992361e",
     "refused": false,
     "d1": [
       {
@@ -28,6 +28,16 @@
         "path": "tools/uniswap-v4-hook-check/src/Swap.sol",
         "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
         "refuses": false
+      },
+      {
+        "path": "tools/uniswap-v4-hook-check/src/Allow.sol",
+        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/uniswap-v4-hook-check/src/Gate.sol",
+        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
+        "refuses": false
       }
     ],
     "d5": [],
@@ -40,25 +50,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47034320210",
-    "tested_sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47036352598",
+    "tested_sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
     "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "20f8b081bfc9604869344e1382664c4c9f6bf9b2a7f4ba16304bdfb4a9608ba4",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
-    "new_check_on_base": "not-run",
-    "signal": "new-check",
-    "would_block": false,
+    "base_sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T04:34:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
