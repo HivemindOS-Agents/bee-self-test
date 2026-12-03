@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "table-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f8bdaf50639b3969b768f9676d44fdbb9639594d",
+  "tree": "5e1cbba8de55cfa1f590898b6f70c43429fb2fce",
+  "check_sha256": "3f7dab01188998429848a5af5ea8572665e218c7a676c75340734dd7ab693269",
+  "at": "2026-12-03T05:06:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47040153562",
+  "tail": "ok: non-text input raises ValueError\nok: CLI clean exits 0\nok: CLI mismatch exits 1 with table/line\nok: CLI --json parses, 2 tables\nok: CLI exits 2 without path\nok: CLI exits 2 on unknown flag\nok: CLI unreadable file exits 1, not clean\n\nResults: 21/21 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "f8bdaf50639b3969b768f9676d44fdbb9639594d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47040153562",
+    "tested_sha": "f8bdaf50639b3969b768f9676d44fdbb9639594d",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "3f7dab01188998429848a5af5ea8572665e218c7a676c75340734dd7ab693269",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
