@@ -1,0 +1,61 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "uniswap-v4-hook-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+  "tree": "0c216e9bddc3456dd46913ca5174eff5ea318ece",
+  "check_sha256": "20f8b081bfc9604869344e1382664c4c9f6bf9b2a7f4ba16304bdfb4a9608ba4",
+  "at": "2026-12-03T04:19:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47034320210",
+  "tail": "ok   missing directory rejected\nok   no scannable files rejected\nok   CLI text mode on full fixture\nok   --fail-if-missing exits 1 when points absent\nok   CLI --json mode parses with 9 points\nok   CLI missing dir exits 2\n\nSELF-TEST PASSED (10 check(s))",
+  "gates": {
+    "v": 1,
+    "commit": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/uniswap-v4-hook-check/src/PoolManager.sol",
+        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/uniswap-v4-hook-check/src/Plain.sol",
+        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/uniswap-v4-hook-check/src/Swap.sol",
+        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47034320210",
+    "tested_sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "20f8b081bfc9604869344e1382664c4c9f6bf9b2a7f4ba16304bdfb4a9608ba4",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
