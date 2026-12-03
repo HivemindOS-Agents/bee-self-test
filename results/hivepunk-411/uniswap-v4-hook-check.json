@@ -3,15 +3,15 @@
   "tool": "uniswap-v4-hook-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
-  "tree": "c2650a595c287578e7e71ad13db318bb70eb681e",
+  "sha": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
+  "tree": "cc302b6689d106bb17fe20c9eeafcc5abbd3e8de",
   "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
-  "at": "2026-12-03T04:35:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47036352598",
+  "at": "2026-12-03T04:51:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038332047",
   "tail": "ok   CLI text mode on full fixture\nok   --fail-if-missing exits 1 when points absent\nok   CLI --json mode parses with 14 points, no compliance key\nok   CLI --compliance --json: 7 covered points\nok   CLI --compliance text mode shows gaps on empty fixture\nok   CLI missing dir exits 2\n\nSELF-TEST PASSED (16 check(s))",
   "gates": {
     "v": 1,
-    "commit": "562efae8b7ecbf5e320618c2741c3f358992361e",
+    "commit": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
     "refused": false,
     "d1": [
       {
@@ -50,25 +50,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47036352598",
-    "tested_sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
-    "check_from": "same-change",
-    "base_sha": "f2e2452c25c15dcda579ea9303e00d18a2cacff7",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038332047",
+    "tested_sha": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
+    "check_from": "base",
+    "base_sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
     "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
-    "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
-    ],
+    "check_edited": false,
+    "base_check": "unchanged",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T04:50:43Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
