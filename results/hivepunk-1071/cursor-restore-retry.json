@@ -3,15 +3,15 @@
   "tool": "cursor-restore-retry",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f34f0eeb242338a1e4aa06994453ecf4fabfc4e9",
-  "tree": "6b0d613bcceb929420e3661b2a843e546b9963c8",
+  "sha": "3c0bde8c4c8fbedea2643929be3c3131858c9047",
+  "tree": "8814fecac8be08706d385c058b622cc4d1a8d837",
   "check_sha256": "8e9f57621ab927da1a59b317c174026556c94adce9038b9bd779a3a0eed293f4",
-  "at": "2026-12-03T06:12:26Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47048204055",
+  "at": "2026-12-03T06:28:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47050264363",
   "tail": "ok: negative bound raises ValueError\nok: string bound raises ValueError\nok: None bound raises ValueError\nok: non-text input raises ValueError\nok: CLI exits 2 without path\nok: CLI exits 2 with two paths\nok: CLI exits 2 on --max-retries without value\nok: CLI exits 2 on negative --max-retries\nok: CLI --max-retries=4 bound respected\nok: CLI exits 2 on unknown flag\n\nResults: 32/32 checks passed",
   "gates": {
     "v": 1,
-    "commit": "f34f0eeb242338a1e4aa06994453ecf4fabfc4e9",
+    "commit": "3c0bde8c4c8fbedea2643929be3c3131858c9047",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47048204055",
-    "tested_sha": "f34f0eeb242338a1e4aa06994453ecf4fabfc4e9",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47050264363",
+    "tested_sha": "3c0bde8c4c8fbedea2643929be3c3131858c9047",
     "check_from": "base",
-    "base_sha": "4f368002e32ab084e1336f6f48e1c5f69a2ba2b0",
+    "base_sha": "f34f0eeb242338a1e4aa06994453ecf4fabfc4e9",
     "check_sha256": "8e9f57621ab927da1a59b317c174026556c94adce9038b9bd779a3a0eed293f4",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T06:27:19Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
