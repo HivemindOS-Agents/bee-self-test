@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "dsh-tracing-plugin-skeleton",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+  "tree": "292a783018b633f39f90fb8fe48e95d6c46ba1ae",
+  "check_sha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e",
+  "at": "2026-12-03T10:42:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47088685524",
+  "tail": "PASS pre-start event state created\nPASS empty event raises ValueError\nPASS CLI demo exits 0\nPASS CLI demo prints 6 records\nPASS CLI demo lifecycle\nPASS CLI demo file matches stdout\nPASS CLI without --demo exits 2\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47088685524",
+    "tested_sha": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
