@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "opp-547-824-uniswap-v4-upgrade-watch",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "69b3504eb750d6755312c38ccd60b6dba8214cc2",
-  "tree": "3ad7c9585e8cd9e9bea28c254dc220445237f072",
+  "sha": "bee18240aad002642c7bb3bcfd69520090e1e1d4",
+  "tree": "c486c2a06091facbe8cdaeed68e2ab1cf155dbd3",
   "check_sha256": "f264638a7fa6dc009c7fa9b5b28117b6ee0518e27ea708a087dc5225e963a0dd",
-  "at": "2026-12-03T00:18:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47002062842",
-  "tail": "FAIL: summarize-terms ['MI355X', 'ROCm', 'gfx950', 'vLLM']\nPASS: synth-valid\nPASS: synth-step-count\nPASS: synth-labels\nPASS: synth-bad-label-flagged\nPASS: readme-present\nPASS: check-report-present\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-03T00:34:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004314523",
+  "tail": "PASS: synth-valid\nPASS: synth-step-count\nPASS: synth-labels\nPASS: synth-bad-label-flagged\nPASS: readme-present\nPASS: check-report-present\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "69b3504eb750d6755312c38ccd60b6dba8214cc2",
+    "commit": "bee18240aad002642c7bb3bcfd69520090e1e1d4",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47002062842",
-    "tested_sha": "69b3504eb750d6755312c38ccd60b6dba8214cc2",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004314523",
+    "tested_sha": "bee18240aad002642c7bb3bcfd69520090e1e1d4",
+    "check_from": "same-change",
     "base_sha": "1aaa433a9f586fe1940ac060f0d5a809d82944a9",
     "check_sha256": "f264638a7fa6dc009c7fa9b5b28117b6ee0518e27ea708a087dc5225e963a0dd",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T00:33:05Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
