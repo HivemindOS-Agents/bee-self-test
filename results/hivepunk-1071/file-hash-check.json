@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "file-hash-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
-  "tree": "c951656422775f38d36febd4e840dbcca1185cde",
-  "check_sha256": "4586b5e6f49104a5963389771d29dddfe732a6de39446669f3dc17704d8b0cc6",
-  "at": "2026-12-03T09:29:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47076428046",
-  "tail": "FAIL: valid entries ok, duplicate path flagged (colon form also parsed)\nok: parse_manifest_text(123) raises ValueError\nok: check_manifest('') raises ValueError\nok: CLI exits 2 with two manifests\nok: CLI exits 2 on unknown flag\nok: CLI exits 2 when the manifest itself is missing\nok: relative paths resolve relative to the manifest directory\nok: base_dir override is honoured\nok: hash_file matches hashlib for binary content\n\nResults: 23/24 checks passed",
+  "sha": "370b04574f8fd11b1e7fef180bcfcbce1a426875",
+  "tree": "a25ca4b069618b161443276eac74539e45ccd25e",
+  "check_sha256": "fbb0f442a6642850acc379a4fb75680aa5ff019f3481c7569f9dd95979e0781a",
+  "at": "2026-12-03T09:45:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47079141497",
+  "tail": "ok: parse_manifest_text(123) raises ValueError\nok: check_manifest('') raises ValueError\nok: CLI exits 2 with two manifests\nok: CLI exits 2 on unknown flag\nok: CLI exits 2 when the manifest itself is missing\nok: relative paths resolve relative to the manifest directory\nok: base_dir override is honoured\nok: hash_file matches hashlib for binary content\n\nResults: 25/25 checks passed",
   "gates": {
     "v": 1,
-    "commit": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
+    "commit": "370b04574f8fd11b1e7fef180bcfcbce1a426875",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47076428046",
-    "tested_sha": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "4586b5e6f49104a5963389771d29dddfe732a6de39446669f3dc17704d8b0cc6",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47079141497",
+    "tested_sha": "370b04574f8fd11b1e7fef180bcfcbce1a426875",
+    "check_from": "same-change",
+    "base_sha": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
+    "check_sha256": "fbb0f442a6642850acc379a4fb75680aa5ff019f3481c7569f9dd95979e0781a",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "passed",
+    "signal": "loosened",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check also passes the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T09:44:14Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
