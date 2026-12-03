@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "dsh-tracing-plugin-skeleton",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3f83390aac22b084140dc45353bfa4e83688abab",
-  "tree": "83c0522e9bad5d0586b4fb1795d99af80bb0b9cd",
-  "check_sha256": "7777e610fa457dc7ff1638dc6720d570a82818f10c02984d94a695c2f0d9dcc9",
-  "at": "2026-12-03T10:58:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47091350743",
-  "tail": "FAIL summary state counts\nPASS empty event raises ValueError\nPASS CLI demo file matches stdout\nPASS CLI without --demo exits 2\nPASS CLI --summarize exits 0\nPASS CLI --summarize matches summarize_records\nPASS CLI --summarize records 5\nPASS CLI --summarize missing file exits 2\nPASS CLI --summarize missing file prints BAD\n--- 1 failure(s) ---",
+  "sha": "15ab134d91fb2fca9e51f4ad5758b638c74cd6e4",
+  "tree": "93a3982d04503d7ec4348c02a583d776bbd7d61c",
+  "check_sha256": "0fb7660844fde55191673a9985faedcc78d98859caaa6415c9a129bfc89f2337",
+  "at": "2026-12-03T11:14:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47093943309",
+  "tail": "PASS empty event raises ValueError\nPASS CLI demo file matches stdout\nPASS CLI without --demo exits 2\nPASS CLI --summarize exits 0\nPASS CLI --summarize matches summarize_records\nPASS CLI --summarize records 5\nPASS CLI --summarize missing file exits 2\nPASS CLI --summarize missing file prints BAD\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "3f83390aac22b084140dc45353bfa4e83688abab",
+    "commit": "15ab134d91fb2fca9e51f4ad5758b638c74cd6e4",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47091350743",
-    "tested_sha": "3f83390aac22b084140dc45353bfa4e83688abab",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47093943309",
+    "tested_sha": "15ab134d91fb2fca9e51f4ad5758b638c74cd6e4",
+    "check_from": "base",
     "base_sha": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
-    "check_sha256": "7777e610fa457dc7ff1638dc6720d570a82818f10c02984d94a695c2f0d9dcc9",
+    "check_sha256": "0fb7660844fde55191673a9985faedcc78d98859caaa6415c9a129bfc89f2337",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T11:13:24Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
