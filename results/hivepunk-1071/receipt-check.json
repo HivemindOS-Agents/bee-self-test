@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "receipt-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+  "tree": "99a5b861e53ab8180654373614fa5403119d113b",
+  "check_sha256": "5ce40882cb05f83fb8cde25b8151616a0911601351b0925e3b84aacbda3bf0d3",
+  "at": "2026-12-03T03:45:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47030081605",
+  "tail": "ok: CLI valid exits 0\nok: CLI invalid exits 1\nok: CLI --json parses\nok: CLI exits 2 without path\nok: CLI exits 2 on unknown flag\nok: CLI unreadable exits 1, not valid\n\nResults: 37/37 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47030081605",
+    "tested_sha": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5ce40882cb05f83fb8cde25b8151616a0911601351b0925e3b84aacbda3bf0d3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
