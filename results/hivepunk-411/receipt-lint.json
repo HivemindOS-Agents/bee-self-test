@@ -3,15 +3,15 @@
   "tool": "receipt-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5ba6cdc35676e02c7f2c449dd6c3733eb60bef82",
-  "tree": "858c6bd5e9d1c766a1eb27d9f6feb4dffbbb236e",
-  "check_sha256": "2cecd6edd1f296e28170a42c80764c295d03d02b7a656d39e6257135d038a472",
-  "at": "2026-12-02T21:42:05Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977089142",
-  "tail": "ok   missing source flagged\nok   placeholder source rejected\nok   decidedBy must be agent\nok   required fields enforced\nok   unknown is never zero or true\nok   filename pattern enforced\n\nSELF-TEST PASSED (9 check(s))",
+  "sha": "214ee34dbbd96de9ac9525dbd475680e929eeecc",
+  "tree": "c9703a00ad6e401d68216a91a61316190eb1ac24",
+  "check_sha256": "bdea05543348d23054a48e0d173d734b04b52f149155e75b5f850424c6eb711c",
+  "at": "2026-12-03T00:56:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47007340893",
+  "tail": "ok   decidedBy must be agent\nok   required fields enforced\nok   unknown is never zero or true\nok   filename pattern enforced\nok   scan: mixed tree exits 1, one line per file\nok   scan: all-pass tree exits 0\n\nSELF-TEST PASSED (11 check(s))",
   "gates": {
     "v": 1,
-    "commit": "5ba6cdc35676e02c7f2c449dd6c3733eb60bef82",
+    "commit": "214ee34dbbd96de9ac9525dbd475680e929eeecc",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977089142",
-    "tested_sha": "5ba6cdc35676e02c7f2c449dd6c3733eb60bef82",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "2cecd6edd1f296e28170a42c80764c295d03d02b7a656d39e6257135d038a472",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47007340893",
+    "tested_sha": "214ee34dbbd96de9ac9525dbd475680e929eeecc",
+    "check_from": "base",
+    "base_sha": "5ba6cdc35676e02c7f2c449dd6c3733eb60bef82",
+    "check_sha256": "bdea05543348d23054a48e0d173d734b04b52f149155e75b5f850424c6eb711c",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-02T21:57:07Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
