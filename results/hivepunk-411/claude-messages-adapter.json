@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "claude-messages-adapter",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
+  "tree": "c2ab4614af05bfc99fe0f72292beee5d5617a590",
+  "check_sha256": "0577a899166ab1f4debcb8a2811cd578e8c5df642014a403104b53921394406f",
+  "at": "2026-12-03T20:42:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47198743896",
+  "tail": "ok   build_request rejects bad role\nok   extract_text joins blocks\nok   extract_tool_uses\nok   normalize_response\nok   adapter.create via mock\nok   adapter wraps client errors\nok   normalize rejects None\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47198743896",
+    "tested_sha": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0577a899166ab1f4debcb8a2811cd578e8c5df642014a403104b53921394406f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
