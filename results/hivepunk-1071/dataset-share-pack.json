@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "dataset-share-pack",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "c59f016f31caf58f10d9b0014a2515652bd31b50",
-  "tree": "244ba0c1813b4385ae865d7fb45670d2c5c8c32e",
+  "sha": "c71de658b013075f330ad4c1b74a7b182afed8f7",
+  "tree": "5d1013b506e84a4555c2edf66d2ad216ce861e76",
   "check_sha256": "8b33f54a1992a0091e872ef9e9592c3eb55fc1c59eb73f7fe12247154ab8f300",
-  "at": "2026-12-03T01:18:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47010366996",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/dataset-share-pack/self_test.py\", line 38, in main\n    table = p.format_table(sample)\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/dataset-share-pack/dataset_share_pack.py\", line 67, in format_table\n    lines.append(\"| %s | %s | %s | %s |\" % (_md_cell(it[\"name\"]), _md_cell(it[\"kind\"]), _md_cell(it[\"url\"]), _md_cell(it[\"description\"])))\n                                                                           ~~^^^^^^^^\nKeyError: 'kind'",
+  "at": "2026-12-03T01:34:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47012624891",
+  "tail": "ok: CLI writes both files\nok: CLI title honoured\nok: table has both urls\nok: CLI exits 2 on invalid\nok: CLI exits 2 on unreadable\nok: CLI exits 2 without file\n\nResults: 22/22 checks passed",
   "gates": {
     "v": 1,
-    "commit": "c59f016f31caf58f10d9b0014a2515652bd31b50",
+    "commit": "c71de658b013075f330ad4c1b74a7b182afed8f7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47010366996",
-    "tested_sha": "c59f016f31caf58f10d9b0014a2515652bd31b50",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47012624891",
+    "tested_sha": "c71de658b013075f330ad4c1b74a7b182afed8f7",
+    "check_from": "base",
     "base_sha": "d074fbe00cfbeab3872d2cfbb6dfdb03afb59a9d",
     "check_sha256": "8b33f54a1992a0091e872ef9e9592c3eb55fc1c59eb73f7fe12247154ab8f300",
     "check_edited": false,
-    "base_check": "not-run",
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T01:33:14Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
