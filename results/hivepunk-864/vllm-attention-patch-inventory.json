@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "vllm-attention-patch-inventory",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "efd1c0a7df7272a5f80e8a5f8b1dbfa3f0bacbd2",
+  "tree": "35d0a0bf2d733ef3c326647a92e0a269df394f27",
+  "check_sha256": "454461efe683a53426a24d44207c8560972a865b1629d737027a4e45b1a5bbf4",
+  "at": "2026-12-03T01:43:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47013845117",
+  "tail": "PASS CLI json round-trips by_function\nPASS CLI csv returns 0\nPASS csv has 3 block rows\nPASS csv row carries function\nPASS missing root returns 2\nPASS empty tree yields 0 blocks\nPASS empty tree yields empty by_function\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "efd1c0a7df7272a5f80e8a5f8b1dbfa3f0bacbd2",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/vllm-attention-patch-inventory/vllm/attention.py",
+        "namedIn": "tools/vllm-attention-patch-inventory/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/vllm-attention-patch-inventory/vllm/model.py",
+        "namedIn": "tools/vllm-attention-patch-inventory/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47013845117",
+    "tested_sha": "efd1c0a7df7272a5f80e8a5f8b1dbfa3f0bacbd2",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "454461efe683a53426a24d44207c8560972a865b1629d737027a4e45b1a5bbf4",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
