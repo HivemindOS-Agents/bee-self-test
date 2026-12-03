@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "line-length-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4e23b6923b9b28c5b4ed92e9377622452e96aac0",
+  "tree": "b744ef03e7e3ff6a56363b38141f99f1bd144f81",
+  "check_sha256": "58c76524184323bee5e4f418c285719e0c75c9dd0ce920473a2b56397511f725",
+  "at": "2026-12-03T05:39:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47044153791",
+  "tail": "ok: zero max raises ValueError\nok: negative max raises ValueError\nok: string max raises ValueError\nok: None max raises ValueError\nok: CLI unreadable exits 1\nok: CLI exits 2 without path\nok: CLI exits 2 on --max without value\nok: CLI exits 2 on non-integer --max\nok: CLI exits 2 on zero --max\nok: CLI exits 2 on unknown flag\n\nResults: 37/37 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "4e23b6923b9b28c5b4ed92e9377622452e96aac0",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47044153791",
+    "tested_sha": "4e23b6923b9b28c5b4ed92e9377622452e96aac0",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "58c76524184323bee5e4f418c285719e0c75c9dd0ce920473a2b56397511f725",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
