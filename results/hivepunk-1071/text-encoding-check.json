@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "text-encoding-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+  "tree": "7443d6166e0f0e874e085111332c982791c8a5cf",
+  "check_sha256": "5efdd6a5e4d45175fbbfb1ac428133a96b8ba04aea5704a8228a707e67be6e73",
+  "at": "2026-12-03T08:07:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47063627614",
+  "tail": "ok: check_text(None) raises ValueError\nok: check_text(123) raises ValueError\nok: check_bytes('text') raises ValueError\nok: check_bytes(None) raises ValueError\nok: check_file missing file unreadable shape\nok: CLI prints file:line findings\nok: CLI --json invalid UTF-8 parses and exits 1\nok: CLI exits 2 without path\nok: CLI exits 2 with two paths\nok: CLI exits 2 on unknown flag\n\nResults: 31/31 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47063627614",
+    "tested_sha": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5efdd6a5e4d45175fbbfb1ac428133a96b8ba04aea5704a8228a707e67be6e73",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
