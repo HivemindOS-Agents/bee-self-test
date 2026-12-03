@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "aeon-skill-schedule-checker",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "58e64b4db9fa6fd3fc978013b23206a5e96b0cc5",
-  "tree": "710b4d8367ff22c6fd9b343639a9cf6bd4df6f17",
+  "sha": "477fd5ae393a15b75353baf6f2a0ddd3671cb6dc",
+  "tree": "f5c94001bd23a5bbfce7b611ec6ca5559b8186db",
   "check_sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
-  "at": "2026-12-03T07:10:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47055759204",
-  "tail": "PASS snapshot dir bad skill and unknown skill rejected\nPASS report from fixtures is labelled\nPASS report from snapshot dir matches fixtures\nPASS dataset from fixtures has label and pinned commit\nPASS dataset CSV and JSONL round trip\nPASS dataset validator accepts good and rejects tampered\nself_test: 20 check(s), 0 failed\nEXIT=0",
+  "at": "2026-12-03T07:27:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47058023292",
+  "tail": "PASS report from fixtures is labelled\nPASS report from snapshot dir matches fixtures\nPASS dataset from fixtures has label and pinned commit\nPASS dataset CSV and JSONL round trip\nPASS dataset validator accepts good and rejects tampered\nFAIL README and ARTIFACTS record status (AssertionError('README missing report note'))\nself_test: 20 check(s), 1 failed\nEXIT=1",
   "gates": {
     "v": 1,
-    "commit": "58e64b4db9fa6fd3fc978013b23206a5e96b0cc5",
+    "commit": "477fd5ae393a15b75353baf6f2a0ddd3671cb6dc",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47055759204",
-    "tested_sha": "58e64b4db9fa6fd3fc978013b23206a5e96b0cc5",
-    "check_from": "base",
-    "base_sha": "dac3e9a5ad9c9847f82d5a6cd2c634be6c76de6d",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47058023292",
+    "tested_sha": "477fd5ae393a15b75353baf6f2a0ddd3671cb6dc",
+    "check_from": "none",
+    "base_sha": "58e64b4db9fa6fd3fc978013b23206a5e96b0cc5",
     "check_sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T07:26:07Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
