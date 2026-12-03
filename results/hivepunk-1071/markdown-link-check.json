@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "markdown-link-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b3a8fec4122f64e4ed0f6f9a383e466e32de93dc",
+  "tree": "a31a9c1674b18c7bcdc2bfa8913f2155d71837d1",
+  "check_sha256": "0ce6dab5b2b542b3fd0cf98bb01fed5e20f92fc06692749f5433d6dd68fb1ee3",
+  "at": "2026-12-03T11:07:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47092807253",
+  "tail": "ok: CLI exits 2 with --json and no files\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on an unknown flag\nok: CLI exits 2 on a short unknown flag\nok: check_markdown('') raises ValueError\nok: check_files([]) raises ValueError\n\nResults: 23/23 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "b3a8fec4122f64e4ed0f6f9a383e466e32de93dc",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/markdown-link-check/sub/deep.md",
+        "namedIn": "tools/markdown-link-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/markdown-link-check/sub/page.md",
+        "namedIn": "tools/markdown-link-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47092807253",
+    "tested_sha": "b3a8fec4122f64e4ed0f6f9a383e466e32de93dc",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0ce6dab5b2b542b3fd0cf98bb01fed5e20f92fc06692749f5433d6dd68fb1ee3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
