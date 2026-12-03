@@ -3,15 +3,15 @@
   "tool": "cyber-security-duplication-census",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f3fc67743ea1429cb6230f8522d3561630c687a3",
-  "tree": "e751eea3455d56bc30dddb00277d931338857efe",
-  "check_sha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091",
-  "at": "2026-12-03T05:29:14Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042876909",
-  "tail": "PASS CSV census matches\nPASS JSONL load count\nPASS CLI flagged exits 1\nPASS CLI prints FLAG line\nPASS CLI unflagged exits 0\nPASS CLI JSON parses\nPASS CLI missing file exits 2\n--- 0 failure(s) ---",
+  "sha": "9dc20ace5116c2b460fccc6f6f69f8f839be3451",
+  "tree": "605576b1867dfe485ffd0dfac341a19b6ed5818b",
+  "check_sha256": "4bee6e8b1f360d5f5f316722505a8c506d72b71cf435ce51c1447239ae550c4f",
+  "at": "2026-12-03T05:45:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47044885986",
+  "tail": "PASS CLI flagged exits 1\nPASS CLI prints FLAG line\nPASS CLI unflagged exits 0\nPASS CLI JSON parses\nPASS CLI --out exits 1 flagged\nPASS CLI --out JSON parses\nPASS CLI missing file exits 2\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+    "commit": "9dc20ace5116c2b460fccc6f6f69f8f839be3451",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042876909",
-    "tested_sha": "f3fc67743ea1429cb6230f8522d3561630c687a3",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47044885986",
+    "tested_sha": "9dc20ace5116c2b460fccc6f6f69f8f839be3451",
+    "check_from": "base",
+    "base_sha": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+    "check_sha256": "4bee6e8b1f360d5f5f316722505a8c506d72b71cf435ce51c1447239ae550c4f",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T05:44:29Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
