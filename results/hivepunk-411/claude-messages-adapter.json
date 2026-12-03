@@ -3,15 +3,15 @@
   "tool": "claude-messages-adapter",
   "result": "success",
   "file": "self_test.py",
-  "sha": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
-  "tree": "c2ab4614af05bfc99fe0f72292beee5d5617a590",
-  "check_sha256": "0577a899166ab1f4debcb8a2811cd578e8c5df642014a403104b53921394406f",
-  "at": "2026-12-03T20:42:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47198743896",
-  "tail": "ok   build_request rejects bad role\nok   extract_text joins blocks\nok   extract_tool_uses\nok   normalize_response\nok   adapter.create via mock\nok   adapter wraps client errors\nok   normalize rejects None\nSELF-TEST PASSED",
+  "sha": "e3a2e7090e90594cac7d45f73dc6dbc3bb0fb7a7",
+  "tree": "0358c90d4146bf6430f71df08cb8ced6390c8b01",
+  "check_sha256": "22d8f8f06bb9540be49eb6d24c90a26d11440f5f8549923f1295f0c82573fdfd",
+  "at": "2026-12-03T20:58:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47201630619",
+  "tail": "ok   build_tool_result\nok   run_tool_loop two turns\nok   run_tool_loop handler error is tool_result\nok   run_tool_loop max_turns\nok   run_tool_loop non-callable handler\nok   adapter wraps client errors\nok   normalize rejects None\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
+    "commit": "e3a2e7090e90594cac7d45f73dc6dbc3bb0fb7a7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47198743896",
-    "tested_sha": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "0577a899166ab1f4debcb8a2811cd578e8c5df642014a403104b53921394406f",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47201630619",
+    "tested_sha": "e3a2e7090e90594cac7d45f73dc6dbc3bb0fb7a7",
+    "check_from": "base",
+    "base_sha": "40f34c429ba49cafa4aa9d515f5e85a2598b8e9e",
+    "check_sha256": "22d8f8f06bb9540be49eb6d24c90a26d11440f5f8549923f1295f0c82573fdfd",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T20:57:27Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
