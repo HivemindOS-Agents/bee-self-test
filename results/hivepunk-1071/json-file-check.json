@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "json-file-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c4642a5df9485352bfd17d384be22b98a7b66c26",
+  "tree": "9a5b10101a616a7c7cc54bdd4d34683094b734d6",
+  "check_sha256": "9d9da9354e78c708f9bc8b240390f87139cced8467491b75d6a6b841610ee9c6",
+  "at": "2026-12-03T11:23:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531",
+  "tail": "FAIL: clean padded object file is ok\nFAIL: duplicate key reports the later line 3\nok: CLI exits 2 with --json and no files\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on an unknown flag\nok: CLI exits 2 on a short unknown flag\nok: check_json('') raises ValueError\nok: check_files([]) raises ValueError\n\nResults: 30/32 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c4642a5df9485352bfd17d384be22b98a7b66c26",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47095456531",
+    "tested_sha": "c4642a5df9485352bfd17d384be22b98a7b66c26",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "9d9da9354e78c708f9bc8b240390f87139cced8467491b75d6a6b841610ee9c6",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
