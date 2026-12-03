@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-667",
+  "tool": "parquet-close-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "6fb653710451f1feba772c514db0798e2e325870",
+  "tree": "576f1f866cfc3aa2eea678050da64959b5314e9b",
+  "check_sha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
+  "at": "2026-12-03T20:30:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47196557983",
+  "tail": "Traceback (most recent call last):\n                             ~~~~~~~~~~~~^\n        blob, (\"code\",), (\"time\",))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/parquet-close-check/close_check.py\", line 154, in analyse\n    raise ParseError(\n        \"decoded {} codes and {} times; encodings may not be PLAIN\".format(\n            len(codes), len(times)))\nclose_check.ParseError: decoded 0 codes and 0 times; encodings may not be PLAIN",
+  "gates": {
+    "v": 1,
+    "commit": "6fb653710451f1feba772c514db0798e2e325870",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47196557983",
+    "tested_sha": "6fb653710451f1feba772c514db0798e2e325870",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
