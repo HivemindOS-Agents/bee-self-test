@@ -3,15 +3,15 @@
   "tool": "cursor-restore-retry",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "525360696921c2f2bd97fac63bcc0df44e64bdb0",
-  "tree": "f8c45f6ee97462b1a486c40d8e2b14f5bad402bd",
+  "sha": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
+  "tree": "3062aa2fce142e5dcdba274f5ae70351fb7ee22a",
   "check_sha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
-  "at": "2026-12-03T08:40:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47068544293",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/cursor-restore-retry/self_test.py\", line 55, in main\n    r = c.run_restore(cmd, attempts=3, backoff=0, log_path=str(log))\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/cursor-restore-retry/cursor_restore_wrap.py\", line 101, in run_restore\n    _now(), attempt, attempts, code, duration, outcome, note).rstrip())\n                                                              ^^^^^^\nAttributeError: 'tuple' object has no attribute 'rstrip'",
+  "at": "2026-12-03T08:56:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47071092954",
+  "tail": "FAIL: succeeds after two retries\nFAIL: log records failed attempts and retry delays\nok: empty command raises ValueError\nok: attempts=0 raises ValueError\nok: CLI exits 2 with no args\nok: CLI exits 2 on attempts=0\nok: CLI exits 2 on non-numeric attempts\nok: CLI exits 2 on unknown option\nok: CLI exits 2 on --attempts without value\nok: CLI treats args after -- as the command, not options\n\nResults: 25/27 checks passed",
   "gates": {
     "v": 1,
-    "commit": "525360696921c2f2bd97fac63bcc0df44e64bdb0",
+    "commit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47068544293",
-    "tested_sha": "525360696921c2f2bd97fac63bcc0df44e64bdb0",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47071092954",
+    "tested_sha": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
     "check_from": "none",
     "base_sha": "3c0bde8c4c8fbedea2643929be3c3131858c9047",
     "check_sha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T08:55:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
