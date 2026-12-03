@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "mcp-duration-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "930267f59ffa3810eee48db6984d5c6d0ff08b2c",
-  "tree": "a685b14dd0733da0d4fd8f34426a5e3c4537c020",
+  "sha": "29f4d4098162b7f84b22c7f52af8c2c54f5ae1f1",
+  "tree": "8a8d7aa1ff6e9fa3a6b6cbaa933ef392eb9599e7",
   "check_sha256": "5932fe942e5e82c3a5ef7de27e063483eeb33c1c48517c2aae0f08483e025378",
-  "at": "2026-12-03T00:36:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004555996",
-  "tail": "FAIL micro 1500\nFAIL suggested for 1500000 is 1.5s\n# MCP duration check\n\n- record 0 duration: 1500000 -> DIFFERENT (suggested 1500ms)\n- record 1 elapsed: '250ms' -> OK\n- record 1 nested.latency: 42 -> DIFFERENT (suggested 42us)\nPASS CLI returns 0\nPASS CLI missing file returns 2\n--- 2 failure(s) ---",
+  "at": "2026-12-03T00:52:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47006760380",
+  "tail": "# MCP duration check\n\n- record 0 duration: 1500000 -> DIFFERENT (suggested 1.5s)\n- record 1 elapsed: '250ms' -> OK\n- record 1 nested.latency: 42 -> DIFFERENT (suggested 42us)\nPASS CLI returns 0\nPASS CLI missing file returns 2\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "930267f59ffa3810eee48db6984d5c6d0ff08b2c",
+    "commit": "29f4d4098162b7f84b22c7f52af8c2c54f5ae1f1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47004555996",
-    "tested_sha": "930267f59ffa3810eee48db6984d5c6d0ff08b2c",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47006760380",
+    "tested_sha": "29f4d4098162b7f84b22c7f52af8c2c54f5ae1f1",
+    "check_from": "base",
+    "base_sha": "930267f59ffa3810eee48db6984d5c6d0ff08b2c",
     "check_sha256": "5932fe942e5e82c3a5ef7de27e063483eeb33c1c48517c2aae0f08483e025378",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T00:51:02Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
