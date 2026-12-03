@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-oak-release-check-280b9aa",
+  "result": "REPRODUCED",
+  "observed": "passed, 27/27",
+  "scorerCommit": "280b9aac2d2feda55a93b05aeb4c32d9757f24e6",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-03T21:01:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47202148585",
+  "set_sha256": "2af115feeb67a8327dd1fca5f7777c64ff0f95cd984b1accb4b895306941525d",
+  "sealed_at": "2026-12-03T14:57:17Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
