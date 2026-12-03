@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-qwen-backlog-check-25acd2c",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "25acd2ccd276375bcd6007ec0a99407deeb2769d",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-03T22:16:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47215503056",
+  "set_sha256": "6fda837dc0dc3be3d8c75504a9c875c91cc3557edbb981f60820e111db818a39",
+  "sealed_at": "2026-12-03T21:52:44Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
