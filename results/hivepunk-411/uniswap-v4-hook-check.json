@@ -3,15 +3,15 @@
   "tool": "uniswap-v4-hook-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
-  "tree": "cc302b6689d106bb17fe20c9eeafcc5abbd3e8de",
-  "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
-  "at": "2026-12-03T04:51:56Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038332047",
-  "tail": "ok   CLI text mode on full fixture\nok   --fail-if-missing exits 1 when points absent\nok   CLI --json mode parses with 14 points, no compliance key\nok   CLI --compliance --json: 7 covered points\nok   CLI --compliance text mode shows gaps on empty fixture\nok   CLI missing dir exits 2\n\nSELF-TEST PASSED (16 check(s))",
+  "sha": "9906157823b6f23e76159e7af71cc0a464dd390c",
+  "tree": "90f78246bb3b84c5da6f06f91dd22648c18095ce",
+  "check_sha256": "6293d893ce231c3e5f70ffa4b509522d85e71d45746724f4ac93d6f7c0509e3b",
+  "at": "2026-12-03T11:09:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47093131933",
+  "tail": "ok   CLI text/json/compliance modes and --fail-if-missing\nok   Markdown render: sections, counts, rows, escaping\nok   report file: new parent dirs created, tree unchanged\nok   --report CLI: text, json key, unwritable path exits 2\nok   --fail-if-compliance-gap: exit 1 on empty, 0 on full\nok   --compliance alone exits 0 even with gaps\n\nSELF-TEST PASSED (14 check(s))",
   "gates": {
     "v": 1,
-    "commit": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
+    "commit": "9906157823b6f23e76159e7af71cc0a464dd390c",
     "refused": false,
     "d1": [
       {
@@ -21,21 +21,6 @@
       },
       {
         "path": "tools/uniswap-v4-hook-check/src/Plain.sol",
-        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/uniswap-v4-hook-check/src/Swap.sol",
-        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/uniswap-v4-hook-check/src/Allow.sol",
-        "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/uniswap-v4-hook-check/src/Gate.sol",
         "namedIn": "tools/uniswap-v4-hook-check/self_test.py",
         "refuses": false
       }
@@ -50,23 +35,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47038332047",
-    "tested_sha": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47093131933",
+    "tested_sha": "9906157823b6f23e76159e7af71cc0a464dd390c",
     "check_from": "base",
-    "base_sha": "562efae8b7ecbf5e320618c2741c3f358992361e",
-    "check_sha256": "12a31d3eee069661af5ae554a6864e6c6c05040db9229d3a57da5880d5088d1a",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd",
+    "check_sha256": "6293d893ce231c3e5f70ffa4b509522d85e71d45746724f4ac93d6f7c0509e3b",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T05:07:03Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
