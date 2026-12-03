@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-667",
   "tool": "parquet-close-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "6fb653710451f1feba772c514db0798e2e325870",
-  "tree": "576f1f866cfc3aa2eea678050da64959b5314e9b",
-  "check_sha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
-  "at": "2026-12-03T20:30:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47196557983",
-  "tail": "Traceback (most recent call last):\n                             ~~~~~~~~~~~~^\n        blob, (\"code\",), (\"time\",))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/parquet-close-check/close_check.py\", line 154, in analyse\n    raise ParseError(\n        \"decoded {} codes and {} times; encodings may not be PLAIN\".format(\n            len(codes), len(times)))\nclose_check.ParseError: decoded 0 codes and 0 times; encodings may not be PLAIN",
+  "sha": "826170e8cde32e420135fff6fa18258d4dbafe47",
+  "tree": "2673190b24e5b751199c23c8ae57d1f83c206363",
+  "check_sha256": "d61a67c44287fd6d8941718284f22eec8b3723d649a887ee169d893954401524",
+  "at": "2026-12-03T23:33:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47228430109",
+  "tail": "footer located: True\nmissing codes: ['900001', '900002'] expected: ['900001', '900002']\nreport matches: True\nrows read: 3 expected: 3\ntruncated file rejected: True\nunknown code column rejected: True\nno NOT_READ codes on clean file: True\nPASS: all 7 checks succeeded",
   "gates": {
     "v": 1,
-    "commit": "6fb653710451f1feba772c514db0798e2e325870",
+    "commit": "826170e8cde32e420135fff6fa18258d4dbafe47",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47196557983",
-    "tested_sha": "6fb653710451f1feba772c514db0798e2e325870",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47228430109",
+    "tested_sha": "826170e8cde32e420135fff6fa18258d4dbafe47",
+    "check_from": "same-change",
+    "base_sha": "6fb653710451f1feba772c514db0798e2e325870",
+    "check_sha256": "d61a67c44287fd6d8941718284f22eec8b3723d649a887ee169d893954401524",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T21:29:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
