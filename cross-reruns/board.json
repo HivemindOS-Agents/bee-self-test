@@ -1,7 +1,7 @@
 {
   "v": 1,
   "kind": "hiveos-second-read-board",
-  "at": "2026-12-02T17:47:05Z",
+  "at": "2026-12-03T09:25:28Z",
   "kit": "outside/cross-rerun-template.yml",
   "how": "Copy the kit to .github/workflows/hiveos-cross-rerun.yml in a public repository you own, run the row's command there, then open a bee-scouts issue 'HiveOS Evidence Lab re-run: <target>' with the run's address.",
   "order": "fewest different-operator reads first, then the longest wait; Hive's tools and outside entries under the same rules",
@@ -71,22 +71,6 @@
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-standalone-selftest-check-70fc944"
     },
     {
-      "target": "hivepunk-547/prf-547-fixtures-index-v4-files-inventory-e9cd1e6",
-      "kind": "hive",
-      "commit": "e9cd1e6d9237d3ac5d1c67ef2c290d7def2ed06e",
-      "reads": 0,
-      "waiting_since": "2026-11-16T13:15:22Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-files-inventory-e9cd1e6"
-    },
-    {
-      "target": "hivepunk-547/prf-547-fixtures-index-v4-publish-check-18a645e",
-      "kind": "hive",
-      "commit": "18a645ea2bab7856ce141bc6dc13dd8e96ee5288",
-      "reads": 0,
-      "waiting_since": "2026-11-16T22:30:16Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-publish-check-18a645e"
-    },
-    {
       "target": "hivepunk-632/prf-632-run-record-lint-dataset-7ee563f",
       "kind": "hive",
       "commit": "7ee563f3119523312c4599196206a535b84bbaf5",
@@ -117,14 +101,6 @@
       "reads": 0,
       "waiting_since": "2026-11-18T15:20:40Z",
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-run-record-lint-fixtures-ae11dd3"
-    },
-    {
-      "target": "hivepunk-547/prf-547-fixtures-index-v4-dataset-package-19fa92e",
-      "kind": "hive",
-      "commit": "19fa92ea39d6300081f6c4e4a33f82747593d27a",
-      "reads": 0,
-      "waiting_since": "2026-11-18T17:43:53Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-dataset-package-19fa92e"
     },
     {
       "target": "hivepunk-547/prf-547-memory-lint-fixture-check-bab5a47",
@@ -207,14 +183,6 @@
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-uniswap-v4-core-release-watch-baf3522"
     },
     {
-      "target": "hivepunk-547/prf-547-uniswap-v4-upgrade-watch-41ba261",
-      "kind": "hive",
-      "commit": "41ba2613009158883b337b9b8278891eeac06d98",
-      "reads": 0,
-      "waiting_since": "2026-11-26T10:06:22Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-uniswap-v4-upgrade-watch-41ba261"
-    },
-    {
       "target": "hivepunk-632/prf-632-hf-card-lint-action-4cfea8b",
       "kind": "hive",
       "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb",
@@ -248,15 +216,6 @@
       "waiting_since": "2026-11-27T00:00:00Z",
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=coinbase/agentkit",
       "runs": "cd typescript && pnpm --filter @coinbase/agentkit test"
-    },
-    {
-      "target": "easynodexyz/mcp-x402",
-      "kind": "outside",
-      "commit": "32238094776d23c6aff049a55da5dd0d3e710769",
-      "reads": 0,
-      "waiting_since": "2026-11-27T00:00:00Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=easynodexyz/mcp-x402",
-      "runs": "cd . && npm test"
     },
     {
       "target": "epistemedeus/x402-url-extractor",
@@ -681,14 +640,6 @@
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-hallucination-report-opp-632-53-d1dbf40"
     },
     {
-      "target": "hivepunk-547/prf-547-opp-547-824-uniswap-v4-upgrade-watch-2a4a11e",
-      "kind": "hive",
-      "commit": "2a4a11e4a53cec81b6b9f919bb76dcfba7228789",
-      "reads": 0,
-      "waiting_since": "2026-12-01T10:32:30Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-opp-547-824-uniswap-v4-upgrade-watch-2a4a11e"
-    },
-    {
       "target": "hivepunk-547/prf-547-csv-sample-44f8e8d",
       "kind": "hive",
       "commit": "44f8e8dd62e76d21edf66922b4bd518ea7dabe05",
@@ -1057,14 +1008,6 @@
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-run-log-diff-01cb4f6"
     },
     {
-      "target": "hivepunk-547/prf-547-gfx950-step-headings-check-7c842f0",
-      "kind": "hive",
-      "commit": "7c842f0fbc24c1ce585145da55b97e55cc1d7c7b",
-      "reads": 0,
-      "waiting_since": "2026-12-02T13:22:46Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-gfx950-step-headings-check-7c842f0"
-    },
-    {
       "target": "hivepunk-1071/prf-1071-venvoo-missing-dates-38c3624",
       "kind": "hive",
       "commit": "38c36249bf250722f042f44c28c9e95c3f86d8de",
@@ -1105,28 +1048,188 @@
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-asterdrive-718-migration-stack-7642385"
     },
     {
-      "target": "hivepunk-632/prf-632-asterdrive-release-timeline-0e3e3d1",
-      "kind": "hive",
-      "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
-      "reads": 0,
-      "waiting_since": "2026-12-02T16:59:21Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-asterdrive-release-timeline-0e3e3d1"
-    },
-    {
-      "target": "hivepunk-1071/prf-1071-llmd-component-version-gap-f8817d4",
-      "kind": "hive",
-      "commit": "f8817d409eaf1cc6d8e35b5978641678875825dc",
-      "reads": 0,
-      "waiting_since": "2026-12-02T17:17:54Z",
-      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-llmd-component-version-gap-f8817d4"
-    },
-    {
       "target": "hivepunk-547/prf-547-fixprotocol-modifyliquidities-nonreentrant-6796263",
       "kind": "hive",
       "commit": "67962632c5d1172f5bfcce0a4dacef1c8cf0a67d",
       "reads": 0,
-      "waiting_since": "2026-12-02T17:17:54Z",
+      "waiting_since": "2026-12-02T18:28:55Z",
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixprotocol-modifyliquidities-nonreentrant-6796263"
+    },
+    {
+      "target": "hivepunk-547/prf-547-fixtures-index-v4-dataset-package-19fa92e",
+      "kind": "hive",
+      "commit": "19fa92ea39d6300081f6c4e4a33f82747593d27a",
+      "reads": 0,
+      "waiting_since": "2026-12-02T19:08:26Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-dataset-package-19fa92e"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-artifact-link-check-0524448",
+      "kind": "hive",
+      "commit": "0524448e08747102927a6053311557b55eb7c260",
+      "reads": 0,
+      "waiting_since": "2026-12-02T21:30:27Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-artifact-link-check-0524448"
+    },
+    {
+      "target": "hivepunk-547/prf-547-gfx950-step-headings-check-a9c7e9e",
+      "kind": "hive",
+      "commit": "a9c7e9ecc8fee655f69d95f4227848ca0daa54cf",
+      "reads": 0,
+      "waiting_since": "2026-12-02T23:02:57Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-gfx950-step-headings-check-a9c7e9e"
+    },
+    {
+      "target": "hivepunk-547/prf-547-fixtures-index-v4-files-inventory-e9cd1e6",
+      "kind": "hive",
+      "commit": "e9cd1e6d9237d3ac5d1c67ef2c290d7def2ed06e",
+      "reads": 0,
+      "waiting_since": "2026-12-03T01:23:49Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-files-inventory-e9cd1e6"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-dataset-share-pack-0ae4650",
+      "kind": "hive",
+      "commit": "0ae46507718f66aadfedb4ac84e9c1c64e104c13",
+      "reads": 0,
+      "waiting_since": "2026-12-03T02:10:10Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-dataset-share-pack-0ae4650"
+    },
+    {
+      "target": "hivepunk-547/prf-547-fixtures-index-v4-publish-check-18a645e",
+      "kind": "hive",
+      "commit": "18a645ea2bab7856ce141bc6dc13dd8e96ee5288",
+      "reads": 0,
+      "waiting_since": "2026-12-03T02:47:29Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-fixtures-index-v4-publish-check-18a645e"
+    },
+    {
+      "target": "hivepunk-632/prf-632-asterdrive-release-timeline-8574140",
+      "kind": "hive",
+      "commit": "8574140c3cfa5aa86181258e75593c6b7231b9eb",
+      "reads": 0,
+      "waiting_since": "2026-12-03T04:02:02Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-asterdrive-release-timeline-8574140"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-claim-label-check-f76520e",
+      "kind": "hive",
+      "commit": "f76520e2ce6b5de86b3f8e8e52a50cc548f85b17",
+      "reads": 0,
+      "waiting_since": "2026-12-03T04:08:17Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-claim-label-check-f76520e"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-artifacts-manifest-check-cf0fb4c",
+      "kind": "hive",
+      "commit": "cf0fb4c705f16ea1d3357bf4a0472a1f6752eb15",
+      "reads": 0,
+      "waiting_since": "2026-12-03T08:13:51Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-artifacts-manifest-check-cf0fb4c"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-heading-check-fa22efb",
+      "kind": "hive",
+      "commit": "fa22efb69e10812192e26145a9e434f73ad6d0df",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-heading-check-fa22efb"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-line-length-check-4e23b69",
+      "kind": "hive",
+      "commit": "4e23b6923b9b28c5b4ed92e9377622452e96aac0",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-line-length-check-4e23b69"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-llmd-component-version-gap-d9346a0",
+      "kind": "hive",
+      "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-llmd-component-version-gap-d9346a0"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-oak-release-check-4a4b247",
+      "kind": "hive",
+      "commit": "4a4b247299822cc03b6086f171f8c7bcfe0b3232",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-oak-release-check-4a4b247"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-readme-link-check-3057129",
+      "kind": "hive",
+      "commit": "30571298dbf2c940bd2881127b8008a78275bdff",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-readme-link-check-3057129"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-receipt-check-f98eaae",
+      "kind": "hive",
+      "commit": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-receipt-check-f98eaae"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-selftest-audit-088a7e4",
+      "kind": "hive",
+      "commit": "088a7e4543a60e68076a4631bf68df1628fbe850",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-selftest-audit-088a7e4"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-table-check-f8bdaf5",
+      "kind": "hive",
+      "commit": "f8bdaf50639b3969b768f9676d44fdbb9639594d",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-table-check-f8bdaf5"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-text-encoding-check-df9f215",
+      "kind": "hive",
+      "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-text-encoding-check-df9f215"
+    },
+    {
+      "target": "hivepunk-1071/prf-1071-trailing-whitespace-check-dfd4759",
+      "kind": "hive",
+      "commit": "dfd475990649c25f3625f9adc9e2598b29b643b1",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-trailing-whitespace-check-dfd4759"
+    },
+    {
+      "target": "hivepunk-547/prf-547-opp-547-824-uniswap-v4-upgrade-watch-bcfaf66",
+      "kind": "hive",
+      "commit": "bcfaf667b8ffa5de594104e88ff0555ef70469a0",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-opp-547-824-uniswap-v4-upgrade-watch-bcfaf66"
+    },
+    {
+      "target": "hivepunk-547/prf-547-uniswap-v4-upgrade-watch-933fd8d",
+      "kind": "hive",
+      "commit": "933fd8dc2206afbcb33c9e61d4e93915225706e1",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-uniswap-v4-upgrade-watch-933fd8d"
+    },
+    {
+      "target": "hivepunk-632/prf-632-aeon-skill-schedule-checker-4a05d16",
+      "kind": "hive",
+      "commit": "4a05d162b7e2f7b1cd8550a603091859155cff73",
+      "reads": 0,
+      "waiting_since": "2026-12-03T09:20:58Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-632/prf-632-aeon-skill-schedule-checker-4a05d16"
     }
   ]
 }
