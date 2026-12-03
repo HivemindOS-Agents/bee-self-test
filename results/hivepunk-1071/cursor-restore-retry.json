@@ -3,15 +3,15 @@
   "tool": "cursor-restore-retry",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5f392b68c9064f996db8b6335cf16e387f0e200a",
-  "tree": "7d92efd630c13841902f536f73f431521b608d3e",
+  "sha": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
+  "tree": "55ad3d09d0446e33f48df4cab4703a2119ee670e",
   "check_sha256": "22c9e09c4f50655e9ae699d54cb6541f42f29dee55dcdea8fecb225c97e2cb1e",
-  "at": "2026-12-03T11:56:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100703243",
+  "at": "2026-12-03T12:14:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47103625776",
   "tail": "ok: CLI exits 2 on zero timeout\nok: CLI exits 2 on duplicated --json\nok: run_check raises ValueError for empty command\nok: run_check raises ValueError for attempts=0\nok: run_check raises ValueError for timeout too large\nok: run_check raises ValueError for negative delay\n\nResults: 27/27 checks passed",
   "gates": {
     "v": 1,
-    "commit": "5f392b68c9064f996db8b6335cf16e387f0e200a",
+    "commit": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100703243",
-    "tested_sha": "5f392b68c9064f996db8b6335cf16e387f0e200a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47103625776",
+    "tested_sha": "8f65a163caa2045c6ec94208b59c9c7591ccbf9b",
     "check_from": "base",
-    "base_sha": "2444b5cef80cb035c07db5c01e245dd9377a0d58",
+    "base_sha": "5f392b68c9064f996db8b6335cf16e387f0e200a",
     "check_sha256": "22c9e09c4f50655e9ae699d54cb6541f42f29dee55dcdea8fecb225c97e2cb1e",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T12:11:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
