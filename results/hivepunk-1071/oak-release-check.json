@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "oak-release-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "bb8623f3f40087d73f2f19c82343a8fd4300a795",
-  "tree": "80383fc86402f0963111228701b996211406a9d9",
-  "check_sha256": "a5b2636bf6a7bae7dbf0a9f445ebedd03165759b652c5487ffd98bf6caac3e6f",
-  "at": "2026-12-03T12:30:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47106294632",
-  "tail": "FAIL: wrong commit and url are flagged\nFAIL: CLI --json exits 0 and reports ok\nok: CLI exits 1 on wrong commit\nok: CLI exits 1 on parse error\nok: CLI exits 1 on unreadable file\nok: CLI exits 2 with no arguments\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on unknown flag\n\nResults: 15/17 checks passed",
+  "sha": "d8670248465e5f53d0d22728f8c67ec70c6dc928",
+  "tree": "14dcd5fb576e47644776c474c9f8f7a5a6c25ed5",
+  "check_sha256": "5cff12d6baf777c7719413e17c7adf6d5c133b24f3cc242b5d68da31daf05ee2",
+  "at": "2026-12-03T12:47:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47108984202",
+  "tail": "ok: CLI exits 1 on wrong commit\nok: CLI exits 1 on parse error\nok: CLI exits 1 on unreadable file\nok: CLI exits 2 with no arguments\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on unknown flag\n\nResults: 17/17 checks passed",
   "gates": {
     "v": 1,
-    "commit": "bb8623f3f40087d73f2f19c82343a8fd4300a795",
+    "commit": "d8670248465e5f53d0d22728f8c67ec70c6dc928",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,26 +28,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47106294632",
-    "tested_sha": "bb8623f3f40087d73f2f19c82343a8fd4300a795",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47108984202",
+    "tested_sha": "d8670248465e5f53d0d22728f8c67ec70c6dc928",
+    "check_from": "same-change",
     "base_sha": "7455b1ed7f545206569195f0f5b873b3ab728e09",
-    "check_sha256": "a5b2636bf6a7bae7dbf0a9f445ebedd03165759b652c5487ffd98bf6caac3e6f",
+    "check_sha256": "5cff12d6baf777c7719413e17c7adf6d5c133b24f3cc242b5d68da31daf05ee2",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-03T12:45:50Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
