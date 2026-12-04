@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-667",
+  "tool": "lifecycle-hooks-2057",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "3d9d759b42be6b84d6a2de1f7988220d7f6949dd",
+  "tree": "75713d9815bc09cc09e476c748b5b344e0094adb",
+  "check_sha256": "52197821984ba0615dc7d92ac554287366d2f86232d68c1a47d2b552a7c1b0f4",
+  "at": "2026-12-04T08:53:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47301386233",
+  "tail": "validate() problems: []\nhook names: ['pre-connect', 'post-connect', 'remote webhook', 'snippet orchestration'] expected: ['pre-connect', 'post-connect', 'remote webhook', 'snippet orchestration']\nrendered table contains every field verbatim: True\nincomplete manifest rejected: True\nPASS: all 4 checks succeeded",
+  "gates": {
+    "v": 1,
+    "commit": "3d9d759b42be6b84d6a2de1f7988220d7f6949dd",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47301386233",
+    "tested_sha": "3d9d759b42be6b84d6a2de1f7988220d7f6949dd",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "52197821984ba0615dc7d92ac554287366d2f86232d68c1a47d2b552a7c1b0f4",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
