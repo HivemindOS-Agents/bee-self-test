@@ -165,6 +165,7 @@ HELPERS = [
     ("holder_wording", lambda m: m.read_org("o"), "read_org (guard 335's org listing)"),
     ("kept_rules", lambda m: m.fetcher()("o", "547", "f.json"), "fetcher"),
     ("lab_preseed", lambda m: m.http_read(U), "http_read (guards 438, 439 and 444; an unread page reads as not read and fails the check)"),
+    ("lab_snapshot", lambda m: m.http_read(U), "http_read (row 210 snapshot; an unread file writes nothing)"),
     ("launch_fix_guards", lambda m: m.get(U), "get"),
     ("launch_quotes", lambda m: m.read_list(U), "read_list"),
     ("launch_quotes", lambda m: m.rpc_caller(U)("0x" + "0" * 40, "0x"), "rpc_caller"),
