@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "caption-motion-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ab36a26de5a7ef90384c39ea382b70fa01f8a6cd",
+  "tree": "88c9066a1ffc6cc1e1b13bf861175c1bfccdecad",
+  "check_sha256": "e7dd6348e964445bf8899f5a83c52c6c2c07a398e2cf93cc7f880404553a8d21",
+  "at": "2026-12-04T00:04:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47233055358",
+  "tail": "ok   6. report says 10 clips checked\nok   7. report flags clip_003 as MISMATCH\nok   8. report marks clip_006 UNKNOWN\nok   9. report is deterministic\nok   10. missing column exits 2\nok   11. no args exits 2\n\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "ab36a26de5a7ef90384c39ea382b70fa01f8a6cd",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47233055358",
+    "tested_sha": "ab36a26de5a7ef90384c39ea382b70fa01f8a6cd",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "e7dd6348e964445bf8899f5a83c52c6c2c07a398e2cf93cc7f880404553a8d21",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
