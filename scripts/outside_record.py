@@ -276,6 +276,17 @@ def self_test():
     ok(a["state"] == "held" and "passed" not in a and a.get("first_note_at") is None and "held_until" not in a and a["held_at"] == stamp_of(t0),
        f"no note: a week later the hold stays held, no counts, no end date: {a}")
     ok(strip(a) == strip(_read(paid / res)), "no note: paid and free the same")
+    # Row 207: no flip on Monday 7 Dec, at either Monday run (outside-seed 09:00 UTC, outside-batch 12:00 UTC, which
+    # writes no results file at all): a 30 Nov hold with no note, or with a note sent on 3 Dec, stays held at both.
+    hold30 = dict(held, held_at="2026-11-30T21:44:19Z")
+    for at in ("2026-12-07T09:00:00Z", "2026-12-07T12:00:00Z"):
+        for note in (None, "2026-12-03T08:20:00Z"):
+            dd = fresh({res: hold30})
+            nf7 = pathlib.Path(tempfile.mkdtemp(prefix="outside-notes7-")) / "n.jsonl"
+            nf7.write_text(json.dumps({"repo": "acme/tool", "at": note, "issue": "https://x/1", "commit": "a" * 40}) + "\n" if note else "")
+            write(dict(failing, WANT="acme/tool", RUN="r", NOTES_FILE=str(nf7)), dd, parse(at))
+            got7 = _read(dd / res)
+            ok(got7["state"] == "held" and "passed" not in got7, f"Mon 7 Dec {at[11:16]} UTC, note {note}: still held: {got7.get('state')}")
     # An old record still carrying held_until from the run-day clock (the 27 Nov holds) does not flip on its date.
     old = dict(held, held_until=stamp_of(t0 + datetime.timedelta(days=7)))
     old.pop("first_note_at")

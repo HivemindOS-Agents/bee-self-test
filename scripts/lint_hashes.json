@@ -1,0 +1,90 @@
+{
+  "v": 1,
+  "about": "Guard 439's forbidden strings (2 Dec 2026 update row 207, HB-148; 5 Dec), never in plain text in this repository: each is sha256(salt + its lower-case words joined by one space, an apostrophe as '), grouped by its number of words. scripts/lab_preseed.py --lint-text hashes every run of that many words in a line. cased: matches only where the first word starts with a capital, as core's pattern does. core_lint_sha256: the digest of core evidence-lab-preseed.ts EVIDENCE_LAB_PRESEED_LINT as the Lab's index.v2.json publishes it (lab_preseed.lint_digest); --check fails when the live rows differ, and then these hashes are made again from them.",
+  "salt": "hiveos-lab-lint:",
+  "core_lint_sha256": "86f40a514438cfd162712b1d2e2fb8419fb934cdfdcdbbe82805414c563037d7",
+  "rules": [
+    {
+      "kind": "holder gate",
+      "cased": false,
+      "grams": {
+        "2": [
+          "058f25332f145a1cef7e3ae8ce19d764689105f9b3c9dd0d46aedc6d6a0df1c4",
+          "20cc2cc203511095a470f1b8587c324996dd05f04e52514509626478b0d78e88",
+          "2f71e2d1e80350507e4569a44e80d9e6740856d55edc6b3be1809a9798a05cc3",
+          "6fbd456b4a90b9952000bb0e4053e8b8fbd3fa15cbe5e8fc321ac004dc1a9125",
+          "71a00395b569f316e9a4ba6ae6400515bae9cd8df93268cf6b8a9c92228975f6",
+          "750e3b856e60a51fe9bfa3739bfc5165dfa9095dbfaaeb71ca9288f5ba7737a2",
+          "77891edbf9cf59904c53b8cc6886099e32fac8f29bc9eb9af62d0062090e3aa3",
+          "841e6b0ae9887e38700bb2b74261b29dc0b72a07399f8942a94b10323ee70980",
+          "93ce8a95b0094d7ba1e7d86f2464b77ecd269b28d77934809f9870774caa4aff",
+          "a6bc7c814121a1864e8ae3950e410784d345f68ef81dc4d4f14cae0b7581b313",
+          "a6c8122c41fdb9d87ced52346f597686adfbff494bea773622ab7761e32f8fa6",
+          "b21bae2c72acf83ecb868edbb1178358c3410f3311e77f2fd68836e3c61c3703",
+          "c811416681ac59bc96357c1513aaa46d13b8008ccae8af5f5bc482c7e61566f1",
+          "ce9093aaec8a4757ddf9f588ac1f6f13e74c71afbf6a95f5f0625647d4d7f10d",
+          "f09435c04dfcb7dc8833528f1a15a1eb5e661e2a429b373026d9868b3283867b"
+        ],
+        "3": [
+          "466bb559689aa39451d25c6cf77c0901ec9726fe0353802c844e872b85b7493f",
+          "9245b32e865b422ce1086ac6f0779dc93a522aaa0246b1ba297cc3b5b5e2a219",
+          "c35f7ce59f9e9eda9cb24bee9560d1308c7cd711a937e6ecb72f9d072ba64e41",
+          "c629598ae2d3dbe63ae71f0deb10bac7f85f9eedc6f2b9c5601fdb0c8a8508ca",
+          "d65ca561625365ca15fcc66982ae6cfe7ec3eb7574c7fa1c182ca283b4d24bcd"
+        ],
+        "4": [
+          "038900e2d39554eb428e96af9b964cdfc08c4821dbe090df6d6acca8a4ee1f85",
+          "0dc986b321196755610c3c9438071d5bfaf2bc80ab4f2a1e0659bf25b1444d6a",
+          "3c1e4efd3330c7d1feb3cc5ca61bd3ab33a7e3c1b3a37e35b2a3ac77c27ade3c",
+          "4bda91cbf00680bab6204b55b49d2b80a4692ab64d1bb2f7f63cd1952fdc7d20",
+          "75055d8ad9c000a8dff4594aecb3aa1764c7b14b47cfeb88fb3389e48edbcc76",
+          "9e219f6947f8c5d21540d0584f2bb044b2926b49c324fbbedde98cc751b4a1f0",
+          "a5be481d24c6c95019db19ebededd2e4135efef2573871a3e5d47cc64c654426",
+          "df89f2a5607b1685409b8ae7bbd3ffea0dbc98d284018c112016e25dcedecd75"
+        ]
+      }
+    },
+    {
+      "kind": "hand read called checked",
+      "cased": false,
+      "grams": {
+        "1": [
+          "8e7b9715869121f8ff6a99a6a70560cce6a077b434f78c5f8a06b3b343ff992b"
+        ],
+        "2": [
+          "ce73633566811acf71a7a6d7ff79dcdbb29c017eae9de9ffdd653ac952423681",
+          "faf8bf6b524eeddae1c36574a73c20b6f62eb71f991b020d51c564c5e6a8bde3"
+        ],
+        "3": [
+          "0a8b2cb17f0ce1fdc369bffc7e4ec7beb90dd4aea9a9292b21fcd2e01597d84d",
+          "2d32f0873a0790debdcafed870ac1237bba96c5ddc172dc0e9d68884d24d4691",
+          "44ed0b2594d968f5bd308f61b289fabeed206e48502bf649b98021cd3a5afc69",
+          "6ae36f4a83a322cda5c890d327d1389e8cfb5bbfeed6f808fe64a6cbaf043045",
+          "851e23cd04cc48a80a38a4e501e8f02b43b823eeccfee950446293601e4ed3da",
+          "c95c77f4c2d36e30a82660a1aff4c469ab6dcfb1ee38184cbeb889261e205456",
+          "cfd1506f472be82722d4ef0a41db9028427a104ab74b608416651c566b8cec4c"
+        ]
+      }
+    },
+    {
+      "kind": "second chain",
+      "cased": true,
+      "grams": {
+        "1": [
+          "0bcf5893c1f096f12244797872c3f0ed633adabcb7a8f82b35655178766c9cf3",
+          "101bd97ead65e7fdf2d6c02f80a0d49daccf653a21d7a31cdd5c456cbe807a41",
+          "48ea587af40b10b34a62fa64dc6633b25c20ac86d9685808982568dce103f02f",
+          "60adc13c8c04acc6c1dfbcbb9d4f697dedc2c616ac9c36764bc1daa46099c907",
+          "61af05e8d290863aefb15cbd661a743c94b6eb4624c53e7524feb1f0547d7986",
+          "acc1f17273b08cbe0f9ab779dcf0ad826701567550a401106970934d6e62b390",
+          "b9cc1baa6c3a0f7df30985f5073b6bdd6918ae63ef84835b1eebcfd55d9c8fee",
+          "dd4694f82f1fceaa62c566a00e3a902c26897bed72db04aeab2e453e7e182829"
+        ],
+        "2": [
+          "4b0b8c337354fc4e40746e15322c715122b2f31bbab96b64181d1b6c883bb441",
+          "6512a8cf8812e179894e541ca1c23bb26ba6c3917d4f333a839937cc840aa266"
+        ]
+      }
+    }
+  ]
+}

@@ -5,7 +5,15 @@ Until the Lab is announced its outside list is a pre-seed: no Lab page may be in
 could not run may be named, and a held entry's counts show only 7 days after the first note to its project. Notes run
 on rules: none before the announcement, at most 5 a day, never the same text twice. The announcement day and the lint
 patterns come from the Lab's own index (index.v2.json `preseed`, built from the monorepo's core
-evidence-lab-preseed.ts); this file keeps a copy of the patterns and fails when the two differ.
+evidence-lab-preseed.ts); --check fails when the live patterns differ from the ones this guard was written for.
+
+Guard 439's forbidden strings are never plain text in this repository (row 207, 5 Dec): scripts/lint_hashes.json holds
+the sha256 of each forbidden phrase's lower-case words (salted, one space between words, an apostrophe as '), grouped
+by how many words it has, and `lint` hashes every run of that many words in a line and matches. A rule marked `cased`
+(a chain's name) matches only where its first word starts with a capital, as the core pattern does. The core patterns
+themselves are compared by their digest (`core_lint_sha256`, the sha256 of the rows as compact JSON). A hash of a
+short common phrase can be found again by trying phrases; this keeps the strings out of a search and a casual read,
+not out of a determined one.
 
   lab_preseed.py --check            guard 438 and the notes half of 439, against the live Lab and this repository
   lab_preseed.py --lint-text FILE.. guard 439: the old holder-gate phrase, a hand read called "checked", a second
@@ -19,35 +27,52 @@ evidence-lab-preseed.ts); this file keeps a copy of the patterns and fails when 
 
 The slight mentions (the Explorer's Lab link, the /agents page and the autonomy docs) are not checked here and are never
 required to go. Reads public pages only; runs no outside code."""
-import datetime, json, os, pathlib, re, sys, urllib.error, urllib.request
+import base64, datetime, hashlib, json, os, pathlib, re, sys, urllib.error, urllib.request
 
 LAB = "https://evidence.hivemindos.app"
 LEDGER = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/outside/lab-invites.jsonl"
 PAGES = ["/", "/agents/", "/methodology/", "/sources/", "/corrections/", "/status/", "/about/", "/developers/"]
 NOTES_PER_DAY = 5
-# The same list as core evidence-lab-preseed.ts EVIDENCE_LAB_PRESEED_LINT (kind, pattern, flags); --check compares the
-# copy the live index publishes. Not GitChecker's exact strings, which are not in this repository.
-LINT = [
-    ("holder gate", "\\b(?:Liam|the holder|the owner|a holder)['’]s (?:yes|approval|go-ahead|say-so)\\b", "i"),
-    ("holder gate", "\\bwaits? (?:on|for) (?:Liam|the holder|the owner)\\b", "i"),
-    ("holder gate", "\\b(?:the )?holder (?:decides|approves|chooses|signs off)\\b", "i"),
-    ("hand read called checked", "\\b(?:hand[- ]checked|checked by hand|checked it ourselves|we checked)\\b", "i"),
-    ("hand read called checked", "\\bchecked by (?:us|Hive|HiveOS|HivemindOS|GitChecker)\\b", "i"),
-    ("second chain", "\\b(?:Solana|Arbitrum|Optimism|Polygon|Avalanche|BNB Chain|Ethereum mainnet|Sui|Aptos|Tron)\\b", ""),
-]
+HERE = pathlib.Path(__file__).resolve().parent
+LINT_FILE = HERE / "lint_hashes.json"
+LINT_FIXTURES = HERE.parent / "fixtures" / "lab-lint"
+# A word: letters and digits, joined by an apostrophe or a hyphen inside it ("go-ahead" is one word, a slug's
+# "x402-agent-hub" is one word, so a chain named inside a repository's slug never matches).
+WORD = re.compile(r"[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*")
 
 
-def _re(pattern, flags):
-    return re.compile(pattern, re.I if "i" in flags else 0)
+def _hashes():
+    try:
+        return json.loads(LINT_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
 
 
-def lint(text):
-    """Each hit as (kind, words)."""
+def lint_digest(rows):
+    """The digest core's lint rows are compared by: sha256 of [[kind, pattern, flags], ...] as compact JSON."""
+    canon = json.dumps([[r.get("kind"), r.get("pattern"), r.get("flags")] if isinstance(r, dict) else list(r) for r in rows],
+                       separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canon.encode()).hexdigest()
+
+
+def lint(text, table=None):
+    """Each hit as (kind, words). Raises RuntimeError when the hash table is missing: no table is never a clean pass."""
+    table = table if table is not None else _hashes()
+    rules, salt = table.get("rules") or [], table.get("salt") or ""
+    if not rules or not salt:
+        raise RuntimeError(f"guard 439's hash table {LINT_FILE.name} is missing or empty")
+    words = [m.group(0) for m in WORD.finditer(text.replace("\u2019", "'"))]
+    low = [w.lower() for w in words]
     out = []
-    for kind, pattern, flags in LINT:
-        m = _re(pattern, flags).search(text)
-        if m:
-            out.append((kind, m.group(0)))
+    for rule in rules:
+        for n, hashes in (rule.get("grams") or {}).items():
+            n, hashes = int(n), set(hashes)
+            for i in range(len(low) - n + 1):
+                run = low[i:i + n]
+                # A possessive on the last word still matches the bare name ("... on Liam's"), as core's \b does.
+                tries = {" ".join(run)} | ({" ".join(run[:-1] + [run[-1][:-2]])} if run[-1].endswith("'s") else set())
+                if any(hashlib.sha256((salt + t).encode()).hexdigest() in hashes for t in tries) and (not rule.get("cased") or words[i][:1].isupper()):
+                    out.append((rule["kind"], " ".join(words[i:i + n])))
     return out
 
 
@@ -73,8 +98,9 @@ def preseed_now(preseed, now):
     return now < datetime.datetime.fromisoformat(day + "T00:00:00+00:00")
 
 
-def check(read, root, now):
-    """Guard 438 and 439's notes rules. `read(url)` returns (status, headers dict lower-cased, body text)."""
+def check(read, root, now, lint_core=None):
+    """Guard 438 and 439's notes rules. `read(url)` returns (status, headers dict lower-cased, body text). `lint_core`:
+    the digest the live lint rows must have (default: lint_hashes.json's core_lint_sha256)."""
     bad = []
     status, _, body = read(f"{LAB}/v1/watch/index.v2.json")
     try:
@@ -84,9 +110,10 @@ def check(read, root, now):
     if not isinstance(index, dict) or not isinstance(index.get("preseed"), dict):
         return ["the Lab's index.v2.json was not read or carries no `preseed` block"]
     pre = index["preseed"]
-    live_lint = [(r.get("kind"), r.get("pattern"), r.get("flags")) for r in pre.get("lint") or [] if isinstance(r, dict)]
-    if live_lint != LINT:
-        bad.append("the lint patterns here differ from the Lab's (core evidence-lab-preseed.ts EVIDENCE_LAB_PRESEED_LINT)")
+    live_lint = [r for r in pre.get("lint") or [] if isinstance(r, dict)]
+    if lint_digest(live_lint) != (lint_core if lint_core is not None else _hashes().get("core_lint_sha256")):
+        bad.append("the Lab's lint patterns differ from the ones guard 439's hashes were made from (core evidence-lab-preseed.ts "
+                   "EVIDENCE_LAB_PRESEED_LINT): make scripts/lint_hashes.json again from them")
     pre_now = preseed_now(pre, now)
     if pre_now:
         s, _, robots = read(f"{LAB}/robots.txt")
@@ -245,7 +272,9 @@ def self_test():
         if not cond:
             bad.append(what)
     now = datetime.datetime(2026, 12, 7, 9, 0, tzinfo=datetime.timezone.utc)
-    lint_rows = [{"kind": k, "pattern": p, "flags": f} for k, p, f in LINT]
+    # Stand-in rows for the index (the real patterns are not kept here); check() is given their digest.
+    lint_rows = [{"kind": "holder gate", "pattern": "p1", "flags": "i"}, {"kind": "second chain", "pattern": "p2", "flags": ""}]
+    core = lint_digest(lint_rows)
 
     def site(**over):
         pages = {f"{LAB}{p}": (200, {}, '<html><meta name="robots" content="noindex, follow"/></html>') for p in PAGES}
@@ -263,40 +292,55 @@ def self_test():
         for r in results:
             (d / "outside" / "results" / (r["repo"].replace("/", "__") + ".json")).write_text(json.dumps(r))
         return d
-    ok(check(site(), repo(), now) == [], f"a clean pre-seed passes: {check(site(), repo(), now)}")
-    r = check(site(pages={f"{LAB}/robots.txt": (200, {}, "User-agent: *\nAllow: /\n\nSitemap: x\n"), f"{LAB}/sitemap.xml": (200, {}, "<url><loc>x</loc></url>" * 65)}), repo(), now)
+    def check_(*a):
+        return check(*a, lint_core=core)
+    ok(check_(site(), repo(), now) == [], f"a clean pre-seed passes: {check_(site(), repo(), now)}")
+    ok(lint_digest([{"kind": k, "pattern": p, "flags": f} for k, p, f in [("a", "b", "")]]) == lint_digest([("a", "b", "")]), "the digest reads rows and tuples alike")
+    r = check_(site(pages={f"{LAB}/robots.txt": (200, {}, "User-agent: *\nAllow: /\n\nSitemap: x\n"), f"{LAB}/sitemap.xml": (200, {}, "<url><loc>x</loc></url>" * 65)}), repo(), now)
     ok(any("names a sitemap" in b for b in r) and any("lists 65 URLs" in b for b in r), f"a sitemap before the announcement fails: {r}")
-    r = check(site(pages={f"{LAB}/agents/": (200, {}, '<meta name="robots" content="index, follow"/>')}), repo(), now)
+    r = check_(site(pages={f"{LAB}/agents/": (200, {}, '<meta name="robots" content="index, follow"/>')}), repo(), now)
     ok(r == ["/agents/: indexable before the announcement (no noindex meta or header)"], f"an indexable page fails: {r}")
-    r = check(site(pages={f"{LAB}/agents/": (200, {"x-robots-tag": "noindex"}, '<meta name="robots" content="index, follow"/>')}), repo(), now)
+    r = check_(site(pages={f"{LAB}/agents/": (200, {"x-robots-tag": "noindex"}, '<meta name="robots" content="index, follow"/>')}), repo(), now)
     ok(r == [], f"the header alone is a noindex: {r}")
     idx = {"preseed": {"announced_on": None, "lint": lint_rows}, "outside": [{"repo": "x/y", "state": "couldn't run"}]}
-    ok(check(site(index=idx), repo(), now) == ["the open index names a could-not-run entry: x/y"], "a could-not-run name fails")
+    ok(check_(site(index=idx), repo(), now) == ["the open index names a could-not-run entry: x/y"], "a could-not-run name fails")
     idx = {"preseed": {"announced_on": "2026-12-01", "lint": lint_rows}, "outside": [{"repo": "x/y", "state": "couldn't run"}]}
-    ok(check(site(index=idx, pages={f"{LAB}/sitemap.xml": (200, {}, "<loc>x</loc>")}), repo(), now) == [], "after the announcement: names, sitemap and index are allowed")
+    ok(check_(site(index=idx, pages={f"{LAB}/sitemap.xml": (200, {}, "<loc>x</loc>")}), repo(), now) == [], "after the announcement: names, sitemap and index are allowed")
     idx = {"preseed": {"announced_on": None, "lint": lint_rows[:-1]}, "outside": []}
-    ok(any("lint patterns" in b for b in check(site(index=idx), repo(), now)), "patterns that drift from the Lab's fail")
-    ok(check(site(index={"outside": []}), repo(), now)[0].startswith("the Lab's index.v2.json"), "no preseed block fails")
+    ok(any("lint patterns" in b for b in check_(site(index=idx), repo(), now)), "patterns that drift from the Lab's fail")
+    ok(check_(site(index={"outside": []}), repo(), now)[0].startswith("the Lab's index.v2.json"), "no preseed block fails")
     flipped = {"repo": "a/b", "commit": "a" * 40, "state": "ran", "held_from": "2026-11-27T18:00:00Z", "passed": 1, "failed": 1, "total": 2}
-    ok(check(site(), repo([flipped]), now) == ["a/b: a hold flipped to counts with no recorded first note"], "a flip without a note fails")
+    ok(check_(site(), repo([flipped]), now) == ["a/b: a hold flipped to counts with no recorded first note"], "a flip without a note fails")
     noted = dict(flipped, first_note_at="2026-12-11T08:20:00Z")
     led = json.dumps({"repo": "a/b", "at": "2026-12-11T08:20:00Z", "issue": "https://github.com/a/b/issues/1", "commit": "a" * 40})
     idx = {"preseed": {"announced_on": "2026-12-10", "lint": lint_rows}, "outside": []}
-    ok(check(site(index=idx, pages={LEDGER: (200, {}, led + "\n")}), repo([noted]), datetime.datetime(2026, 12, 19, tzinfo=datetime.timezone.utc)) == [], "a flip after a recorded note passes")
+    ok(check_(site(index=idx, pages={LEDGER: (200, {}, led + "\n")}), repo([noted]), datetime.datetime(2026, 12, 19, tzinfo=datetime.timezone.utc)) == [], "a flip after a recorded note passes")
     early = json.dumps({"repo": "a/b", "at": "2026-12-03T08:20:00Z", "issue": "https://x/1"})
-    r = check(site(pages={LEDGER: (200, {}, early + "\n")}), repo(), now)
+    r = check_(site(pages={LEDGER: (200, {}, early + "\n")}), repo(), now)
     ok(r == ["a note to a/b at 2026-12-03T08:20:00Z, before the announcement"], f"a note before the announcement fails: {r}")
     six = "\n".join(json.dumps({"repo": f"o/{i}", "at": "2026-12-11T08:20:00Z", "issue": "https://x", "text_sha256": "s" if i < 2 else str(i)}) for i in range(6))
-    r = check(site(index=idx, pages={LEDGER: (200, {}, six)}), repo(), datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc))
+    r = check_(site(index=idx, pages={LEDGER: (200, {}, six)}), repo(), datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc))
     ok("2026-12-11: 6 notes in a day (at most 5)" in r and "identical note text sent to o/0, o/1" in r, f"six a day and identical text fail: {r}")
-    # Guard 439's lint.
-    ok([k for k, _ in lint("Outside issues wait on Liam's yes before the first one.")] == ["holder gate", "holder gate"], "the old holder-gate phrase")
-    ok([k for k, _ in lint("We checked all 18 entries by hand on 2 Dec.")] == ["hand read called checked"], "a hand read called checked")
-    ok([k for k, _ in lint("Listed on Solana and Base.")] == ["second chain"], "a second chain")
-    ok(lint("ak10082247-max/x402-solana-base-sniper-bot, read by hand on Dec 2, 2026") == [], "a slug and the right wording pass")
-    d = pathlib.Path(tempfile.mkdtemp(prefix="lab-lint-"))
-    (d / "row.md").write_text("fine line\nthe holder decides when notes go\n")
-    ok(lint_files([str(d / "row.md")]) == [f"{d / 'row.md'}:2: holder gate: 'the holder decides'"], f"file lint names file and line: {lint_files([str(d / 'row.md')])}")
+    # Guard 439's lint (row 207): the forbidden strings come from base64 fixtures, never plain text here.
+    table = _hashes()
+    ok(table.get("core_lint_sha256") and table.get("rules"), f"{LINT_FILE.name} holds the core digest and the rules")
+    try:
+        cases = json.loads(base64.b64decode((LINT_FIXTURES / "cases.b64").read_text()).decode())
+        for c in cases:
+            got = sorted(k for k, _ in lint(c["text"]))
+            ok(got == sorted(c["kinds"]), f"lint case {cases.index(c) + 1}: {got}, want {sorted(c['kinds'])}")
+        d = pathlib.Path(tempfile.mkdtemp(prefix="lab-lint-"))
+        (d / "planted.txt").write_bytes(base64.b64decode((LINT_FIXTURES / "planted.b64").read_text()))
+        hits = lint_files([str(d / "planted.txt")])
+        ok(len(hits) == 1 and hits[0].startswith(f"{d / 'planted.txt'}:1: second chain: "), f"the planted word fails, named by file and line: {len(hits)} hits")
+        ok(lint_files([str(LINT_FIXTURES / "clean.txt")]) == [], "the clean line passes")
+    except RuntimeError as e:
+        ok(False, f"the lint could not run: {e}")
+    try:
+        lint("x", {"rules": [], "salt": ""})
+        ok(False, "no hash table is never a clean pass")
+    except RuntimeError:
+        ok(True, "")
     # Guard 444.
     d = pathlib.Path(tempfile.mkdtemp(prefix="lab-disclosure-"))
     (d / "outside" / "results").mkdir(parents=True)
@@ -327,7 +371,11 @@ def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
     if argv[:1] == ["--lint-text"]:
-        bad = lint_files(argv[1:])
+        try:
+            bad = lint_files(argv[1:])
+        except RuntimeError as e:
+            print(f"STOP: {e}")
+            return 2
         for b in bad:
             print(b)
         print(f"lab_preseed lint: {len(argv) - 1} files, {len(bad)} hits")

@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/lab_preseed.py", ".github/workflows/lab-preseed.yml"]
+    paths: ["scripts/lab_preseed.py", "scripts/lint_hashes.json", "fixtures/lab-lint/**", ".github/workflows/lab-preseed.yml"]
 permissions: {}
 jobs:
   selftest:
