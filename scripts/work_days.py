@@ -3,8 +3,10 @@
 
 The host freezes each closed UTC day of an agent's public work log as a day file (HB-053:
 agents.hivemindos.app/agents/<n>/log/<day>.jsonl, canonical JSON lines, created once and never rewritten) and writes
-its sha256, bytes and line count into the agent's L1 draft (evidence-lab/l1/<day>.json, `work_log`). This reads the
-newest DAYS L1 drafts in each agent repository, fetches the day file each names, and checks it from the outside:
+its sha256, bytes and line count into the agent's L1 draft (`work_log`): at bee-scouts watch/audit/<n>/<day>.json from
+5 Dec 2026 (ID 15), and before that at evidence-lab/l1/<day>.json in the agent's own repository, where those stay. This
+reads the newest DAYS L1 drafts of each agent from both places (a day in bee-scouts counts over the same day at the old
+path), fetches the day file each names, and checks it from the outside:
 
   - its sha256, bytes and line count are the ones the L1 draft recorded, so a day file with an earlier line rewritten,
     dropped or added after the day closed fails (the fixture below rewrites one);
@@ -12,7 +14,8 @@ newest DAYS L1 drafts in each agent repository, fetches the day file each names,
 
 The Base receipt of that hash is the L1 draft's own field and is checked by the Lab, not here.
 
-  work_days.py DIR...       clones of hivepunk-<n>; exit 1 on a mismatch, 2 when no day file could be read at all
+  work_days.py [--scouts DIR] DIR...   clones of hivepunk-<n> (and of bee-scouts); exit 1 on a mismatch, 2 when no
+                                       day file could be read at all
   work_days.py --self-test
 
 Reads public files only; runs no outside code; holds no key."""
@@ -60,13 +63,26 @@ def day_problems(l1, body):
     return bad
 
 
-def check(repos, read, days=DAYS):
+def drafts_of(repo, scouts=None, days=DAYS):
+    """The newest `days` L1 drafts of one agent, by day: its own repository's evidence-lab/l1/, then bee-scouts'
+    watch/audit/<n>/ over them."""
+    by_day = {}
+    folder = pathlib.Path(repo) / "evidence-lab" / "l1"
+    for p in folder.glob("*.json") if folder.is_dir() else []:
+        by_day[p.stem] = p
+    agent = re.search(r"(\d{1,6})$", pathlib.Path(repo).name)
+    audit = pathlib.Path(scouts) / "watch" / "audit" / agent.group(1) if scouts and agent else None
+    for p in audit.glob("*.json") if audit and audit.is_dir() else []:
+        by_day[p.stem] = p
+    return [by_day[k] for k in sorted(by_day)][-days:]
+
+
+def check(repos, read, days=DAYS, scouts=None):
     """(problems, notes, files read)."""
     bad, notes, seen = [], [], 0
     for repo in repos:
         name = pathlib.Path(repo).name
-        folder = pathlib.Path(repo) / "evidence-lab" / "l1"
-        drafts = sorted(folder.glob("*.json"))[-days:] if folder.is_dir() else []
+        drafts = drafts_of(repo, scouts, days)
         if not drafts:
             notes.append(f"{name}: no L1 drafts")
             continue
@@ -129,6 +145,21 @@ def self_test():
         (d / "hivepunk-547" / "evidence-lab" / "l1" / "2026-12-04.json").write_text(json.dumps({"work_log": {"uri": "https://evil.example/log/2026-12-04.jsonl"}}))
         got = check([d / "hivepunk-547"], lambda u: (200, body))
         ok(any("is not that day's file" in b for b in got[0]), f"a day file elsewhere fails: {got}")
+        # ID 15 (5 Dec 2026): drafts are written to bee-scouts watch/audit/<n>/<day>.json; both places are read, a day in
+        # bee-scouts counting over the same day at the old path.
+        (d / "hivepunk-547" / "evidence-lab" / "l1" / "2026-12-04.json").unlink()
+        scouts = d / "bee-scouts"
+        (scouts / "watch" / "audit" / "547").mkdir(parents=True)
+        uri5 = uri.replace("2026-12-03", "2026-12-05")
+        (scouts / "watch" / "audit" / "547" / "2026-12-05.json").write_text(json.dumps({"day": "2026-12-05", "work_log": {**l1["work_log"], "uri": uri5}}))
+        (scouts / "watch" / "audit" / "547" / "2026-12-03.json").write_text(json.dumps({"day": "2026-12-03", "work_log": {**l1["work_log"], "sha256": "0" * 64}}))
+        asked = []
+        got = check([d / "hivepunk-547"], lambda u: (asked.append(u), (200, body))[1], scouts=scouts)
+        ok(sorted(asked) == [uri, uri5] and got[2] == 2, f"both places are read, one day once: {asked} {got}")
+        ok(len(got[0]) == 1 and got[0][0].startswith("hivepunk-547 2026-12-03: its sha256"), f"bee-scouts' copy of a day is the one checked: {got}")
+        (d / "hivepunk-632").mkdir()
+        got = check([d / "hivepunk-632"], lambda u: (200, body), scouts=scouts)
+        ok(got[0] == [] and got[1] == ["hivepunk-632: no L1 drafts"], f"an agent with neither: {got}")
     finally:
         shutil.rmtree(d, ignore_errors=True)
     for b in bad:
@@ -140,11 +171,17 @@ def self_test():
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
+    scouts = None
+    if argv[:1] == ["--scouts"]:
+        scouts, argv = (argv[1] if len(argv) > 1 else ""), argv[2:]
+        if not os.path.isdir(scouts):
+            print(f"STOP the bee-scouts checkout {scouts!r} could not be read", file=sys.stderr)
+            return 2
     repos = [a for a in argv if os.path.isdir(a)]
     if not repos:
         print(__doc__, file=sys.stderr)
         return 2
-    bad, notes, seen = check(repos, http_read)
+    bad, notes, seen = check(repos, http_read, scouts=scouts)
     for n in notes:
         print(n)
     for b in bad:

@@ -13,7 +13,8 @@ test/repo-paused.test.ts names this file beside its list:
   watchdog/...                     the daily self-watchdog record
   repairs/...                      repair receipts, rechecks, honest-failure rows and their README
   launch/LAUNCH-READINESS.json     the daily readiness file (kept as health on 30 Nov 2026)
-  evidence-lab/l1/<day>.json       the scripted L1 draft
+  evidence-lab/l1/<day>.json       the scripted L1 draft, only for a day before L1_MOVE_BY: ID 15 (5 Dec 2026) moved
+                                   it to bee-scouts watch/audit/<n>/<day>.json and core dropped it from its list
   proofs/<id>.json                 proof bundles and the peers' free re-runs in them
   logs/memory-reads/<day>.jsonl    memory reads
   logs/work/<day>.jsonl            the public copy of a day file its on-chain receipt hashed
@@ -51,7 +52,6 @@ HEALTH = [re.compile(p) for p in (
     r"^watchdog/\S+$",
     r"^repairs/\S+$",
     r"^launch/LAUNCH-READINESS\.json$",
-    r"^evidence-lab/l1/\d{4}-\d{2}-\d{2}\.json$",
     r"^proofs/[^/\s]+\.json$",
     r"^logs/memory-reads/\d{4}-\d{2}-\d{2}\.jsonl$",
     r"^logs/work/\d{4}-\d{2}-\d{2}\.jsonl$",
@@ -59,9 +59,20 @@ HEALTH = [re.compile(p) for p in (
 )]
 
 
+# ID 15 (3 Dec 2026 add-on, Part 4): the host writes the L1 draft to bee-scouts from 5 Dec 2026, and core's list no
+# longer holds evidence-lab/l1/. The drafts written before stay in the agents' repositories, so a commit of one of
+# those days is still health here; the same first day as l1_paths.py MOVE_BY.
+L1_MOVE_BY = "2026-12-08"
+L1_LEGACY = re.compile(r"^evidence-lab/l1/(\d{4}-\d{2}-\d{2})\.json$")
+
+
 def health_path(path):
-    """Whether a path may be committed while its agent is paused for funding (core beeRepoPausedWriteAllowed)."""
-    return ".." not in path.split("/") and any(p.match(path) for p in HEALTH)
+    """Whether a path may be committed while its agent is paused for funding (core beeRepoPausedWriteAllowed, and the
+    L1 drafts of the days before the move)."""
+    if ".." in path.split("/"):
+        return False
+    legacy = L1_LEGACY.match(path)
+    return bool(legacy and legacy.group(1) < L1_MOVE_BY) or any(p.match(path) for p in HEALTH)
 
 
 def ts(text):
@@ -192,8 +203,13 @@ def self_test():
                          ("evidence-lab/l1/2026-11-29.json", True), ("proofs/prf-86-x.json", True), ("logs/memory-reads/2026-11-30.jsonl", True),
                          ("logs/work/2026-11-30.jsonl", True), ("logs/preflight/2026-11-29.jsonl", True),
                          ("watchdog/../GOAL.md", False), ("launch/decision-trace.json", False), ("evidence-lab/claims.json", False), ("proofs/a/b.json", False),
-                         ("logs/lesson-sweep/2026-11-30.md", False), ("LESSONS.md", False), ("README.md", False), ("rule_map.json", False)]:
+                         ("logs/lesson-sweep/2026-11-30.md", False), ("LESSONS.md", False), ("README.md", False), ("rule_map.json", False),
+                         # ID 15 (5 Dec 2026): the L1 draft moved to bee-scouts; its old path is health only for a day before L1_MOVE_BY.
+                         ("evidence-lab/l1/2026-12-07.json", True), (f"evidence-lab/l1/{L1_MOVE_BY}.json", False), ("evidence-lab/l1/2027-01-01.json", False),
+                         ("evidence-lab/l1/latest.json", False)]:
             want(f"{path} is {'health' if ok else 'held'}", health_path(path) == ok)
+        import l1_paths
+        want("L1_MOVE_BY is l1_paths.py's MOVE_BY", L1_MOVE_BY == l1_paths.MOVE_BY, (L1_MOVE_BY, l1_paths.MOVE_BY))
         # A paused file with no readable start judges every commit read.
         want("paused with no start: every commit", len(check(repo, {**paused, "funding": {"state": labels.FUNDS_STATUS}}, "2026-11-29")["findings"]) == 10)
     finally:

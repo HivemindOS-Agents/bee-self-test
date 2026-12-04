@@ -1164,7 +1164,7 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "Part 4 ID 15 (3 Dec 2026 add-on): every file under bee-scouts/watch/audit/ is <agent>/<YYYY-MM-DD>.json and is that agent's L1 for that day, and no L1 file (agent, day, work_log) sits anywhere else in bee-scouts or the five agents' trees (l1_paths.py)",
-        "metric": "misplaced or misnamed L1 files (4 Dec UTC: 45, every one the host's evidence-lab/l1/<day>.json in the agents' own repositories, the path 25 Nov question 88 chose and the add-on reverses; it reads 0 once the agents service writes to bee-scouts/watch/audit/ and the old drafts move)"
+        "metric": "misplaced or misnamed L1 files (4 Dec UTC: 45, every one the host's evidence-lab/l1/<day>.json in the agents' own repositories, the path 25 Nov question 88 chose and the add-on reverses. 5 Dec: the agents service's writer moved to bee-scouts/watch/audit/ (released with the agents service); the old drafts are not moved and are allowed for a day before both MOVE_BY 2026-12-08 and the agent's first audit file: 0 on 5 Dec)"
       },
       "decisions": []
     },

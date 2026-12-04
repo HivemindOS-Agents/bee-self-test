@@ -7,7 +7,12 @@ evidence-lab/l1/<day>.json and kept it out of bee-scouts/watch/audit/ (25 Nov qu
 117); the add-on reverses that, and moving the writer is the agents service's change. This lint is the runner's half:
 
   - every file under bee-scouts/watch/audit/ is <agent number>/<YYYY-MM-DD>.json and is an L1 file for that agent and day;
-  - no L1 file (a JSON object with `agent`, `day` and `work_log`) sits anywhere else in bee-scouts or in an agent's tree.
+  - no L1 file (a JSON object with `agent`, `day` and `work_log`) sits anywhere else in bee-scouts or in an agent's tree,
+    but for the files written before the move: the agents service moved its writer to bee-scouts on 5 Dec 2026 and left
+    the earlier drafts where they were (not moved; the Lab still reads a day there when bee-scouts has none). An
+    agent's evidence-lab/l1/<day>.json is allowed when its day is before both MOVE_BY and that agent's first file under
+    bee-scouts/watch/audit/<agent>/; any later one fails. The host's own copy of the rule is the agents service's
+    evidence-lab-l1.ts (guard 117) and core evidence-lab-read.ts in the hivemind-os repository.
 
   l1_paths.py BEE_SCOUTS_DIR [AGENT_TREE...]    exit 1 on a misplaced or misnamed file
   l1_paths.py --self-test
@@ -21,6 +26,10 @@ import chains  # noqa: E402
 AUDIT = pathlib.Path("watch") / "audit"
 NAME = re.compile(r"^(\d{1,6})/(\d{4}-\d{2}-\d{2})\.json$")
 AGENT_ID = re.compile(r"/(\d{1,6})$")
+LEGACY = re.compile(r"^evidence-lab/l1/(\d{4}-\d{2}-\d{2})\.json$")
+# The first day no L1 draft may be written to an agent's own repository, whatever bee-scouts holds: the writer moved on
+# 5 Dec 2026 and its release was due by 7 Dec. A later release leaves its last old-path days failing here, as it should.
+MOVE_BY = "2026-12-08"
 
 
 def l1_shaped(path):
@@ -49,13 +58,24 @@ def problems(scouts, trees=()):
             agent = AGENT_ID.search(str(doc.get("agent") or ""))
             if doc.get("day") != m.group(2) or not agent or agent.group(1) != m.group(1):
                 bad.append(f"bee-scouts/{AUDIT.as_posix()}/{rel}: its agent or day is not the one its path names")
+    first = {}
+    for p in sorted(audit.rglob("*.json")) if audit.is_dir() else []:
+        m = NAME.match(p.relative_to(audit).as_posix())
+        if m:
+            first[m.group(1)] = min(first.get(m.group(1), m.group(2)), m.group(2))
     for root, label in [(scouts, "bee-scouts")] + [(pathlib.Path(t), pathlib.Path(t).name) for t in trees]:
         for p in sorted(root.rglob("*.json")):
             rel = p.relative_to(root)
             if ".git" in rel.parts or (root == scouts and rel.parts[:2] == AUDIT.parts):
                 continue
-            if l1_shaped(p) is not None:
-                bad.append(f"{label}/{rel.as_posix()}: an L1 audit file outside bee-scouts/{AUDIT.as_posix()}/<agent>/<day>.json")
+            doc = l1_shaped(p)
+            if doc is None:
+                continue
+            legacy = LEGACY.match(rel.as_posix()) if root != scouts else None
+            agent = AGENT_ID.search(str(doc.get("agent") or ""))
+            if legacy and agent and doc.get("day") == legacy.group(1) and legacy.group(1) < min(MOVE_BY, first.get(agent.group(1), MOVE_BY)):
+                continue
+            bad.append(f"{label}/{rel.as_posix()}: an L1 audit file outside bee-scouts/{AUDIT.as_posix()}/<agent>/<day>.json")
     return bad
 
 
@@ -90,6 +110,21 @@ def self_test():
         (scouts / "evidence-lab").mkdir()
         (scouts / "evidence-lab" / "547-2026-12-05.json").write_text(l1(547, "2026-12-05"))
         ok(any(b.startswith("bee-scouts/evidence-lab/547-2026-12-05.json: an L1 audit file outside") for b in problems(scouts, [tree])), "an L1 file elsewhere in bee-scouts fails")
+        shutil.rmtree(scouts / "evidence-lab")
+        # 5 Dec 2026: the files written before the move stay where they were (they are not moved). A day before the
+        # agent's first audit file in bee-scouts, and before MOVE_BY, is allowed at the old path; nothing after it.
+        (tree / "evidence-lab" / "l1").mkdir(parents=True)
+        (tree / "evidence-lab" / "l1" / "2026-12-04.json").write_text(l1(547, "2026-12-04"))
+        ok(problems(scouts, [tree]) == [], f"547's 4 Dec draft, from before its first audit file (5 Dec), stays readable: {problems(scouts, [tree])}")
+        other = d / "hivepunk-632"
+        (other / "evidence-lab" / "l1").mkdir(parents=True)
+        (other / "evidence-lab" / "l1" / "2026-12-07.json").write_text(l1(632, "2026-12-07"))
+        ok(problems(scouts, [tree, other]) == [], f"632 has no audit file yet: a day before {MOVE_BY} is allowed: {problems(scouts, [tree, other])}")
+        (other / "evidence-lab" / "l1" / f"{MOVE_BY}.json").write_text(l1(632, MOVE_BY))
+        ok(problems(scouts, [tree, other]) == [f"hivepunk-632/evidence-lab/l1/{MOVE_BY}.json: an L1 audit file outside bee-scouts/watch/audit/<agent>/<day>.json"],
+           f"from {MOVE_BY} the old path fails whatever bee-scouts holds: {problems(scouts, [tree, other])}")
+        (tree / "evidence-lab" / "l1" / "old-2026-12-04.json").write_text(l1(547, "2026-12-04"))
+        ok(any(b.startswith("hivepunk-547/evidence-lab/l1/old-2026-12-04.json") for b in problems(scouts, [tree])), "only evidence-lab/l1/<day>.json of its own day is the old path")
     finally:
         shutil.rmtree(d, ignore_errors=True)
     for b in bad:

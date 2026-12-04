@@ -168,7 +168,8 @@
 #   scripts/paused_commits.py      Guard 127 (24 Nov update, row 38; 1 Dec 2026): while an agent's health file says
 #                                  "paused: needs funding", no commit to its repository since the pause began touches a
 #                                  path outside the health class (watchdog/, repairs/, launch/LAUNCH-READINESS.json,
-#                                  evidence-lab/l1/, proofs/, logs/memory-reads/, logs/work/, logs/preflight/; the host's
+#                                  evidence-lab/l1/ for a day before 8 Dec (ID 15 moved the L1 draft to bee-scouts),
+#                                  proofs/, logs/memory-reads/, logs/work/, logs/preflight/; the host's
 #                                  core bee-repo.ts BEE_REPO_PAUSED_HEALTH is the first copy). Report-only until its
 #                                  decide-by date: on 1 Dec 86 and 667 had 27 such commits since 29 Nov, from writers the
 #                                  agents service holds from its next release
@@ -534,13 +535,14 @@ jobs:
         run: |
           python3 scripts/live_gate.py run "guard 353 build_first playbooks" -- python3 scripts/build_first.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
           python3 scripts/live_gate.py run "guard 356 build_first lesson validators" -- python3 scripts/build_first.py --lessons "$RUNNER_TEMP"/trees/hivepunk-*
-      - name: Live, ID 16 each agent's work log day files of the newest 7 days match the sha256, bytes and lines their L1 drafts recorded, in the order they were written (report-only until its decide-by date)
-        run: |
-          python3 scripts/live_gate.py run "ID 16 work_days append-only" -- python3 scripts/work_days.py "$RUNNER_TEMP"/trees/hivepunk-*
-      - name: Live, ID 15 an L1 audit file lives only at bee-scouts/watch/audit/<agent>/<day>.json (report-only until its decide-by date; red until the agents service moves its writer)
+      - name: Live, ID 16 each agent's work log day files of the newest 7 days match the sha256, bytes and lines their L1 drafts recorded (bee-scouts watch/audit/ and, for days before the move, the agents' evidence-lab/l1/), in the order they were written (report-only until its decide-by date)
         run: |
           git clone --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-l1" \
-            || python3 scripts/live_gate.py unread "ID 15 l1_paths" "bee-scouts"
+            || python3 scripts/live_gate.py unread "ID 16 work_days append-only" "bee-scouts"
+          python3 scripts/live_gate.py run "ID 16 work_days append-only" -- python3 scripts/work_days.py --scouts "$RUNNER_TEMP/scouts-l1" "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: Live, ID 15 an L1 audit file lives only at bee-scouts/watch/audit/<agent>/<day>.json, the drafts of days before the move staying in the agents' evidence-lab/l1/ (report-only until its decide-by date)
+        run: |
+          test -d "$RUNNER_TEMP/scouts-l1" || python3 scripts/live_gate.py unread "ID 15 l1_paths" "bee-scouts"
           python3 scripts/live_gate.py run "ID 15 l1_paths" -- python3 scripts/l1_paths.py "$RUNNER_TEMP/scouts-l1" "$RUNNER_TEMP"/trees/hivepunk-*
       - name: Live, guard 307 a guarded tool keeps every file its README names and is self-tested on its current files (enforced)
         run: |
