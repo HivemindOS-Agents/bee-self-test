@@ -196,6 +196,8 @@
 # with no token; nothing in an agent repository is run, and this job writes nothing.
 # The one exception is check_strength, which runs three of agent 547's own self-tests: it runs them in a job of its
 # own, with no permissions and no token, each inside a temp copy of the tool's folder.
+# The enforced security guards (HB-087, guards 320, 330, 331, 401, 402, 403 and 405) run in the security job, with its
+# own verdict (row 217, guard 451): a failing report-only check cannot hide them. tests/test_security_job.py holds that.
 name: host-checks
 on:
   workflow_dispatch:
@@ -203,7 +205,7 @@ on:
     - cron: "40 6 * * *"
   push:
     branches: [main]
-    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "scripts/committed_code.py", "fixtures/committed-code/**", "tests/test_org_rules.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/repair_heal.py", "fixtures/repair-heal/**", "scripts/step_shell.sh", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py", "scripts/fixture_pins.py", "scripts/guard_ship.py", "scripts/guard_ship_times.json", "scripts/original_assertion.py", "fixtures/original-assertion/**", "scripts/lesson_lines.py", "scripts/host_sig.py", "fixtures/host-sig/**", "scripts/anchor_senders.py", "fixtures/anchor-senders/**", "README.md"]
+    paths: ["scripts/security_input.py", "scripts/claim_watch.py", "scripts/check_skill_files.py", "tests/test_security_inputs.py", "fixtures/rule-map/**", "fixtures/claim-watch/**", "fixtures/skill-files/**", "scripts/opportunities_48h.py", "scripts/opportunities_hb060.py", "scripts/opportunity_records.py", "tests/test_opportunity_takes.py", "tests/test_opportunities_48h.py", "fixtures/opportunities/**", "scripts/health_hb062.py", "scripts/first_pass_replay.py", "scripts/rule_map_check.py", "scripts/base_check.py", "scripts/source_match.py", "scripts/repair_receipts.py", "scripts/rule_stops.py", "scripts/kept_rules.py", "scripts/labels.py", "scripts/git_history.py", "scripts/repeat_guard.py", "scripts/rule_lifecycle.py", "scripts/done_paths.py", "scripts/link_registry.py", "scripts/chains.py", "scripts/chain_literals.py", "tests/test_chains.py", "fixtures/chain-literals/**", "fixtures/chain-config/**", "scripts/check_strength.py", "scripts/compile_sweep.py", "scripts/workflow_age.py", "scripts/feed_freshness.py", "tests/test_feed_freshness.py", "fixtures/feed-freshness/**", "scripts/x402_encoded_paths.py", "tests/test_x402_encoded_paths.py", "fixtures/x402-encoded-paths/**", "shadow.json", "link_registry.json", "fixtures/repair-receipts/**", "fixtures/repeat-guard/**", "fixtures/done-paths/**", "fixtures/link-registry/**", "fixtures/check-strength/**", "fixtures/source-match/**", "scripts/lift_run.py", "tests/test_lift_run.py", "lift/**/held-out.json", "lift/**/tasks.json", "tests/test_claim_watch_read_cap.py", "scripts/rescore_writeback.py", "fixtures/rescore-writeback/**", "scripts/launch_fix_guards.py", "scripts/security_hygiene.py", "scripts/live_gate.py", "scripts/commit_gates.py", "fixtures/commit-gates/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", ".github/workflows/**", ".github/dependabot.yml", "scripts/holder_wording.py", "scripts/build_first.py", "scripts/readme_files.py", "readme_guard.json", "scripts/fail_closed.py", "tests/test_fail_closed.py", "fixtures/fail-closed/**", "scripts/committed_code.py", "fixtures/committed-code/**", "tests/test_org_rules.py", "tests/test_security_job.py", "fixtures/org-hygiene/**", "scripts/twigpine_mirror.py", "scripts/launch_quotes.py", "tests/test_twigpine_mirror.py", "fixtures/twigpine-mirror/**", "scripts/repair_rules.py", "fixtures/repair-rules/**", "scripts/repair_heal.py", "fixtures/repair-heal/**", "scripts/step_shell.sh", "scripts/skill_notes.py", "scripts/progress_log.py", "tests/test_progress_log.py", "fixtures/progress-log/**", "scripts/repo_layout.py", "repo_layout.json", "tests/test_repo_layout.py", "fixtures/repo-layout/**", "scripts/lesson_sweep.py", "scripts/paused_commits.py", "scripts/fixture_pins.py", "scripts/guard_ship.py", "scripts/guard_ship_times.json", "scripts/original_assertion.py", "fixtures/original-assertion/**", "scripts/lesson_lines.py", "scripts/host_sig.py", "fixtures/host-sig/**", "scripts/anchor_senders.py", "fixtures/anchor-senders/**", "README.md"]
 permissions: {}
 jobs:
   fixtures:
@@ -279,6 +281,7 @@ jobs:
           python3 scripts/readme_files.py --self-test
           python3 scripts/security_hygiene.py --self-test
           python3 -m unittest discover -s tests -p 'test_org_rules.py'
+          python3 -m unittest discover -s tests -p 'test_security_job.py'
           python3 -m unittest discover -s tests -p 'test_twigpine_mirror.py' -k Lag -k Receipt
           python3 scripts/fail_closed.py --self-test
           python3 -m unittest discover -s tests -p 'test_fail_closed.py'
@@ -463,9 +466,6 @@ jobs:
       - name: Live, HB-054 plus, Sourcify labels recomputed against each contract's own chain (a label the code does not back, exit 2, fails the run; exit 1 report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "HB-054 source_match unlisted" -- python3 scripts/source_match.py
-      - name: Live, HB-087 the launch fixes' public guards (M1, M2, M3, M4, M6, M9 and HB-076; enforced)
-        run: |
-          python3 scripts/live_gate.py run "HB-087 launch_fix_guards" -- python3 scripts/launch_fix_guards.py
       - name: Live, HB-071 B, C and D, the security hygiene monitors (report-only until its decide-by date)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -476,33 +476,13 @@ jobs:
               || python3 scripts/live_gate.py unread "HB-071 security_hygiene" "hivepunk-${n}"
           done
           python3 scripts/live_gate.py run "HB-071 security_hygiene" -- python3 scripts/security_hygiene.py --repos "${GITHUB_REPOSITORY_OWNER}/bee-self-test" "${GITHUB_REPOSITORY_OWNER}/bee-scouts" --trees "$RUNNER_TEMP"/trees/hivepunk-*
-      - name: Live, guard 330 every repository in the org's own listing has non_fast_forward and deletion on its default branch (enforced)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/live_gate.py run "guard 330 org branch rules" -- python3 scripts/security_hygiene.py --no-site --org "${GITHUB_REPOSITORY_OWNER}"
-      - name: Live, guard 331 no mirrored repository has a commit left off Twigpine for more than 2 h (enforced)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/live_gate.py run "guard 331 twigpine mirror lag" -- python3 scripts/twigpine_mirror.py lag --results results
-      - name: Live, guard 320 no TLS-off line in any org repository's default branch, outside test fixtures (enforced)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/live_gate.py run "guard 320 fail_closed org" -- python3 scripts/fail_closed.py --org "${GITHUB_REPOSITORY_OWNER}"
-      - name: Live, guards 403 and 405 no committed key material and no line the host's redaction rewrote, in any agent repository's default branch (enforced)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 scripts/live_gate.py run "guards 403 405 committed_code org" -- python3 scripts/committed_code.py --org "${GITHUB_REPOSITORY_OWNER}"
       - name: Live, guard 305 no holder step in bee-scouts' MONITOR.md and templates (enforced), nor in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files (report-only until its decide-by date)
         run: |
           { git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-wording" \
               && git -C "$RUNNER_TEMP/scouts-wording" sparse-checkout set templates; } || python3 scripts/live_gate.py unread "guard 305 holder_wording templates" "bee-scouts"
           python3 scripts/live_gate.py run "guard 305 holder_wording templates" -- python3 scripts/holder_wording.py --scouts "$RUNNER_TEMP/scouts-wording"
           python3 scripts/live_gate.py run "guard 305 holder_wording agent files" -- python3 scripts/holder_wording.py --trees "$RUNNER_TEMP"/trees/hivepunk-*
-      - name: Live, guard 335 no "bee" or person step in the org's repository descriptions (enforced); guard 365 no person or holder approval on an agent action in the public llms.txt files and the x402 skill, and guard 361 no "verified" or "partly" label in the agents' GOAL.md and rule_map.json (both report-only until their decide-by dates); guards 401 and 402 the Reppo pilot's receipts are allowlisted, name the agent and "no human step", and no tree holds a credit token (enforced)
+      - name: Live, guard 335 no "bee" or person step in the org's repository descriptions (enforced); guard 365 no person or holder approval on an agent action in the public llms.txt files and the x402 skill, and guard 361 no "verified" or "partly" label in the agents' GOAL.md and rule_map.json (both report-only until their decide-by dates); guards 401 and 402 run in the security job
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -514,8 +494,6 @@ jobs:
           done
           python3 scripts/live_gate.py run "guard 365 holder_wording public pages" -- python3 scripts/holder_wording.py --files "$RUNNER_TEMP"/public-wording/*
           python3 scripts/live_gate.py run "guard 361 holder_wording labels" -- python3 scripts/holder_wording.py --labels "$RUNNER_TEMP"/trees/hivepunk-*
-          # Guards 401 and 402 (30 Nov 2026 add-on section 98, row 180): the Reppo pilot's receipts and no credit token in any tree.
-          python3 scripts/live_gate.py run "guards 401 402 holder_wording reppo" -- python3 scripts/holder_wording.py --reppo "$RUNNER_TEMP"/trees/hivepunk-*
       - name: Live, guard 347 the agents' skill notes stay quiet, and MONITOR.md check 5 (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guard 347 skill_notes" -- python3 scripts/skill_notes.py --since 2026-11-10 --judge-days 7 --monitor "$RUNNER_TEMP/scouts-wording/MONITOR.md" "$RUNNER_TEMP"/history/hivepunk-*
@@ -580,6 +558,58 @@ jobs:
           path: ${{ runner.temp }}/x402-probed.json
           key: x402-probed-${{ github.run_id }}
       - name: The live gate, from shadow.json (a STOP, a check past its decide-by date, an enforced or unlisted check that failed, or an unread input fails the run; HB-140, rows 41r1 and HB-074r1)
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/live_gate.py verdict
+  security:
+    # Row 217 (guard 451, 3 Dec 2026 add-on): the enforced security guards run in a job of their own, with their own
+    # verdict, so a failing report-only check in the fixtures job can never hide them and their red is never read as
+    # one of those. The checks and their records are the same as before; only the job changed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash --noprofile --norc scripts/step_shell.sh {0}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Live, HB-087 the launch fixes' public guards (M1, M2, M3, M4, M6, M9 and HB-076; enforced)
+        run: |
+          python3 scripts/live_gate.py run "HB-087 launch_fix_guards" -- python3 scripts/launch_fix_guards.py
+      - name: Live, guard 330 every repository in the org's own listing has non_fast_forward and deletion on its default branch (enforced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 330 org branch rules" -- python3 scripts/security_hygiene.py --no-site --org "${GITHUB_REPOSITORY_OWNER}"
+      - name: Live, guard 331 no mirrored repository has a commit left off Twigpine for more than 2 h (enforced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 331 twigpine mirror lag" -- python3 scripts/twigpine_mirror.py lag --results results
+      - name: Live, guard 320 no TLS-off line in any org repository's default branch, outside test fixtures (enforced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 320 fail_closed org" -- python3 scripts/fail_closed.py --org "${GITHUB_REPOSITORY_OWNER}"
+      - name: Live, guards 403 and 405 no committed key material and no line the host's redaction rewrote, in any agent repository's default branch (enforced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guards 403 405 committed_code org" -- python3 scripts/committed_code.py --org "${GITHUB_REPOSITORY_OWNER}"
+      - name: Live, guards 401 and 402 the Reppo pilot's receipts are allowlisted, name the agent and "no human step", and no tree holds a credit token (enforced)
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees"
+          for n in 547 632 667 1071 86; do
+            git clone --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/hivepunk-${n}.git" "$RUNNER_TEMP/trees/hivepunk-${n}" \
+              || python3 scripts/live_gate.py unread "guards 401 402 holder_wording reppo" "hivepunk-${n}"
+          done
+          # Guards 401 and 402 (30 Nov 2026 add-on section 98, row 180): the Reppo pilot's receipts and no credit token in any tree.
+          python3 scripts/live_gate.py run "guards 401 402 holder_wording reppo" -- python3 scripts/holder_wording.py --reppo "$RUNNER_TEMP"/trees/hivepunk-*
+      - name: The security job's live gate, from shadow.json (an enforced or unlisted check that failed, or an unread input, fails it)
         if: ${{ !cancelled() }}
         run: |
           python3 scripts/live_gate.py verdict
