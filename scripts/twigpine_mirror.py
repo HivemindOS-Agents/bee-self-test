@@ -673,6 +673,23 @@ def run_quiet(cmd, env, cwd=None, timeout=300):
     return p.returncode, out
 
 
+BUSY = re.compile(r"\b503\b[\s\S]*(overloaded|at capacity)", re.I)
+BUSY_WAITS = (20, 60, 120)  # seconds before each retry of a push the node turned away as busy (4 Dec 2026)
+
+
+def push_when_free(cmd, env, run=None, sleep=time.sleep):
+    """git push, retried when the node answers 503 "overloaded ... git service at capacity for this caller, retry
+    shortly". On 4 Dec 2026 that answer refused one leg most hours from 13:23 to 19:23 UTC and guard 331 went red on
+    632's 2-hour lag. Any other refusal, and a fourth busy answer, is returned as it came."""
+    run = run or run_quiet
+    for wait in BUSY_WAITS + (None,):
+        code, out = run(cmd, env)
+        if code == 0 or wait is None or not BUSY.search(out or ""):
+            return code, out
+        print(f"the node is at capacity; retrying the push in {wait} s", file=sys.stderr)
+        sleep(wait)
+
+
 def wait_for_cert(fx, r, sha, get, sleep=time.sleep, tries=12):
     for _ in range(tries):
         status, doc = get_json(get, repo_api(fx, r) + "/certs?limit=100")
@@ -735,7 +752,7 @@ def push(fx, name, get=http_get, run_url=None, seed_env=None):
                 raise Stop(f"{name}: gl does not read the identity as {r['did']}: {out}")
             remote = f"gitlawb://{owner_key(r['did'])}/{r['twigpine']}"
             # No `+` and no --force: git refuses anything but a fast-forward of the mirror's main.
-            code, out = run_quiet(["git", "-C", bare, "push", "--quiet", "--", remote, f"{sha}:{ref}"], env)
+            code, out = push_when_free(["git", "-C", bare, "push", "--quiet", "--", remote, f"{sha}:{ref}"], env)
         if code:
             raise Stop(f"{name}: the push to Twigpine was refused: {out}")
         cert = wait_for_cert(fx, r, sha, get)

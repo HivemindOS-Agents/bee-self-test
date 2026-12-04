@@ -434,6 +434,31 @@ class Lag(unittest.TestCase):
             self.assertRegex(rec["twigpine"]["newSha"], "^[0-9a-f]{40}$")
 
 
+class BusyNode(unittest.TestCase):
+    """4 Dec 2026: the node answered 503 overloaded to one leg most hours; a busy answer is retried, nothing else is."""
+    BUSY = 'Error: POST /git-receive-pack returned 503 Service Unavailable: {"error":"overloaded","message":"git service at capacity for this caller, retry shortly"}'
+
+    def go(self, answers):
+        calls, waits = [], []
+
+        def run(cmd, env):
+            calls.append(cmd)
+            return answers[len(calls) - 1]
+        got = t.push_when_free(["git", "push"], {}, run=run, sleep=waits.append)
+        return got, len(calls), waits
+
+    def test_busy_twice_then_pushed(self):
+        self.assertEqual(self.go([(128, self.BUSY), (128, self.BUSY), (0, "")]), ((0, ""), 3, [20, 60]))
+
+    def test_four_busy_answers_return_the_refusal(self):
+        got, n, waits = self.go([(128, self.BUSY)] * 4)
+        self.assertEqual((got[0], n, waits), (128, 4, [20, 60, 120]))
+
+    def test_any_other_refusal_is_not_retried(self):
+        self.assertEqual(self.go([(1, "! [rejected] main -> main (non-fast-forward)")]), ((1, "! [rejected] main -> main (non-fast-forward)"), 1, []))
+        self.assertEqual(self.go([(128, "returned 503 Service Unavailable: maintenance")])[1], 1)
+
+
 class AfterThePush(unittest.TestCase):
     def report(self, **rows):
         node = {"read": True, "didMatchesPin": True}
