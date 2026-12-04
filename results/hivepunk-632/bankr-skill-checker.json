@@ -1,0 +1,47 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "bankr-skill-checker",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "794196d1c65d799ba5efdf81f1e5bf8d8a814ffc",
+  "tree": "24916a81a97e53a185c8febae6044483675bd9eb",
+  "check_sha256": "f995a30fd41770a86889f14e0128aa20bcbc17d6b9f64ac4e46fbeb8a6c6ac01",
+  "at": "2026-12-04T13:08:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47340720014",
+  "tail": "PASS good_skill_no_problems\nPASS unclosed_front_matter_reported\nPASS lowercase_only_skill_md_reported\nPASS long_description_reported_and_short_ok\nPASS json_mode_matches_checker_and_pinned\nself_test: 5 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "794196d1c65d799ba5efdf81f1e5bf8d8a814ffc",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "pass",
+    "third_party": [
+      "Bankr"
+    ],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47340720014",
+    "tested_sha": "794196d1c65d799ba5efdf81f1e5bf8d8a814ffc",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f995a30fd41770a86889f14e0128aa20bcbc17d6b9f64ac4e46fbeb8a6c6ac01",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
