@@ -193,6 +193,9 @@ HELPERS = [
     ("x402_encoded_paths", lambda m: m.send_live("get", U), "send_live"),
     ("x402_encoded_paths", lambda m: m.main(["--openapi", U]), "main (openapi.json)"),
     ("repair_heal", lambda m: m.fetch(U), "fetch (rows 189-197 host check)"),
+    ("anchor_senders", lambda m: m.fetch(U), "fetch (ID 17's L2 manifests)"),
+    ("anchor_senders", lambda m: m.rpc("eth_blockNumber", []), "rpc (retries other errors and a second RPC; never after a certificate failure)"),
+    ("host_sig", lambda m: m.fetch(U), "fetch (ID 14, Q199 and row 215 reads)"),
 ]
 
 

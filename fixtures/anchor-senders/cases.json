@@ -1,0 +1,191 @@
+{
+ "about": "scripts/anchor_senders.py --self-test: ID 17 (the daily anchors are never paid by an agent wallet) and AU-10 (no two agents share an account). Made-up addresses only.",
+ "cases": [
+  {
+   "name": "seven anchors paid by HivemindOS's executor, one account per agent",
+   "txs": [
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000007",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    }
+   ],
+   "accounts": {
+    "547": "0x5555555555555555555555555555555555555555",
+    "632": "0x6666666666666666666666666666666666666666",
+    "1071": "0x7777777777777777777777777777777777777777"
+   },
+   "want": "ok"
+  },
+  {
+   "name": "an anchor paid by an agent's wallet",
+   "txs": [
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x9999999999999999999999999999999999999999999999999999999999999999",
+     "from": "0x6666666666666666666666666666666666666666",
+     "source": "HiveBeeReceipts receipt"
+    }
+   ],
+   "accounts": {
+    "547": "0x5555555555555555555555555555555555555555",
+    "632": "0x6666666666666666666666666666666666666666",
+    "1071": "0x7777777777777777777777777777777777777777"
+   },
+   "want": "fail",
+   "says": "ID 17"
+  },
+  {
+   "name": "AU-10: two token ids on one account",
+   "txs": [
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000007",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    }
+   ],
+   "accounts": {
+    "547": "0x5555555555555555555555555555555555555555",
+    "632": "0x5555555555555555555555555555555555555555",
+    "1071": "0x7777777777777777777777777777777777777777"
+   },
+   "want": "fail",
+   "says": "AU-10"
+  },
+  {
+   "name": "an agent with no account yet is no wallet, and shares nothing",
+   "txs": [
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000006",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    },
+    {
+     "hash": "0x0000000000000000000000000000000000000000000000000000000000000007",
+     "from": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "source": "Lab anchor"
+    }
+   ],
+   "accounts": {
+    "547": "0x5555555555555555555555555555555555555555",
+    "86": "0x0000000000000000000000000000000000000000",
+    "91": "0x0000000000000000000000000000000000000000"
+   },
+   "want": "ok"
+  }
+ ]
+}

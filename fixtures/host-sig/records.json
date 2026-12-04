@@ -1,0 +1,664 @@
+{
+ "about": "bee-self-test scripts/host_sig.py --self-test. Made once with HivemindOS core agent-host-sig.ts (the host's own signing text) and a throwaway Ed25519 key whose private half was never written anywhere: only its public key and signatures are here.",
+ "key": {
+  "keyid": "35eb207a9aed64e4",
+  "public_key": "rDzkRhZ4Ud/XfzS2HF8liwCWfdyV/USQmRpYbBsrs3A="
+ },
+ "judgements": [
+  {
+   "name": "the host's own record",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "b.example",
+     "a.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "AWTxXiMz8xjDBPtpA0HoWgQPW7zwWR4jjKQNUBEdwZoXf4M2lkgQZG3I1DX/6y26C8YAp75C0lJw98QLcjvRDw=="
+    }
+   },
+   "want": "ok"
+  },
+  {
+   "name": "not a policy skip",
+   "agent": "1071",
+   "step": "own-outside-8",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "DONE",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": true,
+    "model": "x"
+   },
+   "want": "ok"
+  },
+  {
+   "name": "an empty list, even signed",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "Ta6iWPX15vHGK9m3FYOIbJlygmO8n59cQxKgzQTWC3CCme8S2dv/6Esw2/mcQezKZTKEYP6KUhjxleqiXM2gCA=="
+    }
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "an unsigned agent-typed record",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "a.example"
+    ]
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "an agent-typed record citing a real host run",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "b.example",
+     "a.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    }
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "a record signed for another agent",
+   "agent": "547",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "b.example",
+     "a.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "AWTxXiMz8xjDBPtpA0HoWgQPW7zwWR4jjKQNUBEdwZoXf4M2lkgQZG3I1DX/6y26C8YAp75C0lJw98QLcjvRDw=="
+    }
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "a record signed for another step",
+   "agent": "1071",
+   "step": "own-outside-9",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "b.example",
+     "a.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "AWTxXiMz8xjDBPtpA0HoWgQPW7zwWR4jjKQNUBEdwZoXf4M2lkgQZG3I1DX/6y26C8YAp75C0lJw98QLcjvRDw=="
+    }
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "a list edited after signing",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "a.example",
+     "c.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "AWTxXiMz8xjDBPtpA0HoWgQPW7zwWR4jjKQNUBEdwZoXf4M2lkgQZG3I1DX/6y26C8YAp75C0lJw98QLcjvRDw=="
+    }
+   },
+   "want": "agent-written"
+  },
+  {
+   "name": "a record signed by another key",
+   "agent": "1071",
+   "step": "own-outside-7",
+   "judgement": {
+    "step": "own-outside-7",
+    "play": "outside",
+    "outcome": "SKIPPED_POLICY",
+    "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: b.example, a.example).",
+    "success": false,
+    "model": "x",
+    "compared": [
+     "b.example",
+     "a.example"
+    ],
+    "judgeRunId": "run-judge:1071:own-outside-7:2026-12-05T06:31:00.000Z",
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "0JDQG3w/kIeRCZ7MRB6J8N/s64KRUlGfAYbHtLCm/Jt8qo3qWgxo81STyILzdf+QFFhFkFivOJDhtHI2JsIQAA=="
+    }
+   },
+   "want": "agent-written"
+  }
+ ],
+ "entries": [
+  {
+   "name": "a host-written entry",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "JqqlaqyS1523EFvfEr+y1B8muBuwv1QYZFVLPsA8OcFYKYdpoa4eiL22e7HzJcKex1DOiLsLm2wupbXu5XL2Ag=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "ok"
+  },
+  {
+   "name": "a host run that ended a day before the commit",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "JqqlaqyS1523EFvfEr+y1B8muBuwv1QYZFVLPsA8OcFYKYdpoa4eiL22e7HzJcKex1DOiLsLm2wupbXu5XL2Ag=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-06T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "not committed on main",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "JqqlaqyS1523EFvfEr+y1B8muBuwv1QYZFVLPsA8OcFYKYdpoa4eiL22e7HzJcKex1DOiLsLm2wupbXu5XL2Ag=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "agent"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "another writer",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunk-1071/tools",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "6uXmJoIwrbsklSGFzrtfMYDxEuErxkRkBn3/qeCuOYPkmvxYm2dnmgtOxjR9d6cyg+JsnBJQYU0rDIw4llUoBA=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "an agent promoted a signed candidate",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": null,
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "j1iP3WpMsZEwiC+rudRHVe+RfgQPfh2i/mGQ1RPx5kViDSn+NkOUVHDKgRlZFVQJ0TrSfmQJ3TfEf/h9mnrlCQ=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "unsigned",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": null
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "a quote of 0.995, signed",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.995,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "RZhXkxTm21CMtAj7Qq5pee3mfDp0Jtf1ThvZCgmem/dzMCpq6uFMTxs39a3SKPq0pIbihLlWh6UjmNf0zDdSCw=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "a quote of 0.99, signed",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.99,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "yjIohDlAKCJWim8Utxtp61PX+EKfYQBg2b4dB6OjVokn8A8a7c3LNKG/HYB12bTk+fY01IeJibIlUo1m8pzdCA=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "ok"
+  },
+  {
+   "name": "a capability its source is not host",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "model"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "push",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "XGA9sMYrSDqqEFU8s6hqwwbLoVFjOME9Xew9G8nU0ulaXtIaUDYSoBJzRGfT39lVJ/7R0YZTAi6siy0//JPUAQ=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  },
+  {
+   "name": "a pull transfer style",
+   "entry": {
+    "host": "search.example",
+    "url": "https://search.example/run",
+    "payee": "0x4444444444444444444444444444444444444444",
+    "capability": {
+     "name": "search",
+     "source": "host"
+    },
+    "quote_usd": 0.6,
+    "quote_scheme": "exact",
+    "transfer_style": "pull",
+    "state": "checked",
+    "since": "2026-12-05T06:30:00.000Z",
+    "probes": [],
+    "trial_receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+    "recheck_by": "2026-12-12T06:30:00.000Z",
+    "rejected": null,
+    "trial": {
+     "at": "2026-12-05T06:30:00.000Z",
+     "usd": 0.6,
+     "state": "paid",
+     "receipt": "https://basescan.org/tx/0xabababababababababababababababababababababababababababababababab",
+     "wallet": "0x7777777777777777777777777777777777777777"
+    },
+    "writtenBy": {
+     "workflow": "hivepunkz-agents/checked-services",
+     "runId": "checked-services:2026-12-05T06:30:00.000Z",
+     "startedAt": "2026-12-05T06:30:00.000Z"
+    },
+    "hostSig": {
+     "keyid": "35eb207a9aed64e4",
+     "sig": "9g1zlosaXhkj7P1pHsqR7tRFaYl4QCQLgvcPJmZIGQ2olA//lpr0IovTsHK58dFncRT6ynawZKAnV5+Zh6vZDw=="
+    }
+   },
+   "commit": {
+    "at": "2026-12-05T06:31:10Z",
+    "branch": "main"
+   },
+   "want": "refused"
+  }
+ ],
+ "l2": [
+  {
+   "name": "signed by the Lab key",
+   "envelope": {
+    "payloadType": "application/vnd.in-toto+json",
+    "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGVUeXBlIjoidXJuOmhpdmVvczpldmlkZW5jZS1sYWI6YXVkaXQ6djEiLCJwcmVkaWNhdGUiOnsiZGF5IjoiMjAyNi0xMi0wNCJ9fQ==",
+    "signatures": [
+     {
+      "keyid": "35eb207a9aed64e4",
+      "sig": "hBeNvas28kzYzd+UZ7Jd1AnocWzFocvHsoL/ec4ph1ON6dWyDvpnKX0421tgQzGBER8GySh20Il55nO6vbwsBg=="
+     }
+    ]
+   },
+   "want": "ok"
+  },
+  {
+   "name": "its payload changed after signing",
+   "envelope": {
+    "payloadType": "application/vnd.in-toto+json",
+    "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiZGF5IjoiMjAyNi0xMi0wNSJ9fQ==",
+    "signatures": [
+     {
+      "keyid": "35eb207a9aed64e4",
+      "sig": "hBeNvas28kzYzd+UZ7Jd1AnocWzFocvHsoL/ec4ph1ON6dWyDvpnKX0421tgQzGBER8GySh20Il55nO6vbwsBg=="
+     }
+    ]
+   },
+   "want": "refused"
+  },
+  {
+   "name": "signed by another key under the Lab's key id",
+   "envelope": {
+    "payloadType": "application/vnd.in-toto+json",
+    "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGVUeXBlIjoidXJuOmhpdmVvczpldmlkZW5jZS1sYWI6YXVkaXQ6djEiLCJwcmVkaWNhdGUiOnsiZGF5IjoiMjAyNi0xMi0wNCJ9fQ==",
+    "signatures": [
+     {
+      "keyid": "35eb207a9aed64e4",
+      "sig": "PRM4oEaDBuZ2dF2e0GPKRFAue4xeHWKSWjJqv+D9b8oJ0VOsAZZU4p8xhW6pnszC6hPIkXTLjLHGRcjVUYoYAw=="
+     }
+    ]
+   },
+   "want": "refused"
+  },
+  {
+   "name": "no signature",
+   "envelope": {
+    "payloadType": "application/vnd.in-toto+json",
+    "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGVUeXBlIjoidXJuOmhpdmVvczpldmlkZW5jZS1sYWI6YXVkaXQ6djEiLCJwcmVkaWNhdGUiOnsiZGF5IjoiMjAyNi0xMi0wNCJ9fQ==",
+    "signatures": []
+   },
+   "want": "refused"
+  }
+ ]
+}

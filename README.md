@@ -219,6 +219,33 @@ an agent repository's `main`. The mirror is inert until the repository variable 
 one-time owner steps (register each `did:key`, create its repository, protect `main`) are `twigpine_mirror.py
 bootstrap`. It is never a required check.
 
+## Evidence Lab signing key, and what it proves (3 Dec 2026 add-on: ID 14, Q199, row 215, ID 17, AU-10)
+
+Evidence Lab signing key: key id `a74a5deda85b995e`, Ed25519 public key `ge6FW52372IPTnveGzhZ9YDAdsvcHBtGSWKQt7yRgnY=`.
+The key id is the first 16 hex of the sha256 of the public key's text. The same key is on the Lab's methodology page
+and in HivemindOS core `evidence-lab-l2.ts` (`EVIDENCE_LAB_L2_KEY`). HivemindOS holds the private half; no agent ever
+does. Agent and host commits share one bot identity, so this key is how a reader tells the host's records from an
+agent's (`scripts/host_sig.py`):
+
+- **ID 14.** Every L2 audit file (`bee-scouts/evidence-lab/l2/<day>/<agent>.json`, a DSSE envelope) verifies against
+  this key, and its bytes are its manifest's. `host_sig.py lab` checks the newest two days on every run.
+- **Q199.** A policy skip's judgement (`work/<step>.judgement.json`, outcome `SKIPPED_POLICY`) carries the host's
+  comparison record: `compared`, `judgeRunId` (`run-judge:<agent>:<step>:<time>`) and `hostSig` over the agent, the
+  step, the canonical list and the run. An empty list (even signed), a missing field, another agent's or another
+  step's record, or a list edited after signing reads "agent-written" and is no close (`host_sig.py judgements`).
+- **Row 215.** Each entry of `bee-scouts/services/checked.json` carries `writtenBy` (the host list job and its run)
+  and `hostSig`. It counts only when the commit that wrote the list is on main inside its run's window and the
+  signature verifies; its capability's source is host, its transfer an exact push, its quote at most $0.99
+  (`host_sig.py checked`). The judgements' payment fields print `not_evaluable` until they ship (`host_sig.py money`).
+- **ID 17 and AU-10.** The last 7 Lab anchors and the newest HiveBeeReceipts receipts were paid by a key HivemindOS
+  holds, never an agent's account wallet; and no two agents share an account (`scripts/anchor_senders.py`).
+
+    python3 scripts/host_sig.py --self-test
+    python3 scripts/anchor_senders.py --self-test
+
+The fixtures (`fixtures/host-sig/records.json`) were made once with HivemindOS core's own signing code and a throwaway
+key whose private half was never written down: only public keys and signatures are committed.
+
 ## The HiveOS Evidence Lab's outside entries
 
 `outside-seed` runs each public repository in `outside/seed.json` only through its own tests, at a pinned commit, in a

@@ -1102,6 +1102,45 @@
         "metric": "lines after the ship time that say hold or held alone (a survey of 3 to 4 Dec: 145 LESSONS.md lines of the five agents, every one only through the lesson stats '· state held · applied N · held N'; 0 health log lines)"
       },
       "decisions": []
+    },
+    {
+      "id": "Q199 host_sig judgements",
+      "script": "scripts/host_sig.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "Q199 (3 Dec 2026 add-on): every SKIPPED_POLICY judgement written after its ship time that says it compared services (a compared list, or a no-fit sentence naming them) carries the host judge's compared, judgeRunId and hostSig, verifying against the README's Evidence Lab key for the agent and step its file sits at; an empty list, a missing field, another agent's or step's record, or an edited list reads agent-written (host_sig.py judgements)",
+        "metric": "comparison claims after the ship time that do not verify (4 Dec 2026 UTC: the host's signing ships with the agents service release after commit 6c1ae30519; on 1071's history since 28 Nov, 4 of 4 outside no-fits carry no record, as expected before it)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "guard 449 host_sig checked list",
+      "script": "scripts/host_sig.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "row 215 correction (guard 449, 3 Dec 2026 add-on): when bee-scouts services/checked.json was last written after guard 449's ship time, every entry's capability source is host, its transfer an exact push, its quote at most $0.99, its writer the host list job, its commit on main inside its run's window, and its hostSig verifies against the README's key (host_sig.py checked)",
+        "metric": "entries that are not host-written (4 Dec 2026 UTC: 40 of 40 in the old unsigned shape, written 4 Dec 18:30 UTC; the signed shape ships with the agents service release after commit 6ba48b54da)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "ID 17 AU-10 anchor_senders",
+      "script": "scripts/anchor_senders.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "ID 17 and AU-10 (3 Dec 2026 add-on, Part 4): the last 7 Evidence Lab anchors and the newest 7 HiveBeeReceipts receipts were not paid by any audited agent's account wallet (HivePunkzAgentsV2 accountOf), and no two agents share an account; read from Base's public RPCs (anchor_senders.py)",
+        "metric": "problems, and runs that could not read 7 transactions (4 Dec 2026 UTC: 14 read, all paid by the autonomy executor 0xbf78...d23a; 7 agents, 7 distinct accounts; 0 problems). Report-only while the public RPCs' log reads prove steady"
+      },
+      "decisions": []
     }
   ],
   "rules": [
