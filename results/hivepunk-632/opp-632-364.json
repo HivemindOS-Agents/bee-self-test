@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "opp-632-364",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c2b70e87ed659c0a3375778ebdf4f56a5190fbeb",
+  "tree": "bcd79e97b69dac26c6ae54fbe44dc8d3de39b9de",
+  "check_sha256": "a51269f290b60ad63d5e0f2166ec472a26e7db69c74d8f081d1d73ec6963205b",
+  "at": "2026-12-04T22:50:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47441700318",
+  "tail": "FAIL t_bad_snapshot_three_problems: AssertionError([\"aeon.yml schedule 0: bad cron 'not a cron'\", 'aeon.yml schedule 0: unknown skill demo-skill', 'aeon.yml schedule 1: duplicate name dup', 'aeon.yml \nPASS missing_name_skill_and_trigger\nPASS unknown_skill_rejected\nPASS cron_validation\nPASS cli_errors\nPASS json_shape\nPASS readme_and_goal_record_pinned_and_untested\nPASS no_network_tokens_in_tool\nself_test: 12 check(s), 1 failed",
+  "gates": {
+    "v": 1,
+    "commit": "c2b70e87ed659c0a3375778ebdf4f56a5190fbeb",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47441700318",
+    "tested_sha": "c2b70e87ed659c0a3375778ebdf4f56a5190fbeb",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "a51269f290b60ad63d5e0f2166ec472a26e7db69c74d8f081d1d73ec6963205b",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
