@@ -1,0 +1,77 @@
+{
+ "agent": "547",
+ "status": "ok",
+ "at": "2026-12-04T20:31:21.271Z",
+ "reasons": [],
+ "plays": {
+  "publish-dataset": {
+   "state": "offered"
+  },
+  "propose": {
+   "state": "offered"
+  },
+  "research": {
+   "state": "offered"
+  },
+  "tell-agents": {
+   "state": "offered"
+  },
+  "build-tool": {
+   "state": "offered"
+  },
+  "media": {
+   "state": "paused",
+   "reason": "B-51: no picture before launch",
+   "reopenOn": [
+    "MEDIA_PLAY set to proven at launch, after B-67 and B-68"
+   ]
+  },
+  "pay-outside": {
+   "state": "offered"
+  },
+  "routine": {
+   "state": "offered"
+  },
+  "agents": {
+   "state": "offered"
+  }
+ },
+ "publishable": {
+  "tools": [
+   "aerodrome-fee-watch-2026-11-22",
+   "agent-memory-viewer-readback-log",
+   "dataset-card-licence",
+   "duckophila-stated-facts",
+   "fixprotocol-modifyliquidities-nonreentrant",
+   "gfx950-mi355x-publish-note",
+   "gfx950-step-headings-check",
+   "kinematics-check",
+   "microduck-stated-facts",
+   "opp-547-824-uniswap-v4-upgrade-watch",
+   "uniswap-v4-upgrade-watch"
+  ],
+  "rejectedPlans": 0
+ },
+ "repairs": [
+  {
+   "id": "rp-547-s-publish-dataset",
+   "kind": "step:publish-dataset",
+   "state": "ESCALATED",
+   "suspended": null,
+   "artifact": "publish-dataset"
+  },
+  {
+   "id": "rp-547-t-opp-547-38-gfx950-mi355x-summary",
+   "kind": "selfTest",
+   "state": "REPAIR_ATTEMPTED",
+   "suspended": null,
+   "artifact": "opp-547-38-gfx950-mi355x-summary"
+  },
+  {
+   "id": "rp-547-s-pay-outside",
+   "kind": "step:pay-outside",
+   "state": "SKIPPED_POLICY",
+   "artifact": "pay-outside"
+  }
+ ]
+}

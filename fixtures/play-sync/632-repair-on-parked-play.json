@@ -1,0 +1,92 @@
+{
+ "agent": "632",
+ "status": "repairing",
+ "at": "2026-12-04T20:56:16.908Z",
+ "reasons": [
+  "rp-632-s-publish-dataset",
+  "rp-632-t-attribution-docs"
+ ],
+ "plays": {
+  "publish-dataset": {
+   "state": "parked",
+   "reason": "parked repair: publish-dataset came back for 5 episodes in 14 days (episodes 1, 2, 3, 5, 4, the latest 2026-11-28T22:32Z), so it is not offered until fewer than 3 fall in 14 days",
+   "since": "2026-11-28T22:32:29.442Z",
+   "reopenOn": [
+    "fewer than 3 episodes in 14 days (2026-12-12T09:39:00.891Z)"
+   ]
+  },
+  "propose": {
+   "state": "offered"
+  },
+  "research": {
+   "state": "offered"
+  },
+  "tell-agents": {
+   "state": "offered"
+  },
+  "build-tool": {
+   "state": "offered"
+  },
+  "media": {
+   "state": "paused",
+   "reason": "B-51: no picture before launch",
+   "reopenOn": [
+    "MEDIA_PLAY set to proven at launch, after B-67 and B-68"
+   ]
+  },
+  "pay-outside": {
+   "state": "offered"
+  },
+  "routine": {
+   "state": "offered"
+  },
+  "agents": {
+   "state": "offered"
+  }
+ },
+ "publishable": {
+  "tools": [
+   "aeon-skill-schedule-checker",
+   "asterdrive-718-migration-stack",
+   "bankr-skill-checker",
+   "fastify-decorators-maintenance-status",
+   "hallucination-report-opp-632-53",
+   "hf-card-lint-action",
+   "hf-dataset-card-lint",
+   "hf-issue-comment-draft",
+   "opendesign-9552-repro-checklist",
+   "sas-phone-claim-check",
+   "uniswap-v4-core-release-watch"
+  ],
+  "rejectedPlans": 0
+ },
+ "repairs": [
+  {
+   "id": "rp-632-s-publish-dataset",
+   "kind": "step:publish-dataset",
+   "state": "ESCALATED",
+   "suspended": null,
+   "artifact": "publish-dataset"
+  },
+  {
+   "id": "rp-632-s-propose",
+   "kind": "step:propose",
+   "state": "REPAIR_ATTEMPTED",
+   "suspended": null,
+   "artifact": "propose"
+  },
+  {
+   "id": "rp-632-t-attribution-docs",
+   "kind": "selfTest",
+   "state": "OPEN",
+   "suspended": null,
+   "artifact": "attribution-docs-"
+  },
+  {
+   "id": "rp-632-s-pay-outside",
+   "kind": "step:pay-outside",
+   "state": "SKIPPED_POLICY",
+   "artifact": "pay-outside"
+  }
+ ]
+}

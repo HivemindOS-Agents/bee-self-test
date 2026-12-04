@@ -1375,6 +1375,19 @@
         "metric": "findings per run (5 Dec 2026: no file yet; the agents service writes the first line at the first Index tick after its release)"
       },
       "decisions": []
+    },
+    {
+      "id": "HB-100 play_sync",
+      "script": "scripts/play_sync.py --health-dir",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-05",
+        "decideBy": "2026-12-19",
+        "check": "HB-100 (25 Nov 2026 rows 56, 57, 64, 65; 4 Dec leftover rows): in each agent's bee-scouts health file, no play rests while a newer package of another stem is ready, no open step repair waits on a play that is not offered, and no play is offered while the agent is paused for funding",
+        "metric": "findings per run (4 Dec 2026: 1, 632's rp-632-s-publish-dataset ESCALATED on its parked publish-dataset play, holding its health at repairing)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

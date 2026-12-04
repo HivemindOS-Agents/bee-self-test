@@ -1,0 +1,14 @@
+{
+ "agent": "1071",
+ "about": "Shaped on 1071's and 632's dataset play as rested on 23 Nov 2026 (25 Nov update row 56): the whole publish-dataset play rested on three datasets' likes while a newer package was ready to ship.",
+ "status": "ok",
+ "at": "2026-11-23T12:00:00.000Z",
+ "reasons": [],
+ "plays": {
+  "publish-dataset": {"state": "rested", "reason": "last 3 datasets older than 7 days show no outside signal", "since": "2026-11-23T09:40:00.000Z"},
+  "propose": {"state": "offered"},
+  "build-tool": {"state": "offered"}
+ },
+ "publishable": {"tools": ["base-v4-hooks-index", "x402-robinhood-claims-register"], "rejectedPlans": 0},
+ "repairs": []
+}

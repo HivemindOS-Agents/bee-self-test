@@ -1,0 +1,15 @@
+{
+ "agent": "86",
+ "about": "Shaped on 86 on 22 Nov 2026, paused for funding from 00:16 UTC, while its health still listed paid plays as offered (25 Nov update row 64, guard 198).",
+ "status": "ok",
+ "at": "2026-11-22T06:00:00.000Z",
+ "reasons": [],
+ "funding": {"state": "needs_funding", "label": "paused: needs funding", "since": "2026-11-22T00:16:58.208Z", "heldPlays": ["propose"]},
+ "plays": {
+  "propose": {"state": "precondition_unmet", "reason": "needs_funding: no paid play while paused"},
+  "research": {"state": "offered"},
+  "tell-agents": {"state": "offered"}
+ },
+ "publishable": {"tools": [], "rejectedPlans": 0},
+ "repairs": []
+}
