@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "uniswap-v4-upgrade-watch",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "5e330d189118bf2af820a13f02aa3d4e889d25c7",
-  "tree": "6b33db44052b41ef3a2eeb10230c657aafe6ec56",
+  "sha": "2db5227e8b02438c909cb8aa2f010032df9cfbea",
+  "tree": "2dd7395b47d6f0c544d09708e693bc7461f832e5",
   "check_sha256": "81f2a1806b3b55b3e2033567ddba595772178148eac637691595cffe6b92b798",
-  "at": "2026-12-04T14:38:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47356056422",
-  "tail": "PASS: readme-present\nFAIL: readme-untested # uniswap-v4-hollow-hook (opp-547-39)\n\n## What it does\n\nDraft ProtoHook plugin s\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-04T14:55:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47359057241",
+  "tail": "PASS: bad-blocking-fields\nPASS: bad-status\nPASS: merge-only\nPASS: merge-unknown-raises\nPASS: readme-present\nPASS: readme-untested\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "5e330d189118bf2af820a13f02aa3d4e889d25c7",
+    "commit": "2db5227e8b02438c909cb8aa2f010032df9cfbea",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47356056422",
-    "tested_sha": "5e330d189118bf2af820a13f02aa3d4e889d25c7",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47359057241",
+    "tested_sha": "2db5227e8b02438c909cb8aa2f010032df9cfbea",
+    "check_from": "same-change",
     "base_sha": "a5d080443a6ae39879ca876d782f1c40a18af881",
     "check_sha256": "81f2a1806b3b55b3e2033567ddba595772178148eac637691595cffe6b92b798",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-04T14:54:10Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
