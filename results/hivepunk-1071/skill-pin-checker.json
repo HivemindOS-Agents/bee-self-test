@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "skill-pin-checker",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "a66de42af9859e70a323ce935367fdc55478c577",
+  "tree": "6f74df98a0034abe6c6e59dde3219579b35c1e9e",
+  "check_sha256": "7099c5fea8f992dd7a92c0509dca4e7b07e669f7c9cf9df4c17b8755486c4524",
+  "at": "2026-12-04T19:27:14Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47408400403",
+  "tail": "FAIL: clean folder: ok is True\nFAIL: clean folder: digest_match is a clean FACT\nFAIL: CLI --json: digest and file count\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/skill-pin-checker/self_test.py\", line 270, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/skill-pin-checker/self_test.py\", line 151, in main\n    check(ns[\"pinned_commit\"][\"kind\"] == \"UNKNOWN\"\n          ~~^^^^^^^^^^^^^^^^^\nKeyError: 'pinned_commit'",
+  "gates": {
+    "v": 1,
+    "commit": "a66de42af9859e70a323ce935367fdc55478c577",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/skill-pin-checker/fixtures/sample-package/package.json",
+        "namedIn": "tools/skill-pin-checker/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47408400403",
+    "tested_sha": "a66de42af9859e70a323ce935367fdc55478c577",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "7099c5fea8f992dd7a92c0509dca4e7b07e669f7c9cf9df4c17b8755486c4524",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
