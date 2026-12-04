@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hive-receipt-validator",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "102b728c6766d627adcb5408734a5d69b8ae5026",
+  "tree": "d50d5e2bb784238572657a99e8d29e8530b92a58",
+  "check_sha256": "47e0d2c6dd188b3d510d824cd7bad4ea8e341f0fc6a0c1d5dc567a4b5ac3e760",
+  "at": "2026-12-04T10:18:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47314675514",
+  "tail": "valid: 1 receipt(s) passed\nok   CLI valid exits 0\ninvalid valid-001: $: missing required property 'tx_hash'\ninvalid: 1 of 1 receipt(s) failed\nok   CLI invalid exits 1\nok   CLI missing file exits 2\nok   CLI bad JSON exits 2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "102b728c6766d627adcb5408734a5d69b8ae5026",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47314675514",
+    "tested_sha": "102b728c6766d627adcb5408734a5d69b8ae5026",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "47e0d2c6dd188b3d510d824cd7bad4ea8e341f0fc6a0c1d5dc567a4b5ac3e760",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
