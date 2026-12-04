@@ -14,6 +14,14 @@ and a label on a workflow that has a schedule is `label_contradicts_schedule`; b
     python3 scripts/workflow_age.py OWNER/REPO [WORKFLOW_DIR]  # needs GH_TOKEN for the Actions API
     python3 scripts/workflow_age.py --guard-414 OWNER/REPO [WORKFLOW_DIR]
     python3 scripts/workflow_age.py --keep OWNER/REPO [WORKFLOW_DIR] [--dry-run]
+    python3 scripts/workflow_age.py --streak OWNER/REPO       # guard 455, needs GH_TOKEN
+
+Guard 455 (2 Dec 2026 dev update row 221, 3 Dec add-on): skill-install's streak line. It stays a repair until the
+newest STREAK (3) completed clock-started runs of skill-install.yml (SCHEDULED_EVENTS, as guard 414 counts them) all
+concluded `success`. Only a run's conclusion is read: an annotation naming the failing line helps diagnose a failed run
+and never closes the line, however complete it is. A run still in progress is not counted yet; a cancelled or skipped
+run breaks the streak like a failure. Exit 1 while the line is open, 0 once it is closed, 2 when the runs could not be
+read.
 
 Guard 414 (1 Dec 2026 dev update, section 104; HB-123 and HB-124): skill-install.yml and runtime-verdict.yml also run
 on every push, and a push run of skill-install checks only this repository's own lines, so "a run of any event" above
@@ -223,6 +231,43 @@ def keep(argv):
     return 2 if unread else 0
 
 
+STREAK = 3
+STREAK_WORKFLOW = "skill-install.yml"
+
+
+def streak_line(runs, workflow=STREAK_WORKFLOW, need=STREAK):
+    """Guard 455: (open, line) from Actions API run objects. Only `event`, `status`, `conclusion` and `created_at` are
+    read, never an annotation: a failed run with a full annotation keeps the line open."""
+    done = sorted((r for r in runs if r.get("event") in SCHEDULED_EVENTS and r.get("status") == "completed" and r.get("created_at")),
+                  key=lambda r: parse_time(r["created_at"]), reverse=True)
+    newest = done[:need]
+    ok = 0
+    for r in newest:
+        if r.get("conclusion") != "success":
+            break
+        ok += 1
+    shown = ", ".join(f"{r['created_at']} {r.get('event')} {r.get('conclusion')}" for r in newest) or "none"
+    if ok >= need:
+        return False, f"guard 455: {workflow}: the newest {need} scheduled runs succeeded ({shown}): the streak line is closed"
+    return True, f"guard 455 repair: {workflow}: {ok} of the newest {need} scheduled runs in a row succeeded ({shown}); it stays a repair until {need} in a row do"
+
+
+def streak(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    repo, runs = argv[0], []
+    try:
+        for event in SCHEDULED_EVENTS:
+            runs += gh(f"repos/{repo}/actions/workflows/{STREAK_WORKFLOW}/runs?event={event}&per_page={STREAK * 3}").get("workflow_runs") or []
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f"guard 455: could not read {STREAK_WORKFLOW}'s runs: {error}", file=sys.stderr)
+        return 2
+    still_open, line = streak_line(runs)
+    print(line)
+    return 1 if still_open else 0
+
+
 def gh(path):
     out = subprocess.run(["gh", "api", path], capture_output=True, check=True, timeout=60, text=True)
     return json.loads(out.stdout)
@@ -322,7 +367,24 @@ def self_test():
         got = keep_how(name, text)
         if got[:len(want_how)] != want_how:
             bad.append(f"keep how, {label}: got {got}")
-    total = 32
+    # Guard 455 (row 221): the streak line. The failing fixture first: a failed run with a full annotation.
+    annotated = {"event": "schedule", "status": "completed", "conclusion": "failure", "created_at": "2026-12-02T00:11:24Z",
+                 "annotations": [{"path": "skill-install.yml", "annotation_level": "failure", "title": "check skill-install",
+                                  "message": "SKILLS.md line 14: aurora-skill names no pinned source (R24)"}]}
+    ok = lambda at, ev="schedule": {"event": ev, "status": "completed", "conclusion": "success", "created_at": at}  # noqa: E731
+    if not streak_line([ok("2026-12-01T05:27:00Z"), ok("2026-12-01T00:10:00Z"), annotated])[0] or not streak_line([annotated, ok("2026-12-01T05:27:00Z"), ok("2026-12-01T00:10:00Z")])[0]:
+        bad.append("guard 455: a failed run with a full annotation keeps the streak line open")
+    real = [annotated, {**annotated, "event": "repository_dispatch", "created_at": "2026-12-02T05:35:23Z"}, ok("2026-12-03T05:27:48Z"), ok("2026-12-03T05:35:24Z", "repository_dispatch")]
+    still, line = streak_line(real)
+    if not still or "2 of the newest 3" not in line:
+        bad.append(f"guard 455: 3 Dec, two clock successes after the 2 Dec failure, is still open: {line}")
+    if streak_line(real + [ok("2026-12-04T05:35:22Z", "repository_dispatch")])[0]:
+        bad.append("guard 455: three clock successes in a row close the line (4 Dec 05:35)")
+    if not streak_line(real + [ok("2026-12-04T05:35:22Z", "push"), {**ok("2026-12-04T06:00:00Z"), "status": "in_progress", "conclusion": None}])[0]:
+        bad.append("guard 455: a push success or a run still in progress is no part of the streak")
+    if not streak_line([ok("2026-12-04T05:35:22Z"), ok("2026-12-03T05:27:48Z"), {**annotated, "conclusion": "cancelled", "created_at": "2026-12-04T06:14:05Z"}])[0]:
+        bad.append("guard 455: a cancelled scheduled run breaks the streak")
+    total = 37
     for line in bad:
         print("FAIL:", line)
     print(f"workflow age self-test: {total - len(bad)} of {total} passed")
@@ -336,6 +398,8 @@ def main(argv):
         return guard_414(argv[1:])
     if argv[:1] == ["--keep"]:
         return keep(argv[1:])
+    if argv[:1] == ["--streak"]:
+        return streak(argv[1:])
     if not argv:
         print(__doc__)
         return 2

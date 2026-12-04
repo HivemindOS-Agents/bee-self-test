@@ -396,6 +396,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/live_gate.py run "guard 414 workflow_age scheduled" -- python3 scripts/workflow_age.py --guard-414 "$GITHUB_REPOSITORY" .github/workflows
+      - name: Live, guard 455 skill-install's streak line stays a repair until its newest 3 scheduled runs all succeeded; an annotation never closes it (report-only until its decide-by date)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/live_gate.py run "guard 455 workflow_age streak" -- python3 scripts/workflow_age.py --streak "$GITHUB_REPOSITORY"
       - name: Live, L52 every Python file under tools/ compiles, frozen tools included (report-only until 2026-11-30, then blocking)
         run: |
           python3 scripts/live_gate.py run "L52 compile_sweep" -- python3 scripts/compile_sweep.py "$RUNNER_TEMP"/history/hivepunk-*

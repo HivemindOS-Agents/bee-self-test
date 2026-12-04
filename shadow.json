@@ -1063,6 +1063,19 @@
         "metric": "closes after the ship time that fail (4 Dec 2026, a survey of every close since 1 Nov on the five agents: 19; 7 test-edit rows with no originalAssertion.passed, 5 'other' (Lab re-runs, a research close), 3 'publication', 3 build-tool closes whose ref is a step uuid, 1071's research close whose judge id names 84 files)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 455 workflow_age streak",
+      "script": "scripts/workflow_age.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "guard 455 (2 Dec 2026 update row 221, 3 Dec add-on): skill-install's streak line stays a repair until the newest 3 completed clock-started runs of skill-install.yml (schedule or the agents service's repository_dispatch) all concluded success; an annotation never closes it (workflow_age.py --streak)",
+        "metric": "scheduled successes in a row among the newest 3 (4 Dec 2026 18:5x UTC: 3 of 3, closed: 4 Dec 06:14 schedule, 4 Dec 05:35 and 3 Dec 05:35 dispatch)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
