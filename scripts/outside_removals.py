@@ -11,15 +11,23 @@ core evidence-lab-outside.ts evidenceLabOutsideRemovalHonoured). An honoured rem
     "hiveos-evidence-lab-withdrawn:<owner/repo lower-case>"), when it was asked and when it was withdrawn, and the
     issue. Never the name: the Lab shows only "n removed at the operator's request".
 
+The Lab's own decision (row 208, 5 Dec) goes the same way, by hand or by outside-removals.yml's workflow_dispatch with
+`repo` and `reason`: the entry leaves seed.json, its results file is deleted, and the withdrawal goes to
+outside/lab_withdrawn.json (a hash, the day, by "the Lab" and the reason in words that name no repository), kept apart
+from withdrawn.json so "n removed at the operator's request" stays true. Every reader of withdrawn hashes
+(outside_record.load_withdrawn) reads both, so the batch never re-adds it and the seed never runs it. The corrections
+page says it by count and reason (core evidence-lab-disclosure.ts EVIDENCE_LAB_DISCLOSURE_CORRECTIONS).
+
 A withdrawn repository comes back only through a new claim: the weekly batch and the seed run refuse its hash, and a
 listing again needs the operator's claim (the claim file) and someone to add it on purpose, with the withdrawal entry
 removed in the same commit.
 
   outside_removals.py run          in the current directory (GITHUB_TOKEN is used for GitHub's read limits when set)
+  outside_removals.py lab OWNER/REPO --reason WORDS   the Lab's own decision (row 208), in the current directory
   outside_removals.py --self-test  fixtures/outside-removals/responses.json stands in for every read
 
 Runs no outside code; reads public issues, memberships and one file per repository."""
-import datetime, json, os, pathlib, sys, urllib.parse
+import datetime, json, os, pathlib, re, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outside_record  # noqa: E402
@@ -89,6 +97,36 @@ def run(reader, root=".", now=None, org=ORG):
     return out
 
 
+LAB_REASON = re.compile(r"^[A-Za-z0-9 ,.;:()'-]{8,200}$")
+
+
+def lab_withdraw(root, repo, reason, now=None):
+    """Row 208: the Lab withdraws a listed entry by its own decision. Returns its hash, or None when it is not listed
+    or is already withdrawn. Raises ValueError for a reason that is not plain words or that names a repository."""
+    if not LAB_REASON.match(reason or "") or re.search(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", reason):
+        raise ValueError("the reason is plain words, 8 to 200 characters, naming no repository")
+    root = pathlib.Path(root)
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    seed_path, lab_path = root / "outside" / "seed.json", root / "outside" / "lab_withdrawn.json"
+    seed = json.loads(seed_path.read_text())
+    entry = next((e for e in seed["entries"] if e["repo"].lower() == repo.lower()), None)
+    h = outside_record.withdrawn_hash(repo)
+    if not entry or h in outside_record.load_withdrawn(root):
+        return None
+    try:
+        lab = json.loads(lab_path.read_text())
+    except (OSError, ValueError):
+        lab = {"v": 1, "about": "Outside entries the HiveOS Evidence Lab withdrew by its own decision (row 208): a hash, never the name.", "entries": []}
+    lab["entries"].append({"repo_sha256": h, "withdrawn_at": outside_record.stamp_of(now), "by": "the Lab", "reason": reason})
+    seed["entries"] = [e for e in seed["entries"] if e is not entry]
+    results = root / "outside" / "results" / f"{entry['repo'].replace('/', '__')}.json"
+    if results.exists():
+        results.unlink()
+    seed_path.write_text(json.dumps(seed, indent=2) + "\n")
+    lab_path.write_text(json.dumps(lab, indent=2) + "\n")
+    return h
+
+
 def self_test():
     import shutil, tempfile
     base = pathlib.Path(__file__).resolve().parent.parent / "fixtures" / "outside-removals"
@@ -115,6 +153,21 @@ def self_test():
     again = run(Reader(fixtures), d, now, org="HivemindOS-Agents")
     ok(again == [], "a second pass withdraws nothing twice")
     ok(run(Reader({}), d, now, org="HivemindOS-Agents") is None, "issues not read: nothing changes")
+    # Row 208: the Lab's own decision. The entry and its results go; lab_withdrawn.json holds the hash and the reason,
+    # never the name; withdrawn.json (the operator count) is untouched; the hash is withdrawn for every reader.
+    before = (d / "outside" / "withdrawn.json").read_text()
+    h = lab_withdraw(d, "Stranger-Asks/tool", "a trading tool, and its README does not describe its code", now)
+    seed = {e["repo"] for e in json.loads((d / "outside" / "seed.json").read_text())["entries"]}
+    lab_text = (d / "outside" / "lab_withdrawn.json").read_text()
+    ok(h and "stranger-asks/tool" not in seed and not (d / "outside" / "results" / "stranger-asks__tool.json").exists(), "a Lab withdrawal takes the entry and its results")
+    ok("stranger-asks" not in lab_text and json.loads(lab_text)["entries"][0]["by"] == "the Lab" and (d / "outside" / "withdrawn.json").read_text() == before,
+       "lab_withdrawn.json names no repository, and the operator count is untouched")
+    ok(h in outside_record.load_withdrawn(d) and lab_withdraw(d, "stranger-asks/tool", "a trading tool, again and again", now) is None, "it is withdrawn for every reader, once")
+    try:
+        lab_withdraw(d, "wrong-title/tool", "see other/repo for why", now)
+        ok(False, "a reason that names a repository is refused")
+    except ValueError:
+        ok(True, "")
     shutil.rmtree(d, ignore_errors=True)
     for b in bad:
         print("FAIL", b)
@@ -128,6 +181,10 @@ def main(argv):
     if argv[:1] != ["run"]:
         print(__doc__, file=sys.stderr)
         return 2
+    if argv[:1] == ["lab"] and len(argv) == 4 and argv[2] == "--reason":
+        h = lab_withdraw(".", argv[1], argv[3])
+        print("withdrawn by the Lab" if h else "not listed, or already withdrawn: nothing changed")
+        return 0 if h else 1
     got = run(Reader(token=os.environ.get("GITHUB_TOKEN")))
     if got is None:
         return 1

@@ -12,6 +12,15 @@ Read-only, keyless sources (each one that does not answer is recorded "not read"
                    (one page of 50 each)
   - GitHub code    GitHub's code search for x402 and ERC-8004 markers in package.json and pyproject.toml (one page of
                    50 each; GitHub answers code search only with a token, so without one it is "not read")
+  - Curated lists  the README of each list in AWESOME_LISTS (xpaysh/awesome-x402, sudeepb02/awesome-erc8004) at its
+                   default branch, one read each (row 208's awesome-list lane, 5 Dec): a line that names Base is read
+                   as a catalog record, and every GitHub repository it links is a candidate (the list itself is not).
+                   A line that does not name Base adds nothing: criterion 1 is read at the list line, as at a
+                   catalog's record, which keeps the pool to what three batches can screen (guard 440).
+  - ERC-8004 registrations (not built): the Base registry's Registered events and each agent's registration file.
+                   Missing: a keyless Base RPC with eth_getLogs over the registry's whole range and its read line in
+                   CALLS_PER_BATCH, and a decision on the registration files: an https one is served by the
+                   registrant's own host, which the Lab does not read (only data: and ipfs:// files would be).
   - x402scan is never read: its reads are paid, and nothing here pays.
 Each candidate repository is then read on GitHub's public API (repository, default branch head, git tree, package.json
 at that commit, and the licence file when GitHub's own licence field is not a plain SPDX id) and must pass every
@@ -30,9 +39,10 @@ selection criterion of §70.6:
   8. Not token-promo only: a name, description and topics led by the PROMO words below are refused.
 A fork is screened as its upstream: the fork is refused ("fork") and the upstream joins the same run's candidates.
 
-Never re-added: a repository already in seed.json, or one withdrawn at its operator's request (outside/withdrawn.json,
-by hash: it comes back only through a new claim). At most 10 a batch and at most 1 per owner a batch; fewer pass, fewer
-are added. Each new entry is pinned to its default branch's head commit, with "added" (the day) and "batch".
+Never re-added: a repository already in seed.json, or one withdrawn at its operator's request (outside/withdrawn.json)
+or by the Lab's own decision (outside/lab_withdrawn.json, row 208), by hash: it comes back only through a new claim.
+At most 10 a batch and at most 1 per owner a batch; fewer pass, fewer are added. Each new entry is pinned to its
+default branch's head commit, with "added" (the day) and "batch".
 
 What the screen remembers (row 208):
   - outside/refused.json: every refused repository with its reason and day; it is skipped for REFUSED_DAYS (14) days,
@@ -93,6 +103,7 @@ SOURCES = {
 TOPIC_QUERIES = ("topic:x402", "topic:erc-8004", "topic:mcp-server x402", "topic:agent x402")
 CODE_QUERIES = ('"x402" filename:package.json', '"x402" filename:pyproject.toml', '"erc-8004" filename:package.json', '"ERC-8004" filename:README.md')
 NOT_READ = {"x402scan": "not read: its reads are paid"}
+AWESOME_LISTS = ("xpaysh/awesome-x402", "sudeepb02/awesome-erc8004")
 GITHUB_LINK = re.compile(r"https?://(?:www\.)?github\.com/([A-Za-z0-9-]{1,39})/([A-Za-z0-9._-]{1,100}?)(?:\.git)?(?=[/#?\s\"'<>)\]]|$)")
 BASE = re.compile(re.escape(chains.caip2(chains.BASE)) + r"\b|\bbase\b", re.I)
 # Criterion 8's words, reviewed 2 Dec 2026 (row 208): the first seven, plus the plain promotion words seen in token
@@ -238,6 +249,23 @@ def candidates(reader):
                 _add(found, owner, repo, name, words, title, WALLET.findall(text))
                 mine.add(f"{owner}/{repo}".lower())
         counts[name] = len(mine)
+    # Curated lists (row 208): a line naming Base is a record; its GitHub links are candidates, never the list itself.
+    mine, answered = set(), False
+    for lst in AWESOME_LISTS:
+        status, text = reader.get(f"{RAW}/{lst}/HEAD/README.md")
+        if status != 200 or not isinstance(text, str):
+            continue
+        answered = True
+        for line in text.splitlines():
+            if not BASE.search(line):
+                continue
+            for owner, repo in GITHUB_LINK.findall(line):
+                if f"{owner}/{repo}".lower() != lst.lower():
+                    _add(found, owner, repo, "awesome-lists", line[:300])
+                    mine.add(f"{owner}/{repo}".lower())
+    seen["awesome-lists"] = "read" if answered else "not read"
+    if answered:
+        counts["awesome-lists"] = len(mine)
     # GitHub's own search: repository topics (keyless), and code search (GitHub answers it only with a token).
     for lane, queries, path in (("github-topics", TOPIC_QUERIES, "repositories"), ("github-code", CODE_QUERIES, "code")):
         if lane == "github-code" and not reader.token and reader.fixtures is None:
@@ -598,6 +626,15 @@ def self_test():
     d = fresh()
     line, new = run(Reader(fixtures), d, now)
     ok(sorted(new) == ["good-org/pay-mcp", "solo/x402-tools"], f"the two passing repositories: {new}")
+    # Row 208's awesome-list lane: a Base line's links are candidates, a line without Base and the list itself are not.
+    aw = dict(fixtures)
+    aw[f"{RAW}/xpaysh/awesome-x402/HEAD/README.md"] = {"body": "# Awesome X402\n\nSee [the list](https://github.com/xpaysh/awesome-x402) on Base.\n"
+                                                         "- [Pay MCP](https://github.com/good-org/pay-mcp) - x402 payments for MCP on Base.\n"
+                                                         "- [No chain](https://github.com/nobase/tool) - x402 on another chain.\n"}
+    found_a, seen_a, counts_a = candidates(Reader(aw))
+    ok(seen_a.get("awesome-lists") == "read" and "awesome-lists" in (found_a.get("good-org/pay-mcp") or {}).get("sources", [])
+       and "nobase/tool" not in found_a and "xpaysh/awesome-x402" not in found_a and counts_a.get("awesome-lists") == 1,
+       f"the awesome-list lane: {seen_a.get('awesome-lists')}, {counts_a.get('awesome-lists')}, {sorted(k for k, v in found_a.items() if 'awesome-lists' in v['sources'])}")
     ok(new[0] == "good-org/pay-mcp", f"two sources and more tests come first: {new}")
     ok(line["batch"] == 1 and line["added"] == 2, f"batch 1 adds 2: {line}")
     r = line["refused"]

@@ -60,11 +60,17 @@ def claim_nonce(repo):
 
 
 def load_withdrawn(root):
-    try:
-        data = json.loads((pathlib.Path(root) / "outside" / "withdrawn.json").read_text())
-        return {e["repo_sha256"] for e in data.get("entries", []) if isinstance(e, dict) and isinstance(e.get("repo_sha256"), str)}
-    except (OSError, ValueError, AttributeError):
-        return set()
+    """The hashes never run or re-added: outside/withdrawn.json (removed at the operator's request) and
+    outside/lab_withdrawn.json (withdrawn by the Lab's own decision, row 208; kept apart so the operator count stays
+    true)."""
+    out = set()
+    for name in ("withdrawn.json", "lab_withdrawn.json"):
+        try:
+            data = json.loads((pathlib.Path(root) / "outside" / name).read_text())
+            out |= {e["repo_sha256"] for e in data.get("entries", []) if isinstance(e, dict) and isinstance(e.get("repo_sha256"), str)}
+        except (OSError, ValueError, AttributeError):
+            pass
+    return out
 
 
 REFUSED = "ran, refused"  # row 206 (guard 437): the sandbox refused the test step; see scripts/outside_sandbox.py
@@ -328,6 +334,8 @@ def self_test():
     # Withdrawn: no results file again from the seed run.
     d = fresh({"outside/withdrawn.json": {"v": 1, "entries": [{"repo_sha256": withdrawn_hash("acme/tool"), "withdrawn_at": stamp_of(t0), "issue": "https://github.com/x/y/issues/1"}]}})
     ok(write(dict(passed, WANT="acme/tool", RUN="r"), d, t0) == [], "a withdrawn repository is not recorded")
+    d = fresh({"outside/lab_withdrawn.json": {"v": 1, "entries": [{"repo_sha256": withdrawn_hash("acme/tool"), "withdrawn_at": stamp_of(t0), "by": "the Lab", "reason": "x"}]}})
+    ok(write(dict(passed, WANT="acme/tool", RUN="r"), d, t0) == [], "a repository the Lab withdrew (row 208) is not recorded")
     # Row 179: the runtime fields, the author's requirement kept and the checker's floor added.
     d = fresh()
     write(dict(passed, WANT="acme/tool", RUN="r", RUNTIME_FLOOR="node-22", RUNTIME_RAN="node-22"), d, t0)

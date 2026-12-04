@@ -9,6 +9,15 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      repo:
+        description: "row 208: owner/name of a listed entry the Lab withdraws by its own decision (empty: removal requests only)"
+        required: false
+        default: ""
+      reason:
+        description: "the Lab's reason, in words that name no repository"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths: ["scripts/outside_removals.py", "fixtures/outside-removals/**", ".github/workflows/outside-removals.yml"]
@@ -39,6 +48,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/outside_removals.py run
+      - name: A withdrawal by the Lab's own decision (row 208), when one is named
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.repo != ''
+        env:
+          REPO: ${{ github.event.inputs.repo }}
+          REASON: ${{ github.event.inputs.reason }}
+        run: python3 scripts/outside_removals.py lab "$REPO" --reason "$REASON"
       - name: Commit the withdrawals
         run: |
           set -eu
@@ -47,7 +62,9 @@ jobs:
           # withdrawn.json exists only after the first removal (2026-11-29: git add failed on it before then).
           git add -A outside/seed.json outside/results
           if [ -e outside/withdrawn.json ]; then git add -A outside/withdrawn.json; fi
+          if [ -e outside/lab_withdrawn.json ]; then git add -A outside/lab_withdrawn.json; fi
           git diff --cached --quiet && exit 0
-          git commit -q -m "outside-removals: a listing withdrawn at its operator's request"
+          if git diff --cached --quiet -- outside/lab_withdrawn.json; then msg="outside-removals: a listing withdrawn at its operator's request"; else msg="outside-removals: a listing withdrawn by the Lab (row 208)"; fi
+          git commit -q -m "$msg"
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
           exit 1
