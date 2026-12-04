@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "hf-space-mcp-config",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "750c6854f507019444fe289db56171705fb00e92",
-  "tree": "32da84d7b22a89868a3b4c37d1fb32f92516cdda",
-  "check_sha256": "ae0bf49b364e5ff02a61d7886b4784379970153c4c0be7dcc026eb1df7fdd5b6",
-  "at": "2026-12-04T21:23:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47428053985",
-  "tail": "ok   21. --batch exits 2 when CSV header has no url/space_url column\nok   22. --batch refuses existing targets without --force (exit 2)\nok   23. --batch overwrites with --force (exit 0)\nok   24. --batch without --output-dir exits 2\nok   25. --batch with a positional URL exits 2\nok   26. --batch exits 2 on unsupported .txt format\n\nall checks passed",
+  "sha": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
+  "tree": "19617692bf5bbae8ff5c706f69f557f14f67d86d",
+  "check_sha256": "3ee9ac65215fa94bc1d7746d4a48617bdc739e515ab6bb1ef38aada3a6085e48",
+  "at": "2026-12-04T22:26:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47438051402",
+  "tail": "FAIL 41. --dry-run (file) exits 0, prints plan, writes nothing hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 42. --dry-run --json summary has dry_run/count/files hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 43. --dry-run without --output-dir works, output_dir null hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 44. --dry-run (--batch-stdin) exits 0 writes nothing hf_space_mcp_config: batch-stdin: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\n\nok  46. --dry-run validates: bad row exits 2 writes nothing\nok  47. --dry-run (stdin) bad row exits 2 writes nothing\nok  48. --dry-run with --force exits 2\nFAIL 49. --dry-run over existing files exits 0 and leaves them untouched hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\n\nok  50. non-dry-run still refuses existing after dry-run\n6 check(s) failed: --dry-run (file) exits 0, prints plan, writes nothing; --dry-run --json summary has dry_run/count/files; --dry-run without --output-dir works, output_dir null; --dry-run (--batch-st",
   "gates": {
     "v": 1,
-    "commit": "750c6854f507019444fe289db56171705fb00e92",
+    "commit": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47428053985",
-    "tested_sha": "750c6854f507019444fe289db56171705fb00e92",
-    "check_from": "base",
-    "base_sha": "dccee244ae17c3da3d3285a76942ace1a67e38f7",
-    "check_sha256": "ae0bf49b364e5ff02a61d7886b4784379970153c4c0be7dcc026eb1df7fdd5b6",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47438051402",
+    "tested_sha": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
+    "check_from": "none",
+    "base_sha": "750c6854f507019444fe289db56171705fb00e92",
+    "check_sha256": "3ee9ac65215fa94bc1d7746d4a48617bdc739e515ab6bb1ef38aada3a6085e48",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T22:24:47Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
