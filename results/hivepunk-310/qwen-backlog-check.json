@@ -3,15 +3,15 @@
   "tool": "qwen-backlog-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "540e141271fb320d61aa07a32c98221fa82066da",
-  "tree": "f74b117c82da8401d20bc4e3466a9e7acb860a31",
+  "sha": "9bb5ff03d79862be9c299864d194618a4ef71794",
+  "tree": "df6db093874f793c3122dea602a58cca81247b42",
   "check_sha256": "83ff3085e3f97fd500cd3f5aa4624c07b4783d7e744c637d91f0d9db26e9618b",
-  "at": "2026-12-04T08:49:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47300893919",
+  "at": "2026-12-04T12:03:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47330643488",
   "tail": "[x] backlog_inventory.csv\n[x] manifest columns match CSV fields row_id,entry_text,qwen_found,versions_found\n[ ] backlog_inventory.csv matches backlog_notes.json via make_dataset.py\n[ ] committed CSV header and row count match fixture\ncomplete: False\nproblem: backlog_inventory.csv does not match generator output for backlog_notes.json (tampered or stale)\nnote: offline only; no upload performed, live discussion 28 not checked\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "540e141271fb320d61aa07a32c98221fa82066da",
+    "commit": "9bb5ff03d79862be9c299864d194618a4ef71794",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47300893919",
-    "tested_sha": "540e141271fb320d61aa07a32c98221fa82066da",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47330643488",
+    "tested_sha": "9bb5ff03d79862be9c299864d194618a4ef71794",
     "check_from": "base",
-    "base_sha": "0f83c4fdfca3a50fa2b856e8235c215be5d2963a",
+    "base_sha": "540e141271fb320d61aa07a32c98221fa82066da",
     "check_sha256": "83ff3085e3f97fd500cd3f5aa4624c07b4783d7e744c637d91f0d9db26e9618b",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T09:04:41Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
