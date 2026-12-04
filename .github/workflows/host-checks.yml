@@ -56,7 +56,9 @@
 #                                  again from public git history, and passed:true only while that assertion is unedited
 #   scripts/lesson_lines.py        Guard 456 (row 222): among LESSONS.md lines after its ship time, at most one
 #                                  unreadable-answer line a play a day, its retry's outcome and answer in the same line,
-#                                  and a held play offered again only once its answer format or output cap changed
+#                                  and a held play offered again only once its answer format or output cap changed;
+#                                  --hold-words (Q198): new health and LESSONS.md lines say "held play" or "parked repair",
+#                                  never hold or held alone
 #   scripts/guard_ship.py          3 Dec add-on, Part 2: each guard's ship time (scripts/guard_ship_times.json); a guard
 #                                  judges only what was written after it, and refuses to run with none
 #   scripts/skill_notes.py         Guard 347 (section 84.4): no more than 2 notes commits a day to one skills/<slug>/SKILL.md
@@ -377,6 +379,9 @@ jobs:
       - name: Live, guard 456 one retry on an unreadable answer, then a held play, in LESSONS.md lines after its ship time (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guard 456 lesson_lines retry" -- python3 scripts/lesson_lines.py --retry "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, Q198 new health and LESSONS.md lines say "held play" or "parked repair", never hold or held alone (lines after its ship time; report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "Q198 lesson_lines hold words" -- python3 scripts/lesson_lines.py --hold-words "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, guards 324 and 343 a new lesson has a sweep record or a failing-first test, and an escalated lesson a check commit after 48 h (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guards 324 343 lesson_sweep" -- python3 scripts/lesson_sweep.py "$RUNNER_TEMP"/history/hivepunk-*

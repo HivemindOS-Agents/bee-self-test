@@ -15,8 +15,17 @@ or not JSON (UNREADABLE below), or that carries the cause code model-output. Amo
     of the same play whose answer format or output cap is not a different one is a third offer, and fails.
 A cut-off body then a non-JSON body is therefore one line and a held play.
 
+--hold-words, Q198 (2 Dec 2026 update, the add-on's default): new health and LESSONS.md lines say "held play" (a play
+unoffered under rows 214 or 222) or "parked repair", never "hold", "held" or "policy hold" alone. A line dated after the
+Q198 ship time that has the word hold or held (whole words: "holds", "holder" and "threshold" are other words) and
+neither term fails; a line with either passes. Row 214's own fixed wording counts as a term, because it is a rule that
+held, not a play: the label "Skipped (rule held)" and the bucket sentence's "rules that held". The lines read: every
+dated list line of each LESSONS.md (every version since the ship time), and each bee-scouts health/log/<day>.jsonl line
+from the ship time, without the repair and policy-skip entries it repeats from before then.
+
     python3 scripts/lesson_lines.py --self-test
     python3 scripts/lesson_lines.py --retry AGENT_CLONE...      # clones of hivepunk-<n> (blobless, no checkout is fine)
+    python3 scripts/lesson_lines.py --hold-words AGENT_CLONE... # the same clones; health logs read from bee-scouts
 
 Exit 0: nothing wrong. 1: a problem. 2: a LESSONS.md could not be read, or the guard has no ship time.
 """
@@ -28,12 +37,128 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import guard_ship  # noqa: E402
+import health_lessons  # noqa: E402  (its fetch is the bad-certificate-tested reader of bee-scouts' health log)
 
 LINE = re.compile(r"^- (?P<kind>[A-Z][\w ]*(?: \([^)]*\))?): (?P<play>.+?) · .*?(?P<at>\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b.*$")
 UNREADABLE = re.compile(r"\b(?:unreadable|cut[- ]off|cut off|truncated|degenerate|not (?:valid )?JSON|non-JSON)\b|model-output", re.I)
 RETRY = re.compile(r"· retry: (?P<outcome>[^·]+?)\s*(?=·|$)")
 ANSWER = re.compile(r"· answer (?P<tag>[\w.+-]+@\d+)\b")
 RETRY_BAD = re.compile(r"\b(?:unreadable|cut[- ]off|cut off|truncated|degenerate|not (?:valid )?JSON|non-JSON|failed)\b", re.I)
+
+
+HOLD = re.compile(r"\b(?:hold|held)\b", re.I)
+TERMS = re.compile(r"\bheld plays?\b|\bparked repairs?\b|\(rule held\)|\brules? that held\b", re.I)
+DATED = re.compile(r"^- .*? · (\d{4}-\d\d-\d\d \d\d:\d\d) UTC\b")
+
+
+def hold_word_problem(text):
+    """Q198: True when a line says hold or held with neither "held play" nor "parked repair" (nor row 214's wording)."""
+    return bool(HOLD.search(text)) and not TERMS.search(text)
+
+
+def dated_lines(text, since):
+    """Every list line of a LESSONS.md dated at or after `since` (its failures, rejections, skips and gotchas)."""
+    out = []
+    for raw in (text or "").splitlines():
+        m = DATED.match(raw.strip())
+        if m and datetime.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=datetime.timezone.utc) >= since:
+            out.append(raw.strip())
+    return out
+
+
+def health_line_text(record, since):
+    """The words a health log line says anew: every string in it, less the repair and policy-skip entries whose own
+    time is before `since` (a health line repeats every open repair, written days earlier)."""
+    def when(entry):
+        times = [entry.get(k) for k in ("closedAt", "lastObservedAt", "lastTryAt", "at", "firstFailureAt") if isinstance(entry.get(k), str)]
+        parsed = []
+        for t in times:
+            try:
+                parsed.append(datetime.datetime.fromisoformat(t.replace("Z", "+00:00")))
+            except ValueError:
+                pass
+        return max(parsed) if parsed else None
+
+    words = []
+
+    def walk(value, key=None):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                if key in ("repairs", "policySkips") and isinstance(v, dict) and (when(v) is None or when(v) < since):
+                    continue
+                walk(v, key)
+        elif isinstance(value, str):
+            words.append(value)
+    walk(record)
+    return " · ".join(words)
+
+
+def hold_problems(agent, lessons, health_records, since):
+    out = []
+    for line in dated_lines(lessons, since):
+        if hold_word_problem(line):
+            out.append(f"#{agent} LESSONS.md: says hold or held without 'held play' or 'parked repair': {line[:160]}")
+    for record in health_records:
+        at = str(record.get("at") or "")
+        try:
+            if datetime.datetime.fromisoformat(at.replace("Z", "+00:00")) < since:
+                continue
+        except ValueError:
+            continue
+        text = health_line_text(record, since)
+        if hold_word_problem(text):
+            hit = HOLD.search(text)
+            out.append(f"#{agent} health log {at}: says hold or held without 'held play' or 'parked repair': ...{text[max(0, hit.start() - 60):hit.end() + 60]}...")
+    return out
+
+
+def health_log(since, now=None):
+    """bee-scouts health/log/<day>.jsonl records from the day of `since` to today, or None when a day could not be read."""
+    import json
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    day, out = since.date(), []
+    while day <= now.date():
+        text = health_lessons.fetch(health_lessons.LOG.format(day=day.isoformat()))
+        if text is None:
+            return None
+        for raw in text.splitlines():
+            if raw.strip():
+                try:
+                    out.append(json.loads(raw))
+                except ValueError:
+                    return None
+        day += datetime.timedelta(days=1)
+    return out
+
+
+def run_hold_words(clones, out=sys.stdout):
+    try:
+        since = guard_ship.ship_time("Q198")
+    except guard_ship.NoShipTime as error:
+        print(f"STOP {error}", file=out)
+        return 2
+    records = health_log(since)
+    if records is None:
+        print("Q198: unread: a bee-scouts health log day could not be read", file=out)
+        return 2
+    problems, unread = [], []
+    agents = [agent_of(c) for c in clones]
+    for clone in clones:
+        n = agent_of(clone)
+        try:
+            lessons = lessons_text(clone, since)
+        except (OSError, subprocess.SubprocessError) as error:
+            unread.append(f"{clone}: LESSONS.md ({error.__class__.__name__})")
+            continue
+        problems += hold_problems(n, lessons, [r for r in records if str(r.get("agent")) == n], since)
+    problems += hold_problems("other", "", [r for r in records if str(r.get("agent")) not in agents], since)
+    for p in problems + [f"unread: {u}" for u in unread]:
+        print(f"Q198: {p}", file=out)
+    print(f"Q198: {len(problems)} line(s) since {since.strftime('%Y-%m-%dT%H:%M:%SZ')} say hold or held alone", file=out)
+    return 2 if unread else 1 if problems else 0
 
 
 def lines_of(text, agent):
@@ -196,6 +321,22 @@ def self_test():
     want("the play is read from the line", lines_of(real, "632")[0]["play"] == "Propose a fix or an improvement")
     want("row 214's label is a line kind", lines_of("- Skipped (rule held): Pay an outside service · Reason: x · 2026-12-05 04:43 UTC · Went to: policy_skip", "1071")[0]["kind"] == "Skipped (rule held)")
 
+    # Q198: the failing fixture first.
+    on_hold = "- Failed: Research a topic · Reason: The play is on hold until the output cap changes. · 2026-12-05 10:00 UTC · Went to: host_cause"
+    got = hold_problems("547", on_hold, [], since)
+    want("Q198: a line that says 'on hold' alone fails", len(got) == 1, got)
+    want("Q198: 'policy hold' alone fails", hold_word_problem("Skipped: pay-outside · policy hold until the list changes"))
+    want("Q198: today's lesson stats 'state held · held 4' fail", hold_word_problem(real))
+    want("Q198: a line with 'held play' passes", hold_problems("547", on_hold.replace("The play is on hold", "It is a held play"), [], since) == [])
+    want("Q198: a line with both 'hold' and 'parked repair' passes", not hold_word_problem("A parked repair: on hold until the ask changes"))
+    want("Q198: row 214's label and bucket sentence are terms", not hold_word_problem("- Skipped (rule held): Pay an outside service") and not hold_word_problem("`policy_skip` and `stopped_on_rule` are rules that held"))
+    want("Q198: holds, holder and threshold are other words", not hold_word_problem("stdout holds only rows; its holder; a threshold"))
+    want("Q198: a line before the ship time is history", hold_problems("547", on_hold.replace("2026-12-05", "2026-12-03"), [], since) == [])
+    old_repair = {"id": "rp-1-t-x", "cause": "held until the base check", "lastObservedAt": "2026-12-01T00:00:00Z"}
+    new_repair = {**old_repair, "lastObservedAt": "2026-12-05T09:00:00Z"}
+    want("Q198: a health line written after the ship time that says held alone fails", len(hold_problems("1", "", [{"agent": "1", "at": "2026-12-05T10:00:00Z", "status": "ok", "repairs": [new_repair]}], since)) == 1)
+    want("Q198: a repair it repeats from before the ship time is not its words", hold_problems("1", "", [{"agent": "1", "at": "2026-12-05T10:00:00Z", "status": "ok", "repairs": [old_repair]}], since) == [])
+
     for b in bad:
         print("FAIL", b)
     print(f"lesson lines self-test: {cases - len(bad)} of {cases} passed")
@@ -207,6 +348,8 @@ def main(argv):
         return self_test()
     if argv[:1] == ["--retry"] and len(argv) > 1:
         return run_retry(argv[1:])
+    if argv[:1] == ["--hold-words"] and len(argv) > 1:
+        return run_hold_words(argv[1:])
     print(__doc__)
     return 2
 

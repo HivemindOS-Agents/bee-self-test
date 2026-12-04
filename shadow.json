@@ -1089,6 +1089,19 @@
         "metric": "problems in lines after the ship time (4 Dec 2026: 0 such lines yet; no LESSONS.md line of the five agents has said an answer was unreadable since 1 Dec)"
       },
       "decisions": []
+    },
+    {
+      "id": "Q198 lesson_lines hold words",
+      "script": "scripts/lesson_lines.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "Q198 (2 Dec 2026 update, the 3 Dec add-on's default): every LESSONS.md list line and bee-scouts health log line dated after the Q198 ship time that says hold or held (whole words) also says 'held play' or 'parked repair' (row 214's 'Skipped (rule held)' and 'rules that held' count as terms) (lesson_lines.py --hold-words)",
+        "metric": "lines after the ship time that say hold or held alone (a survey of 3 to 4 Dec: 145 LESSONS.md lines of the five agents, every one only through the lesson stats '· state held · applied N · held N'; 0 health log lines)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
