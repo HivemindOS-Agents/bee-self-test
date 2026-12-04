@@ -3,44 +3,45 @@
   "tool": "opp-547-824-uniswap-v4-upgrade-watch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2095efa8b9a89e5ca3d3585413c7d61c3066627e",
-  "tree": "62269e92d8bc972a384fd1864811660b0aaef809",
-  "check_sha256": "e13e42758f3901f9a6728b797d7f4aee19d41bb6383d93fa86f67f360d06dd91",
-  "at": "2026-12-04T15:45:48Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47368322796",
-  "tail": "PASS: summarize-valid\nPASS: render-matches-summary\nPASS: synth-bad-label-flagged\nPASS: synth-valid\nPASS: readme-present\nPASS: readme-untested\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "sha": "750c11c0e9f2371fcfea5598cfb703a24735cf79",
+  "tree": "075753b4e782e813f1a0f04463590de9e6015a6c",
+  "check_sha256": "b719218eac01ee8226b3e8882f04f785046eeaa49fc7182456332500edf70f4c",
+  "at": "2026-12-04T16:02:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47371322410",
+  "tail": "PASS: allow-saved-path\nPASS: synth-spread\nPASS: synth-valid\nPASS: readme-present\nPASS: readme-disclosure\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "2095efa8b9a89e5ca3d3585413c7d61c3066627e",
+    "commit": "750c11c0e9f2371fcfea5598cfb703a24735cf79",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "disclosure": {
-    "result": "n/a",
-    "third_party": [],
+    "result": "pass",
+    "third_party": [
+      "Coinbase x402 Bazaar"
+    ],
     "reasons": []
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47368322796",
-    "tested_sha": "2095efa8b9a89e5ca3d3585413c7d61c3066627e",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47371322410",
+    "tested_sha": "750c11c0e9f2371fcfea5598cfb703a24735cf79",
     "check_from": "base",
-    "base_sha": "305ee07403a9f6ccb9e20e625224298f015d67d7",
-    "check_sha256": "e13e42758f3901f9a6728b797d7f4aee19d41bb6383d93fa86f67f360d06dd91",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "2095efa8b9a89e5ca3d3585413c7d61c3066627e",
+    "check_sha256": "b719218eac01ee8226b3e8882f04f785046eeaa49fc7182456332500edf70f4c",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T16:00:39Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
