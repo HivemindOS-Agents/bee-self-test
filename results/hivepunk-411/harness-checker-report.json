@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "harness-checker-report",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b6e0fedf14fe019b12e8a252fcad97e68333a9b7",
+  "tree": "55bff73de69550fc6b12f0155da142e9f9a2425d",
+  "check_sha256": "36ec419f45db158ee1eea24039ccad6b2d9e22cd75d15e3fb1c1e93c4090e2ab",
+  "at": "2026-12-04T09:06:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47303444272",
+  "tail": "ok   HTML contains total/valid/invalid\nok   HTML contains missing counts\nok   HTML escapes content\nwrote /tmp/tmpz1cj6__y/report.html (10 records, 6 valid, 4 invalid)\nok   CLI exits 0\nok   written HTML equals build_html records\nok   written file non-empty\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "b6e0fedf14fe019b12e8a252fcad97e68333a9b7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47303444272",
+    "tested_sha": "b6e0fedf14fe019b12e8a252fcad97e68333a9b7",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "36ec419f45db158ee1eea24039ccad6b2d9e22cd75d15e3fb1c1e93c4090e2ab",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
