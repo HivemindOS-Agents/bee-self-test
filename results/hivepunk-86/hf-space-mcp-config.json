@@ -3,15 +3,15 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
-  "tree": "a97caa9140b9cd3e674d5f43239cce0d3e3ca379",
-  "check_sha256": "5c83a898e7b42aaa18c858308e5ccdf55ad9875eb9d02a60c8fcfebb8778c4b2",
-  "at": "2026-12-04T18:16:16Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47395866462",
-  "tail": "ok   6b. entry has url/transport/space_id/space_url with derived hf.space MCP URL\nok   6c. subdomain slugifies '_' and '.' to '-'\nok   7. checklist mentions badge, endpoint, test call and untested note\nok   9. CLI --json exits 0 and prints only parseable config JSON\nok   10. CLI default prints config JSON then checklist\nok   11. build_config is deterministic\n\nall checks passed",
+  "sha": "dccee244ae17c3da3d3285a76942ace1a67e38f7",
+  "tree": "64d19494bc547816e49b98883297dda200c9cb14",
+  "check_sha256": "ae0bf49b364e5ff02a61d7886b4784379970153c4c0be7dcc026eb1df7fdd5b6",
+  "at": "2026-12-04T20:21:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47417610142",
+  "tail": "ok   21. --batch exits 2 when CSV header has no url/space_url column\nok   22. --batch refuses existing targets without --force (exit 2)\nok   23. --batch overwrites with --force (exit 0)\nok   24. --batch without --output-dir exits 2\nok   25. --batch with a positional URL exits 2\nok   26. --batch exits 2 on unsupported .txt format\n\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
+    "commit": "dccee244ae17c3da3d3285a76942ace1a67e38f7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47395866462",
-    "tested_sha": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "5c83a898e7b42aaa18c858308e5ccdf55ad9875eb9d02a60c8fcfebb8778c4b2",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47417610142",
+    "tested_sha": "dccee244ae17c3da3d3285a76942ace1a67e38f7",
+    "check_from": "base",
+    "base_sha": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
+    "check_sha256": "ae0bf49b364e5ff02a61d7886b4784379970153c4c0be7dcc026eb1df7fdd5b6",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T18:46:19Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
