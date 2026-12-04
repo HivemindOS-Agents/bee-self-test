@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "qwen-backlog-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "6f081bc33fcb61bc8be18bd3cb5a88899190b767",
-  "tree": "22d17226d34d1ca75add372671466ab3c4b6e0e6",
-  "check_sha256": "2c9d50fbfb4c3d9dfe58f9ca08575dad2591c68fbba75cb6a2f48dd5b41dcd67",
-  "at": "2026-12-04T07:45:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47291675102",
-  "tail": "qwen_found: True\nhas_newer_release: True\nnewer_releases: ['Qwen3-8B', 'Qwen3-32B']\nwrote: /tmp/tmp0nu4pf15/status-2026-12-04.json\nlive_check: UNKNOWN (offline; no live check performed)\nusage: python3 check.py [backlog_notes.json [status-2026-12-04.json]]\nSELFTEST PASS",
+  "sha": "d5f6b8925b639abb78d6f38183deaece98058728",
+  "tree": "1e04ded7cb903aa32d9b3ac5e6c1656e28ba2b3e",
+  "check_sha256": "b49b4e1feedf8f2fefc78467036e1c5cd249137095533630c6882af0685988d5",
+  "at": "2026-12-04T08:01:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47293856958",
+  "tail": "Sorry: IndentationError: unexpected indent (self_test.py, line 114)",
   "gates": {
     "v": 1,
-    "commit": "6f081bc33fcb61bc8be18bd3cb5a88899190b767",
+    "commit": "d5f6b8925b639abb78d6f38183deaece98058728",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47291675102",
-    "tested_sha": "6f081bc33fcb61bc8be18bd3cb5a88899190b767",
-    "check_from": "base",
-    "base_sha": "de040603707b0bf44266dcd4e0a8b87aaa162a8b",
-    "check_sha256": "2c9d50fbfb4c3d9dfe58f9ca08575dad2591c68fbba75cb6a2f48dd5b41dcd67",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47293856958",
+    "tested_sha": "d5f6b8925b639abb78d6f38183deaece98058728",
+    "check_from": "none",
+    "base_sha": "6f081bc33fcb61bc8be18bd3cb5a88899190b767",
+    "check_sha256": "b49b4e1feedf8f2fefc78467036e1c5cd249137095533630c6882af0685988d5",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T08:00:00Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
