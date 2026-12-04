@@ -1,32 +1,45 @@
 {
   "repo": "hivepunk-310",
   "tool": "dcode-evaluation-request",
-  "result": "none",
-  "file": "none",
-  "sha": "0a57b7b83f615730f4d6ea877086c0ef6a3f8771",
-  "tree": "17ca1be5c1f019464946873882549f2770f19a1f",
-  "check_sha256": null,
-  "at": "2026-12-04T01:18:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241410874",
-  "tail": "",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ae27131a0d16a8099b12632b3948f4e2c5a0248a",
+  "tree": "589f6d86f0fa057e3caa9f1df167f389ac3296f3",
+  "check_sha256": "d75e531a6cae2b274a7361fbfb53f729c3f2832ba1c2886dc94afd88f9ef39d3",
+  "at": "2026-12-04T01:18:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47242309035",
+  "tail": "SELFTEST PASS",
+  "gates": {
+    "v": 1,
+    "commit": "ae27131a0d16a8099b12632b3948f4e2c5a0248a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241410874",
-    "tested_sha": "0a57b7b83f615730f4d6ea877086c0ef6a3f8771",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47242309035",
+    "tested_sha": "ae27131a0d16a8099b12632b3948f4e2c5a0248a",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": null,
+    "check_sha256": "d75e531a6cae2b274a7361fbfb53f729c3f2832ba1c2886dc94afd88f9ef39d3",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run ended none"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
-  "runtime_required": "none",
-  "runtime_ran": "none",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
   "runtime_verdict": "matches"
 }
