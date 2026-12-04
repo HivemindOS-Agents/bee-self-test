@@ -163,8 +163,15 @@ def self_test():
     ok("stranger-asks" not in lab_text and json.loads(lab_text)["entries"][0]["by"] == "the Lab" and (d / "outside" / "withdrawn.json").read_text() == before,
        "lab_withdrawn.json names no repository, and the operator count is untouched")
     ok(h in outside_record.load_withdrawn(d) and lab_withdraw(d, "stranger-asks/tool", "a trading tool, again and again", now) is None, "it is withdrawn for every reader, once")
+    cwd = os.getcwd()
     try:
-        lab_withdraw(d, "wrong-title/tool", "see other/repo for why", now)
+        os.chdir(d)
+        code = main(["lab", "wrong-title/tool", "--reason", "a trading tool, and its README contradicts its code"])
+    finally:
+        os.chdir(cwd)
+    ok(code == 0 and outside_record.withdrawn_hash("wrong-title/tool") in outside_record.load_withdrawn(d), f"the lab command line withdraws: exit {code}")
+    try:
+        lab_withdraw(d, "already/withdrawn", "see other/repo for why", now)
         ok(False, "a reason that names a repository is refused")
     except ValueError:
         ok(True, "")
@@ -178,13 +185,17 @@ def self_test():
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
+    if argv[:1] == ["lab"] and len(argv) == 4 and argv[2] == "--reason":
+        try:
+            h = lab_withdraw(".", argv[1], argv[3])
+        except ValueError as e:
+            print(f"refused: {e}", file=sys.stderr)
+            return 2
+        print("withdrawn by the Lab" if h else "not listed, or already withdrawn: nothing changed")
+        return 0 if h else 1
     if argv[:1] != ["run"]:
         print(__doc__, file=sys.stderr)
         return 2
-    if argv[:1] == ["lab"] and len(argv) == 4 and argv[2] == "--reason":
-        h = lab_withdraw(".", argv[1], argv[3])
-        print("withdrawn by the Lab" if h else "not listed, or already withdrawn: nothing changed")
-        return 0 if h else 1
     got = run(Reader(token=os.environ.get("GITHUB_TOKEN")))
     if got is None:
         return 1
