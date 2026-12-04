@@ -20,9 +20,26 @@ agent-stop.test.ts); guard 417's health side is HB-062's and the closes detector
            the check could never pass (2 Dec 2026 update, section 116: never judge on a count that cannot fall).
   ages     guard 422: health/repair-ages.json lists every repair open over 24 h, and the newest health/weekly/ note
            is at most 8 days old.
+  closes   guard 454 (2 Dec 2026 update row 220, 3 Dec add-on, Q196): a repair row closed after the guard's ship time
+           (scripts/guard_ship_times.json; none there and the group refuses to run) closed on one of three things, and
+           its id or sha resolves: a later same-play passing judge, a recorded policy skip with a non-empty compared
+           list, or the runner's base-commit check. The host's closedRecord kinds map onto them (CLOSE_KINDS below):
+             judge        judge         the one work/*.judgement.json in the agent's history whose name holds the
+                                        ref (a URL's last part; a ref that names several files does not resolve), its
+                                        play the row's and `success` true; a ref that is a runner run URL is read as
+                                        that runner record
+             runner       judge         a runner record of the row's tool (results/<repo>/<tool>.json here) whose
+                                        `run` or `sha` is the ref, passed, and later than the row's first failure
+             base-check   base commit   the same, and the record ran the base commit's check (check_from "base")
+             skip         policy skip   a non-empty `compared` list on the close or on the judgement file it names
+             publication, other, anything else: refused. A frozen page read back clean and a Lab re-run are not one of
+                                        the three; the host closes them through a judge record.
+           A test-edit row (cause_code test-edit-green, or an originalAssertion) closes only with
+           originalAssertion.passed true: false or missing keeps it open (Q196).
 
     python3 scripts/repair_heal.py --self-test                       # fixtures (fixtures/repair-heal/), no network
     python3 scripts/repair_heal.py [--only GROUP,...] [--receipts DIR...] [--history DIR...]
+    python3 scripts/repair_heal.py --only closes --history DIR... [--runner DIR] [--since ISO]   # --since: a survey only
 
 The cause table is a copy of the host's (hivemindos core agent-repair.ts AGENT_REPAIR_CAUSE_TABLE and
 AGENT_REPAIR_REAL_RISK). A drift shows here at once: every published row's code and sentence are read against it.
@@ -37,6 +54,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import guard_ship  # noqa: E402
 import labels  # noqa: E402
 
 AGENTS = ["547", "632", "1071", "86", "667"]
@@ -250,6 +268,146 @@ def check_ages(docs, ages, weekly_dates, now):
     return out
 
 
+CLOSE_KINDS = {"judge": "judge", "runner": "judge", "base-check": "base commit", "skip": "policy skip",
+               "policy skip": "policy skip", "base commit": "base commit"}
+CLOSED_STATES = {"RELEASED", "CLOSED"}
+TEST_EDIT = re.compile(r"test edit made (?:it )?green|its own fix's test edit", re.I)
+RUN_URL = re.compile(r"^https://github\.com/[\w.-]+/bee-self-test/actions/runs/\d+$")
+
+
+def close_record(row):
+    """The close as a dict {kind, ref, ...}: closedBy when the host writes it as one (Q196's shape), else closedRecord."""
+    for key in ("closedBy", "closedRecord"):
+        if isinstance(row.get(key), dict):
+            return row[key]
+    return None
+
+
+def is_closed(row):
+    return row.get("state") in CLOSED_STATES or bool(row.get("closedBy")) or isinstance(row.get("closedRecord"), dict)
+
+
+def row_play(row):
+    kind = str(row.get("kind") or "")
+    if kind.startswith("step:"):
+        return kind[5:]
+    m = re.match(r"^rp-\d+-s-(.+)$", str(row.get("id") or ""))
+    return m.group(1) if m else None
+
+
+def check_closes(doc, since, resolver, repo):
+    """Guard 454 on one health file. resolver.judgement(repo, ref) -> judgement dict or None; resolver.record(repo, tool,
+    ref) -> runner record or None."""
+    out = []
+    for row in doc.get("repairs") or []:
+        if not isinstance(row, dict) or not is_closed(row):
+            continue
+        when = ts(row.get("closedAt")) or ts(row.get("lastObservedAt"))
+        if when is None or when < since:
+            continue
+        rid = row.get("id") or "unnamed"
+        rec = close_record(row) or {}
+        kind = rec.get("kind")
+        ref = rec.get("ref") or rec.get("judgeId") or rec.get("sha")
+        canon = CLOSE_KINDS.get(kind)
+        oa = row.get("originalAssertion")
+        if row.get("cause_code") == "test-edit-green" or TEST_EDIT.search(str(row.get("cause") or "")) or isinstance(oa, dict):
+            if not isinstance(oa, dict) or oa.get("passed") is not True:
+                out.append(f"{rid}: closed, but its test was edited and originalAssertion.passed is {'missing' if not isinstance(oa, dict) or 'passed' not in oa else repr(oa.get('passed'))}: it stays open (Q196)")
+        if canon is None:
+            out.append(f"{rid}: closed by {kind!r}, which is not a judge, a policy skip or a base commit: refused")
+            continue
+        if canon == "policy skip":
+            judged = resolver.judgement(repo, ref) if ref else None
+            judged = judged if isinstance(judged, dict) else None
+            compared = rec.get("compared") if rec.get("compared") is not None else (judged or {}).get("compared")
+            if not isinstance(compared, list) or not compared:
+                out.append(f"{rid}: closed on a policy skip with no compared list: an empty-list skip is not a close")
+            elif not judged:
+                out.append(f"{rid}: closed on a policy skip whose judgement {ref!r} does not resolve")
+            continue
+        if not ref:
+            out.append(f"{rid}: closed by {kind!r} with no id or sha to resolve")
+            continue
+        if kind == "judge" and not RUN_URL.match(str(ref)):
+            judged = resolver.judgement(repo, ref)
+            if isinstance(judged, int):
+                out.append(f"{rid}: closed by judge {ref!r}, which names {judged} judgement files: an id that does not name one does not resolve")
+            elif not judged:
+                out.append(f"{rid}: closed by judge {ref!r}, which names no judgement file in the agent's history")
+            elif judged.get("success") is not True or (row_play(row) and judged.get("play") != row_play(row)):
+                out.append(f"{rid}: closed by judge {ref!r}, which is not a passing judge of play {row_play(row)!r} (play {judged.get('play')!r}, success {judged.get('success')!r})")
+            continue
+        record = resolver.record(repo, str(row.get("artifact") or ""), ref)
+        first = ts(row.get("firstFailureAt"))
+        if not record:
+            out.append(f"{rid}: closed by {kind} {ref!r}, which is no runner record of {row.get('artifact')!r}")
+        elif record.get("verdict", "passed" if record.get("result") == "success" else "failed") != "passed":
+            out.append(f"{rid}: closed by {kind} {ref!r}, whose runner record did not pass")
+        elif first and ts(record.get("at")) and ts(record.get("at")) <= first:
+            out.append(f"{rid}: closed by {kind} {ref!r}, a runner record from before the row's first failure")
+        elif canon == "base commit" and (record.get("verified_by") or {}).get("check_from") != "base":
+            out.append(f"{rid}: closed by base-check {ref!r}, whose runner record did not run the base commit's check")
+    return out
+
+
+class Resolver:
+    """Ids and shas looked up in public history: an agent's work/*.judgement.json files (a history clone, blobless is
+    fine) and this repository's runner records."""
+
+    def __init__(self, history_dirs, runner):
+        self.history = {os.path.basename(d.rstrip("/")): d for d in history_dirs}
+        self.runner, self.names, self.records = runner, {}, {}
+
+    def _git(self, repo_dir, *args):
+        return subprocess.run(["git", "-C", repo_dir, *args], capture_output=True, text=True, timeout=180, check=True).stdout
+
+    def judgement(self, repo, ref):
+        """The judgement file the ref names, None when it names none, or the count when it names more than one."""
+        d = self.history.get(repo)
+        if not d or not ref:
+            return None
+        ref = re.sub(r"(\.judgement)?\.json$", "", str(ref).rstrip("/").rsplit("/", 1)[-1])
+        if repo not in self.names:
+            seen, at = {}, None
+            for line in self._git(d, "log", "--format=@%H", "--name-only", "--diff-filter=AM", "--", "work/").splitlines():
+                if line.startswith("@"):
+                    at = line[1:]
+                elif line.endswith(".judgement.json") and line not in seen:
+                    seen[line] = at
+            self.names[repo] = seen
+        hits = [(path, commit) for path, commit in self.names[repo].items() if ref in os.path.basename(path)]
+        if len(hits) != 1:
+            return len(hits) or None
+        try:
+            return json.loads(self._git(d, "show", f"{hits[0][1]}:{hits[0][0]}"))
+        except (subprocess.SubprocessError, ValueError):
+            return None
+
+    def record(self, repo, tool, ref):
+        key = (repo, tool)
+        if key not in self.records:
+            import original_assertion  # the runner-record reader guard 453 uses
+            self.records[key] = original_assertion.runner_records(self.runner, repo, tool)
+        ref = str(ref)
+        for rec in reversed(self.records[key]):
+            if rec.get("run") == ref or (len(ref) >= 7 and re.fullmatch(r"[0-9a-f]+", ref) and str(rec.get("sha") or "").startswith(ref)):
+                return rec
+        if RUN_URL.match(ref):
+            # A step row (build-tool) names no tool: the run URL is looked up in every runner record of the agent.
+            for line in self._git(self.runner, "log", "--format=@%H", "--name-only", f"-S{ref}", "--", f"results/{repo}/").splitlines():
+                if line.startswith("@"):
+                    commit = line[1:]
+                elif line.endswith(".json"):
+                    try:
+                        rec = json.loads(self._git(self.runner, "show", f"{commit}:{line}"))
+                    except (subprocess.SubprocessError, ValueError):
+                        continue
+                    if isinstance(rec, dict) and rec.get("run") == ref:
+                        return rec
+        return None
+
+
 def fetch(url, binary=False):
     headers = {"user-agent": "bee-self-test-repair-heal"}
     if "api.github.com" in url and os.environ.get("GITHUB_TOKEN"):
@@ -283,10 +441,17 @@ def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
     only, receipts_dirs, history_dirs, agents, i = None, [], [], [], 0
+    runner, since = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), None
     while i < len(argv):
         a = argv[i]
         if a == "--only":
             only = set(argv[i + 1].split(",")); i += 2; continue
+        if a in ("--runner", "--since"):
+            if a == "--runner":
+                runner = argv[i + 1]
+            else:
+                since = ts(argv[i + 1])
+            i += 2; continue
         if a in ("--receipts", "--history"):
             j = i + 1
             while j < len(argv) and not argv[j].startswith("--"):
@@ -297,6 +462,13 @@ def main(argv):
     now = datetime.datetime.now(datetime.timezone.utc)
     want = lambda g: only is None or g in only  # noqa: E731
     problems, docs, stop = [], {}, False
+    if want("closes") and since is None:
+        try:
+            since = guard_ship.ship_time("454")
+        except guard_ship.NoShipTime as error:
+            print(f"STOP {error}")
+            return 2
+    resolver = Resolver(history_dirs, runner)
     for n in agents:
         status, text = fetch(RAW.format(repo="bee-scouts", path=f"health/{n}.json"))
         if status != 200 or text is None:
@@ -331,6 +503,11 @@ def main(argv):
             for d in history_dirs:
                 if os.path.basename(d.rstrip("/")) == f"hivepunk-{n}":
                     mine += check_queue(doc, sorted(folder_times(d).items(), key=lambda kv: kv[1]))
+        if want("closes"):
+            try:
+                mine += check_closes(doc, since, resolver, f"hivepunk-{n}")
+            except (OSError, subprocess.SubprocessError) as error:
+                print(f"#{n}: could not read the agent's history to resolve its closes ({error.__class__.__name__})"); stop = True
         for p in mine:
             print(f"#{n}: {p}")
         problems += mine
@@ -427,6 +604,49 @@ def self_test():
     want("guard 422 missing", len(check_ages(docs, {"rows": []}, [ts("2026-11-30T00:00:00Z")], now)) == 1)
     want("guard 422 listed", check_ages(docs, {"rows": [{"agent": "547", "id": "rp-547-s-pay-outside"}]}, [ts("2026-11-30T00:00:00Z")], now) == [])
     want("guard 422 weekly late", len(check_ages({}, None, [ts("2026-11-20T00:00:00Z")], now)) == 1)
+    # Guard 454 (row 220): the add-on's four fixtures first, then the three closes that pass.
+    since = ts("2026-12-04T19:00:00Z")
+
+    class Fake:
+        judgements = {"249d8303": {"play": "research", "success": True}, "aa11bb22": {"play": "research", "success": False},
+                      "sk1": {"play": "pay-outside", "outcome": "SKIPPED_POLICY", "compared": ["x402.opendata.best"]}}
+        records = {"https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/1": {"verdict": "passed", "at": "2026-12-04T20:00:00Z", "verified_by": {"check_from": "head"}},
+                   "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/2": {"verdict": "passed", "at": "2026-12-04T20:00:00Z", "verified_by": {"check_from": "base"}}}
+
+        def judgement(self, repo, ref):
+            return 85 if ref == "many" else self.judgements.get(ref)
+
+        def record(self, repo, tool, ref):
+            return self.records.get(ref)
+
+    run1 = "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/1"
+    tool_row = {"id": "rp-1-t-gfx", "kind": "selfTest", "artifact": "gfx", "state": "RELEASED", "firstFailureAt": "2026-12-04T10:00:00Z",
+                "closedAt": "2026-12-04T20:05:00Z", "closedBy": "code: self-test runner passed (" + run1 + ")", "closedRecord": {"kind": "runner", "ref": run1, "ranAt": "2026-12-04T20:00:00Z"}, "cause_code": "selftest-assert-failed"}
+    te = {**tool_row, "cause_code": "test-edit-green"}
+    got = check_closes({"repairs": [{**te, "originalAssertion": {"sha256": "0" * 64, "ranAt": "2026-12-04T20:00:00Z", "passed": False}}]}, since, Fake(), "hivepunk-1")
+    want("guard 454: test edited with passed false stays open", len(got) == 1 and "stays open" in got[0], got)
+    got = check_closes({"repairs": [{**te, "originalAssertion": {"sha256": "0" * 64, "ranAt": "2026-12-04T20:00:00Z"}}]}, since, Fake(), "hivepunk-1")
+    want("guard 454: test edited with passed missing stays open", len(got) == 1 and "passed is missing" in got[0], got)
+    got = check_closes({"repairs": [{**tool_row, "closedRecord": {"kind": "other", "ref": "f971ab9"}}]}, since, Fake(), "hivepunk-1")
+    want("guard 454: an unknown closedBy.kind is refused", len(got) == 1 and "refused" in got[0], got)
+    skip = {"id": "rp-1-s-pay-outside", "kind": "step:pay-outside", "state": "RELEASED", "closedAt": "2026-12-04T20:05:00Z", "closedBy": {"kind": "skip", "ref": "sk1", "compared": [], "ranAt": "2026-12-04T20:00:00Z"}}
+    got = check_closes({"repairs": [skip]}, since, Fake(), "hivepunk-1")
+    want("guard 454: an empty-list skip is not a close", len(got) == 1 and "empty-list skip" in got[0], got)
+    want("guard 454: publication is refused", len(check_closes({"repairs": [{**tool_row, "closedRecord": {"kind": "publication", "ref": None}}]}, since, Fake(), "hivepunk-1")) == 1)
+    want("guard 454: a ref that names no runner record fails", len(check_closes({"repairs": [{**tool_row, "closedRecord": {"kind": "runner", "ref": run1 + "9"}}]}, since, Fake(), "hivepunk-1")) == 1)
+    want("guard 454: a base-check close on a head-check record fails", len(check_closes({"repairs": [{**tool_row, "closedRecord": {"kind": "base-check", "ref": run1}}]}, since, Fake(), "hivepunk-1")) == 1)
+    step = {"id": "rp-1-s-research", "kind": "step:research", "state": "RELEASED", "closedAt": "2026-12-04T20:05:00Z", "closedRecord": {"kind": "judge", "ref": "aa11bb22"}}
+    want("guard 454: a judge that did not pass fails", len(check_closes({"repairs": [step]}, since, Fake(), "hivepunk-1")) == 1)
+    got = check_closes({"repairs": [{**step, "closedRecord": {"kind": "judge", "ref": "many"}}]}, since, Fake(), "hivepunk-1")
+    want("guard 454: a judge id that names 85 files does not resolve (1071's 249d8303 on 1 Dec)", len(got) == 1 and "85 judgement files" in got[0], got)
+    good = [tool_row, {**te, "originalAssertion": {"sha256": "0" * 64, "ranAt": "2026-12-04T20:00:00Z", "passed": True}},
+            {**tool_row, "id": "rp-1-t-base", "closedRecord": {"kind": "base-check", "ref": run1[:-1] + "2"}},
+            {**step, "closedRecord": {"kind": "judge", "ref": "249d8303"}},
+            {**step, "id": "rp-1-s-build-tool", "kind": "step:build-tool", "artifact": "build-tool", "closedRecord": {"kind": "judge", "ref": run1}},
+            {**skip, "closedBy": {**skip["closedBy"], "compared": ["x402.opendata.best", "tanod.dev"]}},
+            {**tool_row, "closedRecord": {"kind": "other"}, "closedAt": "2026-12-01T06:59:03Z"}]  # before the ship time: history
+    got = check_closes({"repairs": good}, since, Fake(), "hivepunk-1")
+    want("guard 454: a later passing runner record, an unedited assertion, a base check, a passing judge and a compared skip close", got == [], got)
     print(f"self-test: {passed}/{passed} PASS")
     return 0
 

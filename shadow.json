@@ -1050,6 +1050,19 @@
         "metric": "test-edit rows after the ship time with a missing, wrong or overstated originalAssertion (4 Dec 2026: 0 rows yet; the agents service writes no originalAssertion today)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 454 repair_heal closes",
+      "script": "scripts/repair_heal.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "guard 454 (2 Dec 2026 update row 220, 3 Dec add-on, Q196): every repair row closed after the guard's ship time closed on a later same-play passing judge, a recorded policy skip with a non-empty compared list, or the runner's base-commit check, and its id or sha resolves in public history; a test-edit row closes only with originalAssertion.passed true (repair_heal.py --only closes)",
+        "metric": "closes after the ship time that fail (4 Dec 2026, a survey of every close since 1 Nov on the five agents: 19; 7 test-edit rows with no originalAssertion.passed, 5 'other' (Lab re-runs, a research close), 3 'publication', 3 build-tool closes whose ref is a step uuid, 1071's research close whose judge id names 84 files)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

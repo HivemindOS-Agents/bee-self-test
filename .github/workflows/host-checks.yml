@@ -42,7 +42,9 @@
 #                                  recheck corrections are read as their own kinds
 #   scripts/repair_heal.py         Guards 415, 416, 418 to 422 (1 Dec 2026 update, section 103, rows 189 to 196): the launch
 #                                  health gate on the host's real-risk rule, named tools/ folders as build repairs, the cause
-#                                  table, test-edit re-queues, repair-first, and the age line and weekly note
+#                                  table, test-edit re-queues, repair-first, and the age line and weekly note; guard 454
+#                                  (row 220): a close after its ship time is a later same-play passing judge, a policy
+#                                  skip with a compared list, or the base-commit check, and its id or sha resolves
 #   scripts/repair_rules.py        Guards 329, 334, 340, 341, 342, 344 and 345 (30 Nov 2026 update, sections 84.1 and 84.4,
 #                                  rows 140, 141, 145, 146, 147): a step is judged on its own play's job; a step repair
 #                                  closes only on a later done step whose own judge passed; no reason is ever dropped and a
@@ -365,6 +367,9 @@ jobs:
       - name: Live, guard 453 a test-edit repair row carries the runner's own hash of its original failing assertion, worked out again from the agent's history (rows after its ship time; report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guard 453 original_assertion" -- python3 scripts/original_assertion.py check "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, guard 454 a repair closes only on a later same-play passing judge, a policy skip with a compared list, or the base-commit check, and its id or sha resolves (closes after its ship time; report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "guard 454 repair_heal closes" -- python3 scripts/repair_heal.py --only closes --history "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, guards 324 and 343 a new lesson has a sweep record or a failing-first test, and an escalated lesson a check commit after 48 h (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guards 324 343 lesson_sweep" -- python3 scripts/lesson_sweep.py "$RUNNER_TEMP"/history/hivepunk-*
