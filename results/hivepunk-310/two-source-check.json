@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "two-source-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "a29d25d52f1d6b0922e9d7c23c0be026b2ce1f32",
+  "tree": "c934abce8b564291fd369ee1b75d9dd0253bd5f3",
+  "check_sha256": "904a7a35987b88eb5a9cde85beb86e4c898a91ba0661fb180fd7ced5d659dfe7",
+  "at": "2026-12-04T07:12:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47287246872",
+  "tail": "sources: 2 (FACT: 1, UNKNOWN: 1)\nvalid: yes\nlive_checked: false (offline validator; no live checks performed)\nsources: 1 (FACT: 1, UNKNOWN: 0)\nvalid: no\nproblem: x: FACT entry is missing its url\nlive_checked: false (offline validator; no live checks performed)\nSELFTEST PASS",
+  "gates": {
+    "v": 1,
+    "commit": "a29d25d52f1d6b0922e9d7c23c0be026b2ce1f32",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47287246872",
+    "tested_sha": "a29d25d52f1d6b0922e9d7c23c0be026b2ce1f32",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "904a7a35987b88eb5a9cde85beb86e4c898a91ba0661fb180fd7ced5d659dfe7",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
