@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hive-receipt-validator",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3ca3985a2c769656f836401477e96af4f2af37ec",
-  "tree": "561b756a5a12e491f69b174391f43f03f9d8a326",
-  "check_sha256": "acbe651631d42d1b31194cd79c256612ffdf9c6cb8663a9aa136ae591dc4a02e",
-  "at": "2026-12-04T12:46:27Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47337293805",
-  "tail": "FAIL sample file all valid\nvalid: 1 receipt(s) passed\nok   CLI valid exits 0\ninvalid hive-valid-001: $: missing required property 'tx_hash'\ninvalid: 1 of 1 receipt(s) failed\nok   CLI invalid exits 1\nok   CLI missing file exits 2\nok   CLI bad JSON exits 2\nSELF-TEST FAILED (1)",
+  "sha": "2d09356aec729bc6a7edeb425913b50a55572d60",
+  "tree": "4a4d156ca742fcf7be0d9fbdb46c85bd2820bdf6",
+  "check_sha256": "f59309530e5600fd906699fa9bd2561e16a32c22ace83093b7d6307dbcd4729a",
+  "at": "2026-12-04T13:05:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47340359120",
+  "tail": "valid: 1 receipt(s) passed\nok   CLI valid exits 0\ninvalid hive-valid-001: $: missing required property 'tx_hash'\ninvalid: 1 of 1 receipt(s) failed\nok   CLI invalid exits 1\nok   CLI missing file exits 2\nok   CLI bad JSON exits 2\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "3ca3985a2c769656f836401477e96af4f2af37ec",
+    "commit": "2d09356aec729bc6a7edeb425913b50a55572d60",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47337293805",
-    "tested_sha": "3ca3985a2c769656f836401477e96af4f2af37ec",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47340359120",
+    "tested_sha": "2d09356aec729bc6a7edeb425913b50a55572d60",
+    "check_from": "same-change",
     "base_sha": "102b728c6766d627adcb5408734a5d69b8ae5026",
-    "check_sha256": "acbe651631d42d1b31194cd79c256612ffdf9c6cb8663a9aa136ae591dc4a02e",
+    "check_sha256": "f59309530e5600fd906699fa9bd2561e16a32c22ace83093b7d6307dbcd4729a",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-04T13:01:40Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
