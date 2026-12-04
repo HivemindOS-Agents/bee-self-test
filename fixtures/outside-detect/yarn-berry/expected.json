@@ -1,1 +1,1 @@
-{"install": "corepack enable && yarn install --immutable", "test": "yarn test", "dir": "."}
+{"install": "yarn install --immutable --mode=skip-build", "build": "yarn install --immutable", "test": "yarn test", "dir": "."}

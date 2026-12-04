@@ -1,11 +1,20 @@
 # The HiveOS Evidence Lab's outside seed (dev update 2026-11-27 row 134, guard 298). Each entry of outside/seed.json is
 # a public repository we read ourselves, read-only: cloned at its pinned commit and run only through its own tests, in
-# this throwaway runner, with no key, no wallet and no token, and with the network off while the tests run (it is on
-# for the install alone). Nothing calls, pays, probes or scans the project's live service.
+# this throwaway runner, with no key, no wallet and no token. Nothing calls, pays, probes or scans the project's live
+# service.
+#
+# Two stages (row 206, 5 Dec 2026; scripts/outside_stages.py). Stage 1 fetches only, with the network on and nothing of
+# the repository's running: every install string carries its tool's fetch-only flag (--ignore-scripts, pip
+# --only-binary=:all:, uv --no-build --no-install-project ...), the wrapper says the same in the environment, and it runs
+# as the separate user `hivefetch` behind the named step "Stage 1 firewall" (scripts/outside_firewall.sh: the package
+# registries' addresses on 443, nothing else). Stage 2 is everything that executes code, the entry's `build` (lifecycle
+# scripts, prisma generate) and then its tests, each in scripts/outside_sandbox.py with the network off, installing
+# --offline from Stage 1's cache. The counts are read in a separate job that runs no outside code, from the run job's
+# files handed over sealed. workflow_dispatch with trial=1 runs and counts and records nothing.
 #
 # One entry per run (workflow_dispatch with its repo name; the Monday schedule dispatches every entry). As in
 # rescore.yml, the job that runs outside code has no permissions, and its output never reaches the public log: the test
-# output goes to a file, and only counts leave the job. The record job runs no outside code. A non-pass is written as
+# output goes to a file, sealed, and only counts leave the counts job. The record job runs no outside code. A non-pass is written as
 # "held" with no counts until a run at least 7 days after the first note to the project about that commit (the hold;
 # row 207: with no note sent, it stays held); a run that could not finish says why in a few words. No line of anyone's output is published, and nothing here is a score.
 #
@@ -30,11 +39,15 @@ on:
       repo:
         description: "owner/name of an entry in outside/seed.json"
         required: true
+      trial:
+        description: "1: run and count, record nothing"
+        required: false
+        default: ""
   schedule:
     - cron: "0 9 * * 1"
   push:
     branches: [main]
-    paths: ["scripts/outside_sandbox.py", "fixtures/outside-sandbox/**", "scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "scripts/runtime_verdict.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
+    paths: ["scripts/outside_sandbox.py", "scripts/outside_stages.py", "scripts/outside_firewall.sh", "fixtures/outside-sandbox/**", "scripts/outside_counts.py", "scripts/outside_detect.py", "scripts/outside_record.py", "scripts/runtime_verdict.py", "fixtures/outside-detect/**", ".github/workflows/outside-seed.yml"]
 permissions: {}
 jobs:
   selftest:
@@ -50,6 +63,8 @@ jobs:
       - run: python3 scripts/outside_detect.py --self-test
       - run: python3 scripts/outside_record.py --self-test
       - run: python3 scripts/outside_sandbox.py --self-test
+      - run: python3 scripts/outside_stages.py --self-test
+      - run: bash -n scripts/outside_firewall.sh
       - run: python3 scripts/runtime_verdict.py --self-test
   plan:
     if: github.event_name == 'schedule'
@@ -73,22 +88,15 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch'
     # Pinned by its image label (rule 5); GitHub serves no older build of a label, so the exact version is recorded.
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions: {}
+    env:
+      # Row 206: the clone and the Stage 1 cache live outside the runner's home so the fetch user can reach them.
+      LAB: /var/tmp/hive-lab
     outputs:
-      state: ${{ steps.result.outputs.state }}
-      passed: ${{ steps.result.outputs.passed }}
-      failed: ${{ steps.result.outputs.failed }}
-      total: ${{ steps.result.outputs.total }}
-      runner: ${{ steps.result.outputs.runner }}
-      reason: ${{ steps.result.outputs.reason }}
-      lock: ${{ steps.result.outputs.lock }}
-      test_command: ${{ steps.result.outputs.test_command }}
       runtime_floor: ${{ steps.runtime.outputs.floor }}
       runtime_ran: ${{ steps.runtime.outputs.ran }}
-      refused: ${{ steps.result.outputs.refused }}
-      runner_image: ${{ steps.result.outputs.runner_image }}
-      parser: ${{ steps.result.outputs.parser }}
+      seal: ${{ steps.seal.outputs.key }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -99,6 +107,10 @@ jobs:
       - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
         with:
           python-version: "3.12"
+      # Row 206: corepack's shims are ours, written before anything of the repository's is on disk (the fetch user
+      # cannot write node's folder, and an install string may not hold it).
+      - name: Package manager shims
+        run: corepack enable
       - name: The entry, from outside/seed.json, or a paid check's repository and commit
         env:
           WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
@@ -132,61 +144,160 @@ jobs:
               env.write("SEED_DETECT=1\n")
           else:
               open(os.path.join(tmp, "install.sh"), "w").write(entry["install"] + "\n")
+              open(os.path.join(tmp, "build.sh"), "w").write((entry.get("build") or "") + "\n")
               open(os.path.join(tmp, "test.sh"), "w").write(entry["test"] + "\n")
           PY
       - name: Clone at the pinned commit
         if: env.SEED_SKIP != '1'
         run: |
           set -eu
-          mkdir "$RUNNER_TEMP/t" && cd "$RUNNER_TEMP/t"
+          sudo install -d -m 755 -o "$(id -u)" -g "$(id -g)" "$LAB" "$LAB/t"
+          cd "$LAB/t"
           git init -q && git remote add origin "https://github.com/${SEED_REPO}.git"
           git -c protocol.version=2 fetch -q --depth 1 origin "$SEED_COMMIT" && git checkout -q FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$SEED_COMMIT"
       - name: Commands for an unlisted repository, from the fixed list only
         if: env.SEED_SKIP != '1' && env.SEED_DETECT == '1'
         run: |
-          cd "$RUNNER_TEMP/t"
+          cd "$LAB/t" || exit 1
           # -I: nothing in the clone is on the import path; the detector only reads files.
           python3 -I "$GITHUB_WORKSPACE/scripts/outside_detect.py" . --out-dir "$RUNNER_TEMP" > "$RUNNER_TEMP/detect.json"
           python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); print('reason=' + d['reason']) if 'reason' in d else None" "$RUNNER_TEMP/detect.json" >> "$RUNNER_TEMP/r.env"
-      - name: Install, then the repository's own tests with the network off
+      # Read before anything of the repository's runs (row 179): the floor from package.json, the runtime from ours.
+      - id: runtime
+        name: The runtime the tests need and the one they ran on (row 179)
+        if: env.SEED_SKIP != '1'
+        run: |
+          set -u
+          cmd=$(cat "$RUNNER_TEMP/test.sh" 2>/dev/null || true)
+          dir="$LAB/t/${SEED_DIR:-.}"
+          # -I: nothing in the clone is on the import path; this reads only the project's package.json engines.node.
+          echo "floor=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" floor --for "$cmd" --dir "$dir")" >> "$GITHUB_OUTPUT"
+          echo "ran=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" ran --for "$cmd")" >> "$GITHUB_OUTPUT"
+      - id: firewall
+        name: "Stage 1 firewall: the fetch user reaches the package registries only"
+        if: env.SEED_SKIP != '1'
+        continue-on-error: true  # lint-allowed: the next step reads its outcome and records "couldn't run here: the Stage 1 firewall did not hold"
+        run: sudo bash "$GITHUB_WORKSPACE/scripts/outside_firewall.sh" hivefetch
+      - name: "Stage 1: fetch only, as the fetch user (nothing of the repository's runs)"
         if: env.SEED_SKIP != '1'
         shell: bash
+        env:
+          FIREWALL: ${{ steps.firewall.outcome }}
         run: |
-          # Not -e: a failed install or test is a result to record, not a stop.
+          # Not -e: a failed fetch is a result to record, not a stop.
           set +e -u
-          cd "$RUNNER_TEMP/t"
+          echo "image=${ImageOS:-?} ${ImageVersion:-?}" >> "$RUNNER_TEMP/r.env"
+          cd "$LAB/t" || exit 1
           if grep -q '^reason=' "$RUNNER_TEMP/r.env"; then exit 0; fi
           if find . -path ./.git -prune -o -type f \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.so' -o -iname '*.dylib' \) -print | grep -q .; then
             echo "reason=refused: the repository ships native binaries (rule 24)" >> "$RUNNER_TEMP/r.env"; exit 0
           fi
-          cd "$SEED_DIR"
+          if [ "$FIREWALL" != success ]; then echo "reason=couldn't run here: the Stage 1 firewall did not hold" >> "$RUNNER_TEMP/r.env"; exit 0; fi
+          cd "$SEED_DIR" || exit 1
           lock=$(for f in pnpm-lock.yaml package-lock.json yarn.lock uv.lock poetry.lock; do [ -f "$f" ] && { sha256sum "$f" | cut -c1-64; break; }; done)
           echo "lock=${lock:-}" >> "$RUNNER_TEMP/r.env"
-          # The install has the network (pinned by the repository's own lockfile); its output stays in a file.
-          env -i PATH="$PATH" HOME="$HOME" CI=1 timeout 480 bash "$RUNNER_TEMP/install.sh" > "$RUNNER_TEMP/install.log" 2>&1
+          # Our scripts and commands, root-owned and readable, where the fetch user can read them.
+          sudo install -d -m 755 "$LAB/bin" && sudo install -m 644 "$GITHUB_WORKSPACE/scripts/outside_stages.py" "$GITHUB_WORKSPACE/scripts/outside_detect.py" "$GITHUB_WORKSPACE/scripts/outside_sandbox.py" "$RUNNER_TEMP/install.sh" "$LAB/bin/"
+          sudo install -d -m 755 -o hivefetch "$LAB/cache"
+          sudo chown -R hivefetch "$LAB/t"
+          sudo -u hivefetch env -i PATH="$PATH" HOME="$LAB/cache/home" python3 -I "$LAB/bin/outside_stages.py" fetch --cache "$LAB/cache" --dir "$PWD" --cmd "$LAB/bin/install.sh" --log "$LAB/cache/install.log" --time 480 > "$RUNNER_TEMP/fetch.json"
           code=$?
+          sudo chown -R "$(id -u):$(id -g)" "$LAB"
+          mv "$LAB/cache/install.log" "$RUNNER_TEMP/install.log" 2>/dev/null
+          if [ "$code" = 3 ]; then echo "reason=refused: the install string is not fetch-only (row 206)" >> "$RUNNER_TEMP/r.env"; exit 0; fi
           if [ "$code" = 124 ]; then echo "reason=couldn't run here: the install did not finish in 8 minutes" >> "$RUNNER_TEMP/r.env"; exit 0; fi
           if [ "$code" != 0 ]; then echo "reason=couldn't run here: the install did not complete (exit $code)" >> "$RUNNER_TEMP/r.env"; exit 0; fi
-          # The tests: a new network namespace with only loopback up, back as the runner user, a clean environment.
+      - name: "Stage 2: the build, then the repository's own tests, in the sandbox with the network off"
+        if: env.SEED_SKIP != '1'
+        shell: bash
+        run: |
+          set +e -u
+          if grep -q '^reason=' "$RUNNER_TEMP/r.env"; then exit 0; fi
+          cd "$LAB/t/$SEED_DIR" || exit 1
           me=$(id -u); grp=$(id -g)
-          # scripts/outside_sandbox.py (row 206) builds the test step's environment from nothing, watches it under rule 6
-          # and holds the caps; -I: nothing in the clone is on its import path.
-          sudo unshare -n bash -c "ip link set lo up && exec setpriv --reuid=$me --regid=$grp --init-groups env -i PATH='$PATH' python3 -I '$GITHUB_WORKSPACE/scripts/outside_sandbox.py' run --root '$RUNNER_TEMP/t' --dir '$PWD' --cmd '$RUNNER_TEMP/test.sh' --log '$RUNNER_TEMP/test.log' --report '$RUNNER_TEMP/sandbox.json' --time 600" > "$RUNNER_TEMP/sandbox.out" 2>&1
+          # Each step: a new network namespace with only loopback up, back as the runner user, a clean environment
+          # (scripts/outside_sandbox.py, row 206; -I: nothing in the clone is on its import path), installs reading the
+          # Stage 1 cache offline.
+          sandbox() {
+            sudo unshare -n bash -c "ip link set lo up && exec setpriv --reuid=$me --regid=$grp --init-groups env -i PATH='$PATH' python3 -I '$GITHUB_WORKSPACE/scripts/outside_sandbox.py' run --root '$LAB/t' --dir '$PWD' --cache '$LAB/cache' --step $1 --cmd '$RUNNER_TEMP/$1.sh' --log '$RUNNER_TEMP/$1.log' --report '$RUNNER_TEMP/$2' --time 600" > "$RUNNER_TEMP/$1.out" 2>&1
+          }
+          if grep -q '[^[:space:]]' "$RUNNER_TEMP/build.sh" 2>/dev/null; then
+            sandbox build build.json
+            code=$?
+            if python3 -I -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('refused') else 1)" "$RUNNER_TEMP/build.json" 2>/dev/null; then
+              cp "$RUNNER_TEMP/build.json" "$RUNNER_TEMP/sandbox.json"; exit 0
+            fi
+            if [ "$code" = 124 ]; then echo "reason=couldn't run here: the build did not finish in 10 minutes" >> "$RUNNER_TEMP/r.env"; exit 0; fi
+            if [ "$code" != 0 ]; then echo "reason=couldn't run here: the build step did not complete (exit $code)" >> "$RUNNER_TEMP/r.env"; exit 0; fi
+          fi
+          sandbox test sandbox.json
           code=$?
           echo "code=$code" >> "$RUNNER_TEMP/r.env"
           if [ "$code" = 124 ]; then echo "reason=couldn't run here: the tests did not finish in 10 minutes" >> "$RUNNER_TEMP/r.env"; fi
-          python3 "$GITHUB_WORKSPACE/scripts/outside_counts.py" "$RUNNER_TEMP/test.log" "$code" > "$RUNNER_TEMP/counts.json"
-      - id: runtime
-        name: The runtime the tests need and the one they ran on (row 179)
-        if: always() && env.SEED_SKIP != '1'
+      # The test output is read in the counts job, which runs no outside code: nothing the tests left behind in this
+      # job's workspace (they ran as this user) can touch the parser. The handoff is sealed with a key made after the
+      # tests and passed as a job output, so the artifact on this public repository is not readable output.
+      - id: seal
+        name: Seal the run's files for the counts job
+        if: always()
+        run: |
+          set -eu
+          key=$(openssl rand -hex 32); export SEALKEY="$key"
+          cd "$RUNNER_TEMP"
+          files=$(for f in r.env test.sh test.log sandbox.json build.json; do [ -f "$f" ] && echo "$f"; done)
+          tar -czf - $files | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SEALKEY -out "$RUNNER_TEMP/run.sealed"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: seed-run
+          path: ${{ runner.temp }}/run.sealed
+          retention-days: 1
+          if-no-files-found: error
+  counts:
+    needs: run
+    # Only a run job that finished hands over counts; otherwise the record job sees none, as before (a paid check whose
+    # run never reported is recorded as not completed).
+    if: always() && needs.run.result == 'success' && (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      state: ${{ steps.result.outputs.state }}
+      passed: ${{ steps.result.outputs.passed }}
+      failed: ${{ steps.result.outputs.failed }}
+      total: ${{ steps.result.outputs.total }}
+      runner: ${{ steps.result.outputs.runner }}
+      reason: ${{ steps.result.outputs.reason }}
+      lock: ${{ steps.result.outputs.lock }}
+      test_command: ${{ steps.result.outputs.test_command }}
+      refused: ${{ steps.result.outputs.refused }}
+      runner_image: ${{ steps.result.outputs.runner_image }}
+      parser: ${{ steps.result.outputs.parser }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: seed-run
+          path: ${{ runner.temp }}/in
+      - name: Open the run's files
+        env:
+          SEAL: ${{ needs.run.outputs.seal }}
         run: |
           set -u
-          cmd=$(cat "$RUNNER_TEMP/test.sh" 2>/dev/null || true)
-          dir="$RUNNER_TEMP/t/${SEED_DIR:-.}"
-          # -I: nothing in the clone is on the import path; this reads only the project's package.json engines.node.
-          echo "floor=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" floor --for "$cmd" --dir "$dir")" >> "$GITHUB_OUTPUT"
-          echo "ran=$(python3 -I "$GITHUB_WORKSPACE/scripts/runtime_verdict.py" ran --for "$cmd")" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/run"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SEAL -in "$RUNNER_TEMP/in/run.sealed" | tar -xzf - -C "$RUNNER_TEMP/run" --no-same-owner
+          [ -f "$RUNNER_TEMP/run/r.env" ] || echo "reason=couldn't run here: the run did not finish" > "$RUNNER_TEMP/run/r.env"
+      - name: Counts from the test log (scripts/outside_counts.py, this job's own copy)
+        run: |
+          set -u
+          d="$RUNNER_TEMP/run"
+          code=$(sed -n 's/^code=//p' "$d/r.env" | tail -1 | tr -cd '0-9')
+          # No test log (the run stopped before its tests): no counts, and the record says why from r.env.
+          if [ -f "$d/test.log" ]; then python3 -I "$GITHUB_WORKSPACE/scripts/outside_counts.py" "$d/test.log" "${code:-1}" > "$d/counts.json"; fi
       - id: result
         name: Counts only
         run: |
@@ -194,20 +305,21 @@ jobs:
           import json, os, re, sys
           sys.path.insert(0, os.path.join(os.environ["GITHUB_WORKSPACE"], "scripts"))
           import outside_sandbox
-          r = dict(l.rstrip("\n").split("=", 1) for l in open(os.path.join(os.environ["RUNNER_TEMP"], "r.env")) if "=" in l)
-          # Rule 5: the exact runner image and the counts parser, in every record.
-          image, parser = outside_sandbox.image_and_parser()
-          print("runner_image=" + re.sub(r"[^A-Za-z0-9 ._-]", "", image)[:60])
+          d = os.path.join(os.environ["RUNNER_TEMP"], "run")
+          r = dict(l.rstrip("\n").split("=", 1) for l in open(os.path.join(d, "r.env")) if "=" in l)
+          # Rule 5: the exact runner image of the run job (it ran the tests) and the counts parser of this job (it read them).
+          _, parser = outside_sandbox.image_and_parser()
+          print("runner_image=" + re.sub(r"[^A-Za-z0-9 ._-]", "", r.get("image", "? ?"))[:60])
           print("parser=" + re.sub(r"[^A-Za-z0-9 ._:-]", "", parser)[:80])
-          # Rule 6: a test step the sandbox refused is "ran, refused" with its reason, never counted.
+          # Rule 6: a build or test step the sandbox refused is "ran, refused" with its reason, never counted.
           try:
-              sandbox = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "sandbox.json")))
+              sandbox = json.load(open(os.path.join(d, "sandbox.json")))
           except Exception:
               sandbox = {}
           refused = re.sub(r"[^A-Za-z0-9 ,.:()'_/-]", "", "; ".join(sandbox.get("reasons") or ["ran, refused"]))[:200] if sandbox.get("refused") else ""
           print("refused=" + ("1" if refused else ""))
           try:
-              c = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "counts.json")))
+              c = json.load(open(os.path.join(d, "counts.json")))
           except Exception:
               c = {"runner": None}
           reason = re.sub(r"[^A-Za-z0-9 ,.:()'-]", "", r.get("reason", ""))[:120]
@@ -222,17 +334,25 @@ jobs:
               state, reason = "couldn't run", f"couldn't run here: no test summary was found (exit {re.sub(r'[^0-9]', '', r.get('code', '')) or 'unknown'})"
           print(f"state={state}\nreason={reason}\nlock={lock}")
           try:
-              test = open(os.path.join(os.environ["RUNNER_TEMP"], "test.sh")).read().strip()
+              test = open(os.path.join(d, "test.sh")).read().strip()
           except OSError:
               test = ""
           # Only a command of the fixed list or seed.json's own reaches the record (the detector writes only those).
           print("test_command=" + re.sub(r"[^A-Za-z0-9 ._/@&|()'=-]", "", test)[:200])
           if state == "ran":
-              print(f"passed={int(c['passed'])}\nfailed={int(c['failed'])}\ntotal={int(c['total'])}\nrunner={c['runner']}")
+              print(f"passed={int(c['passed'])}\nfailed={int(c['failed'])}\ntotal={int(c['total'])}\nrunner={re.sub(r'[^a-z-]', '', str(c['runner']))}")
           PY
+      - name: What will be recorded (counts and reason only)
+        env:
+          STATE: ${{ steps.result.outputs.state }}
+          REASON: ${{ steps.result.outputs.reason }}
+          PASSED: ${{ steps.result.outputs.passed }}
+          TOTAL: ${{ steps.result.outputs.total }}
+        run: echo "state=${STATE} passed=${PASSED:-} total=${TOTAL:-} reason=${REASON}"
   record:
-    needs: run
-    if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
+    needs: [run, counts]
+    # trial=1 (workflow_dispatch): the run and the counts, recorded nowhere (how row 206's change was checked).
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch') && github.event.inputs.trial != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -244,18 +364,18 @@ jobs:
           WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
           CHECK_ID: ${{ github.event.client_payload.check_id }}
           COMMIT: ${{ github.event.client_payload.commit }}
-          STATE: ${{ needs.run.outputs.state }}
-          PASSED: ${{ needs.run.outputs.passed }}
-          FAILED: ${{ needs.run.outputs.failed }}
-          TOTAL: ${{ needs.run.outputs.total }}
-          RUNNER: ${{ needs.run.outputs.runner }}
-          REASON: ${{ needs.run.outputs.reason }}
-          LOCK: ${{ needs.run.outputs.lock }}
-          TEST_COMMAND: ${{ needs.run.outputs.test_command }}
+          STATE: ${{ needs.counts.outputs.state }}
+          PASSED: ${{ needs.counts.outputs.passed }}
+          FAILED: ${{ needs.counts.outputs.failed }}
+          TOTAL: ${{ needs.counts.outputs.total }}
+          RUNNER: ${{ needs.counts.outputs.runner }}
+          REASON: ${{ needs.counts.outputs.reason }}
+          LOCK: ${{ needs.counts.outputs.lock }}
+          TEST_COMMAND: ${{ needs.counts.outputs.test_command }}
           RUNTIME_FLOOR: ${{ needs.run.outputs.runtime_floor }}
           RUNTIME_RAN: ${{ needs.run.outputs.runtime_ran }}
-          RUNNER_IMAGE: ${{ needs.run.outputs.runner_image }}
-          PARSER: ${{ needs.run.outputs.parser }}
+          RUNNER_IMAGE: ${{ needs.counts.outputs.runner_image }}
+          PARSER: ${{ needs.counts.outputs.parser }}
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

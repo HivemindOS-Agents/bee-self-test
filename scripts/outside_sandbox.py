@@ -5,8 +5,9 @@ guard 437). The written rule, which outside-seed.yml and this script both follow
   1. No secrets and no wallet. The test step's environment is built from nothing: PATH, a fresh HOME and TMPDIR inside
      the sandbox, CI=1, LANG, and this sandbox's own hooks. No token, key, cookie, wallet or RPC URL is ever set, and
      the job that runs outside code has no permissions (`permissions: {}`).
-  2. The install may reach package sources only (it runs with the network, pinned by the repository's own lockfile,
-     with the same empty environment); nothing else of ours is reachable from it.
+  2. The install may reach package sources only, and runs nothing of the repository's (row 206, 5 Dec: Stage 1 of
+     scripts/outside_stages.py fetches with every lifecycle script off, as a separate user behind the Stage 1
+     firewall; whatever runs code, the `build`, runs here in Stage 2 with --cache, offline, like the tests).
   3. The test step has no network: a new network namespace with only loopback up (outside-seed.yml, `unshare -n`).
   4. Hard caps: 10 minutes for the tests (TIME_CAP), 5 MB of test output (LOG_CAP) and 2 GB for everything the
      sandbox holds afterwards (SIZE_CAP). Past a cap the run is stopped and recorded as refused, never as passed.
@@ -29,6 +30,10 @@ a native binary that writes outside its folder without going through Node or Pyt
 to the clone; rule 24 already refuses repositories that ship native binaries.
 
     outside_sandbox.py run [--root CLONE] --dir DIR --cmd FILE --log OUT --report REPORT.json [--time SECONDS]
+                           [--cache DIR] [--step build|test]
+                                             --cache: the Stage 1 cache (row 206, scripts/outside_stages.py). Its folder
+                                             is the step's own, installs read it offline, and a Python venv in it
+                                             comes first on PATH. --step names the step in the reasons (default test).
     outside_sandbox.py --self-test           the three refusal fixtures (fixtures/outside-sandbox/) and a clean one
     outside_sandbox.py --check-results DIR   guard 437's weekly check: every results file written from SINCE names its
                                              runner image version and its parser
@@ -246,10 +251,12 @@ def _size(*folders):
     return total
 
 
-def run(folder, command_file, log_path, report_path, time_cap=TIME_CAP, control=None, root=None):
+def run(folder, command_file, log_path, report_path, time_cap=TIME_CAP, control=None, root=None, cache=None, step="test"):
     """Run the test command in `folder` under rule 6's hooks and the caps; write the log and the report. `root`: the
-    clone (its folder), when the tests run in a package inside it; writes anywhere in it are its own. Returns the report."""
+    clone (its folder), when the tests run in a package inside it; writes anywhere in it are its own. `cache`: Stage 1's
+    cache (row 206), read offline. `step`: "build" or "test", for the reasons. Returns the report."""
     folder = pathlib.Path(folder).resolve()
+    cache = pathlib.Path(cache).resolve() if cache else None
     root = pathlib.Path(root).resolve() if root else folder
     control = pathlib.Path(control or tempfile.mkdtemp(prefix="hive-sandbox-")).resolve()
     home, tmp = control / "home", control / "tmp"
@@ -258,11 +265,18 @@ def run(folder, command_file, log_path, report_path, time_cap=TIME_CAP, control=
     node, py = _guards(control)
     notes = control / "refusals.jsonl"
     notes.write_text("")
+    roots = [str(root), str(home), str(tmp)] + ([str(cache)] if cache else [])
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(home), "TMPDIR": str(tmp), "CI": "1", "LANG": "C.UTF-8",
            "NODE_OPTIONS": f"--require {node}", "PYTHONPATH": str(py), "HIVE_SANDBOX_LOG": str(notes),
-           "HIVE_SANDBOX_ROOTS": json.dumps([str(root), str(home), str(tmp)])}
+           "HIVE_SANDBOX_ROOTS": json.dumps(roots)}
+    if cache:
+        sys.path.insert(0, str(HERE))
+        import outside_stages
+        env.update(outside_stages.offline_env(cache))
+        if outside_stages.venv_bin(cache).is_dir():
+            env["PATH"] = f"{outside_stages.venv_bin(cache)}:{env['PATH']}"
     parent = root.parent
-    ours = {str(root), str(control), str(pathlib.Path(log_path).resolve()), str(pathlib.Path(report_path).resolve())}
+    ours = {str(root), str(control), str(pathlib.Path(log_path).resolve()), str(pathlib.Path(report_path).resolve())} | ({str(cache)} if cache else set())
     before = _listing(parent, ours)
     timed_out, over_log = False, False
     with open(log_path, "wb") as log:
@@ -320,14 +334,14 @@ def run(folder, command_file, log_path, report_path, time_cap=TIME_CAP, control=
     for kind in ("env", "keyfile", "network", "write"):
         what = [i["what"] for i in seen if i["kind"] == kind]
         if what:
-            reasons.append(f"ran, refused: its test step {words[kind]} ({', '.join(sorted(set(what))[:3])})")
+            reasons.append(f"ran, refused: its {step} step {words[kind]} ({', '.join(sorted(set(what))[:3])})")
     if timed_out:
-        reasons.append(f"ran, refused: its tests did not finish in {time_cap // 60} minutes (the time cap)")
+        reasons.append(f"ran, refused: its {'tests' if step == 'test' else step + ' step'} did not finish in {time_cap // 60} minutes (the time cap)")
     if over_log:
-        reasons.append(f"ran, refused: its test output passed the {LOG_CAP // 1_000_000} MB size cap")
+        reasons.append(f"ran, refused: its {step} output passed the {LOG_CAP // 1_000_000} MB size cap")
     held = _size(root, home, tmp)
     if held > SIZE_CAP:
-        reasons.append(f"ran, refused: the sandbox held {held // 1_000_000} MB after its tests, over the {SIZE_CAP // 1_000_000_000} GB size cap")
+        reasons.append(f"ran, refused: the sandbox held {held // 1_000_000} MB after its {'tests' if step == 'test' else step + ' step'}, over the {SIZE_CAP // 1_000_000_000} GB size cap")
     report = {"refused": bool(reasons), "reasons": reasons, "attempts": seen, "exit": code, "timed_out": timed_out,
               "log_bytes": min(written, LOG_CAP), "held_bytes": held}
     pathlib.Path(report_path).write_text(json.dumps(report, indent=2) + "\n")
@@ -414,7 +428,11 @@ def main(argv):
         if any(k not in opts for k in need):
             print(__doc__)
             return 2
-        report = run(opts["--dir"], opts["--cmd"], opts["--log"], opts["--report"], int(opts.get("--time", TIME_CAP)), root=opts.get("--root"))
+        if opts.get("--step", "test") not in ("build", "test"):
+            print(__doc__)
+            return 2
+        report = run(opts["--dir"], opts["--cmd"], opts["--log"], opts["--report"], int(opts.get("--time", TIME_CAP)), root=opts.get("--root"),
+                     cache=opts.get("--cache"), step=opts.get("--step", "test"))
         print(json.dumps({k: report[k] for k in ("refused", "reasons", "exit", "timed_out")}))
         return report["exit"] if not report["timed_out"] else 124
     print(__doc__)

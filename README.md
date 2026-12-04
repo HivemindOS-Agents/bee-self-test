@@ -225,6 +225,24 @@ bootstrap`. It is never a required check.
 runner with no token, key or wallet, and with the network off while the tests run. Only counts leave the run job, and
 a non-pass is held 7 days on the same commit with no counts. Results go to `outside/results/<owner>__<repo>.json`.
 
+Installs come in two stages (row 206, 5 Dec 2026; `scripts/outside_stages.py`):
+
+- **Stage 1 fetches only.** Every `install` string, in `seed.json` and from `outside_detect.py`, carries its tool's
+  fetch-only flag: npm and pnpm `--ignore-scripts` (pnpm also `--ignore-pnpmfile`), yarn `--ignore-scripts` or
+  `--mode=skip-build`, pip `--only-binary=:all:`, uv `sync --frozen --no-build --no-install-project
+  --no-install-workspace --no-install-local`. The wrapper says the same in the environment, refuses a requirements
+  file or `.yarnrc.yml` that would run the repository's own code, and runs as the user `hivefetch` behind the step
+  named "Stage 1 firewall" (`scripts/outside_firewall.sh`): the registries' addresses on 443, no DNS, no IPv6, checked
+  before every fetch; if it does not hold, the run is "couldn't run here" and nothing is fetched. A Poetry project is
+  not run.
+- **Stage 2 is everything that runs code:** the entry's `build` (lifecycle scripts, `prisma generate`) and then the
+  tests, each in `scripts/outside_sandbox.py` with the network off, installing `--offline` from Stage 1's cache.
+- The counts are read in a separate job that runs no outside code. `outside_batch.py --self-test` fails on an install
+  string without its flag, a marker after Stage 1 or a socket connected in Stage 2
+  (`fixtures/outside-sandbox/lifecycle/`: a root postinstall, a dependency's postinstall and a dependency's bin).
+
+    python3 scripts/outside_stages.py --self-test
+
 ### Paid outside checks (dev update 2026-11-27 row 133)
 
 The agents service sends `repository_dispatch` `outside-check` with `{repo, commit, check_id}` (`elc-` and 24 hex)

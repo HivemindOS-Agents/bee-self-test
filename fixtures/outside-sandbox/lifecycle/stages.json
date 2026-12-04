@@ -1,0 +1,1 @@
+{"install": "npm ci --ignore-scripts", "build": "npm ci --offline && node_modules/.bin/evil-bin", "markers": ["root-postinstall", "dep-postinstall", "dep-bin"]}

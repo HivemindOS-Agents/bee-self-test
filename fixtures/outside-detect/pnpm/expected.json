@@ -1,1 +1,1 @@
-{"install": "corepack enable && pnpm install --frozen-lockfile", "test": "pnpm test", "dir": "."}
+{"install": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile", "build": "pnpm install --frozen-lockfile --offline", "test": "pnpm test", "dir": "."}

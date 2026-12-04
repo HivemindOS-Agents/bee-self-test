@@ -27,7 +27,8 @@ on:
         default: batch
   push:
     branches: [main]
-    paths: ["scripts/outside_batch.py", "fixtures/outside-batch/**", ".github/workflows/outside-batch.yml", "scripts/outside_sandbox.py", "fixtures/outside-sandbox/**", "scripts/outside_record.py"]
+    paths: ["scripts/outside_batch.py", "fixtures/outside-batch/**", ".github/workflows/outside-batch.yml", "scripts/outside_sandbox.py", "fixtures/outside-sandbox/**", "scripts/outside_record.py",
+            "scripts/outside_stages.py", "scripts/outside_detect.py", "fixtures/outside-detect/**", "outside/seed.json"]
 permissions: {}
 concurrency:
   group: outside-batch
@@ -42,6 +43,8 @@ jobs:
         with:
           persist-credentials: false
       # Guard 437 (row 206) is inside it: the outside-sandbox fixtures must each end refused before a batch widens the list.
+      # So is row 206's two-stage guard (scripts/outside_stages.py): an install string without its fetch-only flag, a
+      # marker after Stage 1, or a socket connected in Stage 2 fails it. It needs node and npm (the runner has both).
       - run: python3 scripts/outside_batch.py --self-test
       # Guard 437's weekly check: every results file written since the sandbox rule names its runner image and parser.
       - run: python3 scripts/outside_sandbox.py --check-results outside/results

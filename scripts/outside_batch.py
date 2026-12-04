@@ -338,7 +338,7 @@ def screen(reader, repo, hit, hive_wallets, now, listed=None):
     if "install" not in got:
         return "self-test", None
     return None, {"repo": repo, "name": (hit["title"] or repo.split("/")[1])[:80], "commit": sha, "dir": got["dir"], "install": got["install"],
-                  "test": got["test"], "source": f"{' + '.join(hit['sources'])} screen, {now.strftime('%Y-%m-%d')}", "_tests": len(tests), "_sources": len(hit["sources"])}
+                  **({"build": got["build"]} if got.get("build") else {}), "test": got["test"], "source": f"{' + '.join(hit['sources'])} screen, {now.strftime('%Y-%m-%d')}", "_tests": len(tests), "_sources": len(hit["sources"])}
 
 
 def ran_this_week(root, now):
@@ -607,7 +607,7 @@ def self_test():
     ok(line["sources"]["x402scan"].startswith("not read") and line["sources"]["autonomo"] == "not read" and line["sources"]["mcp-registry"] == "read", f"sources: {line['sources']}")
     seed = json.loads((d / "outside" / "seed.json").read_text())
     e = next(x for x in seed["entries"] if x["repo"] == "good-org/pay-mcp")
-    ok(e["commit"] == "1" * 40 and e["install"] == "npm ci" and e["test"] == "npm test" and e["added"] == "2026-12-04" and e["batch"] == 1, f"the entry: {e}")
+    ok(e["commit"] == "1" * 40 and e["install"] == "npm ci --ignore-scripts" and e.get("build") == "npm ci --offline" and e["test"] == "npm test" and e["added"] == "2026-12-04" and e["batch"] == 1, f"the entry: {e}")
     ok(not any(x["repo"] == "gone/withdrawn-tool" for x in seed["entries"]), "a withdrawn repository is never re-added")
     ok(sum(1 for x in seed["entries"] if x["repo"].lower() == "listed/already") == 1, "a listed repository is not added twice")
     # NOASSERTION: the licence file at the pinned commit decides (MIT text passes, a BSL text is refused as not open).
@@ -714,6 +714,14 @@ def self_test():
     # environment read, a socket, a write outside the folder) must each end "ran, refused", and the clean one must not.
     import outside_sandbox
     ok(outside_sandbox.self_test() == 0, "guard 437: an outside-sandbox fixture was not refused (or the clean one was)")
+    # Row 206 (5 Dec): two-stage installs. Every install string of outside/seed.json and of the detector's fixed list
+    # fetches only (scripts/outside_stages.py), and the lifecycle fixture's root postinstall, dependency postinstall and
+    # dependency bin leave no marker after Stage 1 and connect no socket in Stage 2.
+    import outside_stages
+    found206 = outside_stages.guard()
+    for f in found206:
+        print("row 206:", f)
+    ok(not found206, f"row 206: {len(found206)} failing (an install string without its flag, a marker after Stage 1, or a socket in Stage 2)")
     for b in bad:
         print("FAIL", b)
     print(f"outside_batch self-test: {seen[0] - len(bad)} of {seen[0]}")
