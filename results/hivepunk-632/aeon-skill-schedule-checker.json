@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "aeon-skill-schedule-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
-  "tree": "886ca32f3394342546686536d1638d329968a9e9",
-  "check_sha256": "00acad0a1ba03e80e28ee8892ffcc0e1d79b7dc46b2531124fc4cfe5265884e1",
-  "at": "2026-12-04T10:56:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47320540002",
-  "tail": "PASS dataset_rows_csv_matches_checker\nPASS dataset_rows_cover_all_layouts\nPASS dataset_card_states_record_and_reactive_allowed\nPASS dataset_card_has_no_promotion_wording\nPASS dataset_rows_regenerated_match_committed\nFAIL t_examples_file_matches_checker: FileNotFoundError(2, 'No such file or directory')\nPASS examples_labelled_no_promotion_unttested\nself_test: 29 check(s), 1 failed",
+  "sha": "03cf3bc971d4e49c3a6fddd66677f1c8d3ac2d75",
+  "tree": "d4d97ba23e3538a39ae42c4dd6dada71331ea2b3",
+  "check_sha256": "45d25b159f2deffbfd6987fe2b322aec29ca68ecdb7d164a05b26e03bc7d9959",
+  "at": "2026-12-04T11:13:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47323105405",
+  "tail": "PASS dataset_card_states_record_and_reactive_allowed\nPASS dataset_card_has_no_promotion_wording\nPASS dataset_rows_regenerated_match_committed\nPASS examples_file_matches_checker\nPASS examples_labelled_no_promotion_unttested\nPASS checker_json_parses_and_matches_results\nPASS checker_json_equivalent_to_text_and_problem_case\nself_test: 31 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
+    "commit": "03cf3bc971d4e49c3a6fddd66677f1c8d3ac2d75",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47320540002",
-    "tested_sha": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47323105405",
+    "tested_sha": "03cf3bc971d4e49c3a6fddd66677f1c8d3ac2d75",
+    "check_from": "base",
     "base_sha": "2bdccab95335c276c16be5685f296a176d3bd379",
-    "check_sha256": "00acad0a1ba03e80e28ee8892ffcc0e1d79b7dc46b2531124fc4cfe5265884e1",
+    "check_sha256": "45d25b159f2deffbfd6987fe2b322aec29ca68ecdb7d164a05b26e03bc7d9959",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-04T11:11:28Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
