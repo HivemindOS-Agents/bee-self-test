@@ -13,7 +13,10 @@ evidence-lab/l1/<day>.json and kept it out of bee-scouts/watch/audit/ (25 Nov qu
   l1_paths.py --self-test
 
 Reads files only; runs nothing."""
-import json, pathlib, re, sys
+import json, os, pathlib, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chains  # noqa: E402
 
 AUDIT = pathlib.Path("watch") / "audit"
 NAME = re.compile(r"^(\d{1,6})/(\d{4}-\d{2}-\d{2})\.json$")
@@ -64,7 +67,7 @@ def self_test():
         seen[0] += 1
         if not cond:
             bad.append(what)
-    l1 = lambda n, day: json.dumps({"day": day, "agent": f"eip155:8453/erc721:0x3a21403499e05dd5109bf5ad708b790bf436300d/{n}", "work_log": {}})
+    l1 = lambda n, day: json.dumps({"day": day, "agent": f"{chains.caip2(chains.BASE)}/erc721:0x3a21403499e05dd5109bf5ad708b790bf436300d/{n}", "work_log": {}})
     d = pathlib.Path(tempfile.mkdtemp(prefix="l1-paths-"))
     try:
         scouts, tree = d / "bee-scouts", d / "hivepunk-547"
