@@ -1076,6 +1076,19 @@
         "metric": "scheduled successes in a row among the newest 3 (4 Dec 2026 18:5x UTC: 3 of 3, closed: 4 Dec 06:14 schedule, 4 Dec 05:35 and 3 Dec 05:35 dispatch)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 456 lesson_lines retry",
+      "script": "scripts/lesson_lines.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "guard 456 (2 Dec 2026 update row 222, 3 Dec add-on): among each agent's LESSONS.md lines dated after the guard's ship time, at most one unreadable-answer line per play per UTC day; the line carries its retry's outcome ('· retry: ...') and the answer it asked for ('· answer <format>@<cap>'); a retry unreadable too says 'held play', and the play is not offered again until its answer format or output cap changes (lesson_lines.py --retry)",
+        "metric": "problems in lines after the ship time (4 Dec 2026: 0 such lines yet; no LESSONS.md line of the five agents has said an answer was unreadable since 1 Dec)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
