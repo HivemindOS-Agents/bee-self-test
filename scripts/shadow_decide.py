@@ -106,7 +106,8 @@ def decide(entry, read, unread, runs_wanted, today, days=DAYS):
     if len(read) >= runs_wanted and not unread and all(c == 0 for _, _, c in read):
         return {"decision": "ENFORCE", "reason": f"the last {runs_wanted} host-checks runs that ran it exit 0 ({runs})"}
     if len(read) < runs_wanted or unread:
-        why = f"only {len(read)} of {runs_wanted} runs read" + (f"; logs not read: {', '.join(unread)}" if unread else "") + f" ({runs})"
+        why = (f"only {len(read)} of {runs_wanted} runs read" if len(read) < runs_wanted else f"{len(read)} runs read")
+        why += (f"; the log of run {', '.join(unread)} could not be read, so the last {runs_wanted} runs are not all known" if unread else "") + f" ({runs})"
     else:
         bad = [f"{r} exit {c}" for r, _, c in read if c != 0]
         why = f"{len(bad)} of the last {runs_wanted} runs did not exit 0: {', '.join(bad)}"
@@ -168,7 +169,7 @@ def self_test():
     logs["5"] = None
     read, unread = read_runs(c, 6, runs, logs.get)
     v = decide(entry, read, unread, 6, today)
-    if v["decision"] != "EXTEND" or "logs not read: 5" not in v["reason"]:
+    if v["decision"] != "EXTEND" or "the log of run 5 could not be read" not in v["reason"]:
         bad.append(f"an unread log is never ENFORCE: {v}")
     v = decide(entry, [("1", "x", 0)] * 4, [], 6, today)
     if v["decision"] != "EXTEND" or "only 4 of 6" not in v["reason"]:
