@@ -22,7 +22,9 @@ not out of a determined one.
                                     60% of the listed entries, a batch that added fewer than 10 with passed_not_added 0
                                     and fewer than 3 sources giving repositories fails loudly with its refused counts, and
                                     the pre-announcement reading prints the clean count against the minimum (25 clean, 10
-                                    with an official handle; question 182's default) and each entry's missing items
+                                    with an official handle; question 182's default) and each entry's missing items,
+                                    and the announcement step's state (one floor; with a date set and reached, the
+                                    clean count, never below 10, and the date used)
   lab_preseed.py --self-test        fixtures for all of them
 
 The slight mentions (the Explorer's Lab link, the /agents page and the autonomy docs) are not checked here and are never
@@ -183,6 +185,25 @@ LANES = [("mcp-registry", r"mcp[ -]registry"), ("agentic-market", r"agentic[ .-]
          ("github-topics", r"github[ -]topic|topic search"), ("github-code", r"github[ -]code|code search"), ("erc-8004", r"erc-?8004"), ("awesome-lists", r"awesome")]
 
 
+def announce_gate(clean, official, day, now):
+    """Row 210's one floor (guard 444, corrected by the 3 Dec add-on): (open, line). The announcement step opens at 25 clean
+    entries with 10 official handles. With an announcement date set (the Lab index's preseed.announced_on) and reached, it
+    opens at the clean count instead, never below 10, and the line names the date used. No date: the floor alone (the
+    owner set no date on 5 Dec 2026)."""
+    if clean >= MINIMUM["clean"] and official >= MINIMUM["official"]:
+        return True, f"announcement step: open ({clean} clean, {official} with an official handle; the minimum is {MINIMUM['clean']} and {MINIMUM['official']})"
+    dated = isinstance(day, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day)
+    if not dated:
+        return False, (f"announcement step: closed ({clean} clean, {official} with an official handle; no announcement date, so it opens at "
+                       f"{MINIMUM['clean']} clean with {MINIMUM['official']} official handles)")
+    if now < datetime.datetime.fromisoformat(day + "T00:00:00+00:00"):
+        return False, (f"announcement step: closed until {day} (the date used), then it opens at the clean count if that is at least "
+                       f"{MINIMUM['floor']}; {clean} clean now")
+    if clean >= MINIMUM["floor"]:
+        return True, f"announcement step: open at the clean count, {clean} (date used: {day}; never below {MINIMUM['floor']})"
+    return False, f"announcement step: closed: {clean} clean, below {MINIMUM['floor']} even after the date used ({day})"
+
+
 def lanes_of(source):
     """The lanes a seed entry's `source` names (core evidence-lab-disclosure.ts evidenceLabDisclosureLanesOf, same list)."""
     t = (source or "").lower()
@@ -190,8 +211,9 @@ def lanes_of(source):
     return found or ["not recorded"]
 
 
-def disclosure(root, read):
-    """Guard 444. Returns (problems, report lines)."""
+def disclosure(root, read, now=None):
+    """Guard 444. Returns (problems, report lines); the last line is the announcement step's state (announce_gate)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     root = pathlib.Path(root)
     bad, out = [], []
     seed = json.loads((root / "outside" / "seed.json").read_text()).get("entries", [])
@@ -224,9 +246,11 @@ def disclosure(root, read):
     # The pre-announcement reading: each entry's missing items, from this repository and the Lab's index.
     s, _, body = read(f"{LAB}/v1/watch/index.v2.json")
     try:
-        listed = (json.loads(body).get("outside") or []) if s == 200 else []
+        lab = json.loads(body) if s == 200 else {}
+        listed = (lab.get("outside") or []) if isinstance(lab, dict) else []
+        day = ((lab.get("preseed") or {}) if isinstance(lab, dict) else {}).get("announced_on")
     except (ValueError, AttributeError):
-        listed = []
+        listed, day = [], None
     ci = {str(e.get("repo", "")).lower(): e.get("ci") for e in listed if isinstance(e, dict)}
     # An official handle from the seed, or the one the Lab read from the project's own page (row 187).
     handles = {str(e.get("repo", "")).lower() for e in listed if isinstance(e, dict) and e.get("official_handle")}
@@ -248,7 +272,8 @@ def disclosure(root, read):
             official += 1 if has_official else 0
     out.append(f"clean outside entries: {clean} (with an official handle: {official}); minimum before announcing: {MINIMUM['clean']} clean, "
                f"{MINIMUM['official']} with a handle, never fewer than {MINIMUM['floor']} (question 182's default) -> "
-               f"{'meets it' if clean >= MINIMUM['clean'] and official >= MINIMUM['official'] else 'below it: the announcement step stays shut'}")
+               f"{'meets it' if clean >= MINIMUM['clean'] and official >= MINIMUM['official'] else 'below it'}")
+    out.append(announce_gate(clean, official, day, now)[1])
     return bad, out
 
 
@@ -357,7 +382,18 @@ def self_test():
     ok(any("source mcp-registry holds 2 of 3" in b for b in r), f"a source above 60% fails: {r}")
     ok(any(b.startswith("batch 2 added 2 with none passed and left out, and 1 sources gave repositories (mcp-registry)") and '"base": 38' in b for b in r), f"a thin batch fails loudly with its refused counts: {r}")
     ok("  a/one: clean" in out and "  b/two: missing name and handle, run result, CI line" in out and "  c/three: missing name and handle, run result, CI line, criterion 8 reading" in out, f"each entry's missing items: {out}")
-    ok(out[-1].startswith("clean outside entries: 1 (with an official handle: 1)") and out[-1].endswith("below it: the announcement step stays shut"), out[-1])
+    ok(out[-2].startswith("clean outside entries: 1 (with an official handle: 1)") and out[-2].endswith("below it"), out[-2])
+    ok(out[-1].startswith("announcement step: closed (1 clean") and "no announcement date" in out[-1], out[-1])
+    # Row 210's one floor (3 Dec add-on): 25 clean with 10 official, or with a date reached the clean count, never below 10.
+    t = datetime.datetime(2026, 12, 20, tzinfo=datetime.timezone.utc)
+    ok(announce_gate(24, 24, None, t)[0] is False, "24 clean, no date: closed")
+    ok(announce_gate(25, 9, None, t)[0] is False, "25 clean with 9 official, no date: closed")
+    ok(announce_gate(25, 10, None, t)[0] is True, "25 clean with 10 official: open")
+    g = announce_gate(24, 3, "2026-12-15", t)
+    ok(g[0] is True and "2026-12-15" in g[1], f"24 with a date reached: open, and the date used is printed: {g}")
+    ok(announce_gate(9, 9, "2026-12-15", t)[0] is False, "9 with a date: closed (never below 10)")
+    g = announce_gate(24, 3, "2026-12-30", t)
+    ok(g[0] is False and "2026-12-30" in g[1], f"a date not reached yet: closed until then: {g}")
     (d / "outside" / "batches.jsonl").write_text(json.dumps({"at": "2026-12-09T09:00:00Z", "batch": 2, "added": 2}) + "\n")
     ok(any("funnel count missing: considered, refused, sources" in b for b in disclosure(d, site(index=idx))[0]), "a missing funnel count fails")
     ok(lanes_of("mcp-registry + bazaar screen") == ["mcp-registry", "bazaar"] and lanes_of(None) == ["not recorded"], "lanes")
