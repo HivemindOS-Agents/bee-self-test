@@ -196,6 +196,7 @@ HELPERS = [
     ("anchor_senders", lambda m: m.fetch(U), "fetch (ID 17's L2 manifests)"),
     ("anchor_senders", lambda m: m.rpc("eth_blockNumber", []), "rpc (retries other errors and a second RPC; never after a certificate failure)"),
     ("host_sig", lambda m: m.fetch(U), "fetch (ID 14, Q199 and row 215 reads)"),
+    ("app_run", lambda m: m.prior_art({"prior_art": [{"url": U}]}), "prior_art (status only; an unread page is no status)"),
 ]
 
 

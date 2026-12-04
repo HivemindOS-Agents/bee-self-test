@@ -23,7 +23,28 @@ def folder(files):
     return d
 
 
+# The host's copy of this reading (hivemind-os core agent-app.ts agentAppThirdParties) is tested on these same cases
+# (tests/agent-app.test.ts AGENT_APP_THIRD_PARTY_CASES); None for the text is no agent-app.json at all.
+THIRD_PARTY_CASES = [
+    (None, []),
+    ("{}", []),
+    ('{"thirdParty": "Bankr"}', ["Bankr"]),
+    ('{"thirdParty": [" Aeon ", "Oak"]}', ["Aeon", "Oak"]),
+    ('{"thirdParty": []}', None),
+    ('{"thirdParty": ["Aeon", ""]}', None),
+    ('{"thirdParty": 5}', None),
+    ('{"thirdParty": "Bankr",', None),
+    ("not json", []),
+    ('["thirdParty"]', []),
+]
+
+
 class DisclosureCheck(unittest.TestCase):
+    def test_the_hosts_cases(self):
+        for text, want in THIRD_PARTY_CASES:
+            with self.subTest(text=text):
+                self.assertEqual(dc.third_parties(folder({} if text is None else {"agent-app.json": text})), want)
+
     def test_sentence_is_pinned(self):
         self.assertEqual(dc.disclosure(632, "Bankr"), PINNED)
 

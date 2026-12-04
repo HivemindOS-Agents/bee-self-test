@@ -1,0 +1,110 @@
+# The headless run of an agent's app (30 Nov 2026 dev update rows 165 and 174; built 5 Dec 2026). An agent wraps a tool
+# whose self-test passed as a static page; the host copies it into bee-scouts apps/src/<agent>-<slug>/. The shelf lists
+# it only when each fixture's app.out (what the page shows for the fixture's input) is byte for byte the tool's cli.out,
+# and an agent whose owner differs from the builder's has re-run it. The agents service picks that agent and sends a
+# repository_dispatch "app-run" {app, commit, reviewer, reviewer_owner, builder_owner}; this loads the app at that
+# bee-scouts commit in headless Chrome with no network (scripts/app_run.py), feeds it each fixture's input, and commits
+# app-runs/<app>.json, which the host checks against bee-scouts and gates (core agent-app.ts agentAppRunRefusal).
+#
+# The app's code is untrusted: the job that runs it has no permissions and no token, and only the record job can write.
+# The record job runs no app code and re-reads the run job's file as untrusted (app_run.py record): every hash and the
+# result are recomputed, and who asked comes from the dispatch, never from the run.
+name: app-run
+on:
+  repository_dispatch:
+    types: [app-run]
+  workflow_dispatch:
+    inputs:
+      app: {description: "<agent>-<slug>, as in bee-scouts apps/src/", required: true}
+      commit: {description: "the bee-scouts commit to run it at (40 hex)", required: true}
+      reviewer: {description: "the re-running agent's number", required: true}
+      reviewer_owner: {description: "the re-running agent's holder (0x...)", required: true}
+      builder_owner: {description: "the building agent's holder (0x...)", required: true}
+  push:
+    branches: [main]
+    paths: ["scripts/app_run.py", "tests/test_app_run.py", ".github/workflows/app-run.yml"]
+permissions: {}
+concurrency:
+  group: app-run-${{ github.event.client_payload.app || inputs.app || 'push' }}
+  cancel-in-progress: false
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/app_run.py --self-test
+      - name: The runner's tests, with two pages run for real in this runner's Chrome
+        env:
+          APP_RUN_NEED_CHROME: "1"
+        run: python3 -m unittest discover -s tests -p 'test_app_run.py' -v
+  run:
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {}
+    env:
+      APP: ${{ github.event.client_payload.app || inputs.app }}
+      COMMIT: ${{ github.event.client_payload.commit || inputs.commit }}
+    steps:
+      - name: Check the dispatch
+        run: |
+          set -eu
+          [[ "$APP" =~ ^[1-9][0-9]{0,7}-[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$ ]] || { echo "Not an app id."; exit 2; }
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a commit."; exit 2; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: runner
+          persist-credentials: false
+      - name: Fetch the app at that bee-scouts commit (its folder only)
+        run: |
+          set -eu
+          git init --quiet scouts
+          git -C scouts remote add origin "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git"
+          git -C scouts sparse-checkout set --no-cone "/apps/src/${APP}/"
+          git -C scouts fetch --quiet --depth 1 --filter=blob:none origin "$COMMIT"
+          git -C scouts checkout --quiet FETCH_HEAD
+      - name: Run each fixture in headless Chrome
+        run: |
+          set -eu
+          python3 -I runner/scripts/app_run.py run "scouts/apps/src/${APP}" --json "$RUNNER_TEMP/run.json" --chrome "$(command -v google-chrome || command -v chromium)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: app-run
+          path: ${{ runner.temp }}/run.json
+          retention-days: 7
+  record:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    env:
+      APP: ${{ github.event.client_payload.app || inputs.app }}
+      COMMIT: ${{ github.event.client_payload.commit || inputs.commit }}
+      REVIEWER: ${{ github.event.client_payload.reviewer || inputs.reviewer }}
+      REVIEWER_OWNER: ${{ github.event.client_payload.reviewer_owner || inputs.reviewer_owner }}
+      BUILDER_OWNER: ${{ github.event.client_payload.builder_owner || inputs.builder_owner }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: app-run
+          path: ${{ runner.temp }}/in
+      - name: Write the record (re-read as untrusted; who asked from the dispatch)
+        run: python3 -I scripts/app_run.py record "$RUNNER_TEMP/in/run.json" --out "app-runs/${APP}.json"
+      - name: Commit it
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "app-runs/${APP}.json"
+          result=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["result"])' "app-runs/${APP}.json")
+          git diff --cached --quiet || git commit -q -m "${APP}: app run ${result} for #${REVIEWER}"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1

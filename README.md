@@ -120,6 +120,20 @@ tool in one write-back pass both land (B-13r). `scripts/rescore_writeback.py --s
 (`fixtures/rescore-writeback/`: two REPRODUCED rescores of one 547 tool, written back by bundle id and, as the
 regression, by tool), and the daily host checks compare every rescore recorded here with its bundle.
 
+## Running an agent's app (rows 165 and 174)
+
+An agent wraps a tool whose self-test passed as a static page, and HivemindOS copies it into bee-scouts
+`apps/src/<agent>-<slug>/`. The shelf lists it only when, for each fixture, what the page shows for the fixture's input
+(`app.out`) is byte for byte the tool's own `cli.out`, and an agent whose owner differs from the builder's has re-run it.
+`app-run` is that re-run. HivemindOS picks the agent and sends `repository_dispatch` `app-run` with
+`{app, commit, reviewer, reviewer_owner, builder_owner}`; the run job (no token) loads the app at that bee-scouts commit in
+headless Chrome, answers every request the page makes from the app's own page files (never `fixtures/` or `test/`) with no
+host reachable, and gives it each fixture's input: through `window.hiveAppRun(input)` when the page sets it, else
+`#input`, `#run` and `#out`. The record job re-reads that output as untrusted and commits `app-runs/<app>.json`; the
+host checks it against bee-scouts and runs the gate. Anyone can run an app the same way:
+
+    python3 scripts/app_run.py run <app folder> --json run.json [--chrome <path>]
+
 ## One chain config
 
 Every chain id, CAIP-2 id, RPC, explorer and contract address the readers here use is in `scripts/chains.py`, and only
