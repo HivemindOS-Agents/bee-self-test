@@ -105,6 +105,12 @@ def parse(text):
 
 
 def first_two(name):
+    """The host's firstTwo (core agent-opportunity.ts, 4 Dec 2026): an `opp-<agent>-<n>` name is that item's alone, so its
+    key is `opp-<agent>-<n>`; any other name, its first two tokens. Before 4 Dec this copy kept the old rule and read
+    547's opp-547-38-gfx950-mi355x-summary as a sibling of opp-547-824-uniswap-v4-upgrade-watch (guard 197, 4 Dec)."""
+    m = re.match(r"^opp-\d+-\d+(?=[-_]|$)", name, re.I)
+    if m:
+        return m.group(0).lower()
     return "-".join([p for p in re.split(r"[-_]+", name.lower()) if p][:2])
 
 
@@ -329,10 +335,12 @@ def self_test():
     if not (info["open"] and info["tool"] == "gfx950-step-headings-check" and len(info["lines"]) == 1 and info["lines"][0]["status"] == "building" and not info["bad"]):
         bad.append(f"the host's real file: got {info}")
     for a, b, want in (("uniswap-v4-upgrade-watch-2", "uniswap-v4-upgrade-watch", True), ("uniswap-v4-hooks", "uniswap-v4-upgrade-watch", True),
-                       ("csv-schema-check", "uniswap-v4-upgrade-watch", False), ("hf-card-lint-action", "hf-dataset-card-lint", False)):
+                       ("csv-schema-check", "uniswap-v4-upgrade-watch", False), ("hf-card-lint-action", "hf-dataset-card-lint", False),
+                       ("opp-547-38-gfx950-mi355x-summary", "opp-547-824-uniswap-v4-upgrade-watch", False),
+                       ("opp-547-38-gfx950-summary-v2", "opp-547-38-gfx950-mi355x-summary", True), ("opp-547-38-gfx950-mi355x-summary-2", "opp-547-38-gfx950-mi355x-summary", True)):
         if sibling(a, b) != want:
             bad.append(f"sibling({a}, {b}): got {not want}, want {want}")
-    total = len(data["cases"]) + 5
+    total = len(data["cases"]) + 8
     for line in bad:
         print("FAIL", line)
     print(f"progress log self-test: {total - len(bad)} of {total} passed")
