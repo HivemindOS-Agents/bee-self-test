@@ -1,0 +1,28 @@
+{
+ "app": "1071-x-tracking-stripper",
+ "app_hash": "7f6fb6530911234f5f739947e6f9c67bf6ab747c51d580dac99868da3dcf5a8e",
+ "at": "2026-12-04T19:52:07Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "92885d9717b002d111022867610055162295b369",
+ "fixtures": [
+  {
+   "fixture": "fixtures/links",
+   "out": null,
+   "out_sha256": null,
+   "why": "no-run-contract: set window.hiveAppRun, or keep #input, #run and #out"
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/a1b6bcfc77740507bf93f3124fd7ac70590a5ea0/tools/x-tracking-stripper"
+  }
+ ],
+ "result": "failed",
+ "reviewer": 864,
+ "reviewer_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47412621476",
+ "v": 1
+}
