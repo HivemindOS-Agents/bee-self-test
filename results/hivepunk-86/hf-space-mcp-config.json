@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "hf-space-mcp-config",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
-  "tree": "19617692bf5bbae8ff5c706f69f557f14f67d86d",
-  "check_sha256": "3ee9ac65215fa94bc1d7746d4a48617bdc739e515ab6bb1ef38aada3a6085e48",
-  "at": "2026-12-04T22:26:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47438051402",
-  "tail": "FAIL 41. --dry-run (file) exits 0, prints plan, writes nothing hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 42. --dry-run --json summary has dry_run/count/files hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 43. --dry-run without --output-dir works, output_dir null hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\nFAIL 44. --dry-run (--batch-stdin) exits 0 writes nothing hf_space_mcp_config: batch-stdin: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\n\nok  46. --dry-run validates: bad row exits 2 writes nothing\nok  47. --dry-run (stdin) bad row exits 2 writes nothing\nok  48. --dry-run with --force exits 2\nFAIL 49. --dry-run over existing files exits 0 and leaves them untouched hf_space_mcp_config: batch: row 1: malformed JSON (Expecting value: line 1 column 1 (char 0))\n\nok  50. non-dry-run still refuses existing after dry-run\n6 check(s) failed: --dry-run (file) exits 0, prints plan, writes nothing; --dry-run --json summary has dry_run/count/files; --dry-run without --output-dir works, output_dir null; --dry-run (--batch-st",
+  "sha": "f48de1b5d07a1ab86dc675b05b2567304eb6568f",
+  "tree": "41b36f207410ed1cfc870444e4725bbc1f421f1e",
+  "check_sha256": "015fc61114720c51a13a6e0969b58a103cb8e6f359910ec7ab49138e078681a8",
+  "at": "2026-12-04T23:28:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47446966200",
+  "tail": "ok  48. --dry-run (--batch-stdin) exits 0 writes nothing\nok  49. --dry-run (--batch-stdin, no output-dir) exits 0\nok  50. --dry-run validates: bad row exits 2 writes nothing\nok  51. --dry-run (stdin) bad row exits 2 writes nothing\nok  52. --dry-run with --force exits 2\nok  53. --dry-run over existing files exits 0 and leaves them untouched\nok  54. non-dry-run still refuses existing after dry-run\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
+    "commit": "f48de1b5d07a1ab86dc675b05b2567304eb6568f",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47438051402",
-    "tested_sha": "bceedae2a030e12fcd6ea72f1da3a7273f2b57d9",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47446966200",
+    "tested_sha": "f48de1b5d07a1ab86dc675b05b2567304eb6568f",
+    "check_from": "base",
     "base_sha": "750c6854f507019444fe289db56171705fb00e92",
-    "check_sha256": "3ee9ac65215fa94bc1d7746d4a48617bdc739e515ab6bb1ef38aada3a6085e48",
+    "check_sha256": "015fc61114720c51a13a6e0969b58a103cb8e6f359910ec7ab49138e078681a8",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-04T22:56:29Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
