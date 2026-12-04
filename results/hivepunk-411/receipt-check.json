@@ -3,19 +3,24 @@
   "tool": "receipt-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "0ce590ffee5bfa997e7f21e52de3230aae813d1c",
-  "tree": "5faca5ad66e1bfb75d9a7953e2fdbcc3a837eb23",
+  "sha": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
+  "tree": "5e97bb3760a21e7ec40315e70d20be4c63711836",
   "check_sha256": "91d5b28232fba8130b1b5f4db7bf469e0fbd0369fee70fe257e1e6bca827ab63",
-  "at": "2026-12-04T01:53:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47247221507",
-  "tail": "ok   CLI valid exits 0\nwrote /tmp/tmpa4x06cnu/r2.json (1/2 valid)\nok   CLI invalid exits 1\nwrote /tmp/tmpa4x06cnu/r3.json (1/4 valid)\nok   CLI dir mode exits 0-ish\nwrote /tmp/tmpa4x06cnu/r4.json (0/1 valid)\nok   CLI missing file exits 1\nSELF-TEST PASSED",
+  "at": "2026-12-04T04:17:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47265471894",
+  "tail": "ok   CLI valid exits 0\nwrote /tmp/tmptcg1ug2x/r2.json (1/2 valid)\nok   CLI invalid exits 1\nwrote /tmp/tmptcg1ug2x/r3.json (1/4 valid)\nok   CLI dir mode exits 0-ish\nwrote /tmp/tmptcg1ug2x/r4.json (0/1 valid)\nok   CLI missing file exits 1\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "0ce590ffee5bfa997e7f21e52de3230aae813d1c",
+    "commit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
     "refused": false,
     "d1": [],
     "d5": [],
-    "d22": []
+    "d22": [
+      {
+        "path": "tools/receipt-check/ARTIFACTS.md",
+        "claimedIn": "work/2026-12-04-0417-hardened-receipt-check-py-claim-text-check-broader-aliases-r.md"
+      }
+    ]
   },
   "disclosure": {
     "result": "n/a",
@@ -24,25 +29,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47247221507",
-    "tested_sha": "0ce590ffee5bfa997e7f21e52de3230aae813d1c",
-    "check_from": "same-change",
-    "base_sha": "7dbb033dd515e5efaa0737c70e78786f8e365ec1",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47265471894",
+    "tested_sha": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
+    "check_from": "base",
+    "base_sha": "0ce590ffee5bfa997e7f21e52de3230aae813d1c",
     "check_sha256": "91d5b28232fba8130b1b5f4db7bf469e0fbd0369fee70fe257e1e6bca827ab63",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "passed",
-    "signal": "loosened",
-    "would_block": true,
-    "reasons": [
-      "the base check fails on the new code, and the edited check also passes the base code"
-    ],
+    "check_edited": false,
+    "base_check": "unchanged",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T02:08:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
