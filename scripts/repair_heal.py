@@ -66,6 +66,9 @@ TABLE = {
     "host-record-gap": ("host-cause", "The host's record gave no reason for this failure; the gap is the host's."),
     "model-output": ("host-cause", "A model's answer was cut off, unreadable or degenerate; the host's to fix."),
     "runner-error": ("host-cause", "The self-test runner itself failed, not the tool."),
+    # 4 Dec 2026: a target's build whose disclosure check read n/a or fail (core agent-opportunity-spotted.ts
+    # agentSpottedDisclosureRepair names what to add; scripts/disclosure_check.py is the runner's check).
+    "disclosure-missing": ("defect", "A target-class tool folder lacks its agent-app.json thirdParty or the exact disclosure at the top of its README."),
 }
 REAL_RISK = re.compile(r"spend|wallet|identity|security|preflight|deny|secret|credential|private.?key|payment|pay-guard|signer|drain", re.I)
 RISK_FIELDS = ["kind", "id", "artifact", "step", "check", "subject", "topic", "cause", "failureClass"]
