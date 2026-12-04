@@ -21,7 +21,9 @@ Q198 ship time that has the word hold or held (whole words: "holds", "holder" an
 neither term fails; a line with either passes. Row 214's own fixed wording counts as a term, because it is a rule that
 held, not a play: the label "Skipped (rule held)" and the bucket sentence's "rules that held". The lines read: every
 dated list line of each LESSONS.md (every version since the ship time), and each bee-scouts health/log/<day>.jsonl line
-from the ship time, without the repair and policy-skip entries it repeats from before then.
+from the ship time, without the repair and policy-skip entries it repeats from before then. The host's copy of these
+words is core agent-held-words.ts in the hivemind-os repository (made the same as HOLD and TERMS here on 5 Dec 2026, when
+the host's lesson stats became "state settled · worked N" and its funds line "Held play:"); keep the two the same.
 
     python3 scripts/lesson_lines.py --self-test
     python3 scripts/lesson_lines.py --retry AGENT_CLONE...      # clones of hivepunk-<n> (blobless, no checkout is fine)
@@ -331,6 +333,9 @@ def self_test():
     want("Q198: a line with both 'hold' and 'parked repair' passes", not hold_word_problem("A parked repair: on hold until the ask changes"))
     want("Q198: row 214's label and bucket sentence are terms", not hold_word_problem("- Skipped (rule held): Pay an outside service") and not hold_word_problem("`policy_skip` and `stopped_on_rule` are rules that held"))
     want("Q198: holds, holder and threshold are other words", not hold_word_problem("stdout holds only rows; its holder; a threshold"))
+    want("Q198: the host's lesson stats from 5 Dec pass", not hold_word_problem("lesson L3cf840bb · causeHash cebfe1be7 · state settled · applied 5 · worked 4 · recurred 1"))
+    want("Q198: the host's funds line from 5 Dec passes", not hold_word_problem("- Held play: Propose · Reason: not dispatched, no funds for its paid call"))
+    want("Q198: a goal recheck that held up passes", not hold_word_problem("- Still true: Ship index v2 · done 2026-12-01 · it still answers · rechecked 2026-12-08"))
     want("Q198: a line before the ship time is history", hold_problems("547", on_hold.replace("2026-12-05", "2026-12-03"), [], since) == [])
     old_repair = {"id": "rp-1-t-x", "cause": "held until the base check", "lastObservedAt": "2026-12-01T00:00:00Z"}
     new_repair = {**old_repair, "lastObservedAt": "2026-12-05T09:00:00Z"}
