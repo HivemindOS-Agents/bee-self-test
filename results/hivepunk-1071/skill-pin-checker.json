@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "skill-pin-checker",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "ae9718ba00382ff9c78183f30f467a36a8212141",
-  "tree": "6efca3efce03bb21d1e095fc2fb3a619491dd03e",
+  "sha": "ebd3244f82aefa4ac38e151db97a20b2765e8652",
+  "tree": "e1dc1e8586c7f5054450143dffcef00c89e6e96e",
   "check_sha256": "4df570f9a65ec4c3d9a4e4ee34f1f41550161563a16c9c3f661426906ac9826d",
-  "at": "2026-12-04T21:38:54Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47430577091",
-  "tail": "ok: CLI exits 2 with no arguments\nok: CLI exits 2 with only --json\nok: CLI exits 2 with two folders\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on an unknown flag\nok: CLI exits 1 on a missing folder\n\nResults: 39/39 checks passed",
+  "at": "2026-12-04T23:51:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47449904420",
+  "tail": "FAIL: clean-pin folder: ok is False while npm_hooks is UNKNOWN\nFAIL: clean folder: missing package.json is UNKNOWN, not safe\nFAIL: CLI: UNKNOWN alone means exit 1 and NOT clean\nFAIL: CLI --json: digest and file count\nok: CLI exits 2 with no arguments\nok: CLI exits 2 with only --json\nok: CLI exits 2 with two folders\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on an unknown flag\nok: CLI exits 1 on a missing folder\n\nResults: 35/39 checks passed",
   "gates": {
     "v": 1,
-    "commit": "ae9718ba00382ff9c78183f30f467a36a8212141",
+    "commit": "ebd3244f82aefa4ac38e151db97a20b2765e8652",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47430577091",
-    "tested_sha": "ae9718ba00382ff9c78183f30f467a36a8212141",
-    "check_from": "same-change",
-    "base_sha": "a66de42af9859e70a323ce935367fdc55478c577",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47449904420",
+    "tested_sha": "ebd3244f82aefa4ac38e151db97a20b2765e8652",
+    "check_from": "none",
+    "base_sha": "ae9718ba00382ff9c78183f30f467a36a8212141",
     "check_sha256": "4df570f9a65ec4c3d9a4e4ee34f1f41550161563a16c9c3f661426906ac9826d",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "check_edited": false,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T21:53:28Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
