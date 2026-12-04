@@ -5,9 +5,9 @@ Once a day lab-snapshot.yml copies the Lab's public index files into lab-snapsho
 file (the sha256sum format, so `sha256sum -c SHA256SUMS` checks it) and a CITATION.txt with the one-line citation and
 the licence line. A day already written is never rewritten: the snapshot is a dated record, not a mirror.
 
-The licence: LICENCE below is the one line every snapshot carries. The owner has not chosen a data licence for the Lab
-(none is on the site or in its index on 5 Dec 2026), so it says so and reserves rights; choosing one is a one-line
-change here, and earlier snapshots keep the line they were published with.
+The licence: LICENCE below is the one line every snapshot carries. HivemindOS chose CC BY 4.0 for the Lab's snapshots on
+5 Dec 2026 (until then the line said none was chosen and reserved rights); changing it is a one-line change here, and
+earlier snapshots keep the line they were published with (2026-12-04's says none was chosen).
 
   lab_snapshot.py run [DIR]      fetch, check each file is the Lab's JSON, write today's folder (exit 2 when a file
                                  could not be read or is not the Lab's: nothing is written)
@@ -21,7 +21,7 @@ LAB = "https://evidence.hivemindos.app"
 FILES = {"index.v2.json": "hiveos.evidence-lab.index.v2", "index.json": None}  # name -> the `kind` it must carry (None: any JSON object)
 OUT = "lab-snapshots"
 STALE_DAYS = 2
-LICENCE = "Licence: not chosen yet by HivemindOS; all rights reserved until one is named here."
+LICENCE = "Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), chosen by HivemindOS on 5 Dec 2026."
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
