@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "dcode-evaluation-request",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "ee6352b1a78d301db6efa8e08d5d60ac2505c7b6",
-  "tree": "98f736cef418f87e6d331f4960987dcf582c8cc6",
-  "check_sha256": "900e985edff3aaaa16a60e1f498bbf90e8f7d66b23ad515d4ff89d05296da2ed",
-  "at": "2026-12-04T02:54:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47255084881",
-  "tail": "scores_claimed: false\nrow_count: 1\nfiles:\n- dataset/README.md (1728 bytes, sha256 ef014b7cde228010349a42f9426840937b88f0e1179d1f57532271cd3036f870)\n- dataset/leaderboard_entry.csv (363 bytes, sha256 8c2587d2cc97c7f22a6d0da86a1caa9d0a0e2434b3cd4e3d719bc78ba5dc9a82)\nrequired_token_env: HF_TOKEN (env name only; value not read, used, or printed)\nlive_upload: not performed (untested)\nSELFTEST PASS",
+  "sha": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
+  "tree": "a9561e6908ce6f71984a90e5013fd0f4c077cc2c",
+  "check_sha256": "e762f653098b5fa0b519e325638f07ad515593a67a04d78ce10ced9a2eff3293",
+  "at": "2026-12-04T03:11:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47257173044",
+  "tail": "  File \"./source_check.py\", line 1\n    \\\"\\\"\\\"Offline source record for opp-310-34 (stdlib only).\n     ^\nSyntaxError: unexpected character after line continuation character",
   "gates": {
     "v": 1,
-    "commit": "ee6352b1a78d301db6efa8e08d5d60ac2505c7b6",
+    "commit": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47255084881",
-    "tested_sha": "ee6352b1a78d301db6efa8e08d5d60ac2505c7b6",
-    "check_from": "base",
-    "base_sha": "de8fdee129a661719e2022011eb4172454a6a80a",
-    "check_sha256": "900e985edff3aaaa16a60e1f498bbf90e8f7d66b23ad515d4ff89d05296da2ed",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47257173044",
+    "tested_sha": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
+    "check_from": "none",
+    "base_sha": "ee6352b1a78d301db6efa8e08d5d60ac2505c7b6",
+    "check_sha256": "e762f653098b5fa0b519e325638f07ad515593a67a04d78ce10ced9a2eff3293",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T03:09:27Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
