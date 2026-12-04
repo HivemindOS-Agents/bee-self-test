@@ -112,6 +112,19 @@ RESTING = re.compile(r"^- (?P<play>.+?): (?P<n>\d+) tries running failed for \"(
 FAILED_LINE = re.compile(r"^- Failed: (?P<play>.*?) · Reason: (?P<reason>.*?) · (?P<at>\d{4}-\d\d-\d\d \d\d:\d\d) UTC")
 STEP_CLOSE = re.compile(r"^step: .*?ended done \((?P<key>[^()]*)\)")
 STEP_REF = re.compile(r"\[step:([^\]\s]+)\]")
+# Guards 329 and 340 on a build step (5 Dec 2026): the build play's own job is its self-test passing, so its judge is the
+# self-test runner, not a work/*.judgement.json (the host's repairJudged and repairJudgeLink, hivepunkz-agents
+# src/repair.ts). A build-tool close passes when this repository holds a runner record of that agent that passed with no
+# commit-time gate finding, ran at most BUILD_PASS before the close (the host's REPAIR_BUILD_PASS_MS: a pass within 6 h
+# after the step) and at most RECORD_LAG after it (the record is committed seconds after the run the host read), or, when
+# the close names its run (from 4 Dec), the record of that run.
+BUILD_PASS = datetime.timedelta(hours=6)
+RECORD_LAG = datetime.timedelta(minutes=15)
+RUN_URL = re.compile(r"https://github\.com/HivemindOS-Agents/bee-self-test/actions/runs/\d+")
+BUILD_PLAYS = ("build-tool", "build")
+# The host's row 140 rule ("a close needs its step's own judge pass") was first written in hivemindos dae7703b66 at
+# 2026-11-30T16:03:39Z. A close settled before it was made under the old rule: it is listed as history and never decides.
+RULE_FROM = "2026-11-30T16:03:39Z"
 OPEN = ("OPEN", "REPAIR_ATTEMPTED", "VALIDATION_PASSED", "RECURRENCE_DETECTED", "PARKED", "ESCALATED", "REGRESSED")
 SIDE = (".recheck.json", ".honest-failure.json", ".relabel.json", ".reopen.json", ".recheck-correction.json")
 GROUPS = {
@@ -200,6 +213,60 @@ def may_close(closed_by, judgement_of):
     if not judge_passed(j):
         return False, "closed_on_failed_judge"
     return True, "ok"
+
+
+class RunnerRecords:
+    """This repository's runner records of one agent, results/hivepunk-<n>/<tool>.json, read from their history: the
+    judge of a build step (guards 329 and 340). `runner` is a clone of bee-self-test with its history."""
+
+    def __init__(self, runner, agent):
+        self.runner, self.folder = runner, f"results/hivepunk-{agent}/"
+
+    def around(self, lo, hi):
+        """Every record whose run time `at` falls in [lo, hi]."""
+        import subprocess
+        margin = datetime.timedelta(hours=1)
+        try:
+            log = subprocess.run(["git", "-C", self.runner, "log", f"--since={stamp(lo - margin)}", f"--until={stamp(hi + margin)}",
+                                  "--format=%x00%H", "--name-only", "--", self.folder], capture_output=True, text=True, timeout=120, check=True).stdout
+        except (OSError, subprocess.SubprocessError):
+            return []
+        out = []
+        for block in log.split("\0")[1:]:
+            lines = [x for x in block.splitlines() if x.strip()]
+            for path in lines[1:]:
+                if not path.endswith(".json"):
+                    continue
+                try:
+                    rec = json.loads(subprocess.run(["git", "-C", self.runner, "show", f"{lines[0]}:{path}"], capture_output=True, text=True, timeout=60, check=True).stdout)
+                    when = ts(rec["at"])
+                except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError):
+                    continue
+                if lo <= when <= hi:
+                    out.append(rec)
+        return out
+
+
+def runner_passed(record):
+    """A runner record that passed: its HivemindOS verdict when it has one, else the run's own result, and no commit-time
+    gate finding (commit_gates.py's passed(), with the gates the host's repairJudged also reads)."""
+    if not isinstance(record, dict):
+        return False
+    ok = record.get("verdict") == "passed" if record.get("verdict") else record.get("result") == "success"
+    gates = record.get("gates") or {}
+    return ok and not gates.get("refused") and not any(gates.get(k) for k in ("d1", "d5", "d22"))
+
+
+def runner_judged(closed_by, closed_at, records):
+    """True when a build step's close rests on a passing runner record: the run it names, else one that ran between
+    BUILD_PASS before the close and RECORD_LAG after it. `records(lo, hi)` gives the records that ran in [lo, hi]."""
+    if closed_at is None:
+        return False
+    named = RUN_URL.search(closed_by or "")
+    found = records(closed_at - BUILD_PASS, closed_at + RECORD_LAG)
+    if named:
+        return any(r.get("run") == named.group(0) and runner_passed(r) for r in found)
+    return any(runner_passed(r) for r in found)
 
 
 def episode(opened_at, steps):
@@ -497,29 +564,42 @@ def receipt_time(r):
     return None
 
 
-def detect_agent(repo, now, health_dir=None, health=None, since=None):
+def detect_agent(repo, now, health_dir=None, health=None, since=None, runner=None, rule_from=None):
     n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
     report = {"agent": n, **{k: [] for k in COUNTS}, "reopened": [], "passRate": {}, "unparseable": [], "stops": [], "unread": [], "history": []}
     receipts, side = read_repairs(repo, report)
     judgements = Judgements(repo, report)
+    records = RunnerRecords(runner, n).around if runner else (lambda lo, hi: [])
     for base, r in receipts.items():
         if since is not None:
             when = receipt_time(r)
             if when is not None and when < since:
                 old = {k: [] for k in COUNTS}
-                _receipt_findings(base, r, side.get(base, {}), judgements, old, [])
+                _receipt_findings(base, r, side.get(base, {}), judgements, old, [], records, rule_from)
                 report["history"] += [f"{k}: {line} (settled {when.isoformat()[:16]}Z, before the window)" for k in COUNTS for line in old[k]]
+                report["history"] += old.get("history") or []
                 continue
-        _receipt_findings(base, r, side.get(base, {}), judgements, report, report["reopened"])
+        _receipt_findings(base, r, side.get(base, {}), judgements, report, report["reopened"], records, rule_from)
     _agent_rest(repo, n, now, health_dir, health, report, judgements, side)
     return report
 
 
-def _receipt_findings(base, r, files, judgements, report, reopened):
-    """The findings of one receipt (closes, a dropped reason, a test-edit release) into report's lists."""
-    closed_by = (r.get("close") or {}).get("closedBy")
+def _receipt_findings(base, r, files, judgements, report, reopened, records=lambda lo, hi: [], rule_from=None):
+    """The findings of one receipt (closes, a dropped reason, a test-edit release) into report's lists. With rule_from
+    (the live run passes RULE_FROM), a bad close settled before that time is history and never decides."""
+    close = r.get("close") or {}
+    closed_by = close.get("closedBy")
     ok, why = may_close(closed_by, judgements.of)
-    if not ok:
+    try:
+        closed_at = ts(close["at"]) if close.get("at") else None
+    except (TypeError, ValueError):
+        closed_at = None
+    play = str(r.get("artifact") or str(r.get("repairKind") or "").split(":", 1)[-1])
+    if not ok and why == "closed_without_judge" and play in BUILD_PLAYS and runner_judged(closed_by, closed_at, records):
+        ok, why = True, "runner_judged"
+    if not ok and rule_from and closed_at is not None and closed_at < ts(rule_from):
+        report.setdefault("history", []).append(f"{why}: {base}: closed by {step_key(closed_by)} (closed {stamp(closed_at)}, before the host's row 140 rule of {rule_from})")
+    elif not ok:
         if files.get(".reopen.json"):
             reopened.append(f"{base}: {why}, reopened")
         else:
@@ -584,12 +664,12 @@ def _agent_rest(repo, n, now, health_dir, health, report, judgements, side):
             report[count].append(line)
 
 
-def detect(repos, now, health_dir=None, only=None, out=sys.stdout, judge_days=None):
+def detect(repos, now, health_dir=None, only=None, out=sys.stdout, judge_days=None, runner=None):
     reports = []
     since = now - datetime.timedelta(days=judge_days) if judge_days is not None else None
     for repo in repos:
         try:
-            reports.append(detect_agent(repo, now, health_dir, since=since))
+            reports.append(detect_agent(repo, now, health_dir, since=since, runner=runner, rule_from=RULE_FROM))
         except si.Stop as stop:
             reports.append({"agent": os.path.basename(os.path.normpath(repo)), **{k: [] for k in COUNTS}, "unparseable": [], "stops": [stop.as_dict()], "unread": []})
             print(stop.line(), file=sys.stderr)
@@ -782,6 +862,57 @@ def self_test():
     want("345 with a relabel beside it: not counted", test_edit_released("x", gfx, {".relabel.json": {"at": "2026-11-26T16:38:28Z"}}) is None)
     want("345 detect on 1071's fixture: no park or reopen finding", (rep["stale_park"], rep["reopened_delivery_unknown"], rep["test_edit_released"]) == ([], [], []), rep)
 
+    # Guards 329 and 340 on a build step (5 Dec 2026): its judge is the self-test runner. 86's rp-86-s-build-tool e1 closed
+    # at 04:46:17 UTC 4 Dec "(its self-test runner)"; caption-motion-check's runner record passed at 04:46:50.
+    close_at = T("2026-12-04T04:46:17.473Z")
+    by = "step: a build-tool step ended done (build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:200); its judge passed (its self-test runner)"
+    run = "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47268999914"
+    ok_rec = {"tool": "caption-motion-check", "result": "success", "verdict": "passed", "at": "2026-12-04T04:46:50Z", "run": run, "gates": {"refused": False, "d1": [], "d5": [], "d22": []}}
+    within = lambda recs: (lambda lo, hi: [r for r in recs if lo <= T(r["at"]) <= hi])
+    want("329/340 build close: a passing runner record 33 s after the close judges it", runner_judged(by, close_at, within([ok_rec])) is True)
+    want("329/340 build close: a failed runner record does not", runner_judged(by, close_at, within([{**ok_rec, "result": "failure", "verdict": "failed"}])) is False)
+    want("329/340 build close: a pass with a D22 gate finding does not", runner_judged(by, close_at, within([{**ok_rec, "gates": {"refused": False, "d22": [{"path": "x"}]}}])) is False)
+    want("329/340 build close: a pass 7 h before the close does not", runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-03T21:40:00Z"}])) is False)
+    want("329/340 build close: a pass 20 min after the close does not", runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-04T05:06:30Z"}])) is False)
+    want("329/340 build close: no record at all does not", runner_judged(by, close_at, within([])) is False)
+    named = f"step: a build-tool step ended done (build:x:200); its judge passed ({run})"
+    want("329/340 a close naming its run: that run's passing record judges it", runner_judged(named, close_at, within([ok_rec])) is True)
+    want("329/340 a close naming its run: another run's pass does not", runner_judged(named, close_at, within([{**ok_rec, "run": run[:-1] + "5"}, {**ok_rec, "verdict": "failed"}])) is False)
+    root = tempfile.mkdtemp(prefix="repair-rules-runner-")
+    try:
+        import subprocess
+        agent = os.path.join(root, "hivepunk-86")
+        os.makedirs(os.path.join(agent, "repairs"))
+        os.makedirs(os.path.join(agent, "work"))
+        receipt = {"repair": "rp-86-s-build-tool", "episode": 1, "artifact": "build-tool", "repairKind": "step:build-tool", "source": {"ref": "step:build:1393e853-8b1c-4bd7-b3ff-5006e8464c63:197"},
+                   "cause": {"text": "x"}, "close": {"kind": "outcome-unverified", "closedBy": by, "at": "2026-12-04T04:46:17.473Z"}}
+        with open(os.path.join(agent, "repairs", "rp-86-s-build-tool--e1.json"), "w") as f:
+            json.dump(receipt, f)
+        runner = os.path.join(root, "runner")
+        os.makedirs(os.path.join(runner, "results", "hivepunk-86"))
+        git = lambda *a, when="2026-12-04T04:46:55Z": subprocess.run(["git", "-C", runner, *a], check=True, capture_output=True,
+                                                                      env={**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+        git("init", "-q")
+        with open(os.path.join(runner, "results", "hivepunk-86", "caption-motion-check.json"), "w") as f:
+            json.dump(ok_rec, f)
+        git("add", "-A")
+        git("commit", "-qm", "hivepunk-86 caption-motion-check: HivemindOS's verdict")
+        quiet = {"at": "2026-12-04T05:00:00Z", "repairs": []}
+        now4 = T("2026-12-04T15:00:00Z")
+        got = detect_agent(agent, now4, health=quiet, since=now4 - datetime.timedelta(days=7), runner=runner, rule_from=RULE_FROM)
+        want("329/340 detect: 86's build close judged by its runner record is not closed_without_judge", got["closed_without_judge"] == [], got["closed_without_judge"])
+        got = detect_agent(agent, now4, health=quiet, since=now4 - datetime.timedelta(days=7), runner=None, rule_from=RULE_FROM)
+        want("329/340 detect: with no runner records it is closed_without_judge", len(got["closed_without_judge"]) == 1, got["closed_without_judge"])
+        receipt["close"] = {**receipt["close"], "at": "2026-11-29T03:21:14.214Z", "closedBy": "step: a build-tool step ended done (its note of 2026-11-29T03:21:14.214Z) at 2026-11-29T03:21:14.214Z"}
+        with open(os.path.join(agent, "repairs", "rp-86-s-build-tool--e1.json"), "w") as f:
+            json.dump(receipt, f)
+        got = detect_agent(agent, now4, health=quiet, since=now4 - datetime.timedelta(days=7), runner=runner, rule_from=RULE_FROM)
+        want("329/340 detect: a note close of 29 Nov, before the row 140 rule, is history", (got["closed_without_judge"], sum("before the host's row 140 rule" in h for h in got["history"])) == ([], 1), got)
+        got = detect_agent(agent, now4, health=quiet, since=now4 - datetime.timedelta(days=7), runner=runner, rule_from="2026-11-28T00:00:00Z")
+        want("329/340 detect: the same close after the rule decides", len(got["closed_without_judge"]) == 1, got["closed_without_judge"])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
     # Empty and unparseable inputs STOP; an absent work/ is said.
     root = tempfile.mkdtemp(prefix="repair-rules-")
     try:
@@ -817,10 +948,12 @@ def main(argv):
     if argv[:1] != ["detect"]:
         print(__doc__)
         return 2
-    rest, health_dir, only, judge_days = argv[1:], None, None, None
+    rest, health_dir, only, judge_days, runner = argv[1:], None, None, None, os.path.join(HERE, "..")
     while rest[:1] and rest[0].startswith("--"):
         if rest[0] == "--judge-days" and len(rest) > 1 and rest[1].isdigit():
             judge_days, rest = int(rest[1]), rest[2:]
+        elif rest[0] == "--runner" and len(rest) > 1:
+            runner, rest = rest[1], rest[2:]
         elif rest[0] == "--health" and len(rest) > 1:
             health_dir, rest = rest[1], rest[2:]
         elif rest[0] == "--only" and len(rest) > 1:
@@ -835,7 +968,7 @@ def main(argv):
     if not rest:
         print(__doc__)
         return 2
-    return detect(rest, datetime.datetime.now(datetime.timezone.utc), health_dir, only, judge_days=judge_days)
+    return detect(rest, datetime.datetime.now(datetime.timezone.utc), health_dir, only, judge_days=judge_days, runner=runner)
 
 
 if __name__ == "__main__":
