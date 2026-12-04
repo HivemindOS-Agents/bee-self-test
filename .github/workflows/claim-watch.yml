@@ -112,6 +112,9 @@ jobs:
           curl -fsS "$base/$1.md" -o "$RUNNER_TEMP/$1.md" || echo "watch/$1.md could not be read: the lint below names a day with no render"
           python3 scripts/claim_watch.py --status "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
           python3 scripts/claim_watch.py --lint "$RUNNER_TEMP/$1.jsonl" "$RUNNER_TEMP/index.json" "$RUNNER_TEMP/$1.md"
+          # HB-082 (4 Dec 2026 leftover rows): each row against its family's schema, the copy of core
+          # agentClaimSchemaProblems; report-only until its decide-by date (shadow.json).
+          python3 scripts/live_gate.py run "HB-082 claim_watch schema" -- python3 scripts/claim_watch.py --schema "$RUNNER_TEMP/$1.jsonl"
           # Guard 398 (30 Nov 2026 add-on, section 95): every mismatch, disputed or checking mark names set_by and set_at;
           # report-only on the agents service's day file until scripts/marks.py MARKS_ENFORCED_FROM, then required.
           python3 scripts/marks.py --check "$RUNNER_TEMP/$1.jsonl"

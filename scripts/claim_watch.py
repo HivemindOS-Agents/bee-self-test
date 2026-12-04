@@ -18,6 +18,9 @@ is never a score. This file holds the same checks and replays a day file from th
                                                            # no banned word or @handle, no "keys intercepted" on another
                                                            # class, at most 40 reads a host in a day; the newest day's
                                                            # render exists and cites its sha256
+    python3 scripts/claim_watch.py --schema DAYFILE...      # HB-082: each row against its family's schema (SCHEMA, the
+                                                           # copy of core agent-claim-watch-page.ts
+                                                           # AGENT_CLAIM_FAMILY_SCHEMA and its outcomes)
     python3 scripts/claim_watch.py --status DAYFILE INDEX.json [RENDER.md]
                                                            # HB-090's one status: each part, landed or not, from what
                                                            # the day file carries
@@ -1213,6 +1216,87 @@ def read_budget_problems():
     return bad
 
 
+# ---- HB-082: one schema check for each family (Elnan's 4 Dec 2026 leftover rows) ----------------------------------------
+# The same check as core agent-claim-watch-page.ts agentClaimSchemaProblems, with its family list, outcomes (its BADGES)
+# and field types copied here: this file cannot import TypeScript. Change both together; the self-test below holds this
+# copy to the same cases as the core test (tests/agent-claim-watch-page.test.ts, "HB-082 guard").
+_AGENT = r"hivepunk:\d{1,6}"
+_ANY = r"\S.{0,199}"
+SCHEMA = {
+    "record": (r"(?:hivepunk:\d{1,6}|sample)", {"count": "number", "sampled": "number", "services": "number", "agentId": "string"},
+               ["RESOLVES", "RESOLVES_NO_SERVICES", "PROFILE_KEYS_IN_JSON", "NOT_JSON", "EMPTY_URI", "NOT_REGISTERED", "URI_UNREACHABLE", "REGISTRY_UNREAD", "NOT_READ"]),
+    "listing": (r"(?:hivemindos:/agents/\d{1,6}/\S{1,160}|sample)", {"count": "number", "sampled": "number"},
+                ["MATCH", "PRICE_QUOTED", "PRICE_DIFF", "PAYTO_DIFF", "NETWORK_DIFF", "NO_402", "UNREACHABLE", "UNPARSEABLE", "NOT_READ"]),
+    "skill": (_ANY, {"url": "string", "sha256": "string"}, ["PIN_OK", "PIN_OK_UPSTREAM_CHANGED", "PIN_HASH_MISMATCH", "UPSTREAM_GONE", "PIN_UNREADABLE", "NOT_READ"]),
+    "advisory": (_ANY, {"refs": "number"}, ["NO_HIT", "ADVISORY_HIT", "CHECKING_VERSION", "NOT_READ"]),
+    "endpoint": (_AGENT, {"service": "string", "url": "string", "history": "array", "responded": "number", "runs": "number"}, ["RESPONDS", "NOT_FOUND", "ERRORS", "NO_ANSWER", "NOT_READ"]),
+    "dependency": (r"(?:hivepunk:\d{1,6}|host:[\w.-]{3,100})", {"url": "string", "declared": "number", "of": "number"}, ["DECLARED", "STALE", "MISSING", "UNPARSEABLE", "NOT_READ"]),
+    "security-work": (_AGENT, {"claim": "string", "ref": "string", "seen": "string", "sources": "number", "claims": "number", "finding": "string", "fix": "string"},
+                      ["MATCHES", "MISMATCH", "CHECKING", "NOT_READABLE", "NOT_CHECKABLE", "NONE_CLAIMED", "NOT_READ"]),
+    "infra": (r"(?:service:[\w.-]{1,80}|source:[\w.-]{1,80}|services)", {"kind": "string", "url": "string", "subjects": "array"},
+              ["NONE_DECLARED", "NONE_IN_REGISTER", "INCIDENT", "CHECKING", "PINNED", "CHANGED", "NOT_READABLE", "NOT_READ"]),
+    "harm": (_ANY, {"checked": "array", "notChecked": "array"}, ["NONE_SEEN", "CHECKING", "NOT_READ"]),
+    "usage": (_AGENT, {"served": "number", "usedSkills": "number", "catalogAt": "string"}, ["USED", "UNUSED", "NONE_SERVED", "NOT_READ"]),
+}
+
+
+def _type_of(value):
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    return "null" if value is None else "object"
+
+
+def schema_problems(rows):
+    """HB-082: what is wrong with each row against its family's schema (core agentClaimSchemaProblems)."""
+    out = []
+    for n, row in enumerate(rows, 1):
+        family = str(row.get("family") or "")
+        if family not in SCHEMA:
+            out.append(f"row {n}: no family '{family}'")
+            continue
+        target, fields, outcomes = SCHEMA[family]
+        if row.get("outcome") not in outcomes:
+            out.append(f"row {n}: {family} writes no outcome '{row.get('outcome')}'")
+        if not isinstance(row.get("target"), str) or not re.fullmatch(target, row["target"]):
+            out.append(f"row {n}: a {family} target of the wrong shape: '{str(row.get('target'))[:60]}'")
+        for field, kind in fields.items():
+            if field in row and _type_of(row[field]) != kind:
+                out.append(f"row {n}: {family}.{field} is {_type_of(row[field])}, not {kind}")
+    return out
+
+
+SCHEMA_CASES = 2
+
+
+def schema_self_test():
+    bad = []
+    got = schema_problems([
+        {"family": "popularity", "target": "hivepunk:547", "outcome": "HIGH"},
+        {"family": "usage", "target": "hivepunk:547", "outcome": "POPULAR"},
+        {"family": "usage", "target": "547", "outcome": "USED"},
+        {"family": "usage", "target": "hivepunk:547", "outcome": "USED", "served": "40"},
+        {"family": "endpoint", "target": "hivepunk:547", "outcome": "RESPONDS", "history": "1111111"},
+        {"family": "listing", "target": "sample", "outcome": "NOT_READ"},
+    ])
+    want = ["row 1: no family 'popularity'", "row 2: usage writes no outcome 'POPULAR'", "row 3: a usage target of the wrong shape: '547'",
+            "row 4: usage.served is string, not number", "row 5: endpoint.history is string, not array"]
+    if got != want:
+        bad.append(f"HB-082 schema: the core test's cases: {got}")
+    clean = [{"family": "usage", "target": "hivepunk:91", "outcome": "NONE_SERVED", "served": 0, "usedSkills": 0, "catalogAt": "2026-12-04T18:15:20.161Z"},
+             {"family": "advisory", "target": "aeon/tx-explain@eafd1ae43bdf5fca", "outcome": "NO_HIT", "refs": 0},
+             {"family": "security-work", "target": "hivepunk:547", "outcome": "MATCHES", "claim": "pr_merged", "ref": "o/r#12",
+              "finding": "https://github.com/advisories/GHSA-qr2g-p6q7-w82m", "fix": "https://github.com/o/r/commit/" + "a" * 40}]
+    if schema_problems(clean):
+        bad.append(f"HB-082 schema: clean rows: {schema_problems(clean)}")
+    return bad
+
+
 def self_test():
     bad = []
     pin = b"# tx-explain\n\nDecode a transaction.\n"
@@ -1349,6 +1433,8 @@ def self_test():
     total += READ_BUDGET_CASES
     bad += hb090_problems()
     total += HB090_CASES
+    bad += schema_self_test()
+    total += SCHEMA_CASES
     print(f"claim watch self-test: {total - len(bad)} of {total} passed")
     return 1 if bad else 0
 
@@ -1405,6 +1491,20 @@ if __name__ == "__main__":
         for note in report["pipelineNotes"]:
             print(f"PIPELINE {note}", file=sys.stderr)
         sys.exit(code)
+    if args[:1] == ["--schema"] and len(args) >= 2:
+        # --schema DAYFILE...: HB-082, every row against its family's schema
+        found, count = [], 0
+        for path in args[1:]:
+            try:
+                _, rows = read_day(path)
+            except si.Stop as stop:
+                stopped(stop)
+            count += len(rows)
+            found += [f"{os.path.basename(path)} {p}" for p in schema_problems(rows)]
+        for line in found[:40]:
+            print(line, file=sys.stderr)
+        print(f"claim watch schema: {count} rows in {len(args) - 1} day files, {len(found)} problems", file=sys.stderr)
+        sys.exit(1 if found else 0)
     if args[:1] in (["--lint"], ["--status"]) and len(args) in (3, 4):
         # --lint DAYFILE INDEX [RENDER] / --status DAYFILE INDEX [RENDER]: HB-090's lint and its one status
         try:

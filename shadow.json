@@ -1401,6 +1401,19 @@
         "metric": "findings per run (4 Dec 2026: 1, 632's rp-632-s-publish-dataset ESCALATED on its parked publish-dataset play, holding its health at repairing)"
       },
       "decisions": []
+    },
+    {
+      "id": "HB-082 claim_watch schema",
+      "script": "scripts/claim_watch.py --schema",
+      "owner": "bee-self-test claim-watch",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-05",
+        "decideBy": "2026-12-19",
+        "check": "HB-082 (4 Dec 2026 leftover rows): every row of the newest Claim Watch day file has a known family (record, listing, skill, advisory, endpoint, dependency, security-work, infra, harm, usage), an outcome its family writes, a target of its family's shape and fields of their types; the copy of core agent-claim-watch-page.ts agentClaimSchemaProblems",
+        "metric": "schema problems per day file (5 Dec 2026: 0 in 1,489 rows across all 14 published day files)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
