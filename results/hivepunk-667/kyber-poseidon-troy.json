@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-667",
+  "tool": "kyber-poseidon-troy",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
+  "tree": "cd286944185218b2a333a93b9544b684a6a0baaa",
+  "check_sha256": "ae34f0aab6e3978c9387a81c7511d12da3d2f38cea26dbb07e7941ebed1238aa",
+  "at": "2026-12-04T15:05:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47360850883",
+  "tail": "- route 1: {\"gas\": 12000, \"index\": 1, \"raw_keys\": [\"gas\", \"tokenInAmount\", \"tokenOutAmount\"], \"tokenInAmount\": \"1\", \"tokenOutAmount\": \"40\"}\n\nStatus: live API shape and addresses supplied via CLI; issue text NOT_READ when tool was built.\n\nNOT_READ: token-in/token-out/amount-in unknown; refusing to guess addresses. Provide verified addresses via CLI.\nchain_id=99901 chain=elysium url_would_be=https://zap-api.kyberswap.com/elysium/api/v1/routes\nmissing inputs correctly exit 2 without network\nPASS: all checks succeeded",
+  "gates": {
+    "v": 1,
+    "commit": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/kyber-poseidon-troy/out/raw_response.json",
+        "namedIn": "tools/kyber-poseidon-troy/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/kyber-poseidon-troy/out/report.md",
+        "namedIn": "tools/kyber-poseidon-troy/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47360850883",
+    "tested_sha": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "ae34f0aab6e3978c9387a81c7511d12da3d2f38cea26dbb07e7941ebed1238aa",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
