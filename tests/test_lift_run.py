@@ -274,6 +274,36 @@ class LiftCI(unittest.TestCase):
         self.assertTrue(any("review does not count" in p for p in problems), problems)
 
 
+class RpcRetry(unittest.TestCase):
+    """A 429 or 503 from the public RPC is retried (HB-036 held-out went red on 4 Dec when three runs read at once)."""
+    def run_with(self, codes, headers=None):
+        import io, urllib.error, unittest.mock as mock
+        calls, waits = [], []
+
+        def fake_urlopen(req, timeout=None):
+            calls.append(1)
+            if len(calls) <= len(codes):
+                raise urllib.error.HTTPError(req.full_url, codes[len(calls) - 1], "busy", headers or {}, None)
+            return io.BytesIO(json.dumps({"jsonrpc": "2.0", "id": 1, "result": "0x1"}).encode())
+
+        with mock.patch.object(lr.urllib.request, "urlopen", fake_urlopen):
+            result = lr.rpc_call("https://rpc.invalid", "eth_chainId", [], sleep=waits.append)
+        return result, len(calls), waits
+
+    def test_two_429s_then_an_answer_returns_the_answer(self):
+        self.assertEqual(self.run_with([429, 503]), ("0x1", 3, [2, 5]))
+
+    def test_retry_after_is_followed_up_to_thirty_seconds(self):
+        self.assertEqual(self.run_with([429], {"retry-after": "120"})[2], [30.0])
+
+    def test_a_fourth_429_and_any_other_error_are_raised(self):
+        import urllib.error
+        with self.assertRaises(urllib.error.HTTPError):
+            self.run_with([429, 429, 429, 429])
+        with self.assertRaises(urllib.error.HTTPError):
+            self.run_with([500])
+
+
 class Flags(unittest.TestCase):
     def test_the_budget_flags_are_set_together_and_the_cost_cap_needs_prices(self):
         base = ["--taskset", "lift/tx-explain/tasks.json", "--skill-file", "x", "--model", "m", "--endpoint", "https://e", "--out", "o"]

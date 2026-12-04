@@ -284,13 +284,31 @@ def check_holds(answer, check):
 
 # ---- What the chain says: the reference answer each task's checks must accept (--verify-tasks) ----------------------
 
-def rpc_call(url, method, params, timeout=20):
+RPC_RETRY_WAITS = (2, 5, 15)  # seconds before each retry of a read the public RPC answered 429 or 503 (5 Dec 2026)
+
+
+def rpc_call(url, method, params, timeout=20, sleep=None):
+    """One read-only JSON-RPC call. A 429 or 503 is retried after RPC_RETRY_WAITS (or the answer's Retry-After, at most
+    30 s): on 4 Dec three host-checks runs at once got 429 from the public Base RPC and the enforced held-out check read it
+    as a failure. Every other error, and a fourth 429, is raised as before."""
     if method not in RPC_METHODS:
         raise ValueError(f"method not allowed: {method}")
-    req = urllib.request.Request(url, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(),
-                                 headers={"content-type": "application/json", "user-agent": "bee-self-test-lift/1"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        body = json.load(response)
+    sleep = sleep or time.sleep
+    data = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    for attempt in range(len(RPC_RETRY_WAITS) + 1):
+        req = urllib.request.Request(url, data=data, headers={"content-type": "application/json", "user-agent": "bee-self-test-lift/1"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                body = json.load(response)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 503) or attempt == len(RPC_RETRY_WAITS):
+                raise
+            try:
+                wait = min(30.0, float(error.headers.get("retry-after") or RPC_RETRY_WAITS[attempt]))
+            except (TypeError, ValueError):
+                wait = RPC_RETRY_WAITS[attempt]
+            sleep(wait)
     if "error" in body:
         raise RuntimeError(str(body["error"])[:200])
     return body.get("result")
