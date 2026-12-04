@@ -245,7 +245,7 @@ jobs:
           set -eu
           key=$(openssl rand -hex 32); export SEALKEY="$key"
           cd "$RUNNER_TEMP"
-          files=$(for f in r.env test.sh test.log sandbox.json build.json; do [ -f "$f" ] && echo "$f"; done)
+          files=$(for f in r.env test.sh test.log sandbox.json build.json; do if [ -f "$f" ]; then echo "$f"; fi; done)
           tar -czf - $files | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:SEALKEY -out "$RUNNER_TEMP/run.sealed"
           echo "key=$key" >> "$GITHUB_OUTPUT"
       - if: always()
