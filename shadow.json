@@ -1362,6 +1362,19 @@
         "metric": "findings per run (5 Dec 2026: 0)"
       },
       "decisions": []
+    },
+    {
+      "id": "B-65r builder index daily line",
+      "script": "scripts/records.py bixdaily",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-05",
+        "decideBy": "2026-12-19",
+        "check": "B-65r: bee-scouts builder-index/DAILY.md has the Hive Builder Index's line for yesterday or the day before, and no day twice",
+        "metric": "findings per run (5 Dec 2026: no file yet; the agents service writes the first line at the first Index tick after its release)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

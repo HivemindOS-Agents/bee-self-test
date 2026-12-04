@@ -42,6 +42,9 @@ DIR for --scouts is a checkout of HivemindOS-Agents/bee-scouts; each --trees DIR
   judge      B-24r2. The newest five-task judge test (bee-self-test judge-test/*.json) lists its model and five
              results, and that model is the one the agents' newest judgement files name; a different model means the
              test is due again.
+  bixdaily   B-65r. bee-scouts builder-index/DAILY.md, the Hive Builder Index's one line a day ("- <YYYY-MM-DD> ·
+             researched ..."), has a line for yesterday or the day before (the agents service writes a day's line at the
+             next day's first Index tick), and no day twice.
   goal       B-36r. GOAL.md lint (core agent-opportunity.ts agentOppGoalLint's rules: source and first set present, a
              known source, a Done when that is not only "a dataset exists") and the 72-hour set-aside: an active goal
              first set more than 72 hours ago and not updated in 72 hours.
@@ -494,6 +497,28 @@ def check_judge(tests, judge_models):
     return problems
 
 
+# ---- bixdaily: B-65r ---------------------------------------------------------------------------------------------------
+
+DAILY_LINE = re.compile(r"(?m)^- (\d{4}-\d\d-\d\d) · researched \d+")
+
+
+def check_bixdaily(text, now, days=2):
+    """The daily line's freshness: the newest line's day at most `days` calendar days before `now`'s day."""
+    if text is None:
+        return ["bee-scouts builder-index/DAILY.md does not exist"]
+    seen = DAILY_LINE.findall(text)
+    if not seen:
+        return ["bee-scouts builder-index/DAILY.md has no daily line"]
+    problems = []
+    newest = max(seen)
+    if (now.date() - parse_time(newest).date()).days > days:
+        problems.append(f"the newest Builder Index daily line is for {newest}, over {days} days before {now.date().isoformat()}")
+    twice = sorted({d for d in seen if seen.count(d) > 1})
+    if twice:
+        problems.append(f"builder-index/DAILY.md has more than one line for {', '.join(twice)}")
+    return problems
+
+
 # ---- goal: B-36r ---------------------------------------------------------------------------------------------------------
 
 GOAL_SOURCE = re.compile(r"^((explore-)?opp-\d+-\d+|(explore-)?opp-[\w-]+|repair-[\w.-]+|mission-[\w.-]+|maintenance)$")
@@ -634,6 +659,14 @@ def self_test():
     expect("weekly: no outside-fetch line", check_weekly(["2026-11-30.md"], lambda n: week.split("Outside")[0], now), True)
     expect("weekly: no file", check_weekly([], lambda n: None, now), True)
 
+    daily = "# Hive Builder Index: one line a day\n\n- 2026-12-03 · researched 0 · reviewed 0 · sent back 0 · team #86\n- 2026-12-04 · researched 1 (aerodrome) · reviewed 0 · sent back 0 · team #86, #547\n"
+    expect("bixdaily: yesterday's line is there", check_bixdaily(daily, now), False)
+    expect("bixdaily: the day before yesterday's is the newest, before the day's first tick", check_bixdaily(daily.rsplit("- 2026-12-04", 1)[0], now), False)
+    expect("bixdaily: the newest line is three days old", check_bixdaily(daily.rsplit("- 2026-12-04", 1)[0], now + datetime.timedelta(days=1)), True)
+    expect("bixdaily: one day twice", check_bixdaily(daily + "- 2026-12-04 · researched 0 · reviewed 0 · sent back 0 · team #86\n", now), True)
+    expect("bixdaily: no file", check_bixdaily(None, now), True)
+    expect("bixdaily: a file with no line", check_bixdaily("# Hive Builder Index: one line a day\n", now), True)
+
     board = "## opp-1-1 · a\n\n- Status: Building since 2026-11-20\n- Claim: x\n\n## opp-1-2 · b\n\n- Status: Building since 2026-12-04\n"
     expect("stale: Building 15 days with no step", check_stale(board, [], now), True)
     expect("stale: Building 15 days with a step this week", check_stale(board, [("2026-12-03-1000-x.md", "work on opp-1-1")], now), False)
@@ -732,7 +765,7 @@ def main(argv):
     unread = []
     if opts["trees"] and not trees:
         unread.append("no agent tree could be read")
-    if check in ("unfunded", "readers", "monitor", "weekly", "skills") and not (scouts and os.path.isdir(scouts)):
+    if check in ("unfunded", "readers", "monitor", "weekly", "skills", "bixdaily") and not (scouts and os.path.isdir(scouts)):
         unread.append("the bee-scouts checkout could not be read")
     if unread:
         for line in unread:
@@ -809,6 +842,8 @@ def main(argv):
                 for f in judged[-3:]:
                     models.add((read_json(os.path.join(t, "work", f)) or {}).get("model"))
             problems = check_judge([x for x in tests if x[0].endswith(".json")], models)
+        elif check == "bixdaily":
+            problems = check_bixdaily(read(os.path.join(scouts, "builder-index", "DAILY.md")), now)
         elif check == "goal":
             for t in trees:
                 text = read(os.path.join(t, "GOAL.md"))

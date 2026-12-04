@@ -184,7 +184,7 @@
 #   scripts/records.py             The 4 Dec 2026 leftover rows, "Records, self-healing and checks": B-unfunded-records (each
 #                                  funded agent's record set, receipts with outcomes, one publishing account an agent),
 #                                  B-73r (no UNKNOWN host read against READERS.md), B-17r, B-15r, B-04r1, B-02r with B-28r
-#                                  and B-51r (the weekly cost file), B-35r, B-25r2, B-03r, B-09r, B-18r, B-22r, B-24r2 and
+#                                  and B-51r (the weekly cost file), B-35r, B-25r2, B-03r, B-09r, B-18r, B-22r, B-24r2, B-65r and
 #                                  B-36r, each on its fixtures first (report-only until their decide-by dates)
 #   scripts/live_gate.py           Row 41r1, HB-087r1, HB-074r1: every live read below runs through it and the last step
 #                                  gives one verdict from shadow.json; its lint fails a workflow that swallows a check's
@@ -507,7 +507,7 @@ jobs:
         run: |
           git clone --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-records" \
             || python3 scripts/live_gate.py unread "B-unfunded-records records" "bee-scouts"
-          for c in "B-unfunded-records records:unfunded" "B-73r readers inventory:readers" "B-17r finished titles:finished" "B-15r lesson sources:sources" "B-04r1 monitor scan:monitor" "B-02r step records:steps" "B-02r B-28r B-51r weekly costs:weekly" "B-35r stale building:stale" "B-25r2 playbook citations:playbook" "B-03r format rules:format" "B-09r verdict titles:verdicts" "B-18r tool licences:licence" "B-22r minimum skills:skills" "B-24r2 judge test:judge" "B-36r goal lint:goal"; do
+          for c in "B-unfunded-records records:unfunded" "B-73r readers inventory:readers" "B-17r finished titles:finished" "B-15r lesson sources:sources" "B-04r1 monitor scan:monitor" "B-02r step records:steps" "B-02r B-28r B-51r weekly costs:weekly" "B-35r stale building:stale" "B-25r2 playbook citations:playbook" "B-03r format rules:format" "B-09r verdict titles:verdicts" "B-18r tool licences:licence" "B-22r minimum skills:skills" "B-24r2 judge test:judge" "B-36r goal lint:goal" "B-65r builder index daily line:bixdaily"; do
             python3 scripts/live_gate.py run "${c%%:*}" -- python3 scripts/records.py "${c##*:}" --scouts "$RUNNER_TEMP/scouts-records" --results results --trees "$RUNNER_TEMP"/trees/hivepunk-*
           done
       - name: Live, guard 305 no holder step in bee-scouts' MONITOR.md and templates (enforced), nor in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files (report-only until its decide-by date)
