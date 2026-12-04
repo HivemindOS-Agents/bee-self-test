@@ -515,6 +515,10 @@ def main(argv):
         s, text = fetch(RAW.format(repo="bee-scouts", path="health/repair-ages.json"))
         ages = json.loads(text) if s == 200 and text else None
         s2, listing = fetch(API.format(repo="bee-scouts", path="health/weekly"))
+        if s2 != 200 or not listing:
+            # 4 Dec 2026: an unauthenticated listing came back 403 (rate limit) and read as "no weekly note"; an unread
+            # listing is an unread input, never a missing note.
+            print(f"could not read bee-scouts health/weekly/ (HTTP {s2}): the weekly note was not checked"); stop = True
         dates = []
         for f in (json.loads(listing) if s2 == 200 and listing else []):
             m = re.match(r"^(\d{4}-\d\d-\d\d)\.md$", str(f.get("name") or ""))

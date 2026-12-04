@@ -362,6 +362,8 @@ jobs:
           python3 scripts/live_gate.py run "guard 344 repair_rules rests" -- python3 scripts/repair_rules.py detect --judge-days 7 --only rests "$RUNNER_TEMP"/receipts/hivepunk-*
           python3 scripts/live_gate.py run "guard 345 repair_rules parks" -- python3 scripts/repair_rules.py detect --judge-days 7 --only parks "$RUNNER_TEMP"/receipts/hivepunk-*
       - name: Live, guards 415, 416, 418, 419, 420, 421 and 422 self-healing repairs (1 Dec 2026 update, rows 189 to 196; report-only until their decide-by dates, guard 421 a report)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/live_gate.py run "guards 415 419 repair_heal launch" -- python3 scripts/repair_heal.py --only launch
           python3 scripts/live_gate.py run "guard 416 repair_heal folders" -- python3 scripts/repair_heal.py --only folders
