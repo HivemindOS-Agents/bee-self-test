@@ -41,6 +41,7 @@ Runs no outside code: it reads JSON, one workflow file and the artifact."""
 import base64, datetime, hashlib, io, json, os, pathlib, random, re, sys, urllib.error, urllib.parse, urllib.request, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chains  # noqa: E402
 import outside_record  # noqa: E402
 import runtime_verdict  # noqa: E402
 import second_read  # noqa: E402
@@ -705,7 +706,7 @@ def self_test():
     # Guard 442's lint.
     ok(lint_checked({"commit": "a", "image": "node:22", "command": "x", "runs": [1, 2, 3], "log_sha256": "h", "at": "t", "assertion": "s", "lapses_at": "l"}) == ["image digest"], "a checked record needs the image digest")
     # The board: Hive tools and outside entries, fewest reads then the longest wait.
-    index = {"at": "2026-12-10T07:00:00Z", "agents": [{"agent": "eip155:8453/erc721:0x3a21403499e05dd5109bf5ad708b790bf436300d/547", "tools": [{"bundle_id": "prf-547-demo-tool-0000001", "pinned_commit": "c" * 40, "state": "checked", "last_peer_rerun": {"at": "2026-11-30T00:00:00Z", "spend": {"usd": 0}}},
+    index = {"at": "2026-12-10T07:00:00Z", "agents": [{"agent": f"{chains.caip2(chains.BASE)}/erc721:0x3a21403499e05dd5109bf5ad708b790bf436300d/547", "tools": [{"bundle_id": "prf-547-demo-tool-0000001", "pinned_commit": "c" * 40, "state": "checked", "last_peer_rerun": {"at": "2026-11-30T00:00:00Z", "spend": {"usd": 0}}},
                                                                              {"bundle_id": "prf-547-other-0000002", "pinned_commit": "d" * 40, "state": "not checked yet"}]}]}
     recs = settle(load_records(d), now)
     b = board(index, seed, recs, now)

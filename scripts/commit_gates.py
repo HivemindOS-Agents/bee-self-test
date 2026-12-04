@@ -283,6 +283,17 @@ def claims(text):
     return out
 
 
+# Files the host writes into a tool folder itself, after the build: a claim of one is never a file the agent failed to
+# commit (row 218, 4 Dec 2026: 1071's oak-release-check and 411's receipt-check sat open on ARTIFACTS.md for days). The
+# host's copy is BEE_HOST_WRITTEN_FILES in HivemindOS's hivemind-os/src/shared/hive/core/bee-build-files.ts; change both.
+HOST_WRITTEN_LEAVES = ("SELFTEST_OUTPUT.md", "ARTIFACTS.md", "LESSONS.md", "FROZEN.md")
+
+
+def host_written(path):
+    """Whether a path's file name is one the host writes itself."""
+    return path.rsplit("/", 1)[-1].lower() in {name.lower() for name in HOST_WRITTEN_LEAVES}
+
+
 def d22(tree, tool=None):
     """[(path, where)] claimed in the 48 hours up to the commit, not at the commit and never in history."""
     since = tree.at - WINDOW
@@ -306,7 +317,7 @@ def d22(tree, tool=None):
         for path in claims(text):
             if tool and not path.startswith(f"tools/{tool}/"):
                 continue
-            if path in seen or tree.has(path) or tree.ever(path):
+            if path in seen or host_written(path) or tree.has(path) or tree.ever(path):
                 continue
             seen.add(path)
             out.append((path, where))
@@ -528,6 +539,13 @@ def self_test():
         ("2026-11-15T03:15:47Z", "note", {note: fixture("1071-cfd9bc1", "note.md")})])
     got = d22(Tree(repo))
     want("a file that once was in history does not fire D22", got == [], got)
+    # Row 218 (4 Dec 2026): 1071's oak-release-check note claimed tools/oak-release-check/ARTIFACTS.md, which the host
+    # drops from a build and writes itself; D22 fired on it for 48 hours. The real file beside it still fires.
+    oak = "work/2026-12-03-1700-oak-release-check.md"
+    repo = build(root, "hivepunk-1071-oak", [
+        ("2026-12-03T17:00:00Z", "note", {oak: "Built tools/oak-release-check/check.py and wrote tools/oak-release-check/ARTIFACTS.md.\n"})])
+    got = d22(Tree(repo))
+    want("row 218: a host-written file the note claims never fires D22; the real file does", [p for p, _ in got] == ["tools/oak-release-check/check.py"], got)
     # Rule 3's live case (30 Nov 2026, joins guard 304's fixtures): hivepunk-1071's 99d68ef at 07:19:21 UTC says "Fixed
     # the two fetcher failures"; the runner record of avalanche-v4-hook-source-fetch at 07:19:41 UTC failed.
     note = "work/2026-11-30-0719-fixed-the-two-fetcher-failures-url-address-extraction-strict.md"
