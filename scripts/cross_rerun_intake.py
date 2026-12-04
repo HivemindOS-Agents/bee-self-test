@@ -25,7 +25,8 @@ What a record counts as (`state`, `counts_as_checked`): "checked" only when the 
 (a Hive bundle: REPRODUCED on all 3 runs, on the runtime the claim needs; an outside entry: the same counts as the Lab's
 sandbox on all 3 runs), the suite passes scripts/test_quality.py (at least 5 tests, none skipped, not trivial, not flaky,
 no failure from a missing key or the network), every field is on the record (guard 442's lint), the cluster is within
-its share (at most one read while fewer than 5 count, then no cluster above 20%), and the read is under 30 days old
+its share (at most one read while fewer than 5 count, then no cluster above 20%; the weekly check fails on a share
+only once 5 count in 3 clusters, and prints the shares before that), and the read is under 30 days old
 (then "ran, not re-checked"; 30 days is the row's default, and the Lab's own card goes stale after 7). A mixed result
 reads "Ran, mixed"; anything else "Ran", with the reason. The card line: "Re-run reproduced the project's own tests at
 commit X on date Y, 3 of 3 runs. Not a security review."
@@ -58,7 +59,8 @@ KIT_SOURCE = "outside/cross-rerun-template.yml"
 LAPSE_DAYS = 30
 LAB_FRESH_DAYS = 7  # core evidence-lab.ts EVIDENCE_LAB_DECAY_DAYS: the Lab's own card reads stale after this
 SHARE = 0.20
-SHARE_FROM = 5
+SHARE_FROM = 5  # N: the 20% rule can fail the check from this many counted reads (owner's pick, 5 Dec 2026: 5)
+SHARE_CLUSTERS = 3  # and only once this many clusters hold them (row 209 correction, 3 Dec add-on)
 REPLAY = 5
 CHECKED_FIELDS = ("commit", "image", "command", "runs", "log_sha256", "at", "assertion", "lapses_at")
 
@@ -148,6 +150,18 @@ def share_allows(counted_by_cluster, cluster):
     total = sum(counted_by_cluster.values()) + 1
     have = counted_by_cluster.get(cluster, 0) + 1
     return have <= max(1, int(SHARE * total)) if total >= SHARE_FROM else have <= 1
+
+
+def share_findings(counted):
+    """Guard 441's share rule over the counted reads per cluster: (problems, notes). The rule fails only once both the
+    count reaches SHARE_FROM (N) and SHARE_CLUSTERS clusters exist (row 209, corrected by the 3 Dec add-on): before that
+    it prints the shares and does not fail. Then any cluster above 20% of the counted reads fails."""
+    total = sum(counted.values())
+    shares = ", ".join(f"{c} {n}/{total}" for c, n in sorted(counted.items(), key=lambda kv: (-kv[1], str(kv[0])))) or "none"
+    if total < SHARE_FROM or len(counted) < SHARE_CLUSTERS:
+        return [], [f"cluster shares (not enforced until {SHARE_FROM} counted reads in {SHARE_CLUSTERS} clusters; now {total} in {len(counted)}): {shares}"]
+    bad = [f"operator cluster {c} holds {n} of {total} counted reads (over {int(SHARE * 100)}%)" for c, n in counted.items() if n > SHARE * total]
+    return bad, [f"cluster shares (enforced): {shares}"]
 
 
 # ---- the record ---------------------------------------------------------------------------------------------------
@@ -528,10 +542,9 @@ def weekly_check(reader, root, now, replay_n=REPLAY, rng=None):
         if r.get("counts_as_checked"):
             c = (r.get("operator_basis") or {}).get("cluster") or r.get("operator")
             counted[c] = counted.get(c, 0) + 1
-    total = sum(counted.values())
-    for c, n in counted.items():
-        if (total >= SHARE_FROM and n > SHARE * total) or (total < SHARE_FROM and n > 1):
-            bad.append(f"operator cluster {c} holds {n} of {total} counted reads")
+    share_bad, share_notes = share_findings(counted)
+    bad += share_bad
+    notes += share_notes
     b = board(index or {}, ctx["seed"], records, now)
     for row in b["rows"]:
         if not row.get("command") or not row.get("commit"):
@@ -700,6 +713,12 @@ def self_test():
     ok(run(ByteReader(fixtures=fx), d, now, org=org) == [], "one record per cluster, target and commit")
     ok(share_allows({"a": 1}, "a") is False and share_allows({"a": 1}, "b") is True and share_allows({"a": 1, "b": 1, "c": 1, "d": 1, "e": 1, "f": 1, "g": 1, "h": 1, "i": 1}, "a") is True
        and share_allows({"a": 2, "b": 1, "c": 1, "d": 1, "e": 1, "f": 1, "g": 1, "h": 1, "i": 1}, "a") is False, "no cluster above 20% (one each while fewer than 5)")
+    # Row 209 (guard 441): the share rule fails only from N counted reads in 3 clusters; before that it prints.
+    ok(share_findings({"a": 1})[0] == [], "1 check from 1 cluster passes")
+    ok(share_findings({"a": 3, "b": 1})[0] == [] and "not enforced" in share_findings({"a": 3, "b": 1})[1][0], "4 checks, 3 from one cluster, print and pass (fewer than N)")
+    ok(share_findings({"a": 5, "b": 1})[0] == [], "6 checks in 2 clusters print and pass (fewer than 3 clusters)")
+    ok(len(share_findings({"a": 3, "b": 3, "c": 2, "d": 2})[0]) == 2, "10 checks in 4 clusters, 3 in one, fail")
+    ok(share_findings({"a": 2, "b": 1, "c": 1, "d": 1, "e": 1, "f": 1, "g": 1, "h": 1, "i": 1})[0] == [], "10 checks, 2 in one, pass (20% exactly)")
     # Lapse: 30 days on, a checked read reads "ran, not re-checked".
     later = settle(load_records(d), now + datetime.timedelta(days=31))
     ok(next(r for r in later if r.get("operator") == "alice")["state"] == "ran, not re-checked", "a read lapses after 30 days")
