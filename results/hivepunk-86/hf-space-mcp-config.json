@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "hf-space-mcp-config",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
+  "tree": "a97caa9140b9cd3e674d5f43239cce0d3e3ca379",
+  "check_sha256": "5c83a898e7b42aaa18c858308e5ccdf55ad9875eb9d02a60c8fcfebb8778c4b2",
+  "at": "2026-12-04T18:16:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47395866462",
+  "tail": "ok   6b. entry has url/transport/space_id/space_url with derived hf.space MCP URL\nok   6c. subdomain slugifies '_' and '.' to '-'\nok   7. checklist mentions badge, endpoint, test call and untested note\nok   9. CLI --json exits 0 and prints only parseable config JSON\nok   10. CLI default prints config JSON then checklist\nok   11. build_config is deterministic\n\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47395866462",
+    "tested_sha": "83969ddfe1dedb50c77f81ab266b3230f07e0571",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5c83a898e7b42aaa18c858308e5ccdf55ad9875eb9d02a60c8fcfebb8778c4b2",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
