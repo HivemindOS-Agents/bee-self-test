@@ -102,7 +102,14 @@
         "check": "the watchdog's findings on each agent repository, report-only; observing since 15 Nov 2026",
         "metric": "open findings older than 72 h per agent, and findings with no repair after 24 h"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "It has no live step of its own: its numbers (findings with no repair after 24 h) are read and printed by HB-065 repair_receipts (its watchdog.noRepair list), whose own lifecycle decides them by 10 Dec. One set of numbers keeps one lifecycle."
+        }
+      ]
     },
     {
       "id": "HB-067 B repeat_guard",
@@ -297,7 +304,14 @@
         "check": "an asked-for opportunity is answered within 48 hours, Building or Shipped included",
         "metric": "items over 48 h per agent per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 5 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)): every funded agent PASSes the 48-hour check since 1 Dec (it failed once, 30 Nov). Its decide-by (3 Dec) passed with no decision (HB-067 A, 4 Dec); it now blocks on its own numbers."
+        }
+      ]
     },
     {
       "id": "HB-060 opportunities_hb060",
@@ -310,7 +324,14 @@
         "check": "every in-lane ask sized or said why, one Hall owner, frozen pins, takes and spotted records",
         "metric": "problems per agent per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). Its decide-by (3 Dec) passed with no decision (HB-067 A, 4 Dec); it now blocks on its own numbers."
+        }
+      ]
     },
     {
       "id": "HB-059 linker skip",
@@ -323,7 +344,14 @@
         "check": "the host's link commits since its linker began keep out of frozen files",
         "metric": "link commits into frozen files per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "HB-062 health_hb062",
@@ -343,6 +371,12 @@
           "decideBy": "2026-12-04",
           "by": "agent, on Liam's standing 'just do EVERYTHING' (1 Dec 2026 dev update pass, section 103)",
           "reason": "HB-055 and HB-062 enforce (1 Dec 2026 update, row 191): the host side ships with the agents release carrying row 191 (a step repair closes on a later recorded no-fit skip, 547's pay-outside included), so the switch to blocking moves to 4 Dec, the day after that release is due; past it with no decision it blocks."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on the 3 runs of 4 Dec after the agents release of row 214 (a recorded no-fit reads 'Skipped (rule held)'); 1 on 30 Nov to 2 Dec, before it. Extended once already; it blocks from today."
         }
       ]
     },
@@ -357,7 +391,14 @@
         "check": "a proof bundle's first-pass record worked out again from its listed steps",
         "metric": "bundles whose first pass does not recompute"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "HB-036 lift_run audit",
@@ -370,7 +411,14 @@
         "check": "what each recorded lift run lacks",
         "metric": "recorded runs with something missing"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "HB-036 lift_run held-out",
@@ -383,7 +431,14 @@
         "check": "the held-out tasks are picked again from their rule",
         "metric": "held-out sets that do not pick again"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "HB-054 source_match unlisted",
@@ -396,7 +451,14 @@
         "check": "a contract that is unlisted or could not be recomputed",
         "metric": "unlisted or unrecomputed contracts per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "row 102 feed_freshness",
@@ -518,7 +580,14 @@
         "check": "no Holder-directed line and no holder step before ordinary work in each agent repository's AUTONOMY.md, PLAYBOOK.md, GOAL.md and SKILL.md files (agent-written goals included)",
         "metric": "sentences found per run (0 on 29 Nov across 547, 632, 667, 1071 and 86)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (6 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 353 build_first playbooks",
@@ -531,7 +600,14 @@
         "check": "no agent PLAYBOOK.md or LESSONS.md line bans hosting or deploying a site, an app, a page or a service, or names datasets as the only proven play (row 153; the host drops such lines from each rewrite once its agents service release is live)",
         "metric": "lines found per run (2 on 1 Dec, both 1071 PLAYBOOK.md: L7 and L17)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 5 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)) (1 on 30 Nov). It blocks from today."
+        }
+      ]
     },
     {
       "id": "guard 356 build_first lesson validators",
@@ -564,6 +640,12 @@
           "decideBy": "2026-12-04",
           "by": "agent, on Liam's standing 'just do EVERYTHING' (1 Dec 2026 dev update pass, section 103)",
           "reason": "HB-055's open_after_passed_judge enforces (1 Dec 2026 update, row 191; its done-when is 0): the agents release carrying row 191 closes 547's pay-outside on its passed no-fit skips, so blocking moves to 4 Dec; past it with no decision it blocks."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Red from 1 to 4 Dec on 7 closed_without_judge: every one a build-tool close whose judge is the self-test runner (the host's repairJudged: the build play's job is its self-test passing), which this check looked for only as a work/*.judgement.json; and 547's build-tool e1, closed on a note on 29 Nov, before the host's row 140 rule existed (hivemindos dae7703b66, 30 Nov 16:03 UTC). repair_rules.py now reads a build close's runner record from this repository's results/ (a passing record with no gate finding, at most 6 h before the close; the run itself when the close names it) and lists a close settled before the rule as history. With that it reads 0 on the live receipts of 4 Dec 18:30 UTC. Extended once already; it blocks from today."
         }
       ]
     },
@@ -617,7 +699,14 @@
         "check": "a person or holder approval on an agent action in hivemindos.app's llms.txt files and the x402 skill (row 162); report-only until the website publish that carries the new wording",
         "metric": "sentences found on the live pages; 0 after the website publish enforces it"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on 6 of the last 6 runs that reached the live steps (host-checks runs 46498414925 (30 Nov), 46678672010 (1 Dec), 46803688939 (2 Dec), 47361112028, 47362538293 and 47363976521 (4 Dec)). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 361 holder_wording labels",
@@ -630,7 +719,15 @@
         "check": "\"verified\" or \"partly\" as a label in the agents' GOAL.md and rule_map.json (row 159); report-only until the agents release rewrites every rule_map.json with \"in part\"",
         "metric": "label lines found across the cloned agent trees; 0 after the agents release enforces it"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-04",
+          "decideBy": "2026-12-12",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Red on every run since it shipped (1 Dec): the hits are the agents' own GOAL.md prose (1071 line 24 'update its status from UNRUN to verified', 547 'Announce the verified dataset URL'). Nothing the agents read tells them to write 'checked' and never 'verified' (core agent-rule-map.ts states it for the rule map only), so the agents keep writing it. The fix is a line in the agents service's GOAL.md instructions, which ships with the agents release; decided on 12 Dec from the GOAL.md files written after that release."
+        }
+      ]
     },
     {
       "id": "guard 347 skill_notes",
@@ -773,7 +870,14 @@
         "check": "each health file's launchHealth agrees with the rule (only a funds pause, a pause or an open real-risk defect blocks), and reasons names only defects (guards 415 and 419)",
         "metric": "files whose launchHealth disagrees or whose reasons name a non-defect row, per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on the 5 runs since 2 Dec (1 on 1 Dec, the day it shipped). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 416 repair_heal folders",
@@ -786,7 +890,14 @@
         "check": "an open step repair whose named tools/ folder is missing on main has an open build repair on that exact folder",
         "metric": "open step repairs naming a missing folder with no build repair; 547's opp-547-38-gfx950-mi355x-summary on 1 Dec"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on all 5 runs since it shipped on 1 Dec. It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 418 repair_heal causes",
@@ -799,7 +910,14 @@
         "check": "every health row, and every receipt and honest-failure row from 2 Dec 2026, carries a table cause_code with its sentence",
         "metric": "rows or receipts outside the table per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on the 5 runs since 2 Dec (1 on 1 Dec, the day it shipped). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 420 repair_heal requeue",
@@ -812,7 +930,14 @@
         "check": "an open test-edit reopen over 2 h old has a queued repair step or a later attempt",
         "metric": "test-edit reopens with neither per run; 547 fixprotocol and gfx950, 1071 avalanche on 1 Dec"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on the 5 runs since 2 Dec (1 on 1 Dec, the day it shipped). It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "guard 421 repair_heal queue",
@@ -838,7 +963,14 @@
         "check": "health/repair-ages.json lists every repair open over 24 h, and the newest health/weekly/ note is at most 8 days old",
         "metric": "open repairs missing from the age line, and the weekly note's age"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its live exit was 0 on the 3 runs of 4 Dec, after the agents release of 4 Dec that re-offers repairs over a day old (row 196); 1 on 1 and 2 Dec. It blocks from its decide-by (5 Dec)."
+        }
+      ]
     },
     {
       "id": "B-05r1 health_lessons",
@@ -918,7 +1050,15 @@
         "check": "scripts/done_paths.py (HB-067 G)",
         "metric": "Done build notes with no tools/ change"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-04",
+          "decideBy": "2026-12-10",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), is itself in shadow until 8 Dec and red on every run (Done build notes with no tools/ change). R3 is decided from that check's numbers two days after HB-067 G's own decision."
+        }
+      ]
     },
     {
       "id": "R4",
@@ -930,7 +1070,14 @@
         "check": "none yet: a side-dataset finder outside frozen-target blocks",
         "metric": "side datasets no block names"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "No check exists or is planned for a side dataset that no frozen-target block names (its lifecycle check reads 'none yet'). The host's frozen-target marks and preflight protected-dataset enforce the part the rule map names; the rest stays as PLAYBOOK guidance the agent reads."
+        }
+      ]
     },
     {
       "id": "R6",
@@ -942,7 +1089,15 @@
         "check": "scripts/done_paths.py (HB-067 G)",
         "metric": "notes naming a tools/ folder their commit lacks"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-04",
+          "decideBy": "2026-12-10",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), is itself in shadow until 8 Dec and red on every run (notes naming a tools/ folder their commit lacks). R6 is decided from that check's numbers two days after HB-067 G's own decision."
+        }
+      ]
     },
     {
       "id": "R7",
@@ -954,7 +1109,14 @@
         "check": "the skill ledger (Validated before Improved)",
         "metric": "skill versions said learned before a passing check"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "The skill ledger (Validated before Improved) enforces it for every skill version the host records; a SKILL.md an agent commits by hand is not checked, and no check for that is planned. That remainder stays as PLAYBOOK guidance (R24's check_skill_files.py covers the pinned-source half of hand-written skills)."
+        }
+      ]
     },
     {
       "id": "R8",
@@ -985,7 +1147,14 @@
         "check": "scripts/repeat_guard.py (HB-067 B)",
         "metric": "dispatches the cause-keyed guard would hold"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its lifecycle check, scripts/repeat_guard.py (HB-067 B), is enforced for agent-cause repeats since 30 Nov: a third try on one cause is held. The rule map keeps R9 'in part' because the host counts tries on a cause and steps of an item, not 'drafts'; that measurable part is what is enforced (as R10, 30 Nov)."
+        }
+      ]
     },
     {
       "id": "R10",
@@ -1016,7 +1185,14 @@
         "check": "readBeeGoalAnswer, agentOppGoalLint",
         "metric": "steps taken with no GOAL.md task"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "The host writes GOAL.md from each plan's goal and agentOppGoalLint checks its source line; refusing a step taken with no goal is not planned. That remainder stays as PLAYBOOK guidance."
+        }
+      ]
     },
     {
       "id": "R17",
@@ -1028,7 +1204,14 @@
         "check": "none yet: a why on every logged action",
         "metric": "logged actions with no why"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "Its lifecycle check reads 'none yet'. Every step's line already carries a why (the plan's own, or 'It gave no reason for this step.'), so a missing reason shows; whether the why is in the agent's own words is not checkable and stays as PLAYBOOK guidance."
+        }
+      ]
     },
     {
       "id": "R18",
@@ -1040,7 +1223,14 @@
         "check": "beeProofClaims",
         "metric": "unlabelled claims in posts and decisions"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "beeProofClaims labels and checks every claim in a research receipt; claims in posts and decisions are not checked one by one and no such check is planned. That remainder stays as PLAYBOOK guidance."
+        }
+      ]
     },
     {
       "id": "R19",
@@ -1052,7 +1242,14 @@
         "check": "beeProofClaims, agentPreflight unknown-input",
         "metric": "UNKNOWNs counted as zero or safe"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "beeProofClaims and preflight unknown-input enforce the two cases the rule map names (an unbacked FACT becomes UNKNOWN; a write, spend, trade or launch on an UNKNOWN falls back to a read-only check). 'Never invent' beyond those stays as PLAYBOOK guidance."
+        }
+      ]
     },
     {
       "id": "R21",
@@ -1064,7 +1261,14 @@
         "check": "BEE_PROOF_SOURCES",
         "metric": "checks taken before the chain id was read"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "BEE_PROOF_SOURCES takes each check from the chain's own sources after its chain id, on Base only; no other chain's column is built, so there is nothing more to check until one is. The rule stays as PLAYBOOK guidance for the rest."
+        }
+      ]
     },
     {
       "id": "R23",
@@ -1076,7 +1280,14 @@
         "check": "beeProofClaims",
         "metric": "scores or ranks with $HIVE, fees or payments as an input"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-04",
+          "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
+          "reason": "No score or rank the host computes takes $HIVE, fees or payments as an input (beeProofClaims, the lead score); a check that reads posts for a ranking used as a buy signal is not planned. That remainder stays as PLAYBOOK guidance."
+        }
+      ]
     },
     {
       "id": "R24",
