@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "dsh-tracing-plugin-skeleton",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
-  "tree": "a8f2760389b3bba70fe8e5e840f88ddbd78668da",
-  "check_sha256": "d838323454b357b7a1807d20a2c3a7dfcfb872b2f8d1ab979ec5e8b41c82a7db",
-  "at": "2026-12-04T01:12:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241051449",
-  "tail": "FAIL plugin.anomalies messy\nPASS CLI --anomalies clean exits 0\nPASS CLI --anomalies messy exits 1\nPASS CLI --anomalies missing exits 2 BAD\nPASS CLI --anomalies bad exits 2\nPASS CLI --timeline still works\nPASS CLI --stats still works\nPASS CLI --verify still works\n--- 1 failure(s) ---",
+  "sha": "f2823e0152278b9fa73134e2ec35bacfa4a8d802",
+  "tree": "7fc545afabc7379714f3aa716f7fd8b9f22f0130",
+  "check_sha256": "1e8dcc2d619a6071c33a54b4b685f459103463d66a7570416c3e175ded346a4e",
+  "at": "2026-12-04T01:29:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47243902329",
+  "tail": "PASS CLI --anomalies clean exits 0\nPASS CLI --anomalies messy exits 1\nPASS CLI --anomalies missing exits 2 BAD\nPASS CLI --anomalies bad exits 2\nPASS CLI --timeline still works\nPASS CLI --stats still works\nPASS CLI --verify still works\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
+    "commit": "f2823e0152278b9fa73134e2ec35bacfa4a8d802",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241051449",
-    "tested_sha": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47243902329",
+    "tested_sha": "f2823e0152278b9fa73134e2ec35bacfa4a8d802",
+    "check_from": "base",
     "base_sha": "bf1bd0f25352fa79e9d3095068e2ebba70284dc1",
-    "check_sha256": "d838323454b357b7a1807d20a2c3a7dfcfb872b2f8d1ab979ec5e8b41c82a7db",
+    "check_sha256": "1e8dcc2d619a6071c33a54b4b685f459103463d66a7570416c3e175ded346a4e",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-04T01:13:10Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
