@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "dsh-tracing-plugin-skeleton",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "bf1bd0f25352fa79e9d3095068e2ebba70284dc1",
-  "tree": "90abfebaec962f75d3dd4f3ca8026b3ed33fe8f0",
-  "check_sha256": "4d3c404f77c5f79b7231d11ed1212c2bb874eb26a5ce1e797695ae0c78e36152",
-  "at": "2026-12-03T21:48:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47210538632",
-  "tail": "PASS CLI --export-csv file matches\nPASS CLI --export-csv needs --out\nPASS CLI --export-csv missing exits 2 BAD\nPASS CLI --export-csv bad exits 2\nPASS CLI --timeline still works\nPASS CLI --stats still works\nPASS CLI --verify still works\n--- 0 failure(s) ---",
+  "sha": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
+  "tree": "a8f2760389b3bba70fe8e5e840f88ddbd78668da",
+  "check_sha256": "d838323454b357b7a1807d20a2c3a7dfcfb872b2f8d1ab979ec5e8b41c82a7db",
+  "at": "2026-12-04T01:12:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241051449",
+  "tail": "FAIL plugin.anomalies messy\nPASS CLI --anomalies clean exits 0\nPASS CLI --anomalies messy exits 1\nPASS CLI --anomalies missing exits 2 BAD\nPASS CLI --anomalies bad exits 2\nPASS CLI --timeline still works\nPASS CLI --stats still works\nPASS CLI --verify still works\n--- 1 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "bf1bd0f25352fa79e9d3095068e2ebba70284dc1",
+    "commit": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47210538632",
-    "tested_sha": "bf1bd0f25352fa79e9d3095068e2ebba70284dc1",
-    "check_from": "base",
-    "base_sha": "af97c0544099fa996d92b5655fdecd64ce53426a",
-    "check_sha256": "4d3c404f77c5f79b7231d11ed1212c2bb874eb26a5ce1e797695ae0c78e36152",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241051449",
+    "tested_sha": "3266ddda4c20e1a36aa044e2486d278f4baaa74e",
+    "check_from": "none",
+    "base_sha": "bf1bd0f25352fa79e9d3095068e2ebba70284dc1",
+    "check_sha256": "d838323454b357b7a1807d20a2c3a7dfcfb872b2f8d1ab979ec5e8b41c82a7db",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-03T22:03:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
