@@ -3,17 +3,28 @@
   "tool": "dcode-evaluation-request",
   "result": "success",
   "file": "self_test.py",
-  "sha": "168384f406f5ffe46ae864553be6c0dad9cbccae",
-  "tree": "6bf49bbb4b96fc168afcfb7e8a2e8dbae27e82fb",
-  "check_sha256": "e7b12b8e5943240527c78fec7ae7d906534e169375531bb5174547a85a5f95cd",
-  "at": "2026-12-04T01:49:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47246637750",
+  "sha": "6c7fb25744889fde81951362dc5fb118cf438038",
+  "tree": "8bfb243cd17b4cd21c3530db33153efdaf8bc1fd",
+  "check_sha256": "27965903f8e271b254d2f4d2995139484cb608cf6b1f59cafb14e73815cfafb6",
+  "at": "2026-12-04T02:05:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47248812323",
   "tail": "SELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "168384f406f5ffe46ae864553be6c0dad9cbccae",
+    "commit": "6c7fb25744889fde81951362dc5fb118cf438038",
     "refused": false,
-    "d1": [],
+    "d1": [
+      {
+        "path": "tools/dcode-evaluation-request/dataset/README.md",
+        "namedIn": "tools/dcode-evaluation-request/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/dcode-evaluation-request/dataset/leaderboard_entry.csv",
+        "namedIn": "tools/dcode-evaluation-request/README.md",
+        "refuses": false
+      }
+    ],
     "d5": [],
     "d22": []
   },
@@ -24,11 +35,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47246637750",
-    "tested_sha": "168384f406f5ffe46ae864553be6c0dad9cbccae",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47248812323",
+    "tested_sha": "6c7fb25744889fde81951362dc5fb118cf438038",
     "check_from": "base",
-    "base_sha": "13d473c818fda601281dd9aae6f7fcaae0def9fd",
-    "check_sha256": "e7b12b8e5943240527c78fec7ae7d906534e169375531bb5174547a85a5f95cd",
+    "base_sha": "168384f406f5ffe46ae864553be6c0dad9cbccae",
+    "check_sha256": "27965903f8e271b254d2f4d2995139484cb608cf6b1f59cafb14e73815cfafb6",
     "check_edited": true,
     "base_check": "passed",
     "new_check_on_base": "not-run",
@@ -41,8 +52,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T02:04:10Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
