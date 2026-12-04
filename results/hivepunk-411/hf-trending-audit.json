@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-trending-audit",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "dde6f574b9061c618a224890a58a0f7754ac0e8c",
+  "tree": "f2a2877986d89f6a114dcd4c671f7364e9d35089",
+  "check_sha256": "ab3a7e1b845e05be58af9300b7b1d680824a8ddbd0a4b1222695152aa2124a7e",
+  "at": "2026-12-04T09:23:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47306004788",
+  "tail": "FAIL sparse score 0\nok   multi-license joined\nok   zero-signal missing item\nFAIL summary counts\nrows=8 with_license=6 without_license=2 avg_score=80.0\nok   CLI exits 0\nok   JSONL 8 rows roundtrip\nok   CSV 8 rows, bool as True/False\nSELF-TEST FAILED (2)",
+  "gates": {
+    "v": 1,
+    "commit": "dde6f574b9061c618a224890a58a0f7754ac0e8c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47306004788",
+    "tested_sha": "dde6f574b9061c618a224890a58a0f7754ac0e8c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ab3a7e1b845e05be58af9300b7b1d680824a8ddbd0a4b1222695152aa2124a7e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
