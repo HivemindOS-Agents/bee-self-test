@@ -196,8 +196,10 @@ def reader_rows(readers_md):
 
 def path_pattern(path):
     out = ""
-    for part in re.split(r"(<[^>]+>|\*)", path):
-        if part == "*" or (part.startswith("<") and part.endswith(">")):
+    for part in re.split(r"(<[^>]+>|\*\*|\*)", path):
+        if part == "**":  # any depth: tools/<tool>/** is every file under a tool's folder
+            out += r".+"
+        elif part == "*" or (part.startswith("<") and part.endswith(">")):
             out += r"[^/]+" if part != "<ext>" else r"[A-Za-z0-9]+"
         else:
             out += re.escape(part)
@@ -585,6 +587,9 @@ def self_test():
     p, unknown = check_readers(readers, [("1", "LESSONS.md"), ("1", "research/a.md"), ("1", "research/b.md")])
     expect("readers: research/ has no row (one UNKNOWN kind)", unknown == 1 and p, True)
     expect("readers: a row read by 'unknown'", check_readers(readers.replace("host: x", "unknown"), [])[0], True)
+    deep = readers + "| tool files | `tools/<tool>/**` | host: x | y | agent |\n"
+    expect("readers: tools/<tool>/** covers a file at any depth", check_readers(deep, [("1", "tools/t/app/fixtures/sample/cli.out"), ("1", "tools/t/README.md")])[0], False)
+    expect("readers: tools/<tool>/** does not cover the top", check_readers(deep, [("1", "tools/README.md")])[1], 1)
 
     root = tempfile.mkdtemp(prefix="records-")
     try:
