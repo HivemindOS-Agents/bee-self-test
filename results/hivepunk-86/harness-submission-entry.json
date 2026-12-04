@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "harness-submission-entry",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "da62084905e9853815cb8633ca5e532f3754fb8f",
+  "tree": "f8a4bd30b852005184df07fc908282ab3913769f",
+  "check_sha256": "295cdc53d2f306588e2f9d54c2ec619c4b43b23247dc7241bbd485e8e14ea900",
+  "at": "2026-12-04T06:51:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47284609038",
+  "tail": "ok   7. CLI refuses overwrite without --force (exit 2)\nok   8. CLI overwrites with --force (exit 0)\nok   9. --print outputs entry to stdout\nok   10. missing URL exits 2\nok   11. bad URL exits 2 and writes nothing\nok   12. markdown injection in name is escaped in table\n\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "da62084905e9853815cb8633ca5e532f3754fb8f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47284609038",
+    "tested_sha": "da62084905e9853815cb8633ca5e532f3754fb8f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "295cdc53d2f306588e2f9d54c2ec619c4b43b23247dc7241bbd485e8e14ea900",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
