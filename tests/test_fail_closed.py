@@ -190,6 +190,7 @@ HELPERS = [
     ("twigpine_mirror", lambda m: m.get_json(m.http_get, U), "get_json (retries 5xx and no answer)"),
     ("verify_claims", lambda m: m.load("https://raw.githubusercontent.com/o/r/main/b.json"), "load"),
     ("verify_sources", lambda m: m.fetch(U), "fetch"),
+    ("work_days", lambda m: m.http_read(U), "http_read (ID 16; an unread day file is a note, never a match)"),
     ("workflow_replay", lambda m: m.get(U), "get"),
     ("x402_encoded_paths", lambda m: m.send_live("get", U), "send_live"),
     ("x402_encoded_paths", lambda m: m.main(["--openapi", U]), "main (openapi.json)"),

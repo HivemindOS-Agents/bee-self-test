@@ -1141,6 +1141,19 @@
         "metric": "problems, and runs that could not read 7 transactions (4 Dec 2026 UTC: 14 read, all paid by the autonomy executor 0xbf78...d23a; 7 agents, 7 distinct accounts; 0 problems). Report-only while the public RPCs' log reads prove steady"
       },
       "decisions": []
+    },
+    {
+      "id": "ID 16 work_days append-only",
+      "script": "scripts/work_days.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-12",
+        "check": "Part 4 ID 16 (3 Dec 2026 add-on): each agent's day files of the newest 7 days (agents.hivemindos.app/agents/<n>/log/<day>.jsonl) have the sha256, bytes and line count their L1 draft recorded, and their lines never go back in time (work_days.py)",
+        "metric": "day files that do not match their L1 draft (4 Dec UTC survey: 35 of 35 match across 547, 632, 667, 1071 and 86, 27 Nov to 3 Dec)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
