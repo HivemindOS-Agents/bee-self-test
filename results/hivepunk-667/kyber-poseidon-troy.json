@@ -3,15 +3,15 @@
   "tool": "kyber-poseidon-troy",
   "result": "success",
   "file": "self_test.py",
-  "sha": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
-  "tree": "cd286944185218b2a333a93b9544b684a6a0baaa",
+  "sha": "ff3bd7329b053e61ebb1f82487be3567c5229a8e",
+  "tree": "255fadc353a0106ad5fbfff234a069d27e8a4c6b",
   "check_sha256": "ae34f0aab6e3978c9387a81c7511d12da3d2f38cea26dbb07e7941ebed1238aa",
-  "at": "2026-12-04T15:05:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47360850883",
+  "at": "2026-12-04T19:26:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47408305088",
   "tail": "- route 1: {\"gas\": 12000, \"index\": 1, \"raw_keys\": [\"gas\", \"tokenInAmount\", \"tokenOutAmount\"], \"tokenInAmount\": \"1\", \"tokenOutAmount\": \"40\"}\n\nStatus: live API shape and addresses supplied via CLI; issue text NOT_READ when tool was built.\n\nNOT_READ: token-in/token-out/amount-in unknown; refusing to guess addresses. Provide verified addresses via CLI.\nchain_id=99901 chain=elysium url_would_be=https://zap-api.kyberswap.com/elysium/api/v1/routes\nmissing inputs correctly exit 2 without network\nPASS: all checks succeeded",
   "gates": {
     "v": 1,
-    "commit": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
+    "commit": "ff3bd7329b053e61ebb1f82487be3567c5229a8e",
     "refused": false,
     "d1": [
       {
@@ -35,25 +35,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47360850883",
-    "tested_sha": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
-    "check_from": "same-change",
-    "base_sha": null,
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47408305088",
+    "tested_sha": "ff3bd7329b053e61ebb1f82487be3567c5229a8e",
+    "check_from": "base",
+    "base_sha": "e32206b260ad4da5fbd6ec0cd5ddc51bc9b099b8",
     "check_sha256": "ae34f0aab6e3978c9387a81c7511d12da3d2f38cea26dbb07e7941ebed1238aa",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
-    "reasons": [
-      "no earlier passing run to take a check from"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T16:05:00Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
