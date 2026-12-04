@@ -1,0 +1,77 @@
+# A daily dated snapshot of the HiveOS Evidence Lab's JSON (2 Dec 2026 update, row 210 item 3; built 5 Dec 2026).
+# Every day at 06:20 UTC, and on demand: scripts/lab_snapshot.py copies the Lab's public index files into
+# lab-snapshots/<date>/ with SHA256SUMS and CITATION.txt (the one-line citation and the licence line), then checks every
+# folder against its sums. A day already written is never rewritten. The fetch job has read access only; the record job
+# writes lab-snapshots/ and runs nothing else. Reads public pages only; no key or secret is used.
+name: lab-snapshot
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/lab_snapshot.py", ".github/workflows/lab-snapshot.yml"]
+permissions: {}
+concurrency:
+  group: lab-snapshot
+  cancel-in-progress: false
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/lab_snapshot.py --self-test
+  snapshot:
+    needs: selftest
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      day: ${{ steps.day.outputs.day }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Take today's snapshot
+        run: python3 scripts/lab_snapshot.py run .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lab-snapshot
+          path: lab-snapshots/${{ steps.day.outputs.day }}/
+          if-no-files-found: ignore
+          retention-days: 7
+  record:
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: lab-snapshot
+          path: lab-snapshots/${{ needs.snapshot.outputs.day }}/
+      - name: Record the snapshot, then check every day against its sums
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/lab_snapshot.py --check .
+          git add -- lab-snapshots
+          git commit --quiet -m "lab snapshot: ${{ needs.snapshot.outputs.day }}" || exit 0
+          for try in 1 2 3 4 5 6; do
+            git push --quiet && exit 0
+            sleep $((try * 2))
+            git pull --quiet --rebase
+          done
+          exit 1
