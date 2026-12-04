@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-03T05:36:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47043688222",
+  "at": "2026-12-04T05:36:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47274978275",
   "repos": [
     "agent-13ea30-723",
     "agent-1649cd-4200",
@@ -95,6 +95,21 @@
       ],
       "command": "uv add <torch-side-car>",
       "reason": "<torch-side-car>: a placeholder in an upstream procedure: it names no package, so nothing an agent could install as written"
+    },
+    {
+      "at": "bee-self-test:.github/workflows/twigpine-mirror.yml:96",
+      "command": "npm install --silent --no-save --ignore-scripts --prefix \"$RUNNER_TEMP/twigpine\" @gitlawb/gl-linux-x64@0.8.1",
+      "reason": "@gitlawb/gl-linux-x64@0.8.1: deprecated on npm (Replaced by @twigpine/cli. Run: npm uninstall -g @gitlawb/gl && npm install -g @)"
+    },
+    {
+      "at": "bee-self-test:scripts/twigpine-bootstrap.sh:15",
+      "command": "npm install --silent --no-save --ignore-scripts --prefix \"$CLI\" \"@gitlawb/$PKG@$VERSION\"",
+      "reason": "@gitlawb/gl-darwin-arm64@0.8.1: deprecated on npm (Replaced by @twigpine/cli. Run: npm uninstall -g @gitlawb/gl && npm install -g @)"
+    },
+    {
+      "at": "bee-self-test:scripts/twigpine-bootstrap.sh:15",
+      "command": "npm install --silent --no-save --ignore-scripts --prefix \"$CLI\" \"@gitlawb/$PKG@$VERSION\"",
+      "reason": "@gitlawb/gl-linux-x64@0.8.1: deprecated on npm (Replaced by @twigpine/cli. Run: npm uninstall -g @gitlawb/gl && npm install -g @)"
     }
   ]
 }
