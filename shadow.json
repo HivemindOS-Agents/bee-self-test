@@ -1167,6 +1167,201 @@
         "metric": "misplaced or misnamed L1 files (4 Dec UTC: 45, every one the host's evidence-lab/l1/<day>.json in the agents' own repositories, the path 25 Nov question 88 chose and the add-on reverses; it reads 0 once the agents service writes to bee-scouts/watch/audit/ and the old drafts move)"
       },
       "decisions": []
+    },
+    {
+      "id": "B-unfunded-records records",
+      "script": "scripts/records.py unfunded",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-unfunded-records (4 Dec leftovers, merging B-25r1, B-29r2, B-30r2, B-37r1 and the 86/667 slice of B-24r1): each agent whose health file reads funding ok carries a judge record, a value review, the outcome backfill, a Gotchas section, the README line naming its publishing account and a Claim line on each Picked or Building item; a visibility receipt over 8 days old with no outcome, or an overdue backfill entry, fails; two agents publishing on one account fail; agents not funded are skipped by name",
+        "metric": "findings per run (5 Dec 2026, before the agents release that writes the README account line: 6, five README lines and 86 and 667 sharing drifterpixel, which needs a Hugging Face account and token each from their holder)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-73r readers inventory",
+      "script": "scripts/records.py readers",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-73r: every file in the five agent trees matches a row of bee-scouts READERS.md; a file no row covers is an UNKNOWN host read",
+        "metric": "UNKNOWN host read kinds (5 Dec 2026: 13 before the agents release that adds their rows to core agent-repo-readers.ts)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-17r finished titles",
+      "script": "scripts/records.py finished",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-17r: a post after its ship time titled finished names a tool with a passed runner verdict; a tool under ARTIFACTS.md Finished whose newest verdict is not passed is named",
+        "metric": "findings per run (5 Dec 2026: 0)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-15r lesson sources",
+      "script": "scripts/records.py sources",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-15r: every LESSONS.md failure line after its ship time carries 'source: record-v1'",
+        "metric": "lines without it per run (0 at ship; the host writes it from the agents release after core bee-lessons.ts's change, so lines between the ship time and that release are findings)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-04r1 monitor scan",
+      "script": "scripts/records.py monitor",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-04r1: MONITOR.md's Latest flags has a 'Scan <date> UTC' line at most 24 hours old and no template line",
+        "metric": "findings per run (5 Dec 2026: 2, the template line and no dated scan line, until the agents release whose daily sweep writes its block as the scan)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-02r step records",
+      "script": "scripts/records.py steps",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-02r: every work note after its ship time carries its 'Step record:' line (finish_reason, continuations, repair calls, cost or 'not read')",
+        "metric": "notes without it per run (until the agents release that writes the line)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-02r B-28r B-51r weekly costs",
+      "script": "scripts/records.py weekly",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-02r, B-28r and B-51r: bee-scouts costs/weekly/<date>.md, the newest at most 8 days old, with a cost line and no-op steps per agent and the outside-fetch line",
+        "metric": "findings per run (5 Dec 2026: no file yet; the agents service writes the first on the Monday after its release)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-35r stale building",
+      "script": "scripts/records.py stale",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-12",
+        "check": "B-35r: no item Building for more than 7 days without a work note naming it in those 7 days (the runner check that becomes required after 7 days)",
+        "metric": "stale items per run (5 Dec 2026: 0; 547's opp-547-1227 Building since 4 Dec and 1071's since 2 Dec)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-25r2 playbook citations",
+      "script": "scripts/records.py playbook",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-25r2: every PLAYBOOK.md Lean on line cites '(outcome <id>, <date>)'",
+        "metric": "uncited Lean on lines (5 Dec 2026: 23 of 23 in the five agents)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-03r format rules",
+      "script": "scripts/records.py format",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-03r: the LESSONS.md format rules (title length, source, section order), each on its own fixture; a rule with no fixture fails the self-test",
+        "metric": "format findings in the five LESSONS.md files (5 Dec 2026: 0)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-09r verdict titles",
+      "script": "scripts/records.py verdicts",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-09r: a runner record keeps its own verdict title (passed, no_test, runner_error, assert_fail) and only passed counts; a record that reads passed on a run that did not succeed is named",
+        "metric": "findings per run (5 Dec 2026: 0 in 181 records: passed 170, runner_error 10, assert_fail 1)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-18r tool licences",
+      "script": "scripts/records.py licence",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-18r: every tools/<tool>/ is covered by its own LICENSE or the root LICENSE with README's coverage line, and the root tools index names each tool's canonical artifact",
+        "metric": "uncovered tools and index lines without a canonical artifact (5 Dec 2026: 164 tools, 1 with its own LICENSE; the host's README line ships with the next agents release)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-22r minimum skills",
+      "script": "scripts/records.py skills",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-22r: bee-scouts skills/registry.json declares minimumSkills and each agent's skills/ holds every one (an empty minimum passes; a run with no skill is still allowed)",
+        "metric": "agents missing a minimum skill (5 Dec 2026: the registry declares none yet)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-24r2 judge test",
+      "script": "scripts/records.py judge",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-24r2: the newest judge-test/*.json lists its model and five results, and that model is the judge's current one (a change of judge model makes the test due again)",
+        "metric": "findings per run"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-36r goal lint",
+      "script": "scripts/records.py goal",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "B-36r: GOAL.md lint, rule for rule with core agentOppGoalLint, and no active goal past 72 hours with no update",
+        "metric": "findings per run (5 Dec 2026: 0)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
