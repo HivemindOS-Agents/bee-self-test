@@ -1,35 +1,45 @@
 {
   "repo": "hivepunk-310",
   "tool": "prime-agent-evaluation-request",
-  "result": "none",
-  "file": "none",
-  "sha": "e12f38f1f7c67f9c93b44f7487245280ee539316",
-  "tree": "ccfefd13383a256e38b59a0c566e65e81a08c4a5",
-  "check_sha256": null,
-  "at": "2026-12-04T00:07:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47233533090",
-  "tail": "",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "2d5f95a189b87431c470105b7954e7439d1dcb9d",
+  "tree": "eb02e1042a63308daca2318adfb2f3160203158a",
+  "check_sha256": "fe87faa865c8d20907aa461a0bf4d14c353da409f554324c08966fae064c1f14",
+  "at": "2026-12-04T00:24:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47235900694",
+  "tail": "SELFTEST PASS",
+  "gates": {
+    "v": 1,
+    "commit": "2d5f95a189b87431c470105b7954e7439d1dcb9d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47233533090",
-    "tested_sha": "e12f38f1f7c67f9c93b44f7487245280ee539316",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47235900694",
+    "tested_sha": "2d5f95a189b87431c470105b7954e7439d1dcb9d",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": null,
+    "check_sha256": "fe87faa865c8d20907aa461a0bf4d14c353da409f554324c08966fae064c1f14",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run ended none"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
-  "runtime_required": "none",
-  "runtime_ran": "none",
-  "runtime_verdict": "matches",
-  "verdict": "none",
-  "verdict_at": "2026-12-04T00:23:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }
