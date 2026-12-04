@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "harness-submission-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b05732dbf43efe20443d3bdf309593a1f4b6eea3",
+  "tree": "3e2a2a79df1f6499dc929760f06e1ae8cd762315",
+  "check_sha256": "ca9686fdabf7067739e71144a836ae9f0370c12d27a1c71a855fa3082f5f4a19",
+  "at": "2026-12-04T06:41:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47283194699",
+  "tail": "ok   CLI valid exits 0\nok   report round-trip\nwrote /tmp/tmpgsp3d4cp/r1.json (missing: repo_url, run_command, license)\nok   CLI missing exits 1\nok   CLI bad folder exits 2\nwrote /tmp/tmpgsp3d4cp/r3.json (missing: none)\nok   CLI --dir exits 0\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "b05732dbf43efe20443d3bdf309593a1f4b6eea3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47283194699",
+    "tested_sha": "b05732dbf43efe20443d3bdf309593a1f4b6eea3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "ca9686fdabf7067739e71144a836ae9f0370c12d27a1c71a855fa3082f5f4a19",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
