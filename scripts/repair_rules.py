@@ -97,8 +97,12 @@ OWN_JOB = {
 }
 NO_FIT = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits", re.I)
 # Causes that are never a failure (rows 141 and 146): a no-fit is SKIPPED_POLICY; a duplicate subject, "no topic", a
-# sibling folder and a reached quota are pre-plan filters or "done for today". repeat_guard.py reads this one copy.
-PRE_PLAN = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits|one subject is written once|\bno topic\b|sibling-folder|\bquota (?:is |was )?reached\b", re.I)
+# sibling folder and a reached quota are pre-plan filters or "done for today". So is row 153's build-first pre-check (core
+# agent-focus-split.ts agentBuildFirstDatasetRefused, opening words AGENT_REPAIR_BUILD_FIRST_REFUSAL): a dataset plan with
+# no tool behind it is refused before anything runs and "Nothing was uploaded" (5 Dec 2026: 547 and 632 read as repeating
+# it, from the host's "Failed:" wording). repeat_guard.py reads this one copy.
+PRE_PLAN = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits|one subject is written once|\bno topic\b|sibling-folder|\bquota (?:is |was )?reached\b"
+                      r"|^a dataset ships when a tool produced it:", re.I)
 LIMIT_400 = re.compile(r"\b400\b.*parameter \"?limit\"?", re.I)
 # The real-risk classes that keep a whole-play rest (row 146). Anything else is a minor cause.
 RISK = [
@@ -838,7 +842,9 @@ def self_test():
     got = [(r["play"], r["class"]) for r in resting_lines(lessons547)]
     want("344 547's Resting section: research on a minor cause, pay-outside on money", got == [("research", None), ("pay-outside", "money")], got)
     for reason, pre in [(nofit, True), (dup547, True), ("It had no topic for this.", True), ("Stopped on guard:sibling-folder: A new version would overwrite", True),
-                        ("base-v4-hooks-index cannot be published as a dataset: tool_no_data.", False), ("it linked a page it did not read", False)]:
+                        ("base-v4-hooks-index cannot be published as a dataset: tool_no_data.", False), ("it linked a page it did not read", False),
+                        ("A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for x, with a passing se…", True),
+                        ("It said a dataset ships when a tool produced it: then it wrote none.", False)]:
         want(f"rows 141/146 pre-plan cause {reason[:30]!r}", bool(PRE_PLAN.search(reason)) == pre)
     want("344 detect: 1071's tool_no_data rest is a non-risk rest, its pay-outside hold is not", [x.split(" rests")[0] for x in rep["non_risk_rest"]] == ["publish-dataset"], rep["non_risk_rest"])
 

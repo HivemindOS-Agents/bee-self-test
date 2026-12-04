@@ -161,7 +161,8 @@ def guard(failures, source, released=None):
             if len(run) > LIMIT:
                 held.append(f)
         out.append({"subject": k["subject"], "cause": k["cause"] + ("…" if k["cut"] else ""), "tries": len(k["items"]), "held": held, "releases": releases,
-                    "first": k["items"][0]["at"], "last": k["items"][-1]["at"], "hostCause": any(i.get("bucket") == "host_cause" for i in k["items"])})
+                    "first": k["items"][0]["at"], "last": k["items"][-1]["at"], "hostCause": any(i.get("bucket") == "host_cause" for i in k["items"]),
+                    "noInput": bool(k["items"]) and all(no_input(i) for i in k["items"])})
     return out
 
 
@@ -183,6 +184,28 @@ def stamp(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# The copy of core agent-repair-receipt.ts LESSON_NO_INPUT, for lines written before the host wrote buckets (or that it
+# left unrouted): a line the host routed elsewhere keeps its own bucket.
+NO_INPUT = re.compile(r"\bhad no topic for this\b|\bhad nothing to ask a service for\b|\bsearch found no pages\b|\bneither \S+ nor \S+ took the post\b", re.I)
+
+
+def no_input(item):
+    bucket = item.get("bucket")
+    return bucket == "no_input" or (bucket in (None, "", "unrouted") and bool(NO_INPUT.search(item.get("cause") or "")))
+
+
+def route_to(key):
+    """Whose repeat a held key is. host_cause when any of its lines went there; no_input when every line went to no_input
+    (core agent-repair-receipt.ts agentLessonBucket: no topic, nothing to ask a service for, no venue took the post),
+    which the agent cannot change by a different approach: "Neither 1F916 nor Musebook took the post" is the host's
+    share play failing at both venues, so it is the host's finding (--exit host), never the agent's; else agent."""
+    if key.get("hostCause"):
+        return "host_cause"
+    if key.get("noInput"):
+        return "no_input"
+    return "agent"
+
+
 def guard_view(failures, released=None, source=None):
     """One source's view: funds and host-limit rows out first, then the repeats of what is left."""
     if source is None:
@@ -193,7 +216,7 @@ def guard_view(failures, released=None, source=None):
     counted, funds, host = labels.split(kept, text=lambda f: f.get("row", f))
     keys = guard(counted, source, released)
     would = [{"subject": k["subject"], "cause": k["cause"], "tries": k["tries"], "wouldHold": len(k["held"]), "heldFrom": stamp(k["held"][0]["at"]), "heldAt": [stamp(h["at"]) for h in k["held"]],
-              "first": stamp(k["first"]), "last": stamp(k["last"]), "releases": k["releases"], "routeTo": "host_cause" if k["hostCause"] else "agent"}
+              "first": stamp(k["first"]), "last": stamp(k["last"]), "releases": k["releases"], "routeTo": route_to(k)}
              for k in keys if k["held"]]
     return {"failures": len(counted), "keys": len(keys), "wouldHold": would, "misrouted": misrouted(counted) if source == "lessons" else [],
             "paused": labels.paused_line(funds, at=lambda f: f["at"]), "blocked": labels.blocked_line(host, at=lambda f: f["at"]),
@@ -492,7 +515,28 @@ def self_test():
     view = guard_view(pre, source="lessons")
     if view["wouldHold"] or view["rulesThatHeld"] != 11:
         bad.append(f"a no-fit and a duplicate subject are never repeats: got {view['wouldHold']}, {view['rulesThatHeld']}")
-    total = 5 + 3 + 2 + 2 + 1 + 1 + 1 + 3 + 2 + 1 + 1 + 1 + 2 + 1 + 1
+    # 5 Dec 2026: row 153's build-first refusal is a rule that held (547 and 632, 1-2 Dec), and "Neither 1F916 nor
+    # Musebook took the post" (no_input, 547, 632 and 1071, 2-4 Dec) is the host's share play failing at both venues:
+    # held on the third try, but the host's finding, never the agent's.
+    first = [{"source": "lessons", "subject": "publish-dataset", "cause": "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish x, with a passing se…",
+              "at": T(f"2026-12-01T0{h}:00:00Z"), "bucket": "repair"} for h in range(3)]
+    view = guard_view(first, source="lessons")
+    if view["wouldHold"] or view["rulesThatHeld"] != 3:
+        bad.append(f"the build-first refusal is a rule that held, never a repeat: got {view['wouldHold']}, {view['rulesThatHeld']}")
+    venue = [{"source": "lessons", "subject": "tell-agents", "cause": "Neither 1F916 nor Musebook took the post.", "at": T(f"2026-12-0{d}T10:00:00Z"), "bucket": "no_input"} for d in (2, 3, 4)]
+    view = guard_view(venue, source="lessons")
+    if [w["routeTo"] for w in view["wouldHold"]] != ["no_input"]:
+        bad.append(f"a no-venue repeat routes to no_input: got {view['wouldHold']}")
+    judged = exit_counts([{"sources": {"lessons": view}, "paidAfterPause": []}], 7, T("2026-12-05T00:00:00Z"))
+    if [decides(judged, m) for m in EXITS] != [False, True, True]:
+        bad.append(f"a no-venue repeat decides the host's exit, never the agent's: got {judged}")
+    venue[0]["bucket"] = None
+    if [w["routeTo"] for w in guard_view(venue, source="lessons")["wouldHold"]] != ["no_input"]:
+        bad.append("a no-venue line written before buckets reads no_input by its words")
+    venue[1]["bucket"] = "repair"
+    if [w["routeTo"] for w in guard_view(venue, source="lessons")["wouldHold"]] != ["agent"]:
+        bad.append("a key with one line routed elsewhere than no_input stays the agent's")
+    total = 5 + 3 + 2 + 2 + 1 + 1 + 1 + 3 + 2 + 1 + 1 + 1 + 2 + 1 + 1 + 5
     for line in bad:
         print("FAIL", line)
     print(f"repeat guard self-test: {total - len(bad)} of {total} passed")
