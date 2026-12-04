@@ -15,7 +15,7 @@ on:
     types: [rescore]
   push:
     branches: [main]
-    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", "scripts/eval_seal.py", "fixtures/eval-seal/**", "scripts/runtime_verdict.py", "rescores/**", ".github/workflows/rescore.yml"]
+    paths: ["scripts/verify_claims.py", "fixtures/verify-claims/**", "scripts/catch_rate.py", "fixtures/catch-rate/**", "reports/catch-rate.json", "scripts/eval_seal.py", "fixtures/eval-seal/**", "scripts/runtime_verdict.py", "rescores/**", ".github/workflows/rescore.yml"]
 permissions: {}
 jobs:
   test:
@@ -35,12 +35,20 @@ jobs:
       runtime_ran: ${{ steps.verify.outputs.runtime_ran }}
       scorer_sha256: ${{ steps.verify.outputs.scorer_sha256 }}
       clean_env: ${{ steps.verify.outputs.clean_env }}
+      seed_kind: ${{ steps.seed.outputs.seed_kind }}
+      seed_bundle: ${{ steps.seed.outputs.seed_bundle }}
+      seed_result: ${{ steps.seed.outputs.seed_result }}
+      seed_observed: ${{ steps.seed.outputs.seed_observed }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: The regression cases
         run: python3 scripts/verify_claims.py --fixtures fixtures/verify-claims
+      - name: HB-077, the seeded known-bad bundles are refused, and the published catch figure is its own recompute
+        run: |
+          python3 scripts/catch_rate.py --self-test
+          python3 scripts/catch_rate.py --check
       - name: Guard 280, every re-run sealed before it ran, graded mechanically, with its spend
         run: |
           python3 scripts/eval_seal.py --self-test
@@ -79,6 +87,26 @@ jobs:
           clean = {True: "true", False: "false"}.get(out.get("cleanEnv"), "")
           print(f"scorer_sha256={ran}\nclean_env={clean}")
           PY
+      # HB-077: about one rescore in eight also re-runs one known-bad bundle of this repository's own fixture tool
+      # (stale source, failed verdict or dead URL), picked from the run id; internal only, never listed as work.
+      - id: seed
+        name: Re-run the claim's checks once more
+        if: github.event_name == 'repository_dispatch'
+        run: |
+          set -u
+          python3 scripts/catch_rate.py --seed "$GITHUB_RUN_ID" "$BUNDLE" --json "$RUNNER_TEMP/seed.json" > /dev/null || true  # lint-allowed: a seed that could not run records nothing
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          try:
+              out = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "seed.json")))
+          except Exception:
+              out = {}
+          kind = out.get("seeded") if out.get("seeded") in ("stale-source", "failed-verdict", "dead-url") else ""
+          result = out.get("result") if out.get("result") in ("REPRODUCED", "DIFFERENT", "UNABLE") else ""
+          bundle = out.get("bundle") if re.fullmatch(r"prf-0-seeded-[a-z-]{3,20}-[0-9a-f]{7}", str(out.get("bundle"))) else ""
+          observed = re.sub(r"[^A-Za-z0-9 ,./:()'-]", "", str(out.get("observed") or ""))[:200]
+          print(f"seed_kind={kind if result and bundle else ''}\nseed_bundle={bundle}\nseed_result={result}\nseed_observed={observed}")
+          PY
   record:
     needs: test
     if: always() && github.event_name == 'repository_dispatch'
@@ -103,6 +131,10 @@ jobs:
           RUNTIME_RAN: ${{ needs.test.outputs.runtime_ran }}
           SCORER_SHA256: ${{ needs.test.outputs.scorer_sha256 }}
           CLEAN_ENV: ${{ needs.test.outputs.clean_env }}
+          SEED_KIND: ${{ needs.test.outputs.seed_kind }}
+          SEED_BUNDLE: ${{ needs.test.outputs.seed_bundle }}
+          SEED_RESULT: ${{ needs.test.outputs.seed_result }}
+          SEED_OBSERVED: ${{ needs.test.outputs.seed_observed }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
@@ -134,9 +166,19 @@ jobs:
               json.dump(record, out, indent=2)
               out.write("\n")
           PY
+          # HB-077: a seeded known-bad bundle's outcome, internal, and the catch figure recomputed from every one.
+          if [[ -n "${SEED_KIND:-}" ]]; then
+            python3 - <<'PY'
+          import json, os
+          json.dump({"seeded": os.environ["SEED_KIND"], "bundle": os.environ["SEED_BUNDLE"], "result": os.environ["SEED_RESULT"],
+                     "observed": os.environ.get("SEED_OBSERVED", ""), "caught": os.environ["SEED_RESULT"] != "REPRODUCED"},
+                    open(os.path.join(os.environ["RUNNER_TEMP"], "seed.json"), "w"))
+          PY
+            python3 scripts/catch_rate.py --record "$RUNNER_TEMP/seed.json" "$RUN"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rescores
+          git add rescores reports/catch-rate reports/catch-rate.json
           git commit --quiet -m "${REPO} ${BUNDLE}: ${RESULT:-UNABLE} for #${PEER}" || exit 0
           for try in 1 2 3 4 5 6; do
             git push --quiet && exit 0
