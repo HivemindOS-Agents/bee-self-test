@@ -3,15 +3,15 @@
   "tool": "bankr-skill-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "638bd4ea0262b4d27505089b262ba0172c403ae7",
-  "tree": "d7081da1075bcea2a5583046a77ee5a7dd4c1468",
-  "check_sha256": "f369a639263732d8dc086e00653648dfed497e2c1d034f224e2357f30127f59d",
-  "at": "2026-12-04T14:51:04Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47358271262",
+  "sha": "5331a34104b70436ce19d63016c45612deb6e076",
+  "tree": "6b9fd4a66bd8d60c9df89fd08d4fed64a6ae242c",
+  "check_sha256": "7813eca25b66dc1b01c9ced3ebdc60b32ec5a0634927a2418c5c1e0821eba81d",
+  "at": "2026-12-04T15:08:14Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47361348684",
   "tail": "PASS committed_fixtures_run_checker_directly\nPASS committed_fixtures_each_case_individually\nPASS readme_disclaimer_first_line_under_title\nPASS agent_app_json_third_party_bankr\nPASS run_pinned_fixtures_summary_matches_expected\nPASS run_pinned_fixtures_cli_deterministic\nPASS run_pinned_fixtures_json_matches_expected_file\nself_test: 16 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "638bd4ea0262b4d27505089b262ba0172c403ae7",
+    "commit": "5331a34104b70436ce19d63016c45612deb6e076",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -26,25 +26,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47358271262",
-    "tested_sha": "638bd4ea0262b4d27505089b262ba0172c403ae7",
-    "check_from": "base",
-    "base_sha": "85bdd17eb926131d5f6dd79f4eb3883bd8ad7a9a",
-    "check_sha256": "f369a639263732d8dc086e00653648dfed497e2c1d034f224e2357f30127f59d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47361348684",
+    "tested_sha": "5331a34104b70436ce19d63016c45612deb6e076",
+    "check_from": "same-change",
+    "base_sha": "638bd4ea0262b4d27505089b262ba0172c403ae7",
+    "check_sha256": "7813eca25b66dc1b01c9ced3ebdc60b32ec5a0634927a2418c5c1e0821eba81d",
     "check_edited": true,
-    "base_check": "passed",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-04T15:06:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
