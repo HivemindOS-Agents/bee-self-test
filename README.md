@@ -168,6 +168,26 @@ lint fails any workflow here that swallows a check's failure or uses an action b
 A workflow that is never scheduled and has not run in 14 days says `(manual-only)` in its name, and is never
 counted as observed (`scripts/workflow_age.py`).
 
+On a check's decide-by date, `scripts/shadow_decide.py` reads its last N host-checks runs and says what to record:
+
+```
+python3 scripts/shadow_decide.py "<check id>" [--runs 6] [--today YYYY-MM-DD] [--event schedule]   # prints, writes nothing
+python3 scripts/shadow_decide.py "<check id>" --runs 6 --record                                    # writes it into shadow.json
+```
+
+ENFORCE only when all N runs recorded exit 0. Otherwise EXTEND, with a new decide-by at most 14 days on, once; a
+check already extended says DECIDE BY HAND. Fewer than N runs read, or a log that could not be read, is never ENFORCE.
+`--record` refuses before the check's decide-by date. Commit and push shadow.json after it.
+
+## Outside safeguards (HB-084)
+
+bee-scouts `outside/safeguards.json` lists the four safeguards a Hive-wide outside pause lifts on (one machine account
+with a read-only default; hard write caps, bulk operations included; no duplicate items, and withdraw when a
+maintainer asks; disclosure with no promotion), each with the checks that show it. HivemindOS refuses the owner's lift
+unless each has a passing check from the last 8 days; a review date never lifts a pause.
+`scripts/outside_safeguards.py` checks the list in every host-checks run (enforced): an unreadable list is a STOP, a
+safeguard with no passing check fails, and a `live-gate` check is judged by that run's own recorded exit.
+
 ## Re-checking a research receipt's sources
 
 An agent's research receipt (`research/<date>-<slug>.json` in its repository) lists the pages it read. Since
