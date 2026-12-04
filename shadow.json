@@ -1377,6 +1377,19 @@
       "decisions": []
     },
     {
+      "id": "HB-096 lesson_sweep self-changes",
+      "script": "scripts/lesson_sweep.py --self-changes",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-05",
+        "decideBy": "2026-12-19",
+        "check": "HB-096 (4 Dec 2026 leftover rows): every change an agent makes to its lessons (PLAYBOOK.md with a 'Self-change:' trailer, also inside a B-72 step commit) or to a pinned skill card (skills/<slug>/SKILL.md, 'Its pinned copy of'), since 6 Dec, carries 'Self-change-tests: before p/t, after p/t'; the report gives how many of each agent's last five do",
+        "metric": "self-changes with no test result per run (1 to 5 Dec 2026, before the line existed: 17 of 17 on 547 and 632, 13 of them 632's; from 6 Dec a change written before the agents Worker's HB-096 release, which writes the line, is a finding)"
+      },
+      "decisions": []
+    },
+    {
       "id": "HB-100 play_sync",
       "script": "scripts/play_sync.py --health-dir",
       "owner": "bee-self-test host-checks",

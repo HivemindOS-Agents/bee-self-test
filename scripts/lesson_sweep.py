@@ -24,11 +24,19 @@ run. Keyless and read-only.
                            after which the agent committed no check (a self_test.py, test_*.py, *_test.py, *_check.py or
                            checks/ file) is a finding. The other parts of guard 343 (an impossible fixture at PASS, a
                            scorer reading the agent's workspace) need the host's held test copies and are not read here.
+  HB-096, self-changes     (Elnan's 4 Dec 2026 leftover rows) every change an agent makes to its own lessons (a commit
+                           "It rewrote its own playbook" carrying a "Self-change:" trailer) or to a pinned skill card
+                           (a commit "Its pinned copy of ..." touching skills/<slug>/SKILL.md), since --since (default
+                           6 Dec 2026, the first day the agents Worker writes the line), carries a test result before
+                           and after: a line "Self-change-tests: before p/t, after p/t". A change without both is a
+                           finding; the report says how many of the last five carry them. The first playbook, written
+                           with no lessons before it, is no change and carries no "Self-change:" trailer.
 
     python3 scripts/lesson_sweep.py --self-test
     python3 scripts/lesson_sweep.py [--since 2026-12-01] [--runner DIR] [--now ISO] DIR...
                                     # DIR: clones of hivepunk-<n> with history (blobless is fine); --runner: this
                                     # repository's checkout, for results/<repo>/ and its history
+    python3 scripts/lesson_sweep.py --self-changes [--since 2026-12-06] DIR...
 
 Exit 0: nothing found. 1: a finding. 2: a clone or LESSONS.md could not be read (zero is not clean).
 """
@@ -61,6 +69,12 @@ FIELD = re.compile(r"\bfield[s]? [`'\"]?([A-Za-z_][\w.]*)", re.I)
 EXPECTED = re.compile(r"\bexpected:? (\S+).*?\bgot:? (\S+)", re.I)
 EXPECTS = [re.compile(r"==\s*(['\"])(.{4,}?)\1"), re.compile(r"\bexpected\w*\s*=\s*(['\"])(.{4,}?)\1", re.I), re.compile(r"assertEqual\([^,]+,\s*(['\"])(.{4,}?)\1")]
 LITERAL = re.compile(r"(['\"])(.{4,}?)\1")
+SELF_CHANGE_SINCE = "2026-12-06"
+SELF_CHANGE_LAST = 5
+SELF_CHANGE_TESTS = re.compile(r"^Self-change-tests: before (\d+)/(\d+), after (\d+)/(\d+)\b", re.M)
+SELF_CHANGE_TRAILER = re.compile(r"^Self-change: \S", re.M)
+SKILL_CARD = re.compile(r"^skills/[^/]+/SKILL\.md$")
+BUNDLED = re.compile(r"^- (\S+): (.+)$")
 
 
 def key_of(reason):
@@ -225,6 +239,101 @@ def check_agent(repo, runner, since, now):
     return {"repo": name, **view}
 
 
+def self_change_of(subject, body, files):
+    """HB-096: the kind of self-change one message is ("lessons" or "skill"), or None when it is not one."""
+    if subject.startswith("It rewrote its own playbook") and "PLAYBOOK.md" in files and SELF_CHANGE_TRAILER.search(body or ""):
+        return "lessons"
+    if subject.startswith("Its pinned copy of") and any(SKILL_CARD.match(f) for f in files):
+        return "skill"
+    return None
+
+
+def self_change_parts(subject, body, files):
+    """[(kind, message body)] for each self-change in one commit. The agents Worker folds a step's bookkeeping into one
+    commit (B-72, bee-repo.ts): its body lists "- <path>: <message>" with each message's own lines after it, so a
+    lessons change of 4 Dec reads "- PLAYBOOK.md: It rewrote its own playbook" then its "Self-change: kept" lines."""
+    sections, current = [], None
+    for line in (body or "").splitlines():
+        m = BUNDLED.match(line)
+        if m:
+            current = [m.group(1), m.group(2), []]
+            sections.append(current)
+        elif current is not None:
+            current[2].append(line)
+    if not sections:
+        kind = self_change_of(subject, body, files)
+        return [(kind, body or "")] if kind else []
+    found = []
+    for path, first, rest in sections:
+        kind = self_change_of(first, "\n".join(rest), [path])
+        if kind:
+            found.append((kind, "\n".join(rest)))
+    return found
+
+
+def self_change_tests(body):
+    """{before: [p, t], after: [p, t]} from a commit's trailer, or None when it carries no such line."""
+    m = SELF_CHANGE_TESTS.search(body or "")
+    if not m:
+        return None
+    a, b, c, d = (int(x) for x in m.groups())
+    return {"before": [a, b], "after": [c, d]} if a <= b and c <= d else None
+
+
+def self_change_view(found):
+    """Findings and the last-five count over [{h, at, kind, tests}] (oldest first)."""
+    last = found[-SELF_CHANGE_LAST:]
+    return {"selfChanges": len(found), "withTests": sum(1 for f in found if f["tests"]),
+            "lastFive": f"{sum(1 for f in last if f['tests'])} of {len(last)}",
+            "missing": [{"h": f["h"], "at": f["at"], "kind": f["kind"], "subject": f["subject"][:120]} for f in found if not f["tests"]]}
+
+
+def check_self_changes(repo, since):
+    name = os.path.basename(os.path.normpath(repo))
+    start = git_history.midnight(since)
+    listed = git_history.commits(repo, since, ("PLAYBOOK.md", "skills/"))
+    bodies, h = {}, None
+    for line in git_history.git(repo, "log", "--first-parent", "--since", start, "--format=%x01%H%n%B", "--", "PLAYBOOK.md", "skills/").splitlines():
+        if line.startswith("\x01"):
+            h = line[1:]
+            bodies[h] = []
+        elif h:
+            bodies[h].append(line)
+    found = []
+    for c in listed:
+        body = "\n".join(bodies.get(c["h"], []))
+        for kind, text in self_change_parts(c["subject"], body, [path for _, path in c["files"]]):
+            found.append({"h": c["h"], "at": c["at"], "subject": c["subject"], "kind": kind, "tests": self_change_tests(text)})
+    return {"repo": name, **self_change_view(found)}
+
+
+def main_self_changes(args):
+    since, repos, it = SELF_CHANGE_SINCE, [], iter(args)
+    for a in it:
+        if a == "--since":
+            since = next(it, SELF_CHANGE_SINCE)
+        else:
+            repos.append(a)
+    if not repos:
+        print(__doc__)
+        return 2
+    reports, stops = [], 0
+    for repo in repos:
+        try:
+            reports.append(check_self_changes(repo, since))
+        except (OSError, subprocess.SubprocessError) as error:
+            stops += 1
+            si.stop_line(si.Stop(si.EMPTY, repo, f"its history could not be read: {error}"))
+    print(json.dumps({"since": since, "repos": reports}, indent=2, default=str))
+    for r in reports:
+        for m in r["missing"]:
+            print(f"{r['repo']}: HB-096 a {m['kind']} change with no test result before and after: {m['h'][:7]} at {m['at']}: \"{m['subject'][:80]}\"", file=sys.stderr)
+        print(f"{r['repo']}: HB-096 its last five self-changes: {r['lastFive']} carry both results ({r['withTests']} of {r['selfChanges']} since {since})", file=sys.stderr)
+    found = sum(len(r["missing"]) for r in reports)
+    print(f"self-changes: {sum(r['selfChanges'] for r in reports)} since {since}, {found} with no test result before and after, in {len(reports)} repositories", file=sys.stderr)
+    return 2 if stops else 1 if found else 0
+
+
 # ---------------------------------------------------------------------------------------------------------------- fixtures
 def self_test():
     bad, cases = [], 0
@@ -305,6 +414,39 @@ def self_test():
         want("a clone: the day's lesson and its sweep record in logs/work/<date>.jsonl", (got["lessons"], got["noSweep"], got["findings"]) == (1, 0, []), got)
     finally:
         shutil.rmtree(root, ignore_errors=True)
+    # HB-096, self-changes: the trailer and the kinds, then a clone's history.
+    want("HB-096: the trailer is read", self_change_tests("Self-change: kept\nSelf-change-tests: before 7/8, after 8/8 (lessons-tests-v1, log 1a2b3c4d5e6f)") == {"before": [7, 8], "after": [8, 8]})
+    want("HB-096: 'not run' is no result", self_change_tests("Self-change: kept\nSelf-change-lift: not run") is None)
+    want("HB-096: a count past its total is no result", self_change_tests("Self-change-tests: before 9/8, after 8/8") is None)
+    want("HB-096: the first playbook (no Self-change: trailer) is no change", self_change_of("It rewrote its own playbook", "", ["PLAYBOOK.md"]) is None)
+    want("HB-096: a result under another file of a step's commit is not the lessons change's", self_change_parts("s", "x\n\nBookkeeping in this step's commit (B-72):\n- PLAYBOOK.md: It rewrote its own playbook\n\nSelf-change: kept\n- GOAL.md: It updated its goal\nSelf-change-tests: before 1/1, after 1/1", ["PLAYBOOK.md", "GOAL.md"]) == [("lessons", "\nSelf-change: kept")])
+    want("HB-096: a skill card commit is one", self_change_of("Its pinned copy of Fetch: version and checks", "", ["skills/fetch/SKILL.md"]) == "skill")
+    root = tempfile.mkdtemp(prefix="lesson-sweep-sc-")
+    try:
+        repo = os.path.join(root, "hivepunk-632")
+        os.makedirs(repo)
+        git_history.git(repo, "init", "--quiet")
+        tests = "Self-change-tests: before 8/8, after 8/8 (lessons-tests-v1, log 1a2b3c4d5e6f)"
+        steps = [("2026-12-05T01:00:00Z", "PLAYBOOK.md", "It rewrote its own playbook\n\nSelf-change: kept\nSelf-change-lift: not run"),  # before the day
+                 ("2026-12-06T01:00:00Z", "PLAYBOOK.md", "It rewrote its own playbook"),  # its first: no change
+                 ("2026-12-06T02:00:00Z", "PLAYBOOK.md", f"It rewrote its own playbook\n\nSelf-change: kept\n{tests}"),
+                 ("2026-12-06T03:00:00Z", "PLAYBOOK.md", "It rewrote its own playbook\n\nSelf-change: kept\nSelf-change-lift: not run"),
+                 ("2026-12-06T04:00:00Z", "skills/fetch/SKILL.md", "Its pinned copy of Fetch: version and checks\n\nSelf-change-tests: before 2/2, after 3/3 (skill-validations)"),
+                 ("2026-12-06T05:00:00Z", "skills/fetch/SKILL.md", "Its pinned copy of Fetch: version and checks"),
+                 ("2026-12-06T06:00:00Z", "README.md", "It rewrote its own playbook\n\nSelf-change: kept"),  # not its lessons file
+                 # B-72: one step's commit holds the lessons change; 632's of 4 Dec, then one with its result.
+                 ("2026-12-06T07:00:00Z", "PLAYBOOK.md", "Bookkeeping: PLAYBOOK.md, ARTIFACTS.md, GOAL.md\n\nBookkeeping in this step's commit (B-72):\n- PLAYBOOK.md: It rewrote its own playbook\n\nSelf-change: kept\nSelf-change-checker: not run\n- ARTIFACTS.md: It updated its artifacts\n- GOAL.md: It updated its goal"),
+                 ("2026-12-06T08:00:00Z", "PLAYBOOK.md", f"opp-632-1: a step\n\nBookkeeping in this step's commit (B-72):\n- PLAYBOOK.md: It rewrote its own playbook\n\nSelf-change: kept\n{tests}\n- GOAL.md: It updated its goal\n\nSelf-change-tests: before 1/1, after 1/1")]
+        for i, (at, path, message) in enumerate(steps):
+            os.makedirs(os.path.dirname(os.path.join(repo, path)) or repo, exist_ok=True)
+            open(os.path.join(repo, path), "w").write(f"{i}\n")
+            git_history.git(repo, "add", "-A")
+            git_history.git(repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "--quiet", "-m", message, env={"GIT_AUTHOR_DATE": at, "GIT_COMMITTER_DATE": at})
+        got = check_self_changes(repo, "2026-12-06")
+        want("HB-096: a clone: six changes since the day (two in B-72 step commits), three with no result, named", (got["selfChanges"], got["withTests"], got["lastFive"], [m["kind"] for m in got["missing"]]) == (6, 3, "2 of 5", ["lessons", "skill", "lessons"]), got)
+        want("HB-096: every change carrying both reads clean", self_change_view([{"h": "a", "at": 0, "subject": "s", "kind": "lessons", "tests": {"before": [1, 1], "after": [1, 1]}}])["missing"] == [])
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
     for line in bad:
         print("FAIL", line)
     print(f"lesson sweep self-test: {cases - len(bad)} of {cases} passed")
@@ -314,6 +456,8 @@ def self_test():
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
+    if argv[:1] == ["--self-changes"]:
+        return main_self_changes(argv[1:])
     since, runner, now, repos, it = SINCE, os.path.join(HERE, ".."), datetime.datetime.now(datetime.timezone.utc), [], iter(argv)
     for a in it:
         if a == "--since":

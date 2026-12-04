@@ -90,6 +90,8 @@
 #                                  places → fixed/open" in its day file) or a failing-first test; a known failure
 #                                  fingerprint opens no new repair; a pasted expected output is symptom_patch; an
 #                                  escalated lesson has a check commit within 48 h (report-only)
+#                                  HB-096 (--self-changes): every change to an agent's lessons or a skill card since 6 Dec
+#                                  carries "Self-change-tests: before p/t, after p/t" (report-only)
 #   scripts/catch_rate.py          HB-077: rescore.yml seeds 1 in 8 runs with a known-bad copy (stale source, failed verdict,
 #                                  dead URL), internal only; the published catch count carries a Wilson 95% lower bound
 #   scripts/play_sync.py           HB-100: no play rests while a newer package is ready, no open repair waits on a play
@@ -450,6 +452,9 @@ jobs:
       - name: Live, guards 324 and 343 a new lesson has a sweep record or a failing-first test, and an escalated lesson a check commit after 48 h (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guards 324 343 lesson_sweep" -- python3 scripts/lesson_sweep.py "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, HB-096 every change an agent makes to its lessons or a skill card carries its test result before and after (report-only until its decide-by date)
+        run: |
+          python3 scripts/live_gate.py run "HB-096 lesson_sweep self-changes" -- python3 scripts/lesson_sweep.py --self-changes "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, HB-100 plays, repairs and pauses agree in each agent's health file (report-only until its decide-by date)
         run: |
           git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/bee-scouts-health"
