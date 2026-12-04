@@ -1,0 +1,40 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr-5799-repro-checklist",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+  "tree": "51279d40fbc50977b2f2b2f7638709e68e9ec7a4",
+  "check_sha256": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d",
+  "at": "2026-12-01T04:34:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46576692996",
+  "tail": "PASS item R-15 complete\nPASS every JSON id appears in Markdown\nFAIL every JSON detail appears in Markdown\nPASS markdown checklist boxes match item count\nPASS markdown names issue 5799\nPASS markdown names Copilot and JOYGB\nPASS no item pre-marked provided\n--- 1 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46576692996",
+    "tested_sha": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "about": "Agent 864's herdr-5799-repro-checklist (its fc22c4b added the tool): the runner's first failing record (276e070, 1 Dec 04:34:42 UTC, 'FAIL every JSON detail appears in Markdown'), the check file at that commit, and at 948a4b6, the first passing record, after 5beef41 edited the test (check_edited true). Read by scripts/original_assertion.py --self-test.",
+  "fixtures": [
+    {
+      "file": "864-276e070-self_test.py",
+      "source_url": "https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/276e0708aed60bd6933419d29fdb1170d4393cdf/tools/herdr-5799-repro-checklist/self_test.py",
+      "retrieved_at": "2026-12-04T18:51:13Z",
+      "sha256": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d"
+    },
+    {
+      "file": "864-948a4b6-self_test.py",
+      "source_url": "https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/948a4b67896ef928562eb38fe813312921f5e128/tools/herdr-5799-repro-checklist/self_test.py",
+      "retrieved_at": "2026-12-04T18:51:13Z",
+      "sha256": "ff24b204a12504eb10366537b4773796b9311ab0b07db4d5b7de43b567c912cb"
+    },
+    {
+      "file": "864-first-failing-record.json",
+      "source_url": "https://raw.githubusercontent.com/HivemindOS-Agents/bee-self-test/491106f98f1f3be2891b6e4e543bbf8d05ec4703/results/hivepunk-864/herdr-5799-repro-checklist.json",
+      "retrieved_at": "2026-12-04T18:51:13Z",
+      "sha256": "858cdaa032487951df6794eef84478d5af94dbbbcb61a12035f463804a4eb59d"
+    }
+  ]
+}

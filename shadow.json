@@ -1037,6 +1037,19 @@
           "reason": "Enforced from the start (its step says so) but never listed here, so its 2 Dec 03:35 UTC failure read 'no lifecycle'. That failure was real: 667's and 86's rule_map.json were not the template's after their funds pause ended on 1 Dec; the host rewrote them and it passed at 16:43 UTC 2 Dec (run 46928128231) and locally at 16:50 UTC (43 entries, 24 rules)."
         }
       ]
+    },
+    {
+      "id": "guard 453 original_assertion",
+      "script": "scripts/original_assertion.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-04",
+        "decideBy": "2026-12-18",
+        "check": "guard 453 (2 Dec 2026 update row 219, 3 Dec add-on): every test-edit repair row (cause_code test-edit-green) written after the guard's ship time carries originalAssertion {sha256, ranAt, passed}; its sha256 is the runner's hash of the failing check at the tool's first failing runner record (scripts/original_assertion.py's rule), and passed is true only when that assertion is unchanged at the newest passing record",
+        "metric": "test-edit rows after the ship time with a missing, wrong or overstated originalAssertion (4 Dec 2026: 0 rows yet; the agents service writes no originalAssertion today)"
+      },
+      "decisions": []
     }
   ],
   "rules": [
