@@ -45,6 +45,11 @@ DIR for --scouts is a checkout of HivemindOS-Agents/bee-scouts; each --trees DIR
   bixdaily   B-65r. bee-scouts builder-index/DAILY.md, the Hive Builder Index's one line a day ("- <YYYY-MM-DD> ·
              researched ..."), has a line for yesterday or the day before (the agents service writes a day's line at the
              next day's first Index tick), and no day twice.
+  bixowner   B-65r, "a different owner reviews". Each bee-scouts builder-index/<id>.json (the shared record of a published
+             entry) was reviewed by an agent other than its researcher whose holder differs from the researcher's
+             (receipt.researcherOwner, receipt.reviewerOwner, which the agents service records at publish time; core
+             agent-owner-check.ts is the rule). A record from before owners were recorded is counted in a NOTE, not
+             failed: it is checked again under the owner rule at its next Index check.
   goal       B-36r. GOAL.md lint (core agent-opportunity.ts agentOppGoalLint's rules: source and first set present, a
              known source, a Done when that is not only "a dataset exists") and the 72-hour set-aside: an active goal
              first set more than 72 hours ago and not updated in 72 hours.
@@ -519,6 +524,37 @@ def check_bixdaily(text, now, days=2):
     return problems
 
 
+# ---- bixowner: B-65r ------------------------------------------------------------------------------------------------------
+
+OWNER_ADDRESS = re.compile(r"^0x[0-9a-fA-F]{40}$")
+
+
+def check_bixowner(records):
+    """`records`: (file name, parsed JSON) for each bee-scouts builder-index/<id>.json. Findings: a review by its own
+    researcher, or by an agent whose recorded holder is the researcher's. Also returns the names of reviewed records that
+    carry no owners (published before the agents service recorded them)."""
+    problems, unrecorded = [], []
+    for name, doc in records:
+        if not isinstance(doc, dict):
+            problems.append(f"builder-index/{name} is not a JSON object")
+            continue
+        receipt = doc.get("receipt") if isinstance(doc.get("receipt"), dict) else {}
+        researcher = doc.get("researchedBy")
+        reviewer = doc.get("reviewedBy") or receipt.get("agent")
+        if not reviewer:
+            continue
+        if str(reviewer) == str(researcher):
+            problems.append(f"builder-index/{name}: #{reviewer} reviewed its own research")
+            continue
+        mine, theirs = receipt.get("researcherOwner"), receipt.get("reviewerOwner")
+        if not (isinstance(mine, str) and OWNER_ADDRESS.match(mine) and isinstance(theirs, str) and OWNER_ADDRESS.match(theirs)):
+            unrecorded.append(name)
+            continue
+        if mine.lower() == theirs.lower():
+            problems.append(f"builder-index/{name}: #{reviewer} reviewed #{researcher}'s research with the same owner ({mine.lower()}); a same-owner review never counts")
+    return problems, unrecorded
+
+
 # ---- goal: B-36r ---------------------------------------------------------------------------------------------------------
 
 GOAL_SOURCE = re.compile(r"^((explore-)?opp-\d+-\d+|(explore-)?opp-[\w-]+|repair-[\w.-]+|mission-[\w.-]+|maintenance)$")
@@ -667,6 +703,19 @@ def self_test():
     expect("bixdaily: no file", check_bixdaily(None, now), True)
     expect("bixdaily: a file with no line", check_bixdaily("# Hive Builder Index: one line a day\n", now), True)
 
+    a_owner, b_owner = "0x6510f321bb6c53b60882016f0ed1cea830fdcf08", "0x18388030512c997a1f5dba692dd682297c387c19"
+    reviewed = {"id": "virtuals-protocol", "researchedBy": "547", "reviewedBy": "86", "receiptHash": "0x" + "a" * 64,
+                "receipt": {"agent": "86", "lineAt": 1, "file": None, "researcherOwner": a_owner, "reviewerOwner": b_owner}}
+    same = {**reviewed, "reviewedBy": "632", "receipt": {**reviewed["receipt"], "agent": "632", "reviewerOwner": a_owner.upper().replace("0X", "0x")}}
+    expect("bixowner: a reviewer of another owner", check_bixowner([("virtuals-protocol.json", reviewed)])[0], False)
+    expect("bixowner: the only other reviewer shares the owner (letter case aside)", check_bixowner([("virtuals-protocol.json", same)])[0], True)
+    expect("bixowner: its researcher reviewed it", check_bixowner([("x.json", {**reviewed, "reviewedBy": "547"})])[0], True)
+    old_record = {k: v for k, v in reviewed.items() if k != "receipt"}
+    p, unrecorded = check_bixowner([("old.json", {**old_record, "receipt": {"agent": "86", "lineAt": 1, "file": None}})])
+    expect("bixowner: a record from before owners were recorded is noted, not failed", p, False)
+    expect("bixowner: and it is counted", unrecorded == ["old.json"], True)
+    expect("bixowner: a record that is not JSON", check_bixowner([("bad.json", None)])[0], True)
+
     board = "## opp-1-1 · a\n\n- Status: Building since 2026-11-20\n- Claim: x\n\n## opp-1-2 · b\n\n- Status: Building since 2026-12-04\n"
     expect("stale: Building 15 days with no step", check_stale(board, [], now), True)
     expect("stale: Building 15 days with a step this week", check_stale(board, [("2026-12-03-1000-x.md", "work on opp-1-1")], now), False)
@@ -765,7 +814,7 @@ def main(argv):
     unread = []
     if opts["trees"] and not trees:
         unread.append("no agent tree could be read")
-    if check in ("unfunded", "readers", "monitor", "weekly", "skills", "bixdaily") and not (scouts and os.path.isdir(scouts)):
+    if check in ("unfunded", "readers", "monitor", "weekly", "skills", "bixdaily", "bixowner") and not (scouts and os.path.isdir(scouts)):
         unread.append("the bee-scouts checkout could not be read")
     if unread:
         for line in unread:
@@ -844,6 +893,11 @@ def main(argv):
             problems = check_judge([x for x in tests if x[0].endswith(".json")], models)
         elif check == "bixdaily":
             problems = check_bixdaily(read(os.path.join(scouts, "builder-index", "DAILY.md")), now)
+        elif check == "bixowner":
+            folder = os.path.join(scouts, "builder-index")
+            names = [f for f in files_under(scouts, "builder-index") if f.endswith(".json")]
+            problems, unrecorded = check_bixowner([(f, read_json(os.path.join(folder, f))) for f in names])
+            notes = [f"{len(names)} builder-index record(s); {len(unrecorded)} reviewed before owners were recorded" + (f": {', '.join(unrecorded[:20])}" if unrecorded else "")]
         elif check == "goal":
             for t in trees:
                 text = read(os.path.join(t, "GOAL.md"))

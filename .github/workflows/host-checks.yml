@@ -524,7 +524,7 @@ jobs:
         run: |
           git clone --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY_OWNER}/bee-scouts.git" "$RUNNER_TEMP/scouts-records" \
             || python3 scripts/live_gate.py unread "B-unfunded-records records" "bee-scouts"
-          for c in "B-unfunded-records records:unfunded" "B-73r readers inventory:readers" "B-17r finished titles:finished" "B-15r lesson sources:sources" "B-04r1 monitor scan:monitor" "B-02r step records:steps" "B-02r B-28r B-51r weekly costs:weekly" "B-35r stale building:stale" "B-25r2 playbook citations:playbook" "B-03r format rules:format" "B-09r verdict titles:verdicts" "B-18r tool licences:licence" "B-22r minimum skills:skills" "B-24r2 judge test:judge" "B-36r goal lint:goal" "B-65r builder index daily line:bixdaily"; do
+          for c in "B-unfunded-records records:unfunded" "B-73r readers inventory:readers" "B-17r finished titles:finished" "B-15r lesson sources:sources" "B-04r1 monitor scan:monitor" "B-02r step records:steps" "B-02r B-28r B-51r weekly costs:weekly" "B-35r stale building:stale" "B-25r2 playbook citations:playbook" "B-03r format rules:format" "B-09r verdict titles:verdicts" "B-18r tool licences:licence" "B-22r minimum skills:skills" "B-24r2 judge test:judge" "B-36r goal lint:goal" "B-65r builder index daily line:bixdaily" "B-65r builder index review owners:bixowner"; do
             python3 scripts/live_gate.py run "${c%%:*}" -- python3 scripts/records.py "${c##*:}" --scouts "$RUNNER_TEMP/scouts-records" --results results --trees "$RUNNER_TEMP"/trees/hivepunk-*
           done
       - name: Live, guard 305 no holder step in bee-scouts' MONITOR.md and templates (enforced), nor in the agents' AUTONOMY, PLAYBOOK, GOAL and SKILL files (report-only until its decide-by date)

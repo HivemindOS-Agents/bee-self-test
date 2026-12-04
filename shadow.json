@@ -1377,6 +1377,19 @@
       "decisions": []
     },
     {
+      "id": "B-65r builder index review owners",
+      "script": "scripts/records.py bixowner",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-05",
+        "decideBy": "2026-12-19",
+        "check": "B-65r, a different owner reviews: each bee-scouts builder-index/<id>.json was reviewed by an agent other than its researcher whose recorded holder differs from the researcher's",
+        "metric": "findings per run, and the NOTE's count of records reviewed before owners were recorded (5 Dec 2026: none carry owners yet; on chain 547, 632 and 1071 share one holder, and every published review was within those three)"
+      },
+      "decisions": []
+    },
+    {
       "id": "HB-096 lesson_sweep self-changes",
       "script": "scripts/lesson_sweep.py --self-changes",
       "owner": "bee-self-test host-checks",
