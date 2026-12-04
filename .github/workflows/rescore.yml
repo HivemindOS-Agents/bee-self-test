@@ -33,6 +33,8 @@ jobs:
       sealed_at: ${{ steps.verify.outputs.sealed_at }}
       runtime_required: ${{ steps.verify.outputs.runtime_required }}
       runtime_ran: ${{ steps.verify.outputs.runtime_ran }}
+      scorer_sha256: ${{ steps.verify.outputs.scorer_sha256 }}
+      clean_env: ${{ steps.verify.outputs.clean_env }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -72,6 +74,10 @@ jobs:
           # Row 179: only tokens of the runtime vocabulary leave the job.
           tok = lambda v: v if re.fullmatch(r"[a-z0-9.,-]{1,120}", str(v or "")) else ""
           print(f"runtime_required={tok(out.get('runtimeRequired'))}\nruntime_ran={tok(out.get('runtimeRan'))}")
+          # HB-081: the file it ran and whether its environment was clean, for the requirement ledger's last two lines.
+          ran = out.get("scorerSha256") if re.fullmatch(r"[0-9a-f]{64}", str(out.get("scorerSha256"))) else ""
+          clean = {True: "true", False: "false"}.get(out.get("cleanEnv"), "")
+          print(f"scorer_sha256={ran}\nclean_env={clean}")
           PY
   record:
     needs: test
@@ -95,6 +101,8 @@ jobs:
           SEALED_AT: ${{ needs.test.outputs.sealed_at }}
           RUNTIME_REQUIRED: ${{ needs.test.outputs.runtime_required }}
           RUNTIME_RAN: ${{ needs.test.outputs.runtime_ran }}
+          SCORER_SHA256: ${{ needs.test.outputs.scorer_sha256 }}
+          CLEAN_ENV: ${{ needs.test.outputs.clean_env }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
@@ -114,6 +122,11 @@ jobs:
                     "set_sha256": os.environ.get("SET_SHA256") or None, "sealed_at": os.environ.get("SEALED_AT") or None,
                     "grader": "exit code and count", "judge": "none", "ran": result != "UNABLE",
                     "spend": {"usd": 0, "basis": "no model or paid call: a public GitHub runner"}}
+          # HB-081: the sha256 of the file the run used and whether its environment was clean; left out when it did not run.
+          if os.environ.get("SCORER_SHA256"):
+              record["scorerSha256"] = os.environ["SCORER_SHA256"]
+          if os.environ.get("CLEAN_ENV") in ("true", "false"):
+              record["cleanEnv"] = os.environ["CLEAN_ENV"] == "true"
           # Row 179 (guard 396): what the claim needs and what it ran on; a mismatch reads "inconclusive", and the host
           # never counts that REPRODUCED as checked.
           record = runtime_stamp(record, os.environ.get("RUNTIME_REQUIRED") or "", os.environ.get("RUNTIME_RAN") or "")

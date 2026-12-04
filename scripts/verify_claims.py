@@ -28,6 +28,19 @@ PATH = re.compile(r"^tools/([a-z0-9][a-z0-9-]{1,47})/(self_test\.(?:py|mjs|sh))$
 URL = re.compile(r"^https://(?:github\.com|raw\.githubusercontent\.com)/[^\s\"<>]{1,300}$")
 RUNS = {"self_test.py": ["python3", "self_test.py"], "self_test.mjs": ["node", "self_test.mjs"], "self_test.sh": ["bash", "self_test.sh"]}
 TIMEOUT = 240
+# HB-081 (4 Dec 2026 leftover rows): the only names the tool's environment may hold. A run whose environment holds
+# anything else is not a clean run, and its record says so (cleanEnv false), so its handoff never closes.
+CLEAN_ENV_KEYS = ("PATH", "HOME", "LANG", "PYTHONDONTWRITEBYTECODE")
+SECRET_LIKE = re.compile(r"(?:gh[pousr]_|github_pat_|sk-|xox[abp]-|-----BEGIN)", re.I)
+
+def clean_env(env: dict) -> bool:
+    """Whether a tool's environment held only CLEAN_ENV_KEYS and no value that looks like a token."""
+    return set(env) <= set(CLEAN_ENV_KEYS) and not any(SECRET_LIKE.search(str(v)) for v in env.values())
+
+def file_sha256(root: pathlib.Path, path: str) -> str | None:
+    """The sha256 of the file at that path, or None when there is none: the file the run used, as the record says."""
+    file = root / path
+    return hashlib.sha256(file.read_bytes()).hexdigest() if file.is_file() else None
 
 class Unable(Exception):
     pass
@@ -93,7 +106,7 @@ def fetch(repo: str, commit: str, tool: str, into: pathlib.Path) -> pathlib.Path
             raise Unable(f"{repo} at {commit[:7]} could not be fetched")
     return into
 
-def run(root: pathlib.Path, path: str, sha256: str) -> tuple[str, int | None, int | None]:
+def run(root: pathlib.Path, path: str, sha256: str, seen: dict | None = None) -> tuple[str, int | None, int | None]:
     file = root / path
     if not file.is_file():
         raise Unable("the pinned self-test file is not at that commit")
@@ -105,6 +118,8 @@ def run(root: pathlib.Path, path: str, sha256: str) -> tuple[str, int | None, in
     home = tempfile.mkdtemp(prefix="verify-claims-home-")
     # A clean environment: nothing of the caller's (no token, no CI variables) reaches the tool.
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home, "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"}
+    if seen is not None:
+        seen["cleanEnv"] = clean_env(env)
     try:
         done = subprocess.run(command, cwd=file.parent, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
@@ -137,11 +152,19 @@ def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
         if isinstance(bundle.get("at"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", bundle["at"]):
             out["sealedAt"] = bundle["at"]
         want = expected(bundle)
+        # HB-081: the sha256 of the file it ran (or found) and whether the run's environment was clean, so the agents
+        # service's requirement ledger can check the bundle's last two lines (pinned-file, clean-env).
+        seen: dict = {}
         if root is None:
             with tempfile.TemporaryDirectory(prefix="verify-claims-") as work:
-                got = run(fetch(repo, commit, tool, pathlib.Path(work) / "repo"), path, sha256)
+                fetched = fetch(repo, commit, tool, pathlib.Path(work) / "repo")
+                out["scorerSha256"] = file_sha256(fetched, path)
+                got = run(fetched, path, sha256, seen)
         else:
-            got = run(root, path, sha256)
+            out["scorerSha256"] = file_sha256(root, path)
+            got = run(root, path, sha256, seen)
+        if "cleanEnv" in seen:
+            out["cleanEnv"] = seen["cleanEnv"]
         out["observed"] = said(*got)
         out["result"] = "REPRODUCED" if got == want else "DIFFERENT"
     except Unable as why:
@@ -154,10 +177,16 @@ def fixtures(folder: pathlib.Path) -> int:
     bad = 0
     for case in sorted(p for p in folder.iterdir() if p.is_dir()):
         want = case.name.upper()
-        got = verify(load(str(case / "bundle.json")), case / "root")
+        bundle = load(str(case / "bundle.json"))
+        got = verify(bundle, case / "root")
         ok = got["result"] == want
+        # HB-081: a run that ran says which file it ran and that its environment was clean.
+        if want in ("REPRODUCED", "DIFFERENT"):
+            ok = ok and got.get("scorerSha256") == bundle["scorer"]["sha256"] and got.get("cleanEnv") is True
+        if not clean_env({"PATH": "/usr/bin", "HOME": "/tmp"}) or clean_env({"PATH": "/usr/bin", "GH_TOKEN": "x"}) or clean_env({"PATH": "/usr/bin", "HOME": "ghp_abc"}):
+            ok = False
         bad += not ok
-        print(f"{'ok  ' if ok else 'FAIL'} {case.name}: {got['result']} ({got['observed']})")
+        print(f"{'ok  ' if ok else 'FAIL'} {case.name}: {got['result']} ({got['observed']}; file {str(got.get('scorerSha256'))[:12]}, clean env {got.get('cleanEnv')})")
     return 1 if bad else 0
 
 def main(argv: list[str]) -> int:
