@@ -3,15 +3,15 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "a62ceddb5d07161d8c8b3f234b2a14273a75081f",
-  "tree": "5c799e77f56777e7f5da6ca380bd2a5c5c45129f",
+  "sha": "d991b7545f7e03139dd6d8e6b43ba91a61ddd91b",
+  "tree": "b9bbf62cd7a80600f48bfb5235e7d680e5665f4b",
   "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
-  "at": "2026-12-05T20:28:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47565552615",
-  "tail": "PASS: render-markdown\nPASS: render-problems\nFAIL: cli-files (1, '', 'Traceback (most recent call last):\\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-2002-artifac')\nPASS: cli-default\nPASS: readme-usage-untested\nFAIL: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-05T21:17:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47570288840",
+  "tail": "PASS: render-markdown\nPASS: render-problems\nFAIL: cli-files (2, '', 'error: cannot read /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-2002-artifact-link-lint/ARTIFACTS.md')\nPASS: cli-default\nPASS: readme-usage-untested\nFAIL: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "a62ceddb5d07161d8c8b3f234b2a14273a75081f",
+    "commit": "d991b7545f7e03139dd6d8e6b43ba91a61ddd91b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47565552615",
-    "tested_sha": "a62ceddb5d07161d8c8b3f234b2a14273a75081f",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47570288840",
+    "tested_sha": "d991b7545f7e03139dd6d8e6b43ba91a61ddd91b",
     "check_from": "none",
     "base_sha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
     "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T20:43:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
