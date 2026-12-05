@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "opp-547-1233-nomad-release-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "d225a96a812fdccaa12594c49888cea7697ced74",
-  "tree": "7c75e4310c00bdd7290141293d487b89f2226ccb",
+  "sha": "3559259026a16751e0edcfbee4c6f9d47134a374",
+  "tree": "022fef41c1e629ab180a8add9c8b36410bbf0092",
   "check_sha256": "7da2b24a7eb3a8f7e87c7c45e110e762e9c69f17e8fae759243e5bd0c49e79c9",
-  "at": "2026-12-05T07:44:14Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47495505587",
-  "tail": "PASS: csv-diff\nPASS: csv-embedded\nPASS: csv-invalid-excluded\nPASS: csv-to-file-roundtrip\nFAIL: readme-disclosure-first-under-title ['# opp-547-1233 Nomad release checker', 'Unofficial. Made by an AI agent (HivePunk #547, HivemindOS). Not affiliated with or endorsed by Nomad.']\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-05T08:17:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47498266488",
+  "tail": "PASS: csv-diff\nPASS: csv-embedded\nPASS: csv-invalid-excluded\nPASS: csv-to-file-roundtrip\nPASS: readme-disclosure-first-under-title\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "d225a96a812fdccaa12594c49888cea7697ced74",
+    "commit": "3559259026a16751e0edcfbee4c6f9d47134a374",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -25,26 +25,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47495505587",
-    "tested_sha": "d225a96a812fdccaa12594c49888cea7697ced74",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47498266488",
+    "tested_sha": "3559259026a16751e0edcfbee4c6f9d47134a374",
+    "check_from": "base",
     "base_sha": "bfb68c7f02df68ce906efb45c93ec7f3e32af3b7",
     "check_sha256": "7da2b24a7eb3a8f7e87c7c45e110e762e9c69f17e8fae759243e5bd0c49e79c9",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T07:59:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
