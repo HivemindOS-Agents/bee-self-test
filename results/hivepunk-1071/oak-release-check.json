@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "oak-release-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "1bdb0471dea1e52123f6d436570a853db4a69033",
-  "tree": "70a4b69ce2d61238094fe267c80bcdea290442f1",
-  "check_sha256": "507e88878c7ea53baff168d5b35375cd833ad1958fe683e9c73aebb5d4516e30",
-  "at": "2026-12-05T00:07:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47451944019",
-  "tail": "ok: CLI exits 1 on parse error\nok: CLI exits 1 on unreadable file\nok: CLI exits 2 with no arguments\nok: CLI exits 2 on duplicated --json\nok: CLI exits 2 on duplicated --check-provenance\nok: CLI exits 2 on unknown flag\n\nResults: 49/49 checks passed",
+  "sha": "a8e5935d12b342195f9ed8be76f4e62ad1706a4e",
+  "tree": "55328df96a4bcdbf40bae056be588638e82f73a6",
+  "check_sha256": "6a96a4a4e4505a539107601bda55d06afad47a7652327372f4ef6213a34e319c",
+  "at": "2026-12-05T02:47:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47469584248",
+  "tail": "FAIL: shipped agent-app.json is exactly thirdParty Oak\nok: non-object agent-app.json is INVALID_FORMAT, no crash\nok: missing README is INVALID_FORMAT, no crash\nok: missing folder fails without crash\nok: CLI wrong exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 15/16 checks passed",
   "gates": {
     "v": 1,
-    "commit": "1bdb0471dea1e52123f6d436570a853db4a69033",
+    "commit": "a8e5935d12b342195f9ed8be76f4e62ad1706a4e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -25,24 +25,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47451944019",
-    "tested_sha": "1bdb0471dea1e52123f6d436570a853db4a69033",
-    "check_from": "base",
-    "base_sha": "ebca13bec1d46bc9401ff903c25466e5e14d4f7c",
-    "check_sha256": "507e88878c7ea53baff168d5b35375cd833ad1958fe683e9c73aebb5d4516e30",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47469584248",
+    "tested_sha": "a8e5935d12b342195f9ed8be76f4e62ad1706a4e",
+    "check_from": "none",
+    "base_sha": "1bdb0471dea1e52123f6d436570a853db4a69033",
+    "check_sha256": "6a96a4a4e4505a539107601bda55d06afad47a7652327372f4ef6213a34e319c",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-05T00:21:54Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
