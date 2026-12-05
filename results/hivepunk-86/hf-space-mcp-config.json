@@ -3,15 +3,15 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5339e7d0c203c823ec431cceeab2f1ab19d1ed4c",
-  "tree": "badc8c5bef3d30b929214e0540c0f12a35d0a29d",
+  "sha": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
+  "tree": "0308ebd1302f6890f00dbb0558fff97cc12e8e18",
   "check_sha256": "3186891f01f126b9334557075eba98fff622bd9809fa1c1baec37732b08e1d22",
-  "at": "2026-12-05T02:04:37Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47465276928",
+  "at": "2026-12-05T03:06:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47471369180",
   "tail": "ok  48. --dry-run (--batch-stdin) exits 0 writes nothing\nok  49. --dry-run (--batch-stdin, no output-dir) exits 0\nok  50. --dry-run validates: bad row exits 2 writes nothing\nok  51. --dry-run (stdin) bad row exits 2 writes nothing\nok  52. --dry-run with --force exits 2\nok  53. --dry-run over existing files exits 0 and leaves them untouched\nok  54. non-dry-run still refuses existing after dry-run\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "5339e7d0c203c823ec431cceeab2f1ab19d1ed4c",
+    "commit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47465276928",
-    "tested_sha": "5339e7d0c203c823ec431cceeab2f1ab19d1ed4c",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47471369180",
+    "tested_sha": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
     "check_from": "base",
-    "base_sha": "f48de1b5d07a1ab86dc675b05b2567304eb6568f",
+    "base_sha": "5339e7d0c203c823ec431cceeab2f1ab19d1ed4c",
     "check_sha256": "3186891f01f126b9334557075eba98fff622bd9809fa1c1baec37732b08e1d22",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-05T02:34:40Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
