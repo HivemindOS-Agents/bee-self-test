@@ -1,0 +1,28 @@
+{
+ "app": "547-opp-547-824-uniswap-v4-upgrade-watch",
+ "app_hash": "5f6b4574583c2c2f47f23aec855274be60c57359975bd43c60f4f692cfd27873",
+ "at": "2026-12-05T08:48:20Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "031ce9bc08a30214690173a39e56dc9e18a389e5",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": null,
+   "out_sha256": null,
+   "why": "no-input: put the fixture's input in fixtures/sample/input.txt"
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/coinbase/x402"
+  }
+ ],
+ "result": "failed",
+ "reviewer": 65,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47500930013",
+ "v": 1
+}
