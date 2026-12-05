@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "x402-robinhood-claims-register",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+  "tree": "62ab1bade613f3161ed926aa22b4b9bf90082d6d",
+  "check_sha256": "37f66e7a2a9fbf527ba6bcde80f4336845c62ff4cfc7a989cfc5de00de4ab62c",
+  "at": "2026-12-05T00:39:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47455945786",
+  "tail": "ok: CLI verify exit 0\nok: CLI verify exit 1 on tamper\nok: CLI exits 2 with no args\nok: CLI exits 2 on verify without file\nok: CLI exits 1 on missing entries file\nok: CLI exits 2 on unknown flag\n\nResults: 25/25 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47455945786",
+    "tested_sha": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "37f66e7a2a9fbf527ba6bcde80f4336845c62ff4cfc7a989cfc5de00de4ab62c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
