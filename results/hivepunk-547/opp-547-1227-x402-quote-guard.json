@@ -1,0 +1,47 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "opp-547-1227-x402-quote-guard",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "fb13b05ca6fdd2c4ad1c82880df8fd9f83c370b5",
+  "tree": "9b625392db1f64fc46a71ba8b56af2a0724049fd",
+  "check_sha256": "b719218eac01ee8226b3e8882f04f785046eeaa49fc7182456332500edf70f4c",
+  "at": "2026-12-05T00:55:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47457861914",
+  "tail": "PASS: allow-saved-path\nPASS: synth-spread\nPASS: synth-valid\nPASS: readme-present\nPASS: readme-disclosure\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "fb13b05ca6fdd2c4ad1c82880df8fd9f83c370b5",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "pass",
+    "third_party": [
+      "Coinbase x402 Bazaar"
+    ],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47457861914",
+    "tested_sha": "fb13b05ca6fdd2c4ad1c82880df8fd9f83c370b5",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "b719218eac01ee8226b3e8882f04f785046eeaa49fc7182456332500edf70f4c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
