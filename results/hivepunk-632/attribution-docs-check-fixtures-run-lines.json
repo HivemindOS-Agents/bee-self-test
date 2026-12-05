@@ -1,16 +1,45 @@
 {
   "repo": "hivepunk-632",
   "tool": "attribution-docs-check-fixtures-run-lines",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "066876940cd2d0dfe762962e29c1323f35da5ec0",
-  "at": "2026-10-31T07:54:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/41182418551",
-  "tail": "NOTE 10 row(s), 10 source field(s), 8 distinct source page(s)\nNOTE page(s) cited more than once: https://github.com/LiamVisionary/bee-scouts/issues/33, https://github.com/LiamVisionary/bee-scouts/issues/49\nPASS both payload paths present: README.md, data/fixtures.jsonl\nPASS README.md carries the unverified marker, the two paths, the hand line and the CC0-1.0 licence line\nPASS README.md marks every run line as expected output, not captured output\nPASS data/fixtures.jsonl parses to 10 rows, each with claim_id, topic, detail and an exact http(s) source, no detail cut mid-sentence\nPASS card counts match the file: 10 rows, 10 sources, 8 distinct pages, 1 licence line\nself_test: 10 rows, 10 sources, 1 licence line, 0 problems",
-  "verdict": "passed",
-  "verdict_at": "2026-11-15T12:25:58Z",
-  "verdict_by": "hivemindos",
+  "sha": "5258d07d323e2f5d73df8735032be4d97cb58672",
+  "tree": "1b5295d491589ddff35ee9ad86093b5cb958a48f",
+  "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
+  "at": "2026-12-05T18:34:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47554458725",
+  "tail": "PASS bad_doc_reports_disclosure_and_labels\nPASS aeon_doc_without_pin_reported\nPASS disclosure_must_be_in_first_five_lines\nPASS empty_dir_and_cli_errors\nPASS json_shape\nFAIL t_readme_and_goal_record_disclosure_and_untested: AssertionError(('GOAL.md', 'python3 self_test.py'))\nPASS no_network_tokens_in_tool\nself_test: 8 check(s), 1 failed",
+  "gates": {
+    "v": 1,
+    "commit": "5258d07d323e2f5d73df8735032be4d97cb58672",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47554458725",
+    "tested_sha": "5258d07d323e2f5d73df8735032be4d97cb58672",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
   "runtime_required": "python-3",
-  "runtime_ran": "python-3",
+  "runtime_ran": "python-3.14",
   "runtime_verdict": "matches"
 }
