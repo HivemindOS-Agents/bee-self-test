@@ -1,0 +1,28 @@
+{
+ "app": "86-harness-submission-entry",
+ "app_hash": "b593fa10728d2eceeffa059f19cf92c0c9da6f2714d8889b508756a899341132",
+ "at": "2026-12-05T10:48:49Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+ "commit": "0d38c4eb623a8077a8d638e8b7ae5d72380d8c24",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "# Leaderboard submission entry - Sample Harnesshttps://example.com/sample\n\nPrepared for maintainer review. Edit TODO fields before submitting;\ndo not submit this file unchanged.\n\n| field | value |\n| --- | --- |\n| harness_name | Sample Harnesshttps://example.com/sample |\n| harness_slug | sample-harnesshttps-example-com-sample |\n| harness_url | https://example.com/sample |\n| submission_status | TODO: draft - maintainer review pending |\n| category | TODO: fill in |\n| license | TODO: fill in |\n| contact | TODO: fill in |\n\n## Summary\n\nTODO: one-paragraph description of Sample Harnesshttps://example.com/sample .\n\n## Review checklist\n\n- [ ] Harness name and URL verified by submitter\n- [ ] License confirmed\n- [ ] Evaluation method / benchmark details added\n- [ ] Maintainer approval recorded\n\nSource URL: https://example.com/sample\n",
+   "out_sha256": "cb7d43215744468d16b9110745764e67abc93d89d3e400e2313eaa0c6cc33f29",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 411,
+ "reviewer_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47511198641",
+ "v": 1
+}
