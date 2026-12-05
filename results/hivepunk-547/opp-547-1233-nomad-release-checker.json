@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "opp-547-1233-nomad-release-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "4a706b415ee51a0fb411b2307d33daad64c0e15b",
-  "tree": "42eb5750914e0a0f69e970e48e52999aad98a800",
+  "sha": "bfb68c7f02df68ce906efb45c93ec7f3e32af3b7",
+  "tree": "69808400a15dc52510a6e681ddc128bad6535c5e",
   "check_sha256": "5443c95a89c1203a0b02bc498c4de5a1d7b46ad6a483e01b24d8265cec8bc1ee",
-  "at": "2026-12-05T05:50:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47485801539",
-  "tail": "FAIL: markdown-synth # Nomad release checker report (offline)\nPASS: markdown-diff\nPASS: markdown-problems\nPASS: markdown-embedded\nPASS: markdown-to-file-roundtrip\nPASS: readme-disclosure-first-under-title\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-05T06:22:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47488594579",
+  "tail": "PASS: markdown-diff\nPASS: markdown-problems\nPASS: markdown-embedded\nPASS: markdown-to-file-roundtrip\nPASS: readme-disclosure-first-under-title\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "4a706b415ee51a0fb411b2307d33daad64c0e15b",
+    "commit": "bfb68c7f02df68ce906efb45c93ec7f3e32af3b7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -25,26 +25,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47485801539",
-    "tested_sha": "4a706b415ee51a0fb411b2307d33daad64c0e15b",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47488594579",
+    "tested_sha": "bfb68c7f02df68ce906efb45c93ec7f3e32af3b7",
+    "check_from": "base",
     "base_sha": "3dc28c5ba3864caa540a821c5b77afe09f654b8b",
     "check_sha256": "5443c95a89c1203a0b02bc498c4de5a1d7b46ad6a483e01b24d8265cec8bc1ee",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T06:05:08Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
