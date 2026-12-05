@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-04T06:14:46Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47279736437",
+  "at": "2026-12-05T05:36:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47484603726",
   "repos": [
     "agent-13ea30-723",
     "agent-1649cd-4200",
@@ -28,11 +28,137 @@
     "hivepunk-91",
     "bee-self-test"
   ],
-  "files": 202,
-  "skills": 99,
-  "commands": 14,
-  "packages": 65,
-  "failures": [],
+  "files": 221,
+  "skills": 100,
+  "commands": 16,
+  "packages": 77,
+  "failures": [
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "pip3: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "pip3: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "pip3: no expected source repository recorded for pypi:pip3 in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no expected source repository recorded for pypi:install in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: no expected source repository recorded for pypi:python in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "pip: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no expected source repository recorded for pypi:install in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "python: no expected source repository recorded for pypi:python in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "pip: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:66",
+      "command": "The words after `pip install` / `pip3 install` / `python -m pip install`, or None when it is not one.",
+      "reason": "install: no expected source repository recorded for pypi:install in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:135",
+      "command": "npm install without --offline:",
+      "reason": "without: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:135",
+      "command": "npm install without --offline:",
+      "reason": "without: no expected source repository recorded for npm:without in scripts/install-sources.json"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:141",
+      "command": "pip install without --no-index:",
+      "reason": "without: no version or commit pin"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:141",
+      "command": "pip install without --no-index:",
+      "reason": "without: not on PyPI (simple API answered 404)"
+    },
+    {
+      "at": "bee-self-test:scripts/outside_stages.py:141",
+      "command": "pip install without --no-index:",
+      "reason": "without: no expected source repository recorded for pypi:without in scripts/install-sources.json"
+    }
+  ],
   "warnings": [
     {
       "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:65",
