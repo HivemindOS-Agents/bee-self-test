@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hf-trending-audit",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "07499fca08942e9a71b2cb74c31db0ec20652e6b",
-  "tree": "8d81925ffed844516be463102c883d163490be08",
-  "check_sha256": "f98d0da8152cafaa0c10aec7322a1d7c2f1d8ee958818310524e981095dcc4ec",
-  "at": "2026-12-05T11:00:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47512192380",
-  "tail": "ok   wrong request URL exits 2\nok   row_count fixture actually changed\nok   row_count mismatch exits 2\nok   row_count mismatch raises\nok   manifest row_count mismatch exits 2\nok   missing required field exits 2\nok   missing file exits 2\nSELF-TEST PASSED",
+  "sha": "48efdd09178933c83923fed8013441df114acefb",
+  "tree": "21f09ba0828894913d49dd342b4de8e7a26b7d24",
+  "check_sha256": "dc20e82cc7a3ad907223d3483f0d9cd9c1a26f796379a28c6e6ea458525ded49",
+  "at": "2026-12-05T19:45:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47561332900",
+  "tail": "ok   diff new count\nok   diff dropped count\nFAIL diff changed count\nFAIL diff unchanged null-score row\nok   diff provenance url\nok   out-of-order dates raise\nok   wrong source raises\nSELF-TEST FAILED (2)",
   "gates": {
     "v": 1,
-    "commit": "07499fca08942e9a71b2cb74c31db0ec20652e6b",
+    "commit": "48efdd09178933c83923fed8013441df114acefb",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47512192380",
-    "tested_sha": "07499fca08942e9a71b2cb74c31db0ec20652e6b",
-    "check_from": "base",
-    "base_sha": "05657f6712957221838c874212ebaaf394a6eb9d",
-    "check_sha256": "f98d0da8152cafaa0c10aec7322a1d7c2f1d8ee958818310524e981095dcc4ec",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47561332900",
+    "tested_sha": "48efdd09178933c83923fed8013441df114acefb",
+    "check_from": "none",
+    "base_sha": "07499fca08942e9a71b2cb74c31db0ec20652e6b",
+    "check_sha256": "dc20e82cc7a3ad907223d3483f0d9cd9c1a26f796379a28c6e6ea458525ded49",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-05T11:16:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
