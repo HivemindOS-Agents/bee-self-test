@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "texel-skills-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
-  "tree": "7e7339fd86bdc751d531b61cccd4338375571d23",
-  "check_sha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c",
-  "at": "2026-12-05T10:42:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47510759353",
-  "tail": "FAIL: shipped agent-app.json exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 17/18 checks passed",
+  "sha": "48ccea6d014cb98047af2820e80b3c539fd54622",
+  "tree": "667203832c36657decb7aed8bb332628f78e5861",
+  "check_sha256": "d445b26bffb132086f56d09b5fcd9c4e51f865766438027a54fc5581b5bd1820",
+  "at": "2026-12-05T11:15:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47513525946",
+  "tail": "ok: shipped agent-app.json is thirdParty Texel (trailing newline stripped)\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 18/18 checks passed",
   "gates": {
     "v": 1,
-    "commit": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
+    "commit": "48ccea6d014cb98047af2820e80b3c539fd54622",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -25,26 +25,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47510759353",
-    "tested_sha": "dd8a723d09e1d7118dc0c12fd4622d653c57d058",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47513525946",
+    "tested_sha": "48ccea6d014cb98047af2820e80b3c539fd54622",
+    "check_from": "same-change",
     "base_sha": "8191ea37c8f241c6318faf89cb0cab978745ff04",
-    "check_sha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c",
-    "check_edited": false,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "check_sha256": "d445b26bffb132086f56d09b5fcd9c4e51f865766438027a54fc5581b5bd1820",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T10:58:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
