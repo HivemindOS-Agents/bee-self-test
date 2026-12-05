@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "oak-pinned-dataset-builder",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "50f7aeaade971cee236511a6f28ef245f46de25c",
+  "tree": "0ef86f5fd3259c292f74be222040b9be1946b998",
+  "check_sha256": "4d05e04b3b0f3be3ce69539474598edaea90871f574a1cfde1ebadbeac0290f9",
+  "at": "2026-12-05T00:23:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47453937912",
+  "tail": "Traceback (most recent call last):\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/oak-pinned-dataset-builder/self_test.py\", line 52, in main\n    check(codes(b.build_manifest([1])) == [\"not_an_object\"], \"non-object flagged\")\n                ~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/oak-pinned-dataset-builder/oak_pinned_dataset_builder.py\", line 62, in build_manifest\n    fixture = dict(FIXTURE if fixture is None else fixture)\nTypeError: object is not iterable\nCannot convert dictionary update sequence element #0 to a sequence",
+  "gates": {
+    "v": 1,
+    "commit": "50f7aeaade971cee236511a6f28ef245f46de25c",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/oak-pinned-dataset-builder/dataset-out/manifest.json",
+        "namedIn": "tools/oak-pinned-dataset-builder/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/oak-pinned-dataset-builder/dataset-out/README.md",
+        "namedIn": "tools/oak-pinned-dataset-builder/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47453937912",
+    "tested_sha": "50f7aeaade971cee236511a6f28ef245f46de25c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "4d05e04b3b0f3be3ce69539474598edaea90871f574a1cfde1ebadbeac0290f9",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
