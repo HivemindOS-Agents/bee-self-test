@@ -1,0 +1,28 @@
+{
+ "app": "310-qwen-backlog-check",
+ "app_hash": "b46e216dccab75278635f6c9ef8c8b0d9efff1bdd3ff83f0a18ed69e33312e28",
+ "at": "2026-12-05T07:48:18Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "24af22051cbc9c1d13001494812d037fa5939cbb",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\n  \"ask\": \"https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28\",\n  \"date\": \"2026-12-04\",\n  \"has_newer_release\": false,\n  \"known_releases\": [\n    {\n      \"name\": \"Qwen2.5-7B-Instruct\",\n      \"version\": [\n        2,\n        5\n      ]\n    },\n    {\n      \"name\": \"Qwen2.5-14B-Instruct\",\n      \"version\": [\n        2,\n        5\n      ]\n    },\n    {\n      \"name\": \"Qwen3-8B\",\n      \"version\": [\n        3,\n        0\n      ]\n    },\n    {\n      \"name\": \"Qwen3-32B\",\n      \"version\": [\n        3,\n        0\n      ]\n    }\n  ],\n  \"live_check\": \"UNKNOWN\",\n  \"newer_releases\": [],\n  \"note\": \"Offline check against local snapshot only; live discussion 28 not checked, no scores claimed.\",\n  \"offline\": true,\n  \"opportunity_id\": \"opp-310-35\",\n  \"qwen_entries\": [\n    {\n      \"name\": \"Qwen2.5-7B-Instruct\",\n      \"version\": \"2.5\"\n    },\n    {\n      \"name\": \"Qwen model (version unspecified)\"\n    }\n  ],\n  \"qwen_found\": true,\n  \"qwen_versions\": [\n    [\n      2,\n      5\n    ],\n    [\n      2,\n      5\n    ],\n    [\n      7\n    ]\n  ],\n  \"status_file\": \"status-2026-12-04.json\"\n}\n",
+   "out_sha256": "9cb334ae4aef414d99fbad6b268df9e5e6649a7a40427595f77f80e6480bc4eb",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/discussions/28"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 115,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47495818931",
+ "v": 1
+}
