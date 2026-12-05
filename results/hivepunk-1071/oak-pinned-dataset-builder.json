@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "oak-pinned-dataset-builder",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "50f7aeaade971cee236511a6f28ef245f46de25c",
-  "tree": "0ef86f5fd3259c292f74be222040b9be1946b998",
+  "sha": "2378324344bfff6c55de3f5c5f83ef7d88de748d",
+  "tree": "470c94879c7d6a1d1820679df7671c5e13168c5d",
   "check_sha256": "4d05e04b3b0f3be3ce69539474598edaea90871f574a1cfde1ebadbeac0290f9",
-  "at": "2026-12-05T00:23:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47453937912",
-  "tail": "Traceback (most recent call last):\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/oak-pinned-dataset-builder/self_test.py\", line 52, in main\n    check(codes(b.build_manifest([1])) == [\"not_an_object\"], \"non-object flagged\")\n                ~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/oak-pinned-dataset-builder/oak_pinned_dataset_builder.py\", line 62, in build_manifest\n    fixture = dict(FIXTURE if fixture is None else fixture)\nTypeError: object is not iterable\nCannot convert dictionary update sequence element #0 to a sequence",
+  "at": "2026-12-05T00:55:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47457828697",
+  "tail": "ok: README.md on disk matches rendered\nok: CLI writes dataset exit 0\nok: CLI manifest file exists\nok: CLI with no args uses dataset-out under cwd-relative path\nok: CLI exits 2 on two args\nok: CLI exits 2 on unknown flag\n\nResults: 21/21 checks passed",
   "gates": {
     "v": 1,
-    "commit": "50f7aeaade971cee236511a6f28ef245f46de25c",
+    "commit": "2378324344bfff6c55de3f5c5f83ef7d88de748d",
     "refused": false,
     "d1": [
       {
@@ -34,26 +34,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47453937912",
-    "tested_sha": "50f7aeaade971cee236511a6f28ef245f46de25c",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47457828697",
+    "tested_sha": "2378324344bfff6c55de3f5c5f83ef7d88de748d",
+    "check_from": "base",
+    "base_sha": "50f7aeaade971cee236511a6f28ef245f46de25c",
     "check_sha256": "4d05e04b3b0f3be3ce69539474598edaea90871f574a1cfde1ebadbeac0290f9",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T00:38:31Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
