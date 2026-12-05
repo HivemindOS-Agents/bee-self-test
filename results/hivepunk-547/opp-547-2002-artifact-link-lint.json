@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "opp-547-2002-artifact-link-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
+  "tree": "5140cd509b22393aa4c699fcc343891f0d2adb43",
+  "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
+  "at": "2026-12-05T19:55:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47562303606",
+  "tail": "FAIL: sample-valid ['duplicate-url-global:https://example.com/page:ARTIFACTS.md,README.md', 'duplicate-url-global:https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-\nFAIL: good-valid ['duplicate-url-global:https://example.com/page:ARTIFACTS.md,README.md', 'duplicate-url-global:https://huggingface.co/datasets/hivepunk-547-db38b7a4/opp-547-2002-artifact-link-lint-v1\nFAIL: render-markdown # Artifact link lint\nV\nPASS: render-problems\nFAIL: cli-files (1, '', 'Traceback (most recent call last):\\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-2002-artifac')\nPASS: cli-default\nPASS: readme-usage-untested\nFAIL: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47562303606",
+    "tested_sha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
