@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-opp-547-2001-hf-manifest-lint-dc0318d",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-05T18:56:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47556590130",
+  "set_sha256": "e3992389962bff5551271b7b4d688823107ddbbea1e77ce4ee0cbe9ed82dafdd",
+  "sealed_at": "2026-12-05T16:36:42Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "e3992389962bff5551271b7b4d688823107ddbbea1e77ce4ee0cbe9ed82dafdd",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
