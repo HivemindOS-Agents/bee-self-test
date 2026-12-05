@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "agent-app-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "40da024fa3d43451872e895726dc9b072951ff90",
-  "tree": "6492d83f4d7bf5dd173984062178d142c732b56b",
+  "sha": "225c12caf97a154ee015d6aa922a2bd04bc2adb2",
+  "tree": "37b93b27eac51af003bef79dbda9d24d3143afcb",
   "check_sha256": "8ad9a48fd4731b08ab3f35dbcd402622b4c25f4854f3e4232a411421fe6ab316",
-  "at": "2026-12-05T23:11:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47581001706",
-  "tail": "ok: missing file returns an error\nok: CLI missing file exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two positional args\nok: CLI --json clean shape\nFAIL: CLI --json findings shape\n\nResults: 26/27 checks passed",
+  "at": "2026-12-05T23:44:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47584001815",
+  "tail": "ok: missing file returns an error\nok: CLI missing file exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two positional args\nok: CLI --json clean shape\nok: CLI --json findings shape\n\nResults: 27/27 checks passed",
   "gates": {
     "v": 1,
-    "commit": "40da024fa3d43451872e895726dc9b072951ff90",
+    "commit": "225c12caf97a154ee015d6aa922a2bd04bc2adb2",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47581001706",
-    "tested_sha": "40da024fa3d43451872e895726dc9b072951ff90",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47584001815",
+    "tested_sha": "225c12caf97a154ee015d6aa922a2bd04bc2adb2",
+    "check_from": "base",
+    "base_sha": "40da024fa3d43451872e895726dc9b072951ff90",
     "check_sha256": "8ad9a48fd4731b08ab3f35dbcd402622b4c25f4854f3e4232a411421fe6ab316",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T23:26:47Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
