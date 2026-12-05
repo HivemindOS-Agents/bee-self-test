@@ -3,15 +3,15 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "e959ae03f9a1bd6e1a7337a6deb928bfbb463d85",
-  "tree": "96fff901eddb45591cf40f4b7905648343e0ff52",
+  "sha": "20f63ad28b9e68b35a72d60866a8676953d10a77",
+  "tree": "d573971178392b16cead983fbe64efcf15f3a3af",
   "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
-  "at": "2026-12-05T21:50:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47573423614",
+  "at": "2026-12-05T23:31:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47582854060",
   "tail": "PASS: render-markdown\nPASS: render-problems\nFAIL: cli-files (2, '', 'error: cannot read /home/runner/work/bee-self-test/bee-self-test/work/tools/opp-547-2002-artifact-link-lint/ARTIFACTS.md')\nPASS: cli-default\nPASS: readme-usage-untested\nFAIL: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "e959ae03f9a1bd6e1a7337a6deb928bfbb463d85",
+    "commit": "20f63ad28b9e68b35a72d60866a8676953d10a77",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47573423614",
-    "tested_sha": "e959ae03f9a1bd6e1a7337a6deb928bfbb463d85",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47582854060",
+    "tested_sha": "20f63ad28b9e68b35a72d60866a8676953d10a77",
     "check_from": "none",
     "base_sha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
     "check_sha256": "079bc520ba6a5db6ee8a27e4dbdf3360c0df69ad7db47a221b40a046b436be32",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T22:06:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
