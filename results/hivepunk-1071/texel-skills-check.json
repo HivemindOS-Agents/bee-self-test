@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "texel-skills-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "6af37a0961da8b1fbf2d305f3035b9a39c537d6d",
-  "tree": "0e89b9488ad55d12b91c91791cd817675af6677d",
+  "sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
+  "tree": "90e8391dbb2eda6f044d8b806faf2e4fab5f45da",
   "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
-  "at": "2026-12-05T16:03:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47539741997",
-  "tail": "FAIL: shipped agent-app.json is exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 17/18 checks passed",
+  "at": "2026-12-05T16:35:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47542923762",
+  "tail": "ok: shipped agent-app.json is exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 18/18 checks passed",
   "gates": {
     "v": 1,
-    "commit": "6af37a0961da8b1fbf2d305f3035b9a39c537d6d",
+    "commit": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -25,26 +25,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47539741997",
-    "tested_sha": "6af37a0961da8b1fbf2d305f3035b9a39c537d6d",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47542923762",
+    "tested_sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
+    "check_from": "base",
     "base_sha": "48ccea6d014cb98047af2820e80b3c539fd54622",
     "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T16:18:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
