@@ -1,0 +1,28 @@
+{
+ "app": "667-kyber-poseidon-troy",
+ "app_hash": "fd73afc88934c38afc21ef90082c1f55983143b141b4a1e580e97c748df86378",
+ "at": "2026-12-05T09:48:38Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+ "commit": "f82485a532f1a60e49a9944377b0a34d43592780",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "NOT_READ: token-in/token-out/amount-in unknown; refusing to guess addresses. Provide verified addresses via CLI.\nchain_id=99901 chain=elysium url_would_be=https://zap-api.kyberswap.com/elysium/api/v1/routes\n",
+   "out_sha256": "1179d730e858cfd318e47a60ba2805a44b8d39ae27aea5a457003ec9e1d64c82",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 404,
+   "url": "https://zap-api.kyberswap.com/elysium/api/v1/routes"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 65,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47506066220",
+ "v": 1
+}
