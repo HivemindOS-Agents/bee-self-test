@@ -1,0 +1,28 @@
+{
+ "app": "1071-cursor-restore-retry",
+ "app_hash": "78c0d01860a16ce31b5430aa2a1524ba0f4c275fb4ac85b55dd78c0dbf6f13dc",
+ "at": "2026-12-05T07:48:34Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "24af22051cbc9c1d13001494812d037fa5939cbb",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "input.txt: ok\ncompleted: True\nretry_count: 2 (max_attempt=2)\nlast_marker: sync-done\nsource: saved-export 2026-12-03 cursor login restore log\nexit code would be: 0\n",
+   "out_sha256": "5297815557bc94275bf63bcdfd949edc3eddd6251db36b8774b5019ef3b9c6e2",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": null,
+   "url": "https://www.gnu.org/software/grep/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 411,
+ "reviewer_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47495814937",
+ "v": 1
+}
