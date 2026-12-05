@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "agent-app-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "40da024fa3d43451872e895726dc9b072951ff90",
+  "tree": "6492d83f4d7bf5dd173984062178d142c732b56b",
+  "check_sha256": "8ad9a48fd4731b08ab3f35dbcd402622b4c25f4854f3e4232a411421fe6ab316",
+  "at": "2026-12-05T23:11:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47581001706",
+  "tail": "ok: missing file returns an error\nok: CLI missing file exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two positional args\nok: CLI --json clean shape\nFAIL: CLI --json findings shape\n\nResults: 26/27 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "40da024fa3d43451872e895726dc9b072951ff90",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47581001706",
+    "tested_sha": "40da024fa3d43451872e895726dc9b072951ff90",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "8ad9a48fd4731b08ab3f35dbcd402622b4c25f4854f3e4232a411421fe6ab316",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
