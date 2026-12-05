@@ -1,0 +1,47 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "opp-547-1233-nomad-release-checker",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "cf12da0e2726d3317a298a07959707f688bc5459",
+  "tree": "7dc374f2cba43a58b2d35d01eb520eab34ad50ca",
+  "check_sha256": "9622cd6630f70df2687090acc1d865ea8ca598dd09efa9aaf62e5753b2e772e0",
+  "at": "2026-12-05T01:28:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47461566043",
+  "tail": "PASS: render\nPASS: synth-latest-sorted\nPASS: duplicate-flagged\nPASS: bad-flagged\nPASS: readme-disclosure-first-under-title\nPASS: agent-app-thirdparty\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "cf12da0e2726d3317a298a07959707f688bc5459",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "pass",
+    "third_party": [
+      "Nomad"
+    ],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47461566043",
+    "tested_sha": "cf12da0e2726d3317a298a07959707f688bc5459",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "9622cd6630f70df2687090acc1d865ea8ca598dd09efa9aaf62e5753b2e772e0",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
