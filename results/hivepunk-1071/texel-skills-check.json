@@ -3,15 +3,15 @@
   "tool": "texel-skills-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "aa13e7ce3066fc9925754ece27fbc3d94b8d6377",
-  "tree": "2baa7ad74048ecda44ed0895a7cee3ea21240ffd",
+  "sha": "2a4f9aab17f9c8e7986e208076418ddcc3d90ad4",
+  "tree": "9663d9d100f20a35187b7fe6bd89972ef70a75bd",
   "check_sha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c",
-  "at": "2026-12-05T03:52:52Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47475617887",
+  "at": "2026-12-05T04:08:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47477017146",
   "tail": "FAIL: shipped agent-app.json exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 17/18 checks passed",
   "gates": {
     "v": 1,
-    "commit": "aa13e7ce3066fc9925754ece27fbc3d94b8d6377",
+    "commit": "2a4f9aab17f9c8e7986e208076418ddcc3d90ad4",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -26,8 +26,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47475617887",
-    "tested_sha": "aa13e7ce3066fc9925754ece27fbc3d94b8d6377",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47477017146",
+    "tested_sha": "2a4f9aab17f9c8e7986e208076418ddcc3d90ad4",
     "check_from": "none",
     "base_sha": "8191ea37c8f241c6318faf89cb0cab978745ff04",
     "check_sha256": "7b93d6d90d2eced4eae5ad47898f6e144830e94552bdd5491c5fb2f94d8d083c",
@@ -43,8 +43,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T04:07:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
