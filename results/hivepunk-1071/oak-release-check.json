@@ -3,15 +3,15 @@
   "tool": "oak-release-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "7992b1ecf91cfc50c4637982de4c8266d96bc6b5",
-  "tree": "2fed40e6119b5f3b6b7c6612c969863fdb6e4ad0",
+  "sha": "aba6601d5f18cc5ead75b831f3b51629eb0604a1",
+  "tree": "a3c4289d70501694d869b62d09b971d7df0cb6b8",
   "check_sha256": "6a96a4a4e4505a539107601bda55d06afad47a7652327372f4ef6213a34e319c",
-  "at": "2026-12-05T12:22:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47519293683",
+  "at": "2026-12-05T14:43:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47532075010",
   "tail": "FAIL: shipped agent-app.json is exactly thirdParty Oak\nok: non-object agent-app.json is INVALID_FORMAT, no crash\nok: missing README is INVALID_FORMAT, no crash\nok: missing folder fails without crash\nok: CLI wrong exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 15/16 checks passed",
   "gates": {
     "v": 1,
-    "commit": "7992b1ecf91cfc50c4637982de4c8266d96bc6b5",
+    "commit": "aba6601d5f18cc5ead75b831f3b51629eb0604a1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -26,8 +26,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47519293683",
-    "tested_sha": "7992b1ecf91cfc50c4637982de4c8266d96bc6b5",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47532075010",
+    "tested_sha": "aba6601d5f18cc5ead75b831f3b51629eb0604a1",
     "check_from": "none",
     "base_sha": "1bdb0471dea1e52123f6d436570a853db4a69033",
     "check_sha256": "6a96a4a4e4505a539107601bda55d06afad47a7652327372f4ef6213a34e319c",
@@ -43,8 +43,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-05T12:37:31Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
