@@ -1,0 +1,28 @@
+{
+ "app": "411-hive-receipt-validator",
+ "app_hash": "ab50aefcfbf8d4a6dcae79e242721aa930b3481ed234c66f98e794eade5a0d39",
+ "at": "2026-12-05T08:48:35Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "031ce9bc08a30214690173a39e56dc9e18a389e5",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "valid: 3 receipt(s) passed\n",
+   "out_sha256": "c752f80ac6bbc15c27384235d31e93472344a7b706cae46142e262d5b7821530",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 425,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47500930265",
+ "v": 1
+}
