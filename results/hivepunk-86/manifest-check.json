@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "manifest-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "3113a74a667e9f598bb85a29aee2fb2caedc0187",
+  "tree": "e88d30fefa5bf2f7739f840456a3cbada91ec1d6",
+  "check_sha256": "7110a6d76e6336a2ccaf65269533a46bc535f07122ebfa366a04d0177455f699",
+  "at": "2026-12-06T02:37:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47599164719",
+  "tail": "ok  36. CLI malformed JSON exits 2\nok  37. CLI missing file exits 2\nok  38. CLI no args exits 2\nok  39. CLI two file args exits 2\nok  40. CLI never reads stdin (no args + stdin still exits 2)\nok  41. CLI ignores stdin when file given\nok  42. CLI unknown flag treated as missing file exits 2\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "3113a74a667e9f598bb85a29aee2fb2caedc0187",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/manifest-check/out/a.mcp.json",
+        "namedIn": "tools/manifest-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/manifest-check/out/b.mcp.json",
+        "namedIn": "tools/manifest-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47599164719",
+    "tested_sha": "3113a74a667e9f598bb85a29aee2fb2caedc0187",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "7110a6d76e6336a2ccaf65269533a46bc535f07122ebfa366a04d0177455f699",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
