@@ -3,15 +3,15 @@
   "tool": "artifacts-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "e18219597e6c79456a235656b7d1e03ff879fc7c",
-  "tree": "acd22eecc231003ed975626f0dfe7a0cc45d1a8b",
+  "sha": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
+  "tree": "17e2df679e4784a7d5492b2c9e08ccce1a8c9c7d",
   "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
-  "at": "2026-12-06T21:24:20Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47703655802",
+  "at": "2026-12-06T22:29:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47710363700",
   "tail": "ok: empty list is EMPTY_LIST, no crash\nok: missing list file is MISSING_LIST, no crash\nok: CLI missing list exit 1, no traceback\nok: CLI exits 2 with no args\nok: CLI exits 2 on three args\nok: CLI exits 2 on --help\n\nResults: 14/14 checks passed",
   "gates": {
     "v": 1,
-    "commit": "e18219597e6c79456a235656b7d1e03ff879fc7c",
+    "commit": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47703655802",
-    "tested_sha": "e18219597e6c79456a235656b7d1e03ff879fc7c",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47710363700",
+    "tested_sha": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
     "check_from": "base",
-    "base_sha": "1a82e561e55924fa2ee2c96aa3e6efa221f33941",
+    "base_sha": "e18219597e6c79456a235656b7d1e03ff879fc7c",
     "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T21:39:56Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
