@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "live-check-ledger",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
-  "tree": "1a9ca089307fe2d813df89c1e8dac25180f846de",
+  "sha": "0e7611da63a9db3d980a711ec7e4cf75d3f4a9cb",
+  "tree": "39e79518540da03aab99cdf5d03e704d512c08a1",
   "check_sha256": "5add11ffba5d4706100633d174b829118b0f25feac479fa8060c7480727eefbb",
-  "at": "2026-12-06T17:09:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47677352528",
-  "tail": "ok   6. summary rejected bad code\nok   7. summary rejected ftp\nok   8. summary rejected malformed\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/self_test.py\", line 49, in <module>\n    merged = mg.run_merge(LEDGER, OTHER) if hasattr(mg, \"run_merge\") else None\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^\nTypeError: run_merge() takes 1 positional argument but 2 were given",
+  "at": "2026-12-06T18:11:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47683624513",
+  "tail": "ok  50. CLI unknown flag exits 2 empty stdout\nok  51. CLI min>max exits 2 empty stdout\nok  52. stdin not read exits 2\nok  53. stdin ignored when file given\nok  54. no writes after CLI cases\nok  55. ledger_summary CLI still works\nok  56. merge CLI duplicate exits 2 empty stdout\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
+    "commit": "0e7611da63a9db3d980a711ec7e4cf75d3f4a9cb",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47677352528",
-    "tested_sha": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47683624513",
+    "tested_sha": "0e7611da63a9db3d980a711ec7e4cf75d3f4a9cb",
+    "check_from": "base",
     "base_sha": "c25e3ed22182d7e6bdef409b3af3a5dcc0514de0",
     "check_sha256": "5add11ffba5d4706100633d174b829118b0f25feac479fa8060c7480727eefbb",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T17:39:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
