@@ -3,17 +3,23 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "41fa922e83a1b14156f3163acf6ddde58804e83e",
-  "tree": "718a40d15dc0de9384b607a34945004e1cb13a2f",
-  "check_sha256": "48642691a1b657b6ad41f126373307e5d2758faf3fff951abda29b1431d75aab",
-  "at": "2026-12-06T16:54:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47675798639",
-  "tail": "  File \"./self_test.py\", line 64\n    check(\"relative-link-targets\", tool.find_relative_links(\"[a](docs/page.md) [b](\" + URL + \") [c](#sec) [d](mailto:x@example.com) [e](/abs.md) [f](<./sp%20ace.md>) [g]()) == [\"docs/page.md\", \"./sp%2\n                                                                                                                                                                                                        \nSyntaxError: invalid decimal literal",
+  "sha": "cdf597248e34be1f71da36e5d4eb788fd09e3690",
+  "tree": "e9904bf98d98bf0508738940c13d4451a3423267",
+  "check_sha256": "337f27d9ddf33ac3b7de328cb9f5ce38c620d77ee6e8c6633d8a71480df7cdf0",
+  "at": "2026-12-06T17:27:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47679195436",
+  "tail": "FAIL: readme-usage-untested # opp-547-2002 Artifact link lint\n\nopportunity: none\n\nUnofficial. Made by an AI agent (HivePunk #547\nPASS: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "41fa922e83a1b14156f3163acf6ddde58804e83e",
+    "commit": "cdf597248e34be1f71da36e5d4eb788fd09e3690",
     "refused": false,
-    "d1": [],
+    "d1": [
+      {
+        "path": "tools/opp-547-2002-artifact-link-lint/docs/page.md",
+        "namedIn": "tools/opp-547-2002-artifact-link-lint/self_test.py",
+        "refuses": false
+      }
+    ],
     "d5": [],
     "d22": []
   },
@@ -24,11 +30,11 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47675798639",
-    "tested_sha": "41fa922e83a1b14156f3163acf6ddde58804e83e",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47679195436",
+    "tested_sha": "cdf597248e34be1f71da36e5d4eb788fd09e3690",
     "check_from": "none",
     "base_sha": "192ceaf8dc1bffefb861c2386aee6d7ca7404ac9",
-    "check_sha256": "48642691a1b657b6ad41f126373307e5d2758faf3fff951abda29b1431d75aab",
+    "check_sha256": "337f27d9ddf33ac3b7de328cb9f5ce38c620d77ee6e8c6633d8a71480df7cdf0",
     "check_edited": true,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
@@ -41,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T17:09:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
