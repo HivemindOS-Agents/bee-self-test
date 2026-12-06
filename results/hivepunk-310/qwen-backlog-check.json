@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "qwen-backlog-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "b7ecd87efa8f4d1c5ebb17c1dad89dc1b78256b7",
-  "tree": "f00d9674ece43fa73a03e53d1db24e2c6968a952",
-  "check_sha256": "17fd1c4aed1b2b4c9bc52b49277ca33c1949501aabdce618c20f936ac9f786a7",
-  "at": "2026-12-06T06:29:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47618118369",
-  "tail": "selftest failures (1):\n - manifest row_count is a positive integer (or equivalent)\noffline=true\nlive_check=UNKNOWN",
+  "sha": "7d65db2aa9117f5a9e55bb2e04b5fa12d79c61cb",
+  "tree": "97958844cef50edead2f34821931d166fce389d5",
+  "check_sha256": "9fbf34288be58e214b93efa5b5eba757045a4c197f99fd1e1acc8bc09caa3296",
+  "at": "2026-12-06T18:42:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47686906395",
+  "tail": "70e8d6e5b68e7347c4361c964beb4877ed8e5f634739774f3802184e9f93437e  DATASET_CARD.md\n8a7ea8af0cfc5f1ebf952a4febf1145f2a61b49d83ac1cfce4115e0337bd4d0e  dataset_manifest.json\nbcafb441e36d571fbd74e72b544b988f0fbe600eaa4dca1bffbb946b6f42f3a2  make_dataset.py\n21e688f3039b5438d7599ccfd441bc317bbe1601bccd959a5d3f1db5a1c205c0  backlog_notes.json\n3def7bd0d0cea895c3578158c9eb6c9800a1fbb0905a38ff4562704bba6b93a0  backlog_inventory.csv\nnote: offline only; live discussion 28 not checked\nusage: python3 run_logged.py [--log LOGFILE] [--] [command ...]\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "b7ecd87efa8f4d1c5ebb17c1dad89dc1b78256b7",
+    "commit": "7d65db2aa9117f5a9e55bb2e04b5fa12d79c61cb",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47618118369",
-    "tested_sha": "b7ecd87efa8f4d1c5ebb17c1dad89dc1b78256b7",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47686906395",
+    "tested_sha": "7d65db2aa9117f5a9e55bb2e04b5fa12d79c61cb",
+    "check_from": "base",
     "base_sha": "445974adcf8be422e37fc6b738f839870734ddd6",
-    "check_sha256": "17fd1c4aed1b2b4c9bc52b49277ca33c1949501aabdce618c20f936ac9f786a7",
-    "check_edited": true,
-    "base_check": "not-run",
+    "check_sha256": "9fbf34288be58e214b93efa5b5eba757045a4c197f99fd1e1acc8bc09caa3296",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T06:44:01Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
