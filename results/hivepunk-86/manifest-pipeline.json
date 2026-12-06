@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "manifest-pipeline",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1df6e572ed5bfb6f1a7176508cc4af69d1758ef7",
+  "tree": "88be584064d520a25c93f4e1ec40ba23816cf0cb",
+  "check_sha256": "db2efe2bcb35ebd9d470fef06c457acd31e3dc22cbd0fee0faeff712e4f3688f",
+  "at": "2026-12-06T06:44:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47619426711",
+  "tail": "ok  29. CLI empty exits 2 empty stdout\nok  30. CLI missing exits 2 empty stdout\nok  31. CLI no args exits 2 empty stdout\nok  32. CLI two args exits 2 empty stdout\nok  33. stdin not read: no args + stdin exits 2\nok  34. stdin ignored when file given\nok  35. no writes after all CLI cases\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "1df6e572ed5bfb6f1a7176508cc4af69d1758ef7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47619426711",
+    "tested_sha": "1df6e572ed5bfb6f1a7176508cc4af69d1758ef7",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "db2efe2bcb35ebd9d470fef06c457acd31e3dc22cbd0fee0faeff712e4f3688f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
