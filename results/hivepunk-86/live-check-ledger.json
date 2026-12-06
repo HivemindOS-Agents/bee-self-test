@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "live-check-ledger",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
-  "tree": "f9dca98029955bf21c1b9a66a335eca6e3716dc0",
-  "check_sha256": "271481442e55407b6aa713832f61fdc5abb9095e82094939bdcfc1a2f85f19ee",
-  "at": "2026-12-06T10:54:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47640882455",
-  "tail": "Traceback (most recent call last):\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 72 (char 71)\nTraceback (most recent call last):\n    check(\"ok_count excludes 3xx/4xx/5xx\", led.run_ledger(rec(\"https://a.example\", 199, 1) + rec(\"https://b.example\", 500, 1))[\"ok_count\"] == 0)\n                                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/ledger_summary.py\", line 124, in run_ledger\n    return summarize(parse_ledger_text(text))\n                     ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/ledger_summary.py\", line 96, in parse_ledger_text\n    raise ValueError(\"line %d: invalid JSON: %s\" % (lineno, exc))\nValueError: line 1: invalid JSON: Extra data: line 1 column 72 (char 71)",
+  "sha": "630eabc7eb747dd556c04e016e4480dd29d45825",
+  "tree": "408b05afa77ce1b16ba1a1a108ba3241ae942562",
+  "check_sha256": "326bb18f69eb4a409912af7842ebfbce6c4d3d33a92487bd0784ac848ba53d17",
+  "at": "2026-12-06T11:56:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646414718",
+  "tail": "ok  30. CLI empty exits 2 empty stdout\nok  31. CLI missing exits 2 empty stdout\nok  32. CLI no args exits 2 empty stdout\nok  33. CLI two args exits 2 empty stdout\nok  34. stdin not read: no args + stdin exits 2\nok  35. stdin ignored when file given\nok  36. no writes after all CLI cases\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
+    "commit": "630eabc7eb747dd556c04e016e4480dd29d45825",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47640882455",
-    "tested_sha": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "271481442e55407b6aa713832f61fdc5abb9095e82094939bdcfc1a2f85f19ee",
-    "check_edited": null,
-    "base_check": "not-run",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646414718",
+    "tested_sha": "630eabc7eb747dd556c04e016e4480dd29d45825",
+    "check_from": "base",
+    "base_sha": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
+    "check_sha256": "326bb18f69eb4a409912af7842ebfbce6c4d3d33a92487bd0784ac848ba53d17",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T11:24:28Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
