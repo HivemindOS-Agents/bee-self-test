@@ -3,15 +3,15 @@
   "tool": "texel-skills-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
-  "tree": "90e8391dbb2eda6f044d8b806faf2e4fab5f45da",
+  "sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
+  "tree": "c32654ea921e04803436abbe9a2538a42f19b491",
   "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
-  "at": "2026-12-05T16:35:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47542923762",
+  "at": "2026-12-06T14:23:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660511012",
   "tail": "ok: shipped agent-app.json is exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 18/18 checks passed",
   "gates": {
     "v": 1,
-    "commit": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
+    "commit": "bbed4da46485343bb34e06d70ebdd00f17896536",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -26,25 +26,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47542923762",
-    "tested_sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660511012",
+    "tested_sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
     "check_from": "base",
-    "base_sha": "48ccea6d014cb98047af2820e80b3c539fd54622",
+    "base_sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
     "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-05T16:50:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
