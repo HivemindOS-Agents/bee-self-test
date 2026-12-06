@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "artifacts-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ae4ddf809f064e6451846752a18feeba30bd38ed",
+  "tree": "875f3da3107a49c934197b12d7754aadfa3a7aa9",
+  "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
+  "at": "2026-12-06T19:46:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47693499426",
+  "tail": "  File \"./artifacts_check.py\", line 99\n    print(json.dumps({\"ok\": False, \"findings\": [_finding(\"ERROR\", argv[0], str(exc))]})\n         ^\nSyntaxError: '(' was never closed",
+  "gates": {
+    "v": 1,
+    "commit": "ae4ddf809f064e6451846752a18feeba30bd38ed",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/artifacts-check/x/y.txt",
+        "namedIn": "tools/artifacts-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47693499426",
+    "tested_sha": "ae4ddf809f064e6451846752a18feeba30bd38ed",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
