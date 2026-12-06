@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "live-check-ledger",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
+  "tree": "f9dca98029955bf21c1b9a66a335eca6e3716dc0",
+  "check_sha256": "271481442e55407b6aa713832f61fdc5abb9095e82094939bdcfc1a2f85f19ee",
+  "at": "2026-12-06T10:54:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47640882455",
+  "tail": "Traceback (most recent call last):\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 1 column 72 (char 71)\nTraceback (most recent call last):\n    check(\"ok_count excludes 3xx/4xx/5xx\", led.run_ledger(rec(\"https://a.example\", 199, 1) + rec(\"https://b.example\", 500, 1))[\"ok_count\"] == 0)\n                                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/ledger_summary.py\", line 124, in run_ledger\n    return summarize(parse_ledger_text(text))\n                     ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/ledger_summary.py\", line 96, in parse_ledger_text\n    raise ValueError(\"line %d: invalid JSON: %s\" % (lineno, exc))\nValueError: line 1: invalid JSON: Extra data: line 1 column 72 (char 71)",
+  "gates": {
+    "v": 1,
+    "commit": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47640882455",
+    "tested_sha": "1100c9a9e60aba3be155f1c77fd43afd4e44765f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "271481442e55407b6aa713832f61fdc5abb9095e82094939bdcfc1a2f85f19ee",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
