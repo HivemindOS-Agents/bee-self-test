@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "opp-547-2002-artifact-link-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "d315dd45d8d8472acb9a332e8bfdd0bc51020d3e",
-  "tree": "f5dff0edc22aec92b7e11a1f4bd6496fc67fcb07",
+  "sha": "bda08797de025e95ddbf05569a20920cacf202f3",
+  "tree": "c512a6cc902c23f6a9580222d115cc45ccf56c0f",
   "check_sha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd",
-  "at": "2026-12-06T00:04:58Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585787814",
-  "tail": "FAIL: resolve-input-script-dir README.md\nPASS: cli-files\nPASS: cli-files-relative-script-dir\nPASS: cli-default\nPASS: readme-usage-untested\nPASS: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-06T00:37:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588683060",
+  "tail": "PASS: resolve-input-script-dir\nPASS: cli-files\nPASS: cli-files-relative-script-dir\nPASS: cli-default\nPASS: readme-usage-untested\nPASS: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "d315dd45d8d8472acb9a332e8bfdd0bc51020d3e",
+    "commit": "bda08797de025e95ddbf05569a20920cacf202f3",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585787814",
-    "tested_sha": "d315dd45d8d8472acb9a332e8bfdd0bc51020d3e",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588683060",
+    "tested_sha": "bda08797de025e95ddbf05569a20920cacf202f3",
+    "check_from": "same-change",
     "base_sha": "d876f5f3e85bc69a8adf200bfc0e7f4d17514a8a",
     "check_sha256": "9cb5a94e5bf685cade99b53d2c7700400728df89ee8bbf96324f48ce50dca1dd",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T00:19:57Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
