@@ -3,15 +3,15 @@
   "tool": "agent-app-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "d605eab9eddaee6662754087437643c6f5877164",
-  "tree": "3b19d470a16abbb3d9789ca7ab003719d6f927c2",
+  "sha": "177a021a65e667896c217b1ce02d690a2714a613",
+  "tree": "e8b9bee640a3baaf283e0588220d4d75d559df8d",
   "check_sha256": "548acba822a0f4c61b9cd1449198c0f4382ea62067ef3e4d1debe54bc9d68f28",
-  "at": "2026-12-06T10:05:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47636534651",
+  "at": "2026-12-06T11:10:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47642343150",
   "tail": "ok: 5000-level arrays give one finding, no RecursionError\nok: truncated 5000-level arrays give invalid_json, no RecursionError\nok: missing file returns an error\nok: CLI missing file exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two positional args\nok: CLI --json clean shape\nok: CLI --json findings shape\n\nResults: 101/101 checks passed",
   "gates": {
     "v": 1,
-    "commit": "d605eab9eddaee6662754087437643c6f5877164",
+    "commit": "177a021a65e667896c217b1ce02d690a2714a613",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47636534651",
-    "tested_sha": "d605eab9eddaee6662754087437643c6f5877164",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47642343150",
+    "tested_sha": "177a021a65e667896c217b1ce02d690a2714a613",
     "check_from": "base",
-    "base_sha": "f373f6e934ac71b40e4de58725cf66f276f3a66d",
+    "base_sha": "d605eab9eddaee6662754087437643c6f5877164",
     "check_sha256": "548acba822a0f4c61b9cd1449198c0f4382ea62067ef3e4d1debe54bc9d68f28",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T10:21:19Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
