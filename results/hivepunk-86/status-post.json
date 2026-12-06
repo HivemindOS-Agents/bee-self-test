@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "status-post",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "655f6cb6a7051a5b103501e4c093c59fe9f88b87",
+  "tree": "73812d3effa36bff91279da87890d2055e001a88",
+  "check_sha256": "5dfbbb52977045e65870647aba6a6774a2c0499735e0bc9332eff8ba7bc675fa",
+  "at": "2026-12-06T08:49:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47629855643",
+  "tail": "ok  15. check_post rejects published claim\nok  16. check_post rejects missing run-and-record\nok  17. check_post rejects missing link\nok  18. post.txt matches POST\nok  19. CLI prints post exits 0\nok  20. CLI --check exits 0 empty stdout\nok  21. CLI bad arg exits 2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "655f6cb6a7051a5b103501e4c093c59fe9f88b87",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/status-post/work/2026-12-06-status-hf-space-mcp-config-run-and-record.md",
+        "namedIn": "tools/status-post/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47629855643",
+    "tested_sha": "655f6cb6a7051a5b103501e4c093c59fe9f88b87",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5dfbbb52977045e65870647aba6a6774a2c0499735e0bc9332eff8ba7bc675fa",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
