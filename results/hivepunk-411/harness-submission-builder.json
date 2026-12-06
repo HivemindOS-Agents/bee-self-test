@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "harness-submission-builder",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "0d5e61ee97517e894c6133b011d3b6ea9308d5d3",
+  "tree": "3406b8ff97b97d6affde22752811b6b68c14dbac",
+  "check_sha256": "39e9523420d8f9e60ca4b5d623cf73719b1b8ab9b708a407942c31af4a6e434c",
+  "at": "2026-12-06T13:45:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47656850296",
+  "tail": "ok   CLI missing out-dir exits 2\nok   CLI bad JSON exits 2\nok   real flags\nok   README commands match real CLI flags\nok   README has commands\nok   checker accepts good README\nok   checker flags misspelled flag\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "0d5e61ee97517e894c6133b011d3b6ea9308d5d3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47656850296",
+    "tested_sha": "0d5e61ee97517e894c6133b011d3b6ea9308d5d3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "39e9523420d8f9e60ca4b5d623cf73719b1b8ab9b708a407942c31af4a6e434c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
