@@ -3,15 +3,15 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "240133bc7da6db75ac208d3d80fbdce33a84c563",
-  "tree": "de6f8cae12e33d71c80b0d0fc3de55da797e15b3",
+  "sha": "4300d985ba0c0e25418575ecdcacdc1db51689b1",
+  "tree": "f5fda8e1119dec2f5640bd452190c068a88d3a05",
   "check_sha256": "337f27d9ddf33ac3b7de328cb9f5ce38c620d77ee6e8c6633d8a71480df7cdf0",
-  "at": "2026-12-06T19:39:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47692723950",
+  "at": "2026-12-06T20:43:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47699321573",
   "tail": "PASS: cli-files\nPASS: cli-files-relative-script-dir\nPASS: cli-default\nPASS: cli-json\nPASS: readme-usage-untested\nPASS: artifacts-dataset\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "240133bc7da6db75ac208d3d80fbdce33a84c563",
+    "commit": "4300d985ba0c0e25418575ecdcacdc1db51689b1",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47692723950",
-    "tested_sha": "240133bc7da6db75ac208d3d80fbdce33a84c563",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47699321573",
+    "tested_sha": "4300d985ba0c0e25418575ecdcacdc1db51689b1",
     "check_from": "base",
-    "base_sha": "cd68f726a83ce2ec248958d14fe4dfab82f78e2f",
+    "base_sha": "240133bc7da6db75ac208d3d80fbdce33a84c563",
     "check_sha256": "337f27d9ddf33ac3b7de328cb9f5ce38c620d77ee6e8c6633d8a71480df7cdf0",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T19:54:52Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
