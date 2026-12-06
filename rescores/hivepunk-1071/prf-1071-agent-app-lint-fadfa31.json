@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-agent-app-lint-fadfa31",
+  "result": "REPRODUCED",
+  "observed": "passed, 101/101",
+  "scorerCommit": "fadfa311889450fb11dba72e9a52805016bad65c",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-06T13:48:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47657071565",
+  "set_sha256": "548acba822a0f4c61b9cd1449198c0f4382ea62067ef3e4d1debe54bc9d68f28",
+  "sealed_at": "2026-12-06T13:18:52Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "548acba822a0f4c61b9cd1449198c0f4382ea62067ef3e4d1debe54bc9d68f28",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
