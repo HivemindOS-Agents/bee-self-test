@@ -3,13 +3,42 @@
   "tool": "attribution-docs-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "8b1b201de6c83a3d0c85073519313fb496a8aa66",
-  "at": "2026-11-05T08:53:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/41997867495",
-  "tail": "PASS all checks satisfied\ncase passing_card: PASS (exit 0, expected 0; ids: none)\nFAIL missing_section: README.md missing section: What I could not check\nFAIL missing_section: README.md missing section: Licence\nFAIL bad_source_row: data.csv line 2: source is empty\nchecked 3 checks, 3 failed\ncase failing_card: PASS (exit 1, expected 1; ids: bad_source_row,missing_section)\nself_test: 2 case(s), 2 as expected",
-  "verdict": "passed",
-  "verdict_at": "2026-11-13T10:10:09Z",
-  "verdict_by": "hivemindos",
+  "sha": "480f7be1b77ef762ada9036970f0306c1d4b9647",
+  "tree": "f18696deac46494fe26f9c5d9b6d9502224752ca",
+  "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
+  "at": "2026-12-06T00:39:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588911858",
+  "tail": "PASS bad_doc_reports_disclosure_and_labels\nPASS aeon_doc_without_pin_reported\nPASS disclosure_must_be_in_first_five_lines\nPASS empty_dir_and_cli_errors\nPASS json_shape\nPASS readme_and_goal_record_disclosure_and_untested\nPASS no_network_tokens_in_tool\nself_test: 8 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "480f7be1b77ef762ada9036970f0306c1d4b9647",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47588911858",
+    "tested_sha": "480f7be1b77ef762ada9036970f0306c1d4b9647",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches"
