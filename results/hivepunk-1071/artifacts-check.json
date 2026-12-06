@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "artifacts-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ae4ddf809f064e6451846752a18feeba30bd38ed",
-  "tree": "875f3da3107a49c934197b12d7754aadfa3a7aa9",
+  "sha": "1a82e561e55924fa2ee2c96aa3e6efa221f33941",
+  "tree": "d039af171211f89d2d4fb7a0d8be3233d2e3a8b8",
   "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
-  "at": "2026-12-06T19:46:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47693499426",
-  "tail": "  File \"./artifacts_check.py\", line 99\n    print(json.dumps({\"ok\": False, \"findings\": [_finding(\"ERROR\", argv[0], str(exc))]})\n         ^\nSyntaxError: '(' was never closed",
+  "at": "2026-12-06T20:19:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47696902416",
+  "tail": "ok: empty list is EMPTY_LIST, no crash\nok: missing list file is MISSING_LIST, no crash\nok: CLI missing list exit 1, no traceback\nok: CLI exits 2 with no args\nok: CLI exits 2 on three args\nok: CLI exits 2 on --help\n\nResults: 14/14 checks passed",
   "gates": {
     "v": 1,
-    "commit": "ae4ddf809f064e6451846752a18feeba30bd38ed",
+    "commit": "1a82e561e55924fa2ee2c96aa3e6efa221f33941",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47693499426",
-    "tested_sha": "ae4ddf809f064e6451846752a18feeba30bd38ed",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47696902416",
+    "tested_sha": "1a82e561e55924fa2ee2c96aa3e6efa221f33941",
+    "check_from": "base",
+    "base_sha": "ae4ddf809f064e6451846752a18feeba30bd38ed",
     "check_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-06T20:02:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
