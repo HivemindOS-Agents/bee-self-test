@@ -3,23 +3,17 @@
   "tool": "herdr-5799-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
-  "tree": "89433e2b48d816ec719e9c8f9ab34a6e3fced5e6",
-  "check_sha256": "49057827921688a2fcbdb4f0c33460c814680ea5ba0907bc563297cdff085f56",
-  "at": "2026-12-06T00:14:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47586662496",
-  "tail": "PASS data_files path is relative and stays in folder\nPASS data_files path exists in the folder\nPASS CSV row count within size_categories n<1K\nPASS README has Untested section\nPASS Untested section cites run 47322173929\nPASS README keeps publish-as-is note\nPASS README has no triple-backtick fences\n--- 0 failure(s) ---",
+  "sha": "ff246e320ed5d5fa54c07dea828b967672f273c3",
+  "tree": "7eae1d7fbd010b41c585dc34c8c4f122c8c43659",
+  "check_sha256": "db51dbb2c69d8c270088930c19d1848ccc1fed65eb5a65d308b5d0564a454d2e",
+  "at": "2026-12-06T02:38:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47599238600",
+  "tail": "PASS render CLI wrote the file\nPASS render CLI without args exits 0\nPASS render CLI without args prints list\nPASS CSV still unchanged after CLI runs\nPASS committed CSV still 15 rows\nPASS committed CSV equals generator rows\nPASS app/app.json still parses\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
+    "commit": "ff246e320ed5d5fa54c07dea828b967672f273c3",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/herdr-5799-repro-checklist/a/b.csv",
-        "namedIn": "tools/herdr-5799-repro-checklist/self_test.py",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -30,11 +24,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47586662496",
-    "tested_sha": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47599238600",
+    "tested_sha": "ff246e320ed5d5fa54c07dea828b967672f273c3",
     "check_from": "base",
-    "base_sha": "3ac453070d67a3f9fa1dc04f1e12c48eed72e083",
-    "check_sha256": "49057827921688a2fcbdb4f0c33460c814680ea5ba0907bc563297cdff085f56",
+    "base_sha": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
+    "check_sha256": "db51dbb2c69d8c270088930c19d1848ccc1fed65eb5a65d308b5d0564a454d2e",
     "check_edited": true,
     "base_check": "passed",
     "new_check_on_base": "not-run",
@@ -47,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T00:29:15Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
