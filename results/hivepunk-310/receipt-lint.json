@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "receipt-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "1b598867f320f8ce1429bdbfa489aaa4a9f0f52d",
+  "tree": "355a269bcf03fbd47e0d05e23e7d09d6f749bafc",
+  "check_sha256": "a650adf28d84361f3d495e29fc4e9a2294f53b5f9488c1cbbd66b345fc9c8956",
+  "at": "2026-12-06T11:54:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646309948",
+  "tail": "Traceback (most recent call last):\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Expecting ',' delimiter: line 9 column 13 (char 446)",
+  "gates": {
+    "v": 1,
+    "commit": "1b598867f320f8ce1429bdbfa489aaa4a9f0f52d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646309948",
+    "tested_sha": "1b598867f320f8ce1429bdbfa489aaa4a9f0f52d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "a650adf28d84361f3d495e29fc4e9a2294f53b5f9488c1cbbd66b345fc9c8956",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
