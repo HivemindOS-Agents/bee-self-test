@@ -3,15 +3,15 @@
   "tool": "herdr-5799-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "3ac453070d67a3f9fa1dc04f1e12c48eed72e083",
-  "tree": "50968513019dd182c6acba33736e07a6741739f6",
-  "check_sha256": "af7789ec1c101cda40398c051327e0547b2960122de9351508ba471f3c48e9da",
-  "at": "2026-12-05T21:13:23Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47569901325",
+  "sha": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
+  "tree": "89433e2b48d816ec719e9c8f9ab34a6e3fced5e6",
+  "check_sha256": "49057827921688a2fcbdb4f0c33460c814680ea5ba0907bc563297cdff085f56",
+  "at": "2026-12-06T00:14:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47586662496",
   "tail": "PASS data_files path is relative and stays in folder\nPASS data_files path exists in the folder\nPASS CSV row count within size_categories n<1K\nPASS README has Untested section\nPASS Untested section cites run 47322173929\nPASS README keeps publish-as-is note\nPASS README has no triple-backtick fences\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "3ac453070d67a3f9fa1dc04f1e12c48eed72e083",
+    "commit": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
     "refused": false,
     "d1": [
       {
@@ -30,23 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47569901325",
-    "tested_sha": "3ac453070d67a3f9fa1dc04f1e12c48eed72e083",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47586662496",
+    "tested_sha": "e131e950fb0816429a93ff0fd9891ae41fdd6619",
     "check_from": "base",
-    "base_sha": "f9860722933a99b23a708e69c8ab07aed610fe47",
-    "check_sha256": "af7789ec1c101cda40398c051327e0547b2960122de9351508ba471f3c48e9da",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "3ac453070d67a3f9fa1dc04f1e12c48eed72e083",
+    "check_sha256": "49057827921688a2fcbdb4f0c33460c814680ea5ba0907bc563297cdff085f56",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-05T21:29:01Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
