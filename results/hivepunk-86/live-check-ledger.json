@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "live-check-ledger",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "c25e3ed22182d7e6bdef409b3af3a5dcc0514de0",
-  "tree": "f7884d09d12a1a733e9dfc72256e1a4d16971acc",
-  "check_sha256": "0051ad6d89f486c2b763175707fd8aabeb97063b4c980f1057fa43da1abeb2bf",
-  "at": "2026-12-06T14:03:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47658493105",
-  "tail": "ok  18. merge CLI empty file exits 2 empty stdout\nok  19. merge CLI single file exits 2 empty stdout\nok  20. merge CLI no args exits 2 empty stdout\nok  21. merge CLI missing exits 2 empty stdout\nok  22. merge stdin not read exits 2\nok  23. merge stdin ignored when files given\nok  24. no writes after CLI cases\nall checks passed",
+  "sha": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
+  "tree": "1a9ca089307fe2d813df89c1e8dac25180f846de",
+  "check_sha256": "5add11ffba5d4706100633d174b829118b0f25feac479fa8060c7480727eefbb",
+  "at": "2026-12-06T17:09:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47677352528",
+  "tail": "ok   6. summary rejected bad code\nok   7. summary rejected ftp\nok   8. summary rejected malformed\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/live-check-ledger/self_test.py\", line 49, in <module>\n    merged = mg.run_merge(LEDGER, OTHER) if hasattr(mg, \"run_merge\") else None\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^^\nTypeError: run_merge() takes 1 positional argument but 2 were given",
   "gates": {
     "v": 1,
-    "commit": "c25e3ed22182d7e6bdef409b3af3a5dcc0514de0",
+    "commit": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47658493105",
-    "tested_sha": "c25e3ed22182d7e6bdef409b3af3a5dcc0514de0",
-    "check_from": "base",
-    "base_sha": "630eabc7eb747dd556c04e016e4480dd29d45825",
-    "check_sha256": "0051ad6d89f486c2b763175707fd8aabeb97063b4c980f1057fa43da1abeb2bf",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47677352528",
+    "tested_sha": "294bc7d1f8ab9dd1d2c377ce074d8ce339814a32",
+    "check_from": "none",
+    "base_sha": "c25e3ed22182d7e6bdef409b3af3a5dcc0514de0",
+    "check_sha256": "5add11ffba5d4706100633d174b829118b0f25feac479fa8060c7480727eefbb",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T14:33:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
