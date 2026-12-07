@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hf-agent-task-inventory",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "9529553cbabe58a9c0809bb632446d7ee99f01bf",
-  "tree": "bc3e621fcde7fcb031da0238290c67c793f3c49e",
-  "check_sha256": "68ea4ee175727fbef489011e375b930555a333f7d842347fa124aea803518a03",
-  "at": "2026-12-07T13:03:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47826254607",
-  "tail": "FAIL README commands match real CLI flags\nok   fixture CLI run exits 0\nFAIL fixture actual rows match expected rows\nok   fixture actual sha equals recomputed fixture sha\nok   fixture actual source_file\nok   fixture actual counts match expected\nFAIL fixture generated csv matches expected rows\nok   expected csv file if present matches\nSELF-TEST FAILED (3)",
+  "sha": "b9a58969b3d6eff87d5d5aa1eb5c14064c328b4c",
+  "tree": "1c345a0493ada65829cd1455929a2c70b58fad21",
+  "check_sha256": "cd34a55ed5a68eff7ac7be7048beda51d872eccdb408108f90deb5fa0a9e91c0",
+  "at": "2026-12-07T16:17:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47864561192",
+  "tail": "ok   expected csv (embedded) matches expected json rows\nok   fixture CLI run exits 0\nok   fixture actual rows match expected rows\nok   fixture actual sha equals recomputed fixture sha\nok   fixture actual source_file\nok   fixture actual counts match expected\nok   fixture generated csv matches expected rows\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "9529553cbabe58a9c0809bb632446d7ee99f01bf",
+    "commit": "b9a58969b3d6eff87d5d5aa1eb5c14064c328b4c",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47826254607",
-    "tested_sha": "9529553cbabe58a9c0809bb632446d7ee99f01bf",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47864561192",
+    "tested_sha": "b9a58969b3d6eff87d5d5aa1eb5c14064c328b4c",
+    "check_from": "base",
     "base_sha": "d9f5af133f22ece401695dd6070190e8e3525aaa",
-    "check_sha256": "68ea4ee175727fbef489011e375b930555a333f7d842347fa124aea803518a03",
+    "check_sha256": "cd34a55ed5a68eff7ac7be7048beda51d872eccdb408108f90deb5fa0a9e91c0",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-07T13:18:26Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
