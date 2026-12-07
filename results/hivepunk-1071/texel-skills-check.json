@@ -1,48 +1,49 @@
 {
   "repo": "hivepunk-1071",
   "tool": "texel-skills-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
-  "tree": "c32654ea921e04803436abbe9a2538a42f19b491",
-  "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
-  "at": "2026-12-06T14:23:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660511012",
-  "tail": "ok: shipped agent-app.json is exactly thirdParty Texel, no trailing newline\nok: CLI clean exit 0\nok: CLI invalid JSON exit 1, no crash\nok: CLI missing file exit 1, no crash\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 18/18 checks passed",
+  "sha": "06925d773b779f2cab0e80b9d076728ff390adae",
+  "tree": "ed34660db42d9bbc22a99e421e2dbd83d74c7b16",
+  "check_sha256": "2f226aff2b1c9d764557543a7a61eb923b4c3f1e46dd40d5598470d85bed96ae",
+  "at": "2026-12-07T15:32:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855198329",
+  "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Texel)",
   "gates": {
     "v": 1,
-    "commit": "bbed4da46485343bb34e06d70ebdd00f17896536",
+    "commit": "06925d773b779f2cab0e80b9d076728ff390adae",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "disclosure": {
-    "result": "pass",
+    "result": "fail",
     "third_party": [
       "Texel"
     ],
-    "reasons": []
+    "reasons": [
+      "the top of the README lacks the exact disclosure for Texel"
+    ]
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660511012",
-    "tested_sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
-    "check_from": "base",
-    "base_sha": "94952e2a04aa7bf29499e4fb7af112eddf3392e6",
-    "check_sha256": "997156eeefe8f4453d8315d9280266f133968670c1c720242c4cd1a601cd996b",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855198329",
+    "tested_sha": "06925d773b779f2cab0e80b9d076728ff390adae",
+    "check_from": "none",
+    "base_sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
+    "check_sha256": "2f226aff2b1c9d764557543a7a61eb923b4c3f1e46dd40d5598470d85bed96ae",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T14:38:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
