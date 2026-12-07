@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "qwen-backlog-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3ee6c5e3126a3027acdeb9024acaf6e4a03053b4",
-  "tree": "22c9508481ea42292326f335b48b993091bf4206",
-  "check_sha256": "ebddab938ce92865fbb4fd9e423fa0ce16498be7d139e33b420496cd4fd0df2d",
-  "at": "2026-12-07T11:47:23Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47813504837",
-  "tail": "selftest failures (1):\n - ARTIFACTS.md present",
+  "sha": "6990f6ab1304c99f0c44af134128f14945f17a65",
+  "tree": "2eaf00f316b18977eb6fb3d682ce2a1a600c9508",
+  "check_sha256": "adbc556e6ae0f86c3d5298f6f49939996a5243c3d1a311e9e256afe3b8b0e340",
+  "at": "2026-12-07T12:52:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824426109",
+  "tail": "offline=true\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "3ee6c5e3126a3027acdeb9024acaf6e4a03053b4",
+    "commit": "6990f6ab1304c99f0c44af134128f14945f17a65",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47813504837",
-    "tested_sha": "3ee6c5e3126a3027acdeb9024acaf6e4a03053b4",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824426109",
+    "tested_sha": "6990f6ab1304c99f0c44af134128f14945f17a65",
+    "check_from": "base",
     "base_sha": "c49399f4c4cc082544289c7640fe53d67745f546",
-    "check_sha256": "ebddab938ce92865fbb4fd9e423fa0ce16498be7d139e33b420496cd4fd0df2d",
+    "check_sha256": "adbc556e6ae0f86c3d5298f6f49939996a5243c3d1a311e9e256afe3b8b0e340",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-07T12:02:54Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
