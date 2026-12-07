@@ -3,15 +3,15 @@
   "tool": "attribution-docs-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "ebe1915c4a318faddfeb3c73a3664d7859cef406",
-  "tree": "82d902d514bb4f96ac2c7dc76f487f4e908d90f7",
+  "sha": "c89ab481ca170c3a83b3c384b21b115ef3df329f",
+  "tree": "fde404ca759fff673a656622808c7e790de22b67",
   "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
-  "at": "2026-12-07T18:00:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47885399531",
+  "at": "2026-12-07T21:04:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47918592886",
   "tail": "PASS bad_doc_reports_disclosure_and_labels\nPASS aeon_doc_without_pin_reported\nPASS disclosure_must_be_in_first_five_lines\nPASS empty_dir_and_cli_errors\nPASS json_shape\nPASS readme_and_goal_record_disclosure_and_untested\nPASS no_network_tokens_in_tool\nself_test: 8 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "ebe1915c4a318faddfeb3c73a3664d7859cef406",
+    "commit": "c89ab481ca170c3a83b3c384b21b115ef3df329f",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,23 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47885399531",
-    "tested_sha": "ebe1915c4a318faddfeb3c73a3664d7859cef406",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47918592886",
+    "tested_sha": "c89ab481ca170c3a83b3c384b21b115ef3df329f",
     "check_from": "base",
-    "base_sha": "bad32554d70dedb4e6b118b7c5f384c7bfebaf74",
+    "base_sha": "ebe1915c4a318faddfeb3c73a3664d7859cef406",
     "check_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T18:15:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
