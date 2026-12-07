@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-hf-agent-task-inventory-d9f5af1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "d9f5af133f22ece401695dd6070190e8e3525aaa",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-07T03:44:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47744382574",
+  "set_sha256": "28b3e71cdb1724800cbca99c4dc099db6e5620bb292e7996f9b3c6b91d968f40",
+  "sealed_at": "2026-12-07T03:19:15Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "28b3e71cdb1724800cbca99c4dc099db6e5620bb292e7996f9b3c6b91d968f40",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
