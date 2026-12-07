@@ -3,15 +3,15 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "ad66f17699dbb54070b3d11c4929a518157f865d",
-  "tree": "5793b2975b8e96fc28df13f7e1dcd9a753466ed2",
-  "check_sha256": "b42b9a02695bf78e128cf30f49ede42693a2a1492a1fb58ac961b4089a19292f",
-  "at": "2026-12-07T20:52:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47916285776",
-  "tail": "PASS: v7-report-good-valid\nPASS: v7-report-fixture-bare\nPASS: v7-report-fixture-duplicate\nPASS: v7-report-fixture-broken\nPASS: v7-report-json-roundtrip\nPASS: readme-usage-untested\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "sha": "debbcaf0f1e22a42349ee4bd4036f6765a9f2d28",
+  "tree": "b00e5a88fb5eea0b59288887f7c6be410fa936f2",
+  "check_sha256": "d9597246042dc499e77a750a798f98a912763edf7cb59fb7d0c0120053c7660e",
+  "at": "2026-12-07T21:56:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47928414893",
+  "tail": "PASS: app-page-exists\nPASS: app-page-references-tool\nPASS: app-page-references-fixtures\nPASS: app-page-offline-sample\nPASS: readme-usage-untested\nPASS: readme-app-page\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "ad66f17699dbb54070b3d11c4929a518157f865d",
+    "commit": "debbcaf0f1e22a42349ee4bd4036f6765a9f2d28",
     "refused": false,
     "d1": [
       {
@@ -30,11 +30,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47916285776",
-    "tested_sha": "ad66f17699dbb54070b3d11c4929a518157f865d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47928414893",
+    "tested_sha": "debbcaf0f1e22a42349ee4bd4036f6765a9f2d28",
     "check_from": "base",
-    "base_sha": "306d195cfe88c289e789ec687157ff7c1ffe296c",
-    "check_sha256": "b42b9a02695bf78e128cf30f49ede42693a2a1492a1fb58ac961b4089a19292f",
+    "base_sha": "ad66f17699dbb54070b3d11c4929a518157f865d",
+    "check_sha256": "d9597246042dc499e77a750a798f98a912763edf7cb59fb7d0c0120053c7660e",
     "check_edited": true,
     "base_check": "passed",
     "new_check_on_base": "not-run",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T21:06:52Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
