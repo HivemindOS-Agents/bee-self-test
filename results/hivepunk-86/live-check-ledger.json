@@ -3,15 +3,15 @@
   "tool": "live-check-ledger",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
-  "tree": "24696bcf7e8d09fc92de9b17ce2ed31078e58c55",
+  "sha": "e667160f24078d22209e7d364324f2caf06290bf",
+  "tree": "53df073576556726dfedca35612673b05f132486",
   "check_sha256": "e5ad1c7dd5ff338cf0aaa1f67f3b1e9decb75e7cce6b37b104e8c98edf2a581f",
-  "at": "2026-12-07T03:32:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47743012907",
+  "at": "2026-12-07T06:07:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47761333820",
   "tail": "ok  67. sort CLI bad by exits 2 empty stdout\nok  68. sort stdin not read exits 2\nok  69. sort stdin ignored when file given\nok  70. no writes after CLI cases\nok  71. ledger_summary CLI still works\nok  72. merge CLI duplicate exits 2 empty stdout\nok  73. filter CLI still works\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
+    "commit": "e667160f24078d22209e7d364324f2caf06290bf",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47743012907",
-    "tested_sha": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47761333820",
+    "tested_sha": "e667160f24078d22209e7d364324f2caf06290bf",
     "check_from": "base",
-    "base_sha": "c6e98b30596807da65ec0288afd5431f6cfadd1e",
+    "base_sha": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
     "check_sha256": "e5ad1c7dd5ff338cf0aaa1f67f3b1e9decb75e7cce6b37b104e8c98edf2a581f",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T04:02:21Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
