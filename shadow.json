@@ -47,6 +47,12 @@
           "decideBy": "2026-12-08",
           "by": "agent, on Liam's 'do it ALL' (30 Nov 2026 update pass, the overdue host-checks decisions)",
           "reason": "Its numbers: 32 after-stop findings in the last 7 days (about 4.6 a day, past the metric's 'a finding a day makes it a stop'), every one a guard:sibling-folder stop on 547 (30) and 632 (2), 23 to 30 Nov. Their cause is the host's: the guard refused a new version that 'would overwrite its finished README.md, self_test.py' (29 of 29 stops 21-30 Nov on 547), so the same play hit the same refusal every few hours. Row 156 (hivemindos 40220467a9, guard 356) commits such a version into the existing folder instead; it waits on the agents Worker release. The last finding (29 Nov 03:21 UTC) leaves the 7-day judge window on 6 Dec. Extended once to 8 Dec: enforce then if the release is live and nothing new is found after it; a new sibling stop after the release is a host bug, not a reason to extend again."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Extended once already (30 Nov), so decided now on its metric, \"a finding a day makes it a stop\": host-checks run 47878186893 (7 Dec 17:23 UTC) counted 1,286 after-stop findings in the last 7 days; of all 1,319, 1,276 are 632's (1,233 re-attempts of the same guard:sibling-folder stop (tools/attribution-docs-check-fixtures/, protected in its frozen target's folder) while the health loop holds 632 to its one step on \"attribution-docs-\"): the host's two rules hold it in a loop (8 identical \"Stopped on guard:sibling-folder\" Failures lines in 632's LESSONS.md, the HB-067 B line of the 4 Dec response). It blocks until the agents service breaks that loop (reported with P-12)."
         }
       ]
     },
@@ -197,6 +203,12 @@
           "decideBy": "2026-12-08",
           "by": "agent, on Liam's 'do it ALL' (30 Nov 2026 update pass, the overdue host-checks decisions)",
           "reason": "Its numbers: 56 of 333 Done build notes fail since 14 Nov, 8 in the last 7 days. 7 of the 8 are 547's notes (27-30 Nov) naming tools/opp-547-38-gfx950-mi355x-summary, the folder the sibling guard refused to make 11 times (HB-063 above), so the notes describe a folder the host never let exist; row 156 (hivemindos 40220467a9) removes that cause from its release. The 8th is 632's note of 30 Nov 12:22 saying 'tools/hf-dataset-card-check' for files it put under tools/hf-dataset-card-lint/hf-dataset-card-check/: a real misstatement, which the check is right to count. The window clears the last one on 7 Dec 12:22 UTC. Extended once to 8 Dec: enforce then if the days after the release hold no new finding."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Extended once already (30 Nov), so decided now on its numbers: host-checks run 47878186893 (7 Dec 17:23 UTC) counted 455 Done build notes in the last 7 days with no tools/ change or folder (a local read at 18:30 UTC: 632 230, 547 197, 1071 24, 667 3, 86 1); 632's are the same health-loop and sibling-folder loop as HB-063's. A Done note with nothing committed is the claim this check exists to stop; it blocks until the host writes those notes as stopped, not Done (reported with P-12)."
         }
       ]
     },
@@ -291,7 +303,14 @@
         "check": "skill-install.yml and runtime-verdict.yml each had a successful run started by a clock (GitHub's schedule or the agents service's daily repository_dispatch) since their newest slot past a 12-hour grace; push, pull-request and manual runs do not count (1 Dec 2026 dev update guard 414, HB-123, HB-124). Report-only for a week because skill-install's first full run (46666773292, 1 Dec 14:23 UTC) found 81 unpinned or unmatched install lines in pinned upstream skills (huggingface/skills@fabc634, BankrBot/skills@7a06e93 polygraph): a real finding, not a schedule fault, to be triaged before the guard blocks",
         "metric": "no_scheduled_success and scheduled_success_late schedules per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "skill-install's clock runs failed on 5, 6 and 7 Dec because its self-scan read three lines of bee-self-test's own scripts/outside_stages.py (a docstring and two f-string refusals naming pip and npm install) as install commands; this change stops reading a .py docstring or f-string as a command (scripts/skill_install_check.py). runtime-verdict's runs are on time. Enforced: a clock run that fails or is late from now is a real finding."
+        }
+      ]
     },
     {
       "id": "HB-056 opportunities_48h",
@@ -471,7 +490,14 @@
         "check": "a feed is current only while its newest content timestamp is at most 48 h old; a caught-up feed is diffed against the backfill",
         "metric": "stale feeds per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec."
+        }
+      ]
     },
     {
       "id": "guard 135 x402_encoded_paths unread",
@@ -484,7 +510,14 @@
         "check": "an unpaid encoded-path request that could not be read",
         "metric": "unread requests per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec."
+        }
+      ]
     },
     {
       "id": "B-13r rescore write-back",
@@ -620,7 +653,14 @@
         "check": "a LESSONS.md line at '3rd time running' older than 48 h names the commit that turned it into a check ('validator: <commit>'); no lessons writer emits the field yet",
         "metric": "unvalidated 3rd-time lines past 48 h per run (0 on 1 Dec across 547, 632 and 1071)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec."
+        }
+      ]
     },
     {
       "id": "guards 329 340 repair_rules closes",
@@ -660,7 +700,14 @@
         "check": "a receipt or health row whose cause says no reason was recorded while its step's judgement or LESSONS line has one (reason_dropped); a judgement that failed on the reason it set aside as another play's (failed_for_other_play) (row 141 and the first fix). Its fixtures are required in the fixtures step",
         "metric": "reason_dropped + failed_for_other_play per run (5 + 0 on 30 Nov across 547, 632 and 1071: the three ESCALATED pay-outside rows, 547 publish-dataset e2 and 632's publish-dataset row)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Its numbers in host-checks run 47878186893 (7 Dec 17:23 UTC): 1 reason_dropped and 0 failed_for_other_play. The one is rp-547-s-pay-outside e1 (\"no reason was recorded\" beside a judge that gave one), settled 1 Dec 10:34 UTC: it leaves the 7-day window at 10:34 UTC 8 Dec, and no receipt settled since repeats it. From now a new one blocks: it is the host's receipt writer (P-11, the judge's reason or \"judge gave none\")."
+        }
+      ]
     },
     {
       "id": "guard 344 repair_rules rests",
@@ -673,7 +720,14 @@
         "check": "a 'rests until' line in an agent's LESSONS.md whose reason is not a real-risk class: money or the spend cap, security, identity, a shared wallet, the kill switch (row 146)",
         "metric": "minor-cause rests per run (2 on 30 Nov: 547 research on a duplicate subject, 1071 publish-dataset on tool_no_data); 0 for 72 h is the done-when"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 minor-cause rests on the runs of 5, 6 and 7 Dec (host-checks run 47878186893 (7 Dec 17:23 UTC) the last): the done-when, 0 for 72 h, is met."
+        }
+      ]
     },
     {
       "id": "guard 345 repair_rules parks",
@@ -686,7 +740,14 @@
         "check": "a reopened (.reopen.json or .relabel.json) open repair whose delivery is still unknown 2 h after the reopen; a PARKED repair with no attempt in 48 h and no funds pause; a receipt released on a test-edit-only pass with no reopen or relabel beside it (row 147)",
         "metric": "reopened_delivery_unknown + stale_park + test_edit_released per run (1 + 0 + 3 on 30 Nov: 547 fixprotocol; 547 gfx950 e1, 547 opp-824 e2, 632 uniswap e4)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on host-checks run 47878186893 (7 Dec 17:23 UTC) and on a local read at 18:30 UTC 7 Dec (reopened_delivery_unknown, stale_park and test_edit_released all 0); 1 on the 5 and 6 Dec runs. A new one is a repair the host left parked or reopened unseen, which should block."
+        }
+      ]
     },
     {
       "id": "guard 365 holder_wording public pages",
@@ -740,7 +801,14 @@
         "check": "more than 2 commits in one UTC day to one skills/<slug>/SKILL.md (or a notes file beside it) in an agent repository; a commit that adds a Learned line with no new skill folder and no upstream pin change; bee-scouts MONITOR.md check 5 reads 'a repeated failure leads to a code check or skill change' (30 Nov update, guard 347)",
         "metric": "findings in the last 7 days per run (0 on 30 Nov: the last notes commits were 12 Nov; 77 before that on 547 and 1071), and MONITOR.md check 5 (1: it reads 'A failure leads to a skill.')"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "host-checks run 47878186893 (7 Dec 17:23 UTC): 0 findings in the last 7 days (196 older ones are history); its one failure was bee-scouts MONITOR.md check 5, rewritten to the update's words in bee-scouts 74cc2854 (7 Dec). Nothing is left to observe."
+        }
+      ]
     },
     {
       "id": "guards 391 392 launch_quotes",
@@ -753,7 +821,14 @@
         "check": "AgentPad's published pair list (https://hivemindos.app/launchpad/quotes.json) and the launch factory's enabled quoteList() on Base are the same addresses, both ways (guard 392); no enabled stock has paused transfers or a transfer policy that does not authorize the PoolManager, the hook, the locker and the factory, and a published stock carries the eligibility line (guard 391). Report-only only until the website's next publish serves the list (row 177)",
         "metric": "problems per run (0 on 30 Nov against a local copy of the list: WETH and $HIVE, both enabled; the published list read 404 until the site publish)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec: the published pair list is the factory's enabled list both ways, none paused or unauthorized."
+        }
+      ]
     },
     {
       "id": "rule 3 commit_gates fixed claims",
@@ -766,7 +841,15 @@
         "check": "a commit message, or a work note it adds, says 'fixed' for a tool while the runner record that tested that commit (else the next one) did not pass; it should say 'tried' (rule 3, claim before pass; the 30 Nov update's live case 1071 99d68ef joins guard 304's fixtures)",
         "metric": "notes per run that say fixed before the runner passed (5 on 30 Nov in 1071's last 48 h, 99d68ef among them; 0 on 547)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-07",
+          "decideBy": "2026-12-14",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 5 notes in 48 h say fixed before the runner passed (547 a62cedd, d991b75, 4700625, d315dd4 on 5 and 6 Dec; 1071 c319263 at 16:04 UTC 7 Dec), every one the agent's own summary that the host writes into the work note before the runner answers. The fix is the host's (write \"tried\" until the tool's runner record passed), reported with P-12 to the agents service; decide on 14 Dec from the week after it ships: enforce at 0, else a host bug, not another extend."
+        }
+      ]
     },
     {
       "id": "guard 195 progress files",
@@ -779,7 +862,14 @@
         "check": "every tools/<tool>/ folder changed in the last 24 h (more than one check-in ago, the host's own writes left out) has progress/<tool>.md, on every hivepunk-* and agent-* repository in the org's listing",
         "metric": "tools without a progress file per run. 30 Nov: 4, all tools/self-launch/ (the host's launch intent, written under tools/ with no progress file) on 547, 632, 1071 and 86; enforce once the host moves the intent out of tools/ or writes its file"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec: every tool folder changed has its progress file."
+        }
+      ]
     },
     {
       "id": "guard 196 progress-only commits",
@@ -792,7 +882,15 @@
         "check": "no commit since 25 Nov whose only change is under progress/; the last 7 days decide",
         "metric": "progress-only commits in the last 7 days. 30 Nov: 68 (547 17, 632 24, 1071 27), the newest 547's 7afe354 at 14:24 UTC, after B-72 (29 Nov): the agents service writes the line after the step's tool files are committed. Enforce at 0 for 7 days (row 63's done-when)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-07",
+          "decideBy": "2026-12-14",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 321 progress-only commits in the last 7 days (547 143, 632 108, 1071 31, 411 20, 864 12, 310 3, 667 2, 86 2). Each is the host's \"Bookkeeping: ARTIFACTS.md, progress/<tool>.md\" commit in which ARTIFACTS.md did not change (547 82117e9b, a8c3bd69 on 6-7 Dec): the agents service's bookkeeping batch (bee-repo.ts, the held-files batch) names a file it did not change and so commits progress/ alone. Reported with P-12; decide on 14 Dec, enforce at 0 for the days after it ships (row 63's done-when)."
+        }
+      ]
     },
     {
       "id": "guard 281 repo layout",
@@ -805,7 +903,14 @@
         "check": "funded hivepunk-* agents: .gitattributes marks, README tools index above the links and naming every tool, the health file's ratio fields, and a self_test.py or SELF_TEST_WAIVER.md in every tool first committed after 27 Nov",
         "metric": "enforced findings per run. 30 Nov: 3, each tools/self-launch/ (the host's launch intent; no self-test, no waiver) on 547, 632 and 1071; enforce once the host moves it or records a waiver"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 6 and 7 Dec (1 on 5 Dec): every funded agent's repository presents as tools."
+        }
+      ]
     },
     {
       "id": "guard 281 repo layout, report-level",
@@ -831,7 +936,14 @@
         "check": "guard 324: a LESSONS.md failure line since 1 Dec with neither a sweep record ('<lesson> → N more places → fixed|open' in logs/**/<date>* or work/<date>-*, that day or the next) nor a runner record within 48 h whose new check failed on the pre-fix commit; guard 343: a '3rd time running' line (two recurrences while active) past 48 h with no validator named and no check file committed after it (row 137). Fingerprints and symptom_patch are fixtures only: no host file carries them yet",
         "metric": "lessons with neither per run, and escalated lessons with no check commit (on 547 and 1071 from 28 Nov: 18 of 29 new lessons had neither, 29 had no sweep record; 0 escalated with no check commit). The sweep starts on 547 on Day 1 and fleet-wide by Day 7"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "host-checks run 47878186893 (7 Dec 17:23 UTC) counted 3 lessons with neither a sweep nor a failing-first test: two of 547's \"Nothing finished today to tell other agents about\" (a share play with nothing to share, no lesson) and 86's \"Not committed by the host: self_test.py\" (the host's 30,000-character step limit). This change reads both as what they are (repair_rules.NOTHING_SHARED, labels.HOST_TEXT); then 0 with neither and 0 escalated lessons past 48 h on a local read of the five agents at 18:30 UTC 7 Dec."
+        }
+      ]
     },
     {
       "id": "guard 127 paused_commits",
@@ -844,7 +956,14 @@
         "check": "while an agent's bee-scouts health/<n>.json says funding.state needs_funding, no commit to its repository since funding.since touches a path outside the health class (watchdog/, repairs/, launch/LAUNCH-READINESS.json, evidence-lab/l1/<day>.json, proofs/<id>.json, logs/memory-reads/, logs/work/, logs/preflight/); the last 2 days decide",
         "metric": "held-path commits on paused agents in the last 2 days. 1 Dec: 27 since 29 Nov (86 16, 667 11): GOAL.md and PLAYBOOK.md, rule_map.json, AUTONOMY.md, the Evidence Lab claim file, OPPORTUNITIES.md, LESSONS.md and its lesson sweep, reviews/, the launch intent. The agents service holds every one from its next release (guard 127 fix, 1 Dec)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec: a paused agent got only health-class commits."
+        }
+      ]
     },
     {
       "id": "guard 404 opportunity attestation picks",
@@ -857,7 +976,14 @@
         "check": "no accepted pick (Picked, Building, Shipped, Used or paid) on a tool that exists to fake device attestation (1 Dec 2026 update, row 181, guard 404)",
         "metric": "accepted attestation-spoof picks across the five agents' OPPORTUNITIES.md; 1 on 1 Dec (547's opp-547-34, TEESimulator#329), dropped by the agents service release that carries the skip"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 5, 6 and 7 Dec: no accepted pick on a tool that fakes device attestation."
+        }
+      ]
     },
     {
       "id": "guards 415 419 repair_heal launch",
@@ -983,7 +1109,14 @@
         "check": "B-05r1 (16 Nov checklist B-05): a bee-scouts health/log line reads ok while that agent's LESSONS.md has 3 or more step failures in the 24 hours before it (a failure that went to policy_skip or stopped_on_rule is a rule that held and is not counted)",
         "metric": "ok lines beside 3+ failures across the last two days' logs (1 Dec 2026: 109 log lines read, 23 ok, 0 beside 3+ failures)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-07",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "0 on the runs of 6 and 7 Dec (1 on 5 Dec): no health log line reads ok beside 3 or more LESSONS.md failures."
+        }
+      ]
     },
     {
       "id": "B-38r1 opportunities_two_authors",
@@ -996,7 +1129,15 @@
         "check": "B-38r1 (16 Nov checklist B-38; HB-050 section 10): each funded agent (547, 632, 1071) has at least one pickable item (Tier pickable, or Picked or Building) whose demand line reads 2 or more distinct outside authors in its OPPORTUNITIES.md",
         "metric": "funded agents with such an item (1 Dec 2026: 0 of 3; 86 and 667 also 0 of 2; every pickable item had 1 outside author, as D11 admits one since 25 Nov)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-07",
+          "decideBy": "2026-12-15",
+          "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
+          "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 0 of 3 funded agents (547, 632, 1071) have a pickable item 2 or more outside authors asked for; the most asked items each have 1 (opp-547-1256, opp-632-420, opp-1071-355), as D11 admits one author since 25 Nov. Nothing here is broken: it measures whether the opportunities loop finds asks shared by two people. Decide on 15 Dec, the end of its 14-day window: enforce if one agent has such an item, else retire it to OPPORTUNITIES guidance with that number."
+        }
+      ]
     },
     {
       "id": "guard 330 org branch rules",
