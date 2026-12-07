@@ -3,15 +3,15 @@
   "tool": "hf-agent-task-inventory",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "bbe7b9d418e060af1acde0eec9fa30375b08d953",
-  "tree": "f68f61c8c89659fd3c3fc05c04660b93275ee4f5",
+  "sha": "ae7125ed4e6353170b07b78a06512e17eec7d0b7",
+  "tree": "f23975ecefaf1ebdc80add48341364fc7c872120",
   "check_sha256": "7aeb8240ce1c9533d1e61e847a551dc3d4e9fe92d15c3b0128024201512ddef7",
-  "at": "2026-12-07T06:00:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47760348609",
+  "at": "2026-12-07T06:33:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47764644752",
   "tail": "ok   README documents card\nok   README documents filter-task\nFAIL README documents sort-by\nok   README commands match real CLI flags\nok   README has commands\nok   checker accepts good README\nok   checker flags misspelled flag\nSELF-TEST FAILED (1)",
   "gates": {
     "v": 1,
-    "commit": "bbe7b9d418e060af1acde0eec9fa30375b08d953",
+    "commit": "ae7125ed4e6353170b07b78a06512e17eec7d0b7",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47760348609",
-    "tested_sha": "bbe7b9d418e060af1acde0eec9fa30375b08d953",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47764644752",
+    "tested_sha": "ae7125ed4e6353170b07b78a06512e17eec7d0b7",
     "check_from": "none",
     "base_sha": "d9f5af133f22ece401695dd6070190e8e3525aaa",
     "check_sha256": "7aeb8240ce1c9533d1e61e847a551dc3d4e9fe92d15c3b0128024201512ddef7",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-07T06:15:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
