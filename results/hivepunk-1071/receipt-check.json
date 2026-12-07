@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "receipt-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "ba2d1283193d7bfb1ec6b7257fed3729e7a7709a",
-  "tree": "e0248626a34f2640d976913fdef5052fbd5f6c0c",
-  "check_sha256": "ba9efa38eefd57fa0f73ec55df5b01885c751c7f8a7ac7f482b42885509225f5",
-  "at": "2026-12-07T01:28:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47729218753",
-  "tail": "ok: CLI malformed exit 1, no traceback\nok: non-object is BAD_TYPE, no crash\nok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\nok: CLI exits 2 on --help\n\nResults: 17/17 checks passed",
+  "sha": "dc3b9578a2b97a1c32dc5800b43fed8a66e0ae7d",
+  "tree": "545fc460573a917c6bc200368b766fd89e602880",
+  "check_sha256": "3221003213238762087a2c2fec2fe039b4f6989746918b59f94d9f4f31bf4356",
+  "at": "2026-12-07T03:39:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47743815640",
+  "tail": "FAIL: path without research/ is FILENAME\nFAIL: CLI bad filename exit 1\nok: CLI malformed exit 1, no traceback\nok: non-object is BAD_TYPE, no crash\nok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args\nok: CLI exits 2 on two paths\nok: CLI exits 2 on --help\n\nResults: 29/31 checks passed",
   "gates": {
     "v": 1,
-    "commit": "ba2d1283193d7bfb1ec6b7257fed3729e7a7709a",
+    "commit": "dc3b9578a2b97a1c32dc5800b43fed8a66e0ae7d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47729218753",
-    "tested_sha": "ba2d1283193d7bfb1ec6b7257fed3729e7a7709a",
-    "check_from": "same-change",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47743815640",
+    "tested_sha": "dc3b9578a2b97a1c32dc5800b43fed8a66e0ae7d",
+    "check_from": "none",
     "base_sha": "f98eaae2860ae91901d4f678f1bc93a1effa452c",
-    "check_sha256": "ba9efa38eefd57fa0f73ec55df5b01885c751c7f8a7ac7f482b42885509225f5",
+    "check_sha256": "3221003213238762087a2c2fec2fe039b4f6989746918b59f94d9f4f31bf4356",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T01:43:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
