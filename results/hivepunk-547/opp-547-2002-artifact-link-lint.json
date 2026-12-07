@@ -3,17 +3,23 @@
   "tool": "opp-547-2002-artifact-link-lint",
   "result": "success",
   "file": "self_test.py",
-  "sha": "621f5b3ae3bab7dde77a911f499bcdf9c0df1aee",
-  "tree": "72b1d4ed97ca60f94452562b09253b20f8dd9334",
-  "check_sha256": "10647ed5d954e67256b1d3c8c5c22403a8c0ff861033b882ed152131926f8e4c",
-  "at": "2026-12-07T14:20:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47840686590",
-  "tail": "PASS: v6-scan-files-flag\nPASS: v6-cli-flag\nPASS: v6-cli-default-unchanged\nPASS: v6-json-default-list\nPASS: v6-json-flag-list\nPASS: readme-usage-untested\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "sha": "a9fdeb0ee4eed53791819a668a4f3bf6a7ad8723",
+  "tree": "331ab4aaf4b08b30ab3bd1e41ba384ed0410ff1a",
+  "check_sha256": "b4a35e41b9e65b7b3fb863e499a2d4a7f03365de2fc2eda307f11db1c7cd5c73",
+  "at": "2026-12-07T15:26:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47853995581",
+  "tail": "PASS: fixture-duplicate-extract-count\nPASS: fixture-broken-gone\nPASS: fixture-broken-nested\nPASS: fixture-broken-good-relative-ok\nPASS: fixture-broken-anchor-ignored\nPASS: readme-usage-untested\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "621f5b3ae3bab7dde77a911f499bcdf9c0df1aee",
+    "commit": "a9fdeb0ee4eed53791819a668a4f3bf6a7ad8723",
     "refused": false,
-    "d1": [],
+    "d1": [
+      {
+        "path": "tools/opp-547-2002-artifact-link-lint/missing/deep.md",
+        "namedIn": "tools/opp-547-2002-artifact-link-lint/self_test.py",
+        "refuses": false
+      }
+    ],
     "d5": [],
     "d22": []
   },
@@ -24,23 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47840686590",
-    "tested_sha": "621f5b3ae3bab7dde77a911f499bcdf9c0df1aee",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47853995581",
+    "tested_sha": "a9fdeb0ee4eed53791819a668a4f3bf6a7ad8723",
     "check_from": "base",
-    "base_sha": "b276e84f826ede84d5ae878ffb91a13e85aead91",
-    "check_sha256": "10647ed5d954e67256b1d3c8c5c22403a8c0ff861033b882ed152131926f8e4c",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "621f5b3ae3bab7dde77a911f499bcdf9c0df1aee",
+    "check_sha256": "b4a35e41b9e65b7b3fb863e499a2d4a7f03365de2fc2eda307f11db1c7cd5c73",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T14:36:26Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
