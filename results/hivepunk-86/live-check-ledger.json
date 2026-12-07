@@ -3,15 +3,15 @@
   "tool": "live-check-ledger",
   "result": "success",
   "file": "self_test.py",
-  "sha": "d4caac897d2724a151018f89ff4ef16a48edef4b",
-  "tree": "4e53ad0531cf2eb6a39083dcb1c03c1c5a40edf9",
+  "sha": "d1e3b7d0f3cb551a72d606c4b2200da9ed510ba1",
+  "tree": "634bc68d06e64980682fa1a3c0c6e083bc2cdda3",
   "check_sha256": "6d4d46c7f2da37781f7928cb2b035f24e64e1d1157129a44c0402f1045cb161a",
-  "at": "2026-12-07T12:21:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47819145167",
+  "at": "2026-12-07T14:26:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47841802872",
   "tail": "ok 121. diff CLI no args exits 2 empty stdout\nok 122. diff CLI one arg exits 2 empty stdout\nok 123. diff CLI three args exits 2 empty stdout\nok 124. diff CLI flag exits 2 empty stdout\nok 125. diff stdin not read exits 2\nok 126. diff stdin ignored when files given exits 0\nok 127. no writes after diff CLI cases\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "d4caac897d2724a151018f89ff4ef16a48edef4b",
+    "commit": "d1e3b7d0f3cb551a72d606c4b2200da9ed510ba1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47819145167",
-    "tested_sha": "d4caac897d2724a151018f89ff4ef16a48edef4b",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47841802872",
+    "tested_sha": "d1e3b7d0f3cb551a72d606c4b2200da9ed510ba1",
     "check_from": "base",
-    "base_sha": "2e45f5636a346c9210eac994ef4656fc699d57ea",
+    "base_sha": "d4caac897d2724a151018f89ff4ef16a48edef4b",
     "check_sha256": "6d4d46c7f2da37781f7928cb2b035f24e64e1d1157129a44c0402f1045cb161a",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T12:51:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
