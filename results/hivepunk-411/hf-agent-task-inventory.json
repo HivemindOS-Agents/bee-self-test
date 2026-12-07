@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hf-agent-task-inventory",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "d9f5af133f22ece401695dd6070190e8e3525aaa",
-  "tree": "80935dfd53111654c8a218ba2c9d282591ca8c9e",
-  "check_sha256": "28b3e71cdb1724800cbca99c4dc099db6e5620bb292e7996f9b3c6b91d968f40",
-  "at": "2026-12-07T03:19:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47741512030",
-  "tail": "ok   README says no network\nok   README documents provenance\nok   README documents card\nok   README commands match real CLI flags\nok   README has commands\nok   checker accepts good README\nok   checker flags misspelled flag\nSELF-TEST PASSED",
+  "sha": "48f595849239a74c40f8e6fa41205f61f02d56e1",
+  "tree": "93c809922e859a0aca70fcdf5a8d3aa7e35f9c88",
+  "check_sha256": "7aeb8240ce1c9533d1e61e847a551dc3d4e9fe92d15c3b0128024201512ddef7",
+  "at": "2026-12-07T05:28:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47756465735",
+  "tail": "ok   README documents card\nFAIL README documents filter-task\nFAIL README documents sort-by\nok   README commands match real CLI flags\nok   README has commands\nok   checker accepts good README\nok   checker flags misspelled flag\nSELF-TEST FAILED (2)",
   "gates": {
     "v": 1,
-    "commit": "d9f5af133f22ece401695dd6070190e8e3525aaa",
+    "commit": "48f595849239a74c40f8e6fa41205f61f02d56e1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47741512030",
-    "tested_sha": "d9f5af133f22ece401695dd6070190e8e3525aaa",
-    "check_from": "same-change",
-    "base_sha": "0bc328b36f3cf45202bffbcff33bf2d35a9a7c4a",
-    "check_sha256": "28b3e71cdb1724800cbca99c4dc099db6e5620bb292e7996f9b3c6b91d968f40",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47756465735",
+    "tested_sha": "48f595849239a74c40f8e6fa41205f61f02d56e1",
+    "check_from": "none",
+    "base_sha": "d9f5af133f22ece401695dd6070190e8e3525aaa",
+    "check_sha256": "7aeb8240ce1c9533d1e61e847a551dc3d4e9fe92d15c3b0128024201512ddef7",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T03:33:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
