@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "herdr-5799-repro-checklist",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "02d2d0b023fc5e91ff1b2814dfe04f1b88e97eab",
-  "tree": "5228ea2ec539e7a0ddbcf1062f92bcefa3686e84",
-  "check_sha256": "746084312afec304f390fb4fdfc8bf082f6eb750a63c10f2818a8f35debdcc7e",
-  "at": "2026-12-07T12:53:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824602949",
-  "tail": "FAIL export bad status open 1\nFAIL export bad status list\nPASS export CLI stdout matches\nPASS export CLI no args exits 0\nPASS export CLI missing exits 2\nPASS export CLI bad columns exits 2\nPASS export CLI bad format exits 2\nPASS CSV unchanged by export\nNOTE Hugging Face publish and live browser rendering untested; no live URL claimed\n--- 2 failure(s) ---",
+  "sha": "8a96f0318cc3c688aed4626deb081e861139dd84",
+  "tree": "5ab1a85a19faf3c57296c9ca1adf567416d3f38c",
+  "check_sha256": "f53a57ab78b4c6b19bb4f85d2d513a4bcfacb9753829157e6424efd27bf4d5e0",
+  "at": "2026-12-07T13:24:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47830191122",
+  "tail": "PASS export CLI stdout matches\nPASS export CLI no args exits 0\nPASS export CLI missing exits 2\nPASS export CLI bad columns exits 2\nPASS export CLI bad format exits 2\nPASS CSV unchanged by export\nNOTE Hugging Face publish and live browser rendering untested; no live URL claimed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "02d2d0b023fc5e91ff1b2814dfe04f1b88e97eab",
+    "commit": "8a96f0318cc3c688aed4626deb081e861139dd84",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824602949",
-    "tested_sha": "02d2d0b023fc5e91ff1b2814dfe04f1b88e97eab",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47830191122",
+    "tested_sha": "8a96f0318cc3c688aed4626deb081e861139dd84",
+    "check_from": "base",
     "base_sha": "b5d182c25e12dc045b5f431acdf761b195c3d928",
-    "check_sha256": "746084312afec304f390fb4fdfc8bf082f6eb750a63c10f2818a8f35debdcc7e",
+    "check_sha256": "f53a57ab78b4c6b19bb4f85d2d513a4bcfacb9753829157e6424efd27bf4d5e0",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-07T13:07:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
