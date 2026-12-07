@@ -2,23 +2,23 @@
   "v": 1,
   "kind": "catch-rate",
   "about": "HB-077: known-bad bundles seeded into a share of rescores, internal only and never listed as work; the figure is a count with its Wilson 95% lower bound, never a bare rate.",
-  "seeded": 20,
-  "caught": 20,
-  "wilsonLower95": 0.8389,
+  "seeded": 21,
+  "caught": 21,
+  "wilsonLower95": 0.8454,
   "byKind": {
     "stale-source": {
       "seeded": 6,
       "caught": 6
     },
     "failed-verdict": {
-      "seeded": 8,
-      "caught": 8
+      "seeded": 9,
+      "caught": 9
     },
     "dead-url": {
       "seeded": 6,
       "caught": 6
     }
   },
-  "says": "Caught 20 of 20 seeded known-bad bundles; with 95% confidence at least 83.9% of such bundles are caught (Wilson lower bound).",
-  "newest": "2026-12-07T05:30:59Z"
+  "says": "Caught 21 of 21 seeded known-bad bundles; with 95% confidence at least 84.5% of such bundles are caught (Wilson lower bound).",
+  "newest": "2026-12-07T06:47:01Z"
 }
