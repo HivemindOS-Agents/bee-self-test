@@ -347,6 +347,15 @@ def py_command_lines(text):
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and re.search(r"self_test|fixture|^test_|^_?check_fixtures", node.name):
             skip |= {id(n) for n in ast.walk(node)}
+        # A docstring describes and a piece of an f-string is a message: neither runs (8 Dec 2026, P-12: outside_stages.py's
+        # "The words after `pip install` ..." docstring and its f"npm install without --offline: {seg!r}" refusal were
+        # read as three install lines, and skill-install failed every run from 4 Dec).
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                skip.add(id(first.value))
+        if isinstance(node, ast.JoinedStr):
+            skip |= {id(n) for n in ast.walk(node)}
     found = []
     for node in ast.walk(tree):
         if id(node) in skip:
@@ -913,6 +922,14 @@ def fixtures(folder):
     # Prose and lockfile installs: nothing named, nothing to check; a requirements file and a local path are not packages.
     quiet = [installs_in(tokens_of(t)) for t in ("Run `npm ci` then `uv sync --frozen`.", "pip install -r requirements.txt", "pip install -e .", "npm install")]
     print(f"{'ok  ' if not any(quiet) else 'FAIL'} lockfile installs, -r and local paths name no package")
+    # A .py file's docstring and an f-string message name no command (P-12, 8 Dec 2026); its argv list and a plain string
+    # that reads as a command line still do.
+    py = ('"""Module: run `pip install x` by hand."""\ndef f(seg):\n    """The words after `pip install` / `pip3 install`."""\n'
+          '    out = [f"npm install without --offline: {seg!r}", f"pip install without --no-index: {seg!r}"]\n'
+          '    cmd = ["pip", "install", "pyyaml==6.0.2"]\n    line = "npm install left-pad@1.3.0"\n    return out, cmd, line\n')
+    got = [n for n, _ in py_command_lines(py)]
+    bad += got != [5, 6]
+    print(f"{'ok  ' if got == [5, 6] else 'FAIL'} a .py docstring and an f-string message are not commands; an argv list and a command string are ({got})")
     # A variable is filled from the same file; one it cannot read fails.
     filled = expand("@gitlawb/$PKG@$VERSION", assignments('VERSION=0.8.1\ncase x in a) PKG=gl-a;; b) PKG=gl-b;; esac'))
     unread = expand("$NOPE==1", {})
