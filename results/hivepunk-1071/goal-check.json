@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "goal-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "e6174ae561fa16a97abba4d58307810b485cc303",
-  "tree": "2687c39faadd3062e0bf858a4c914aeec8ab37bb",
-  "check_sha256": "48c6cadd705a387a6ad4ceea16399afd39efec1f0f572a87784a5924faf9766f",
-  "at": "2026-12-07T07:28:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47771967939",
-  "tail": "ok: no-current is NO_CURRENT\nok: CLI no-current exit 1, no traceback\nok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args (usage)\nok: CLI exits 2 on two paths (usage)\nok: CLI exits 2 on --help (usage)\n\nResults: 13/13 checks passed",
+  "sha": "31b18cea6a5f99e5b49abac67276b242ca8a8e31",
+  "tree": "1470269bd9845501ab9b32fe6ae53155fcc6c8a5",
+  "check_sha256": "7c2cc64506716b18f884d4bdc1e48706c69d96816a682eb2d239c9d5307c446e",
+  "at": "2026-12-07T10:41:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47802574675",
+  "tail": "FAIL: two current and six tasks flagged\nok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args (usage)\nok: CLI exits 2 on two paths (usage)\nok: CLI exits 2 on --help (usage)\nok: CLI exits 2 on --summary alone (usage)\nok: CLI exits 2 on duplicate --summary (usage)\n\nResults: 20/21 checks passed",
   "gates": {
     "v": 1,
-    "commit": "e6174ae561fa16a97abba4d58307810b485cc303",
+    "commit": "31b18cea6a5f99e5b49abac67276b242ca8a8e31",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47771967939",
-    "tested_sha": "e6174ae561fa16a97abba4d58307810b485cc303",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "48c6cadd705a387a6ad4ceea16399afd39efec1f0f572a87784a5924faf9766f",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47802574675",
+    "tested_sha": "31b18cea6a5f99e5b49abac67276b242ca8a8e31",
+    "check_from": "none",
+    "base_sha": "e6174ae561fa16a97abba4d58307810b485cc303",
+    "check_sha256": "7c2cc64506716b18f884d4bdc1e48706c69d96816a682eb2d239c9d5307c446e",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T07:43:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
