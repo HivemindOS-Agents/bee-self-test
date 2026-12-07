@@ -1,7 +1,7 @@
 {
   "schema": "hive.bazaar-intent-rank.v1",
   "date": "2026-12-07",
-  "startedAt": "2026-12-07T06:01:25Z",
+  "startedAt": "2026-12-07T16:04:16Z",
   "fixture": {
     "path": "fixtures/bazaar-intents/bazaar-intents.json",
     "sha256": "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6",
@@ -13,7 +13,7 @@
   ],
   "paid": false,
   "complete": true,
-  "finishedAt": "2026-12-07T06:01:41Z",
+  "finishedAt": "2026-12-07T16:04:32Z",
   "search": {
     "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search",
     "network": "eip155:8453",
@@ -29,11 +29,11 @@
   },
   "counts": {
     "intents": 20,
-    "hiveInTop20": 7,
-    "absent": 13,
-    "listedIntentsRanked": 7,
+    "hiveInTop20": 8,
+    "absent": 12,
+    "listedIntentsRanked": 8,
     "listedIntents": 18,
-    "expectedResourceFound": 7,
+    "expectedResourceFound": 8,
     "outOfScope": 2,
     "expectedResourceNotListed": 0
   },
@@ -54,10 +54,10 @@
         "resource": "https://api.agentsearchhq.com/x402/v1/search",
         "l30DaysUniquePayers": 9
       },
-      "resultCount": 15,
+      "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:25Z",
+      "fetchedAt": "2026-12-07T16:04:17Z",
       "attempts": 1,
       "flags": []
     },
@@ -77,10 +77,10 @@
         "resource": "https://api.agentstools.dev/search/news",
         "l30DaysUniquePayers": 6
       },
-      "resultCount": 14,
+      "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:26Z",
+      "fetchedAt": "2026-12-07T16:04:18Z",
       "attempts": 1,
       "flags": []
     },
@@ -100,10 +100,10 @@
         "resource": "https://x402-zak.zakx402.workers.dev/v1/predict/odds",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 16,
+      "resultCount": 15,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:27Z",
+      "fetchedAt": "2026-12-07T16:04:19Z",
       "attempts": 1,
       "flags": []
     },
@@ -111,22 +111,29 @@
       "id": "token-analysis",
       "query": "token due diligence report",
       "expect": "listed",
-      "bestRank": "absent",
-      "resource": null,
-      "resourceIsExpected": false,
-      "expectedFound": [],
-      "l30DaysUniquePayers": null,
-      "l30DaysTotalCalls": null,
-      "hiveHits": [],
+      "bestRank": 9,
+      "resource": "https://api.hivemindos.app/v1/x402/token-autopsy/reports.create",
+      "resourceIsExpected": true,
+      "expectedFound": [
+        "https://api.hivemindos.app/v1/x402/token-autopsy/reports.create"
+      ],
+      "l30DaysUniquePayers": 1,
+      "l30DaysTotalCalls": 1,
+      "hiveHits": [
+        {
+          "rank": 9,
+          "resource": "https://api.hivemindos.app/v1/x402/token-autopsy/reports.create"
+        }
+      ],
       "top": {
         "host": "www.brainiac.software",
         "resource": "https://www.brainiac.software/api/v1/token-security/due-diligence-report",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 12,
+      "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:28Z",
+      "fetchedAt": "2026-12-07T16:04:19Z",
       "attempts": 1,
       "flags": []
     },
@@ -142,14 +149,14 @@
       "l30DaysTotalCalls": null,
       "hiveHits": [],
       "top": {
-        "host": "api.zato.org",
-        "resource": "https://api.zato.org/api/security/wallet-risk",
-        "l30DaysUniquePayers": 1
+        "host": "igneos.systems",
+        "resource": "https://igneos.systems/api/v1/base/wallet-risk.php",
+        "l30DaysUniquePayers": 3
       },
-      "resultCount": 13,
+      "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:29Z",
+      "fetchedAt": "2026-12-07T16:04:20Z",
       "attempts": 1,
       "flags": []
     },
@@ -157,7 +164,7 @@
       "id": "reddit-voc",
       "query": "reddit voice of customer research",
       "expect": "listed",
-      "bestRank": 2,
+      "bestRank": 1,
       "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create",
       "resourceIsExpected": true,
       "expectedFound": [
@@ -168,7 +175,7 @@
       "l30DaysTotalCalls": 1,
       "hiveHits": [
         {
-          "rank": 2,
+          "rank": 1,
           "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create"
         },
         {
@@ -177,14 +184,14 @@
         }
       ],
       "top": {
-        "host": "social.duoleads.com",
-        "resource": "https://social.duoleads.com/v1/reddit/search",
-        "l30DaysUniquePayers": 8
+        "host": "api.hivemindos.app",
+        "resource": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create",
+        "l30DaysUniquePayers": 1
       },
       "resultCount": 11,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:29Z",
+      "fetchedAt": "2026-12-07T16:04:21Z",
       "attempts": 1,
       "flags": []
     },
@@ -207,7 +214,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:30Z",
+      "fetchedAt": "2026-12-07T16:04:22Z",
       "attempts": 1,
       "flags": []
     },
@@ -215,7 +222,7 @@
       "id": "svg-vectorize",
       "query": "convert png image to svg vector",
       "expect": "listed",
-      "bestRank": 2,
+      "bestRank": 3,
       "resource": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.vectorize",
       "resourceIsExpected": true,
       "expectedFound": [
@@ -225,7 +232,7 @@
       "l30DaysTotalCalls": 6,
       "hiveHits": [
         {
-          "rank": 2,
+          "rank": 3,
           "resource": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.vectorize"
         },
         {
@@ -241,7 +248,7 @@
       "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:31Z",
+      "fetchedAt": "2026-12-07T16:04:23Z",
       "attempts": 1,
       "flags": []
     },
@@ -264,7 +271,7 @@
       "resultCount": 18,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:32Z",
+      "fetchedAt": "2026-12-07T16:04:23Z",
       "attempts": 1,
       "flags": []
     },
@@ -287,7 +294,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:33Z",
+      "fetchedAt": "2026-12-07T16:04:24Z",
       "attempts": 1,
       "flags": []
     },
@@ -322,7 +329,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:33Z",
+      "fetchedAt": "2026-12-07T16:04:25Z",
       "attempts": 1,
       "flags": []
     },
@@ -345,7 +352,7 @@
           "resource": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.discover"
         },
         {
-          "rank": 5,
+          "rank": 4,
           "resource": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.nearby"
         }
       ],
@@ -354,10 +361,10 @@
         "resource": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.discover",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 16,
+      "resultCount": 15,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:34Z",
+      "fetchedAt": "2026-12-07T16:04:26Z",
       "attempts": 1,
       "flags": []
     },
@@ -392,7 +399,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:35Z",
+      "fetchedAt": "2026-12-07T16:04:26Z",
       "attempts": 1,
       "flags": []
     },
@@ -427,7 +434,7 @@
       "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:36Z",
+      "fetchedAt": "2026-12-07T16:04:27Z",
       "attempts": 1,
       "flags": []
     },
@@ -444,13 +451,13 @@
       "hiveHits": [],
       "top": {
         "host": "api.twitterapi.io",
-        "resource": "https://api.twitterapi.io/x402/twitter/user_about",
+        "resource": "https://api.twitterapi.io/x402/twitter/user/check_follow_relationship",
         "l30DaysUniquePayers": 1
       },
       "resultCount": 3,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:36Z",
+      "fetchedAt": "2026-12-07T16:04:28Z",
       "attempts": 1,
       "flags": []
     },
@@ -482,10 +489,10 @@
         "resource": "https://api.hivemindos.app/v1/x402/swarm/runs.create",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 6,
+      "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:37Z",
+      "fetchedAt": "2026-12-07T16:04:28Z",
       "attempts": 1,
       "flags": []
     },
@@ -505,10 +512,10 @@
         "resource": "https://agentsvc.io/api/v1/proxy/agent-memory",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 11,
+      "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:38Z",
+      "fetchedAt": "2026-12-07T16:04:29Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -532,7 +539,7 @@
       "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:39Z",
+      "fetchedAt": "2026-12-07T16:04:30Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -556,7 +563,7 @@
       "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:40Z",
+      "fetchedAt": "2026-12-07T16:04:31Z",
       "attempts": 1,
       "flags": []
     },
@@ -576,10 +583,10 @@
         "resource": "https://social.duoleads.com/v1/youtube/transcript",
         "l30DaysUniquePayers": 3
       },
-      "resultCount": 11,
+      "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-07T06:01:40Z",
+      "fetchedAt": "2026-12-07T16:04:31Z",
       "attempts": 1,
       "flags": []
     }
