@@ -1,0 +1,5 @@
+steps:
+  - run: |
+      python3 scripts/live_gate.py run "HB-062 health_hb062" -- python3 scripts/health_hb062.py
+      python3 scripts/live_gate.py run "B-38r1 opportunities_two_authors" -- python3 scripts/opportunities_two_authors.py
+      python3 scripts/live_gate.py run "guard 412 fixture_pins" -- python3 scripts/fixture_pins.py

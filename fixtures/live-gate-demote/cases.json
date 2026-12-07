@@ -1,0 +1,53 @@
+{
+ "about": "Guard (P-12, 7 Dec 2026): a shadow.json change that moves an enforced check (a final enforce decision, or a live step in host-checks.yml with no lifecycle) to report-only fails unless the change adds a decision line to it: decision, at, by and reason, each non-empty. scripts/live_gate.py --self-test reads every case; old-shadow.json and old-host-checks.yml are the state before.",
+ "cases": [
+  {
+   "new": "enforce-dropped-no-line.json",
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "its enforce decision taken out, nothing said: report-only again in silence"
+  },
+  {
+   "new": "enforce-dropped-new-dates.json",
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "a fresh report-only window with new dates is still no decision line"
+  },
+  {
+   "new": "enforce-dropped-line-without-reason.json",
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "a line with no reason is no decision line"
+  },
+  {
+   "new": "enforce-dropped-with-line.json",
+   "fails": [],
+   "why": "its decision line says when, who and why"
+  },
+  {
+   "new": "retired-with-line.json",
+   "fails": [],
+   "why": "retired with its decision line"
+  },
+  {
+   "new": "unlisted-made-report-only.json",
+   "fails": [
+    "guard 412 fixture_pins"
+   ],
+   "why": "a check with no lifecycle runs enforced; listing it report-only needs a decision line"
+  },
+  {
+   "new": "report-only-extended.json",
+   "fails": [],
+   "why": "an observing check's own extend is not a demotion"
+  },
+  {
+   "new": "unchanged.json",
+   "fails": [],
+   "why": "nothing changed"
+  }
+ ]
+}

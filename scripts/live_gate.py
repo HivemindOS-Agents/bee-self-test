@@ -24,6 +24,8 @@ It is a CI rule: it fails a workflow run, which blocks the dev's merge and tells
     python3 scripts/live_gate.py unread ID WHAT          # an input of check ID could not be read
     python3 scripts/live_gate.py verdict [--shadow shadow.json] [--today YYYY-MM-DD]
     python3 scripts/live_gate.py lint WORKFLOW.yml...    # see below
+    python3 scripts/live_gate.py history [--since ISO]   # every shadow.json change since then: an enforced check moved
+                                                         # back to report-only must add a decision line (P-12 guard)
     python3 scripts/live_gate.py --self-test
 
 The record is $LIVE_GATE, else $RUNNER_TEMP/live-gate.jsonl. `run` exits 0 itself, so the live steps after it still say
@@ -173,6 +175,86 @@ def lint_text(name, text):
     return problems, recorded
 
 
+# The guard on shadow.json itself (P-12, 7 Dec 2026): host-checks failed 32 runs in a row from 4 Dec while the way out
+# that costs nothing was to move a failing enforced check back to report-only. A change that does so must carry the
+# decision line HB-067 A asks for (decision, at, by, reason); `history` reads every change to shadow.json since --since.
+STEP_ID = re.compile(r'live_gate\.py run "([^"]+)"')
+LINE_FIELDS = ("decision", "at", "by", "reason")
+DEMOTE_FIXTURES = os.path.join(HERE, "..", "fixtures", "live-gate-demote")
+HISTORY_FROM = "2026-12-07T00:00:00Z"
+
+
+def final_decision(entry):
+    finals = [d.get("decision") for d in (entry or {}).get("decisions") or [] if isinstance(d, dict) and d.get("decision") in ("enforce", "retired")]
+    return finals[-1] if finals else None
+
+
+def enforced_ids(shadow, workflow_text):
+    """The checks the gate enforces: a final enforce decision in shadow.json, or a live step with no lifecycle."""
+    known = lifecycles(shadow)
+    out = {cid for cid, entry in known.items() if final_decision(entry) == "enforce"}
+    return out | {cid for cid in STEP_ID.findall(workflow_text or "") if cid not in known}
+
+
+def is_line(d):
+    return isinstance(d, dict) and all(str(d.get(k) or "").strip() for k in LINE_FIELDS)
+
+
+def demoted(old_shadow, old_workflow, new_shadow):
+    """[(id, why)] for each check the old state enforced that the new shadow.json no longer does, with no decision line
+    added to it. A check dropped from shadow.json altogether is still enforced (unlisted), so it is not one."""
+    old_known, new_known, out = lifecycles(old_shadow), lifecycles(new_shadow), []
+    for cid in sorted(enforced_ids(old_shadow, old_workflow)):
+        entry = new_known.get(cid)
+        if entry is None or final_decision(entry) == "enforce":
+            continue
+        before = (old_known.get(cid) or {}).get("decisions") or []
+        added = [d for d in entry.get("decisions") or [] if d not in before]
+        if any(is_line(d) for d in added):
+            continue
+        out.append((cid, "an enforced check moved to " + (final_decision(entry) or (entry.get("lifecycle") or {}).get("stage") or "no stage")
+                    + " with no decision line (decision, at, by and reason) added beside it"))
+    return out
+
+
+def demote_fixtures(folder=DEMOTE_FIXTURES):
+    """Every case of fixtures/live-gate-demote: [(name, problem)] for each one that does not come out as it says."""
+    load = lambda name: json.load(open(os.path.join(folder, name), encoding="utf-8"))
+    old, wf = load("old-shadow.json"), open(os.path.join(folder, "old-host-checks.yml"), encoding="utf-8").read()
+    bad = []
+    for case in load("cases.json")["cases"]:
+        got = [cid for cid, _ in demoted(old, wf, load(case["new"]))]
+        if got != case["fails"]:
+            bad.append((case["new"], f"got {got}, want {case['fails']} ({case['why']})"))
+    return bad, len(load("cases.json")["cases"])
+
+
+def git_show(rev_path, cwd):
+    try:
+        return subprocess.run(["git", "show", rev_path], cwd=cwd, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def history(since=HISTORY_FROM, cwd=None):
+    """[(commit, id, why)] over every commit since `since` that changed shadow.json, each against its parent."""
+    cwd = cwd or os.path.join(HERE, "..")
+    revs = subprocess.run(["git", "log", f"--since={since}", "--format=%H", "--", "shadow.json"], cwd=cwd, capture_output=True, text=True, check=True).stdout.split()
+    out = []
+    for rev in revs:
+        old_text, new_text = git_show(f"{rev}^:shadow.json", cwd), git_show(f"{rev}:shadow.json", cwd)
+        if old_text is None or new_text is None:
+            continue
+        try:
+            old, new = json.loads(old_text), json.loads(new_text)
+        except ValueError:
+            out.append((rev[:10], "shadow.json", "does not parse"))
+            continue
+        wf = git_show(f"{rev}^:.github/workflows/host-checks.yml", cwd) or ""
+        out += [(rev[:10], cid, why) for cid, why in demoted(old, wf, new)]
+    return out, len(revs)
+
+
 SELF_TEST_CASES = 24
 
 
@@ -236,7 +318,9 @@ def self_test():
     problems, _ = lint_text("f.yml", "          python3 scripts/verify_claims.py x || true  # lint-allowed:\n")
     if len(problems) != 1:
         bad.append(f"lint: lint-allowed with no reason is not allowed: {problems}")
-    total = SELF_TEST_CASES
+    demote_bad, demote_cases = demote_fixtures()
+    bad += [f"shadow.json guard, {name}: {why}" for name, why in demote_bad]
+    total = SELF_TEST_CASES + demote_cases
     for line in bad:
         print("FAIL:", line)
     print(f"live gate self-test: {total - len(bad)} of {total} passed")
@@ -278,6 +362,13 @@ def main(argv):
             print(f"::error title=live gate::{line}")
         print(f"live gate: {len(fails)} failing, {len(reports)} report-only (each with its date in shadow.json)")
         return 1 if fails else 0
+    if argv[:1] == ["history"]:
+        since = argv[2] if argv[1:2] == ["--since"] and len(argv) > 2 else HISTORY_FROM
+        found, read = history(since)
+        for rev, cid, why in found:
+            print(f"::error title=shadow.json guard::{rev}: {cid}: {why}")
+        print(f"shadow.json guard: {read} change(s) since {since}, {len(found)} enforced check(s) moved back with no decision line")
+        return 1 if found else 0
     if argv[:1] == ["lint"] and len(argv) > 1:
         problems, recorded = [], []
         for path in argv[1:]:
