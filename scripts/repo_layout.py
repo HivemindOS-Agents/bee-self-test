@@ -27,7 +27,9 @@ hivepunk-<n> (its health status is not "needs_funding"), every finding except an
 is the rest, with its reason: a paused agent (the host writes no commit to a paused agent, guard 127, so its repository
 waits for its next wake), an agent-* repository (no health file and no row 117 writer for them yet), and a tool first
 committed before the row's start (repo_layout.json "since", 27 Nov 2026), whose missing self-test is grandfathered
-(the guard's text: "a NEW tools/<name>/ directory").
+(the guard's text: "a NEW tools/<name>/ directory"), and an index-omits for a tool first committed less than
+INDEX_GRACE_HOURS ago (the host writes the index at a High check-in or its daily pass, not when the tool lands; 7 Dec
+2026, hivepunk-310's hf-dataset-publish-check turned the enforced check red 40 minutes after it shipped).
 
     python3 scripts/repo_layout.py --self-test
     python3 scripts/repo_layout.py --org ORG [--scope enforced|report|all] [--save FILE]
@@ -41,6 +43,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +57,11 @@ API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com"
 REPO_NAME = re.compile(r"^(hivepunk-(\d+)|agent-[A-Za-z0-9-]+)$")
 PAUSED = "needs_funding"
+# The host writes the README's tools index at a High check-in and once a day (the agents service's refreshRepoReadme,
+# called from index.ts at a check-in and from the daily path), never when a build step lands a new tools/<name>/ folder.
+# A tool whose folder is younger than one daily pass and a margin is waiting for that write, not missed by it: its
+# index-omits finding is report-only, with that reason. Older, it is enforced as before.
+INDEX_GRACE_HOURS = 26
 
 
 def rules(path=RULES_PATH):
@@ -97,11 +105,12 @@ def dirs_of(paths):
     return sorted({p.split("/")[0] for p in paths if "/" in p})
 
 
-def problems(paths, readme, attributes, health, old_tools, r):
+def problems(paths, readme, attributes, health, old_tools, r, fresh_tools=()):
     """Guard 281's findings for one tree, as the core's agentRepoLayoutProblems, plus the health file and the drift
     check. health: the health file's `repo` block, {} when the file has none, None when there is no file, False when
     the repository has no health file to have. old_tools: the tools/ folders at the row's start (None: unknown, none
-    is new). [{kind, detail, tool?, old?}]."""
+    is new). fresh_tools: the tool folders first committed less than INDEX_GRACE_HOURS ago. [{kind, detail, tool?, old?,
+    fresh?}]."""
     out = []
     dirs = dirs_of(paths)
     if not attributes:
@@ -124,7 +133,8 @@ def problems(paths, readme, attributes, health, old_tools, r):
         out.append({"kind": "index-below-links", "detail": "README's tools index is below the identity and journal links"})
     for name, t in sorted(tools_of(paths, r).items()):
         if index_at >= 0 and f"(./tools/{encode(name)}/)" not in text:
-            out.append({"kind": "index-omits", "tool": name, "detail": f"README's tools index omits tools/{name}/"})
+            out.append({"kind": "index-omits", "tool": name, "detail": f"README's tools index omits tools/{name}/",
+                        **({"fresh": True} if name in fresh_tools else {})})
         if not t["selfTest"] and not t["waiver"]:
             old = old_tools is None or name in old_tools
             out.append({"kind": "no-self-test", "tool": name, "old": old,
@@ -144,6 +154,9 @@ def level(finding, kind):
         return "report", "paused for funding: the host writes no commit to a paused agent (guard 127)"
     if kind == "agent":
         return "report", "an agent-* repository: no health file and no row 117 writer for it yet"
+    if finding["kind"] == "index-omits" and finding.get("fresh"):
+        return "report", (f"first committed less than {INDEX_GRACE_HOURS} h ago: the host writes the tools index at its next "
+                          "High check-in or daily pass (refreshRepoReadme), not when the tool lands")
     if finding["kind"] == "no-self-test" and finding.get("old"):
         return "report", "grandfathered: first committed before the row's start"
     return "enforced", "a funded agent at work"
@@ -158,7 +171,7 @@ def get_json(get, url, token):
         return status, None
 
 
-def read_repo(full, branch, org, r, token, get):
+def read_repo(full, branch, org, r, token, get, now=None):
     """{repo, kind, findings} for one repository, or raises OSError naming what could not be read."""
     name = full.split("/", 1)[1]
     m = REPO_NAME.match(name)
@@ -209,6 +222,17 @@ def read_repo(full, branch, org, r, token, get):
             health = data.get("repo") if isinstance(data.get("repo"), dict) else {}
             kind = "paused" if data.get("status") == PAUSED else "funded"
     found = problems(paths, files["README.md"], files[".gitattributes"], health, old, r)
+    omitted = [f["tool"] for f in found if f["kind"] == "index-omits"]
+    if omitted:
+        cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime((now or time.time()) - INDEX_GRACE_HOURS * 3600))
+        fresh = set()
+        for tool in omitted:
+            status, older = get_json(get, f"{API}/repos/{full}/commits?sha={branch}&path=tools/{encode(tool)}&until={cutoff}&per_page=1", token)
+            if not isinstance(older, list):
+                raise OSError(f"{full} tools/{tool}/ commits before {cutoff} (HTTP {status})")
+            if not older:
+                fresh.add(tool)
+        found = problems(paths, files["README.md"], files[".gitattributes"], health, old, r, fresh)
     for f in found:
         f["level"], f["why"] = level(f, kind)
     return {"repo": name, "kind": kind, "commit": sha, "tools": len(tools_of(paths, r)), "findings": found}
@@ -258,7 +282,7 @@ def self_test():
     for case in data["cases"]:
         attributes = host if case.get("attributes") == "@host" else case.get("attributes")
         old = set(case["oldTools"]) if case.get("oldTools") is not None else None
-        found = problems(case["paths"], case.get("readme"), attributes, case.get("health", False), old, r)
+        found = problems(case["paths"], case.get("readme"), attributes, case.get("health", False), old, r, set(case.get("freshTools", [])))
         got = sorted([f["kind"], f.get("tool"), level(f, case["kind"])[0]] for f in found)
         want = sorted(list(w) for w in case["want"])
         if got != want:
