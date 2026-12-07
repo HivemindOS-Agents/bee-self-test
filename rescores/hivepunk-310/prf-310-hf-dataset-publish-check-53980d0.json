@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-hf-dataset-publish-check-53980d0",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "53980d0185fbd9f6d8566edb2f36d6850893e1c6",
+  "peer": "21",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2026-12-07T21:27:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47923127422",
+  "set_sha256": "f744527d9d53e90c5910481368d293658532d7d5c247c061199ad0cc804a7b93",
+  "sealed_at": "2026-12-07T21:02:18Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f744527d9d53e90c5910481368d293658532d7d5c247c061199ad0cc804a7b93",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
