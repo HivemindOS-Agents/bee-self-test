@@ -3,33 +3,31 @@
   "tool": "texel-skills-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "06925d773b779f2cab0e80b9d076728ff390adae",
-  "tree": "ed34660db42d9bbc22a99e421e2dbd83d74c7b16",
+  "sha": "c31926311f05b4c8f3bf34e84328a3db0fdf476b",
+  "tree": "ad350a4d6a8ece4b949e23cafd17fc66f40a4525",
   "check_sha256": "2f226aff2b1c9d764557543a7a61eb923b4c3f1e46dd40d5598470d85bed96ae",
-  "at": "2026-12-07T15:32:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855198329",
-  "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Texel)",
+  "at": "2026-12-07T16:04:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47861854125",
+  "tail": "FAIL: summary on bad file counts by finding code and total entries\nFAIL: CLI --summary on bad file prints counts, exit 1, no traceback\nok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args (usage)\nok: CLI exits 2 on two paths (usage)\nok: CLI exits 2 on --help (usage)\nok: CLI exits 2 on --summary alone (usage)\nok: CLI exits 2 on duplicate --summary (usage)\n\nResults: 24/26 checks passed",
   "gates": {
     "v": 1,
-    "commit": "06925d773b779f2cab0e80b9d076728ff390adae",
+    "commit": "c31926311f05b4c8f3bf34e84328a3db0fdf476b",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "disclosure": {
-    "result": "fail",
+    "result": "pass",
     "third_party": [
       "Texel"
     ],
-    "reasons": [
-      "the top of the README lacks the exact disclosure for Texel"
-    ]
+    "reasons": []
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855198329",
-    "tested_sha": "06925d773b779f2cab0e80b9d076728ff390adae",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47861854125",
+    "tested_sha": "c31926311f05b4c8f3bf34e84328a3db0fdf476b",
     "check_from": "none",
     "base_sha": "bbed4da46485343bb34e06d70ebdd00f17896536",
     "check_sha256": "2f226aff2b1c9d764557543a7a61eb923b4c3f1e46dd40d5598470d85bed96ae",
@@ -45,8 +43,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-07T15:46:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
