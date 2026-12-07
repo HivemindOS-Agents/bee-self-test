@@ -119,8 +119,11 @@ def failing_first(lesson, runs):
 
 
 def new_lessons(failures):
-    """The failure lines a sweep is owed for: not a rule that held, a funds pause or a host limit."""
-    kept = [f for f in failures if f.get("bucket") not in HELD and not repeat_guard.HELD_TEXT.search(f.get("cause") or "")]
+    """The failure lines a sweep is owed for: not a rule that held, a share play that had nothing finished to share
+    (repair_rules.NOTHING_SHARED: nothing failed, so there is no lesson; 547's two of 7 Dec, P-12), a funds pause or a
+    host limit."""
+    kept = [f for f in failures if f.get("bucket") not in HELD and not repeat_guard.HELD_TEXT.search(f.get("cause") or "")
+            and not repeat_guard.repair_rules.NOTHING_SHARED.search(f.get("cause") or "")]
     return labels.split(kept, text=lambda f: f.get("line") or f.get("cause"))[0]
 
 
@@ -360,8 +363,11 @@ def self_test():
     want("324: a lesson with neither a sweep nor a failing-first test is the one finding", (got["lessons"], got["noSweep"], got["noFailingFirst"], [f["play"] for f in got["findings"]]) == (2, 1, 2, ["publish-dataset"]), got)
     rows = [{"source": "lessons", "subject": "build-tool", "cause": "Stopped on guard:sibling-folder: a new version would overwrite its README.md", "at": T("2026-11-30T01:29:00Z"), "bucket": "stopped_on_rule"},
             {"source": "lessons", "subject": "propose", "cause": "it had no funds to pay for its thinking call (the service answered 402)", "at": T("2026-11-30T02:00:00Z"), "line": "Went to: no_funds"},
-            {"source": "lessons", "subject": "research", "cause": lesson["cause"], "at": lesson["at"], "bucket": "unrouted", "line": "x"}]
-    want("a rule that held and a funds pause owe no sweep", [r["subject"] for r in new_lessons(rows)] == ["research"], new_lessons(rows))
+            {"source": "lessons", "subject": "research", "cause": lesson["cause"], "at": lesson["at"], "bucket": "unrouted", "line": "x"},
+            {"source": "lessons", "subject": "tell-agents", "cause": "Nothing finished today to tell other agents about.", "at": T("2026-12-07T02:25:00Z"), "bucket": "unrouted", "line": "x"},
+            {"source": "lessons", "subject": "build-tool", "cause": "Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all).", "at": T("2026-12-07T14:25:00Z"), "bucket": "unrouted",
+             "line": "- Failed: Build a small tool in its own repository · Reason: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · 2026-12-07 14:25 UTC"}]
+    want("a rule that held, a funds pause, nothing to share and the host's size limit owe no sweep", [r["subject"] for r in new_lessons(rows)] == ["research"], new_lessons(rows))
 
     # Guard 324, fingerprints: 1071's avalanche-v4-hook-source-fetch failed the same way at 07:19:41 and 10:30:38 UTC 30 Nov.
     tail = json.load(open(os.path.join(HERE, "..", "fixtures", "commit-gates", "1071-99d68ef", "runner.json")))["tail"]

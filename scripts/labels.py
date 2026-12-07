@@ -29,7 +29,9 @@ HOST_LIMIT, HOST_LIMIT_LABEL = "host_limit", "blocked: host limit"
 FUNDS_HEADER = "Paused: needs funding"
 PAID_PLAYS = ("propose", "research", "publish-dataset")
 FUNDS_TEXT = re.compile(r"Went to: no_funds\b|had no funds to pay for|\(the service answered 402\)|paused: needs funding|\bneeds_funding\b", re.I)
-HOST_TEXT = re.compile(r"Went to: host_limit\b|blocked: host limit|\bhost_limit\b|is not committed by the host|over the per-commit file limit", re.I)
+# "Not committed by the host: <file> (one step's files are at most 30,000 characters in all)" is the host's per-step size
+# limit as it words it from 6 Dec 2026 (86's build-tool line of 7 Dec read as a lesson owed a sweep, guard 324; P-12).
+HOST_TEXT = re.compile(r"Went to: host_limit\b|blocked: host limit|\bhost_limit\b|is not committed by the host|\bnot committed by the host:|over the per-commit file limit", re.I)
 FIELDS = ("status", "reason", "label", "bucket", "rule", "routeTo", "outcome", "state")
 TEXTS = ("line", "tail", "reason", "why", "text", "cause", "title")
 

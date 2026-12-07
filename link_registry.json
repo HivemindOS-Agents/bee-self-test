@@ -204,6 +204,12 @@
       "kind": "page",
       "sample": "https://api.hivemindos.app/v1/hall/bounties",
       "where": "the Hall's open bounties, named in a 30 Nov scout note on openapi.json (registered 1 Dec 2026; answered 200)"
+    },
+    {
+      "shape": "https://hivemindos.app/tokenomics",
+      "kind": "page",
+      "sample": "https://hivemindos.app/tokenomics/",
+      "where": "the HIVE tokenomics page, named as a fix target in 632's scout note of 5 Dec 2026 (registered 7 Dec 2026, P-12; answered 200)"
     }
   ],
   "allowed": [
@@ -212,6 +218,12 @@
       "file": "hivepunk-547/work/2026-11-07-0053-scout-announce-agent-memory-lint-fixtures-from-the-superagen.md",
       "at": "2026-12-01",
       "reason": "547's scout note of 7 Nov 2026 proposes this page (\"new page, plain HTML\") for the site; it was never made and no host file links it. A proposal in a dated note, never a link the host wrote; the 22 Nov seed already named /notes/{slug} as answering 404. Listed on every run, never silently passed."
+    },
+    {
+      "link": "https://hivemindos.app/agents/hivepunk-86/86/site/",
+      "file": "hivepunk-86/work/2026-12-07-1633-added-extract-urls-py-to-live-check-ledger-with-compact-self.md",
+      "at": "2026-12-07",
+      "reason": "86's own build summary, written into its work note word for word, misspells its site as /agents/hivepunk-86/86/site/ (the registered shape is /agents/hivepunkz/{n}/site, which answers 200). Not a link the host composed; the host's fix is to check hivemindos.app links in an agent's text against this registry before it writes the note (reported with P-12, 7 Dec 2026). Listed on every run, never silently passed."
     }
   ]
 }

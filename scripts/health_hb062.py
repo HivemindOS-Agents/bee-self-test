@@ -46,6 +46,13 @@ FILTERS = (FILTER, NO_FIT)
 # a, b)"; "compared: none" is a directory that listed nothing. Only counted: nothing here keys on the list itself.
 COMPARED = re.compile(r"\((?:[^()]*;\s*)?compared:(?!\s*none\s*\))\s*([^)]*\S)\s*\)")
 STUCK_HOURS = 48
+# The sentences the host itself writes into `reasons` beside repair ids: the health loop's (core bee-health-loop.ts
+# BEE_HEALTH_LOOP_WORDS.reason: stuck, failing, ignored), B-05r2's "failing: <tool> x<n>" (runnerFailing) and B-05's step
+# failures in the last 24 hours (stepFailures). Each holds health by itself and names no repair row by design; from 5 Dec
+# 547's "4 of its steps failed in the last 24 hours (LESSONS.md)" and 632's health-loop pause were read as repair ids with
+# no row, and HB-062 failed every run (P-12, 7 Dec 2026). This is the runner's copy of those words; change both.
+HOST_REASONS = re.compile(r"^(?:its step on .+ has been open \d+ h|\d+ tries at it failed|it stood \d+ daily scans in a row with no try"
+                          r"|failing: \S.* x\d+|\d+ of its steps failed in the last 24 hours \(LESSONS\.md\))$")
 
 
 def is_topic(cause):
@@ -73,7 +80,7 @@ def check(doc, now):
         problems.append(f"status {status} names no {labels.FUNDS_REASON} reason")
     for rid in reasons:
         row = rows.get(rid)
-        if row is None and labels.kind({"reason": rid}):
+        if row is None and (labels.kind({"reason": rid}) or HOST_REASONS.match(str(rid))):
             continue
         if row is None:
             problems.append(f"{rid}: named in reasons with no row in repairs")
@@ -188,6 +195,12 @@ def self_test():
         ("no_funds with no funding block", doc("needs_funding", ["no_funds"], []), 1),
         ("needs_funding that does not name no_funds", doc("needs_funding", [], [], funding=funding), 1),
         ("a host limit named in reasons", doc("repairing", ["host_limit"], []), 0),
+        # The host's own reason sentences (P-12, 7 Dec 2026, as 547 and 632 published them on 7 Dec): a block, no row.
+        ("B-05's step failures", doc("degraded", ["4 of its steps failed in the last 24 hours (LESSONS.md)"], []), 0),
+        ("the health loop's pause", doc("paused", ["its step on attribution-docs- has been open 65 h", "50 tries at it failed"], []), 0),
+        ("B-05r2's runner line", doc("repairing", ["failing: texel-skills-check x3"], []), 0),
+        ("an id with no row is still a problem", doc("repairing", ["rp-1-s-nothing"], []), 1),
+        ("ok beside a host sentence is still a problem", doc("ok", ["2 tries at it failed"], []), 1),
         # 2 Dec 2026 update, row 214: the no-fit filter the host writes for pay-outside is a policy skip too, and a
         # hold on it alone stays a policy hold past 48 h. As 547, 632, 1071 and 864 published it on 2 Dec.
         ("a no-fit skip reads ok", doc("ok", [], [nofit_row], [nofit("2026-11-20T00:15:27.771Z")]), 0),

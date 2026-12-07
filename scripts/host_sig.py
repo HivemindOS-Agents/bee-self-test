@@ -212,6 +212,34 @@ def fetch(url, binary=False):
     return body if binary else json.loads(body)
 
 
+# A closed week of the agent record joins the L2 manifest of its last day so that day's Base anchor covers it (agents
+# service agent-record-api.ts recordApiWeekDayFiles, evidence-lab-l2.ts): plain JSON, its bytes fixed by the manifest's
+# sha256 and the anchored day root, never a DSSE envelope. 2026-W49 joined 6 Dec's manifest and ID 14 failed it as "not
+# a DSSE envelope" (P-12, 7 Dec 2026). Only this path and subject are read that way; any other non-L2 file still fails.
+ANCHORED_ONLY = re.compile(r"^agent-record/weeks/\d{4}-W\d\d\.json$")
+
+
+def day_root(manifest):
+    """sha256-sorted-hex-lines-v1: the sha256 of the manifest files' sha256s, sorted, one a line, each line ended."""
+    lines = sorted(str(f.get("sha256") or "") for f in manifest.get("files") or [])
+    return hashlib.sha256("".join(h + "\n" for h in lines).encode()).hexdigest()
+
+
+def manifest_file_problem(day, entry, body, keyid, public):
+    """ID 14, one file a day's manifest lists, with its committed bytes: None when it holds."""
+    path = str(entry.get("path") or "")
+    if hashlib.sha256(body).hexdigest() != entry.get("sha256"):
+        return "its bytes are not the manifest's"
+    if path.startswith(f"{L2_DIR}/{day}/"):
+        try:
+            return envelope_problem(json.loads(body), keyid, public)
+        except ValueError:
+            return "not a DSSE envelope"
+    if ANCHORED_ONLY.match(path) and str(entry.get("subject") or "").startswith("hive-agent-record:"):
+        return None
+    return "not an L2 audit file of its day, nor a file the Lab anchors by its hash"
+
+
 def lab(days=2):
     keyid, public = readme_key()
     listing = fetch(API.format(path=f"contents/{L2_DIR}"))
@@ -224,13 +252,12 @@ def lab(days=2):
         key = manifest.get("key") or {}
         if key.get("keyid") != keyid or key.get("public_key") != public:
             bad.append(f"{day}: its manifest names another key than the README's")
+        if manifest.get("day_root") and manifest.get("root_rule") == "sha256-sorted-hex-lines-v1" and manifest["day_root"] != day_root(manifest):
+            bad.append(f"{day}: its day_root is not the root of its files' sha256s")
         for f in manifest.get("files") or []:
             body = fetch(RAW.format(path=f["path"]), binary=True)
             read += 1
-            if hashlib.sha256(body).hexdigest() != f.get("sha256"):
-                bad.append(f"{f['path']}: its bytes are not the manifest's")
-                continue
-            why = envelope_problem(json.loads(body), keyid, public)
+            why = manifest_file_problem(day, f, body, keyid, public)
             if why:
                 bad.append(f"{f['path']}: {why}")
     for line in bad:
@@ -358,6 +385,24 @@ def self_test():
         got = envelope_problem(case["envelope"], keyid, public)
         if (got is None) != (case["want"] == "ok"):
             bad.append(f"ID 14 {case['name']}: {got or 'ok'}, wanted {case['want']}")
+    # ID 14 (P-12, 7 Dec 2026): a closed week of the agent record in a day's manifest is held to its hash, not a signature;
+    # any other file that is not that day's L2 envelope still fails, and the day root is the root of the listed hashes.
+    week = json.dumps({"kind": "hive.agent-record.week.v1"}).encode()
+    entry = lambda path, subject, body: {"path": path, "subject": subject, "sha256": hashlib.sha256(body).hexdigest()}
+    for name, args, want in [
+        ("a closed week in the manifest, its hash right", ("2026-12-06", entry("agent-record/weeks/2026-W49.json", "hive-agent-record:2026-W49", week), week), None),
+        ("a closed week whose bytes changed", ("2026-12-06", entry("agent-record/weeks/2026-W49.json", "hive-agent-record:2026-W49", week), week + b" "), "its bytes are not the manifest's"),
+        ("another plain file in the manifest", ("2026-12-06", entry("agent-record/notes.json", "hive-agent-record:x", week), week), "not an L2 audit file of its day, nor a file the Lab anchors by its hash"),
+        ("an L2 file that is not an envelope", ("2026-12-06", entry("evidence-lab/l2/2026-12-06/86.json", "x", week), week), "not a DSSE envelope"),
+    ]:
+        n += 1
+        got = manifest_file_problem(*args, keyid, public)
+        if got != want:
+            bad.append(f"ID 14 {name}: {got}, wanted {want}")
+    n += 1
+    m6 = {"files": [{"sha256": "b" * 64}, {"sha256": "a" * 64}]}
+    if day_root(m6) != hashlib.sha256(("a" * 64 + "\n" + "b" * 64 + "\n").encode()).hexdigest():
+        bad.append("ID 14: day_root is not sha256-sorted-hex-lines-v1")
     # Only a skip that says it compared services is held to a record; one that compared nothing is no close.
     n += 1
     if [claims_comparison(j) for j in ({"outcome": "SKIPPED_POLICY", "skipReason": "Skipped: it already opened its bee-scouts issue today."},

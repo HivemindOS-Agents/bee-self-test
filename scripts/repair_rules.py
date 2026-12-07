@@ -68,6 +68,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import commit_gates  # noqa: E402
 import labels  # noqa: E402
 import security_input as si  # noqa: E402
 
@@ -101,8 +102,12 @@ NO_FIT = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits
 # agent-focus-split.ts agentBuildFirstDatasetRefused, opening words AGENT_REPAIR_BUILD_FIRST_REFUSAL): a dataset plan with
 # no tool behind it is refused before anything runs and "Nothing was uploaded" (5 Dec 2026: 547 and 632 read as repeating
 # it, from the host's "Failed:" wording). repeat_guard.py reads this one copy.
+# The share play with nothing to share (hivepunkz-agents index.ts, moveOn("nothing", "Nothing finished today to tell other
+# agents about.")) is its "no topic": the host writes it as a "Failed:" line that went to unrouted, and 547's and 1071's of
+# 7 Dec read as HB-067 B agent repeats (P-12). Never a failure here; the host's own line is reported to it to fix.
+NOTHING_SHARED = re.compile(r"^nothing finished today to tell other agents about\b", re.I)
 PRE_PLAN = re.compile(r"no vetted (?:outside )?service under \$?\d+(?:\.\d+)? fits|one subject is written once|\bno topic\b|sibling-folder|\bquota (?:is |was )?reached\b"
-                      r"|^a dataset ships when a tool produced it:", re.I)
+                      r"|^a dataset ships when a tool produced it:|" + NOTHING_SHARED.pattern, re.I)
 LIMIT_400 = re.compile(r"\b400\b.*parameter \"?limit\"?", re.I)
 # The real-risk classes that keep a whole-play rest (row 146). Anything else is a minor cause.
 RISK = [
@@ -253,12 +258,19 @@ class RunnerRecords:
 
 def runner_passed(record):
     """A runner record that passed: its HivemindOS verdict when it has one, else the run's own result, and no commit-time
-    gate finding (commit_gates.py's passed(), with the gates the host's repairJudged also reads)."""
+    gate finding the host's repairJudged also reads (core bee-build-files.ts beeSelfTestGatesCause): a refusal, any D5
+    (an undefined name), a D22 claim of a file the host does not write itself, or a D1 missing file that refuses. A D1
+    entry with "refuses": false is the runner's report of a name it could not find and never failed a run: counting it
+    held 547's rp-547-s-build-tool e5 and e6 and 86's e4 as closed without a judge, though their runs passed
+    (P-12, 7 Dec 2026)."""
     if not isinstance(record, dict):
         return False
     ok = record.get("verdict") == "passed" if record.get("verdict") else record.get("result") == "success"
     gates = record.get("gates") or {}
-    return ok and not gates.get("refused") and not any(gates.get(k) for k in ("d1", "d5", "d22"))
+    rows = lambda k: [h for h in gates.get(k) or [] if isinstance(h, dict)] if isinstance(gates.get(k), list) else ([{}] if gates.get(k) else [])
+    finding = (gates.get("refused") or rows("d5") or any(not commit_gates.host_written(str(h.get("path") or "")) for h in rows("d22"))
+               or any(h.get("refuses") is not False for h in rows("d1")))
+    return ok and not finding
 
 
 def runner_judged(closed_by, closed_at, records):
@@ -267,9 +279,14 @@ def runner_judged(closed_by, closed_at, records):
     if closed_at is None:
         return False
     named = RUN_URL.search(closed_by or "")
-    found = records(closed_at - BUILD_PASS, closed_at + RECORD_LAG)
     if named:
+        # A close that names its run: close.at is the step's end and the judge is a pass within BUILD_PASS after it (the
+        # host's repairJudged, REPAIR_BUILD_PASS_MS), and the receipt is written once that pass is in. 547's
+        # rp-547-s-build-tool e5 closed at 17:27:04 UTC 6 Dec on run 47682427673, which ran at 17:59 (receipt written
+        # 18:31): only the named run's own record decides it (P-12, 7 Dec 2026).
+        found = records(closed_at - BUILD_PASS, closed_at + BUILD_PASS)
         return any(r.get("run") == named.group(0) and runner_passed(r) for r in found)
+    found = records(closed_at - BUILD_PASS, closed_at + RECORD_LAG)
     return any(runner_passed(r) for r in found)
 
 
@@ -844,7 +861,7 @@ def self_test():
     for reason, pre in [(nofit, True), (dup547, True), ("It had no topic for this.", True), ("Stopped on guard:sibling-folder: A new version would overwrite", True),
                         ("base-v4-hooks-index cannot be published as a dataset: tool_no_data.", False), ("it linked a page it did not read", False),
                         ("A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for x, with a passing se…", True),
-                        ("It said a dataset ships when a tool produced it: then it wrote none.", False)]:
+                        ("It said a dataset ships when a tool produced it: then it wrote none.", False), ("Nothing finished today to tell other agents about.", True), ("It said nothing finished today to tell other agents about, then failed the post.", False)]:
         want(f"rows 141/146 pre-plan cause {reason[:30]!r}", bool(PRE_PLAN.search(reason)) == pre)
     want("344 detect: 1071's tool_no_data rest is a non-risk rest, its pay-outside hold is not", [x.split(" rests")[0] for x in rep["non_risk_rest"]] == ["publish-dataset"], rep["non_risk_rest"])
 
@@ -878,11 +895,21 @@ def self_test():
     want("329/340 build close: a passing runner record 33 s after the close judges it", runner_judged(by, close_at, within([ok_rec])) is True)
     want("329/340 build close: a failed runner record does not", runner_judged(by, close_at, within([{**ok_rec, "result": "failure", "verdict": "failed"}])) is False)
     want("329/340 build close: a pass with a D22 gate finding does not", runner_judged(by, close_at, within([{**ok_rec, "gates": {"refused": False, "d22": [{"path": "x"}]}}])) is False)
-    want("329/340 build close: a pass 7 h before the close does not", runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-03T21:40:00Z"}])) is False)
+    # P-12, 7 Dec 2026: the host's gates (beeSelfTestGatesCause): a D1 the runner only reported (refuses false, as on 547's
+    # opp-547-2002-artifact-link-lint runs 47682427673 and 47728254885) and a D22 of a host-written file are no finding.
+    reported = {"refused": False, "d1": [{"path": "tools/x/docs/page.md", "namedIn": "tools/x/self_test.py", "refuses": False}], "d5": [], "d22": []}
+    want("329/340 build close: a pass with a reported-only D1 judges it", runner_judged(by, close_at, within([{**ok_rec, "gates": reported}])) is True)
+    want("329/340 build close: a pass with a D1 that refuses does not", runner_judged(by, close_at, within([{**ok_rec, "gates": {**reported, "d1": [{"path": "x", "refuses": True}]}}])) is False)
+    want("329/340 build close: a pass whose only D22 is the host's ARTIFACTS.md judges it", runner_judged(by, close_at, within([{**ok_rec, "gates": {**reported, "d22": [{"path": "tools/x/ARTIFACTS.md"}]}}])) is True)
+    want("329/340 build close: a pass with a D5 does not", runner_judged(by, close_at, within([{**ok_rec, "gates": {**reported, "d5": [{"name": "y", "path": "x.py", "line": 1}]}}])) is False)
+    want("329/340 build close: a pass 7 h before the close does not",runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-03T21:40:00Z"}])) is False)
     want("329/340 build close: a pass 20 min after the close does not", runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-04T05:06:30Z"}])) is False)
     want("329/340 build close: no record at all does not", runner_judged(by, close_at, within([])) is False)
     named = f"step: a build-tool step ended done (build:x:200); its judge passed ({run})"
     want("329/340 a close naming its run: that run's passing record judges it", runner_judged(named, close_at, within([ok_rec])) is True)
+    want("329/340 a close naming its run: its record 32 min after the step's close judges it (547 e5)", runner_judged(named, close_at, within([{**ok_rec, "at": "2026-12-04T05:18:50Z"}])) is True)
+    want("329/340 a close naming its run: its record 7 h after does not", runner_judged(named, close_at, within([{**ok_rec, "at": "2026-12-04T11:50:00Z"}])) is False)
+    want("329/340 a close naming no run: a pass 20 min after still does not", runner_judged(by, close_at, within([{**ok_rec, "at": "2026-12-04T05:06:30Z"}])) is False)
     want("329/340 a close naming its run: another run's pass does not", runner_judged(named, close_at, within([{**ok_rec, "run": run[:-1] + "5"}, {**ok_rec, "verdict": "failed"}])) is False)
     root = tempfile.mkdtemp(prefix="repair-rules-runner-")
     try:

@@ -92,6 +92,13 @@ def kept_line_problems(line, agent, fetch):
                 p.append(f"its detector misses {r['file']}#{r['item']} ({'no such item' if t is None else t.get('status')})")
         tried = links(m["tried"])
         others = [t for t in tried if t["agent"] != agent]
+        # The host keeps a rule when an agent of another holder than its PROPOSER got the same answer, and every agent
+        # that sighted it lists it (core agent-kept-rule.ts agentKeptDecide, agentKeptViews). In a non-proposer's own
+        # file the confirming agent can be itself: 667's line on x402.opendata.best names "HivePunk 667" with 547's run
+        # cited, and 86's on tolca.tonbot.ca names "HivePunk 86" with 310's (P-12, 7 Dec 2026). Two agents are then
+        # still named: one in its runs that is not the one that tried it.
+        if not others and tried and {r["agent"] for r in runs} - {t["agent"] for t in tried}:
+            others = tried
         if not others:
             p.append("no other agent is named as having made the same request")
         for r in others:
@@ -198,6 +205,7 @@ def self_test():
         ("a cited item with another status", f"- Kept: {what} · seen in 2 runs ({runs.replace('#t4', '#t5')}) · the same answer for {tried}", ["its detector misses work/s2.judgement.json#t5 (200)"]),
         ("a cited item that is not there", f"- Kept: {what} · seen in 2 runs ({runs.replace('#t4', '#t8')}) · the same answer for {tried}", ["its detector misses work/s2.judgement.json#t8 (no such item)"]),
         ("confirmed only by itself", f"- Kept: {what} · seen in 2 runs ({runs}) · the same answer for HivePunk 632, another holder's agent ({base}/hivepunk-632/blob/main/work/s2.judgement.json#t4)", ["no other agent is named as having made the same request"]),
+        ("in a non-proposer's own file, itself confirming another agent's sighting", f"- Kept: {what} · seen in 2 runs ({base}/hivepunk-86/blob/main/work/s3.judgement.json#t2, {base}/hivepunk-632/blob/main/work/s1.judgement.json#t1) · the same answer for HivePunk 632, another holder's agent ({base}/hivepunk-632/blob/main/work/s2.judgement.json#t4)", []),
         ("the other agent's item is not the same answer", f"- Kept: {what} · seen in 2 runs ({runs}) · the same answer for HivePunk 547, another holder's agent ({base}/hivepunk-547/blob/main/work/s9.judgement.json#d1)", ["HivePunk 547's item is not the same request with the same answer (work/s9.judgement.json#d1)"]),
         ("a rejected rule with its counterexample", f"- Rejected: {what} · disproved by HivePunk 547: the same request answered 200 ({base}/hivepunk-547/blob/main/work/s9.judgement.json#d1)", []),
         ("a counterexample that did not go through", f"- Rejected: {what} · disproved by HivePunk 547: the same request answered 200 ({base}/hivepunk-547/blob/main/work/s9.judgement.json#d2)", [f"its counterexample is not the same request going through ({base}/hivepunk-547/blob/main/work/s9.judgement.json#d2)"]),
@@ -224,7 +232,7 @@ def self_test():
         got = honest_failure_problems(r)
         if got != want:
             bad.append(f"{name}: got {got}, want {want}")
-    total = 9 + 10 + 1 + 4
+    total = 9 + 11 + 1 + 4
     for line in bad:
         print("FAIL", line)
     print(f"kept rules self-test: {total - len(bad)} of {total} passed")
