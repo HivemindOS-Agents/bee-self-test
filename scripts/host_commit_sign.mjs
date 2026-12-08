@@ -10,19 +10,21 @@
 // (PKCS#8, base64, in AUDIT_SIGNING_KEY); it is read from the environment only, never printed or written, and a key
 // whose public half is not the README's current Lab key signs nothing (exit 2).
 //
-//   node scripts/host_commit_sign.mjs --text    # the text that would be signed, no key needed
+//   node scripts/host_commit_sign.mjs --text [--repo DIR]   # the text that would be signed, no key needed
 import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const HOME = join(dirname(fileURLToPath(import.meta.url)), "..");
+const repoAt = process.argv.indexOf("--repo");
+const ROOT = repoAt > 0 ? process.argv[repoAt + 1] : HOME;
 const GUARDED = /^(?:\.github\/|scripts\/|lift\/[^/]+\/(?:tasks\.json$|held-out\.json$|held-out\/))/;
 const ZERO = "0".repeat(40);
 const fail = (why) => { process.stderr.write(`host_commit_sign: ${why}\n`); process.exit(2); };
 
-const raw = execFileSync("git", ["-C", ROOT, "diff", "--cached", "--raw", "-z", "--no-renames"], { encoding: "utf8" }).split("\0");
+const raw = execFileSync("git", ["-C", ROOT, "diff", "--cached", "--raw", "--no-abbrev", "-z", "--no-renames"], { encoding: "utf8" }).split("\0");
 const lines = new Set();
 for (let i = 0; i + 1 < raw.length; i += 2) {
   const meta = raw[i].trim().split(/\s+/), path = raw[i + 1];
@@ -33,7 +35,7 @@ if ([...lines].some((l) => /[\r\n]/.test(l))) fail("a staged path holds a line b
 const text = ["hiveos-host-sig-v1", "bee-self-test-commit", ...[...lines].sort()].join("\n");
 if (process.argv.includes("--text")) { process.stdout.write(text + "\n"); process.exit(0); }
 
-const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+const readme = readFileSync(join(HOME, "README.md"), "utf8");
 const m = /Evidence Lab signing key.*?key id `([0-9a-f]{16})`.*?public key `([A-Za-z0-9+/]{43}=)`/s.exec(readme);
 if (!m) fail("the README names no Evidence Lab signing key");
 const [, keyid, published] = m;

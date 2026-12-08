@@ -24,6 +24,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -52,7 +53,7 @@ def git(repo, *args):
 def changes(repo, commit):
     """The guarded paths a commit changes against its first parent (all of them for a root commit), with new blobs."""
     parents = git(repo, "rev-list", "--parents", "-n", "1", commit).split()[1:]
-    raw = git(repo, "diff-tree", "-r", "--no-commit-id", "--no-renames", "-z", "--raw", *(parents[:1] or ["--root"]), commit)
+    raw = git(repo, "diff-tree", "-r", "--no-commit-id", "--no-renames", "--no-abbrev", "-z", "--raw", *(parents[:1] or ["--root"]), commit)
     parts, out = raw.split("\0"), []
     for i in range(0, len(parts) - 1, 2):
         meta, path = parts[i].split(), parts[i + 1]
@@ -146,6 +147,16 @@ def self_test():
         found = {subject for _, subject, _ in check(repo, since, keys)}
         for name, finding in names.items():
             want(f"{name}: {'named' if finding else 'passes'}", (name in found) == finding, sorted(found))
+        # The signer builds the same text from what is staged (scripts/host_commit_sign.mjs --text), full blob ids.
+        if shutil.which("node"):
+            for path, content in {"scripts/a.py": "a4\n", "lift/t/held-out/2.json": "h\n", "README.md": "r9\n"}.items():
+                open(os.path.join(repo, path), "w", newline="").write(content)
+            os.remove(os.path.join(repo, "scripts/c.py"))
+            subprocess.run(["git", "-C", repo, "add", "-A"], check=True)
+            made = subprocess.run(["node", os.path.join(HERE, "host_commit_sign.mjs"), "--text", "--repo", repo], capture_output=True, text=True).stdout
+            subprocess.run(["git", "-C", repo, "commit", "-qm", "staged"], check=True, env={**env, "GIT_COMMITTER_DATE": "2026-12-10T00:00:00Z", "GIT_AUTHOR_DATE": "2026-12-10T00:00:00Z"})
+            head = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+            want("the signer's text is the checker's", made == commit_text(changes(repo, head)) + "\n" and " -\n" in made and re.search(r" [0-9a-f]{40}\n", made), made)
         stranger = {**keys, doc["keys"]["stranger"]["keyid"]: doc["keys"]["stranger"]["public_key"]}
         want("another key listed as previous verifies", "signed by another key" not in {s for _, s, _ in check(repo, since, stranger)})
         want("without the previous key its commit is named", "held-out answers, signed by the previous key" in {s for _, s, _ in check(repo, since, {k: v for k, v in keys.items() if k == doc["keys"]["current"]["keyid"]})})
