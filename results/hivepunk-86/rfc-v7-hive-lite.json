@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "rfc-v7-hive-lite",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1848bf6a0711c4adccd1a89ed30f8350b6863126",
+  "tree": "103eadb765f7e7345a0e8ea94b0260724860bfa5",
+  "check_sha256": "cb97f36229a92f44ad3fa393cbead87ba8765c213da8f23c39dea35023e02326",
+  "at": "2026-12-08T02:51:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47974208912",
+  "tail": "ok 12. rejects missing section\nok 13. rejects truncated question list\nok 14. rejects renumbered questions\nok 15. rejects missing unverified flag\nok 16. extract synthetic questions\nok 17. extract rejects no section\nok 18. extract rejects gap numbering\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "1848bf6a0711c4adccd1a89ed30f8350b6863126",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47974208912",
+    "tested_sha": "1848bf6a0711c4adccd1a89ed30f8350b6863126",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "cb97f36229a92f44ad3fa393cbead87ba8765c213da8f23c39dea35023e02326",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
