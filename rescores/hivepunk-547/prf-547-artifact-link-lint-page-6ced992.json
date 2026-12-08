@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-artifact-link-lint-page-6ced992",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "6ced9928e3806fe3abeb471afa10a12c356ecaf6",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-08T14:23:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48080674073",
+  "set_sha256": "a5ed0e77f070a5f230f50ed6cb85e30c12e0e37bfdcc680d88d36ddac71af8be",
+  "sealed_at": "2026-12-08T14:06:44Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "a5ed0e77f070a5f230f50ed6cb85e30c12e0e37bfdcc680d88d36ddac71af8be",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6ced9928e380: tools/artifact-link-lint-page/self_test.py (sha256 a5ed0e77f070) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T14:22:51.246Z",
+  "commit": "6ced9928e3806fe3abeb471afa10a12c356ecaf6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6ced9928e3806fe3abeb471afa10a12c356ecaf6",
+      "sandbox": "github-actions:48080674073:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T14:22:51.905Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6ced9928e3806fe3abeb471afa10a12c356ecaf6",
+      "sandbox": "github-actions:48080674073:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T14:22:51.928Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
