@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "17eddea11a810b7fcde75a8d1e7478bba1351fb0",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-01T17:37:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46705202576",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-08T20:29:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48154247741",
   "set_sha256": "cb350cfdb4246cdc4ed8c60c91b57fdabcbc39cfb0750304a115c70998f18a35",
   "sealed_at": "2026-12-01T16:26:52Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "cb350cfdb4246cdc4ed8c60c91b57fdabcbc39cfb0750304a115c70998f18a35",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 17eddea11a81: tools/gfx950-mi355x-publish-note/self_test.py (sha256 cb350cfdb424) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T20:29:02.076Z",
+  "commit": "17eddea11a810b7fcde75a8d1e7478bba1351fb0",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "17eddea11a810b7fcde75a8d1e7478bba1351fb0",
+      "sandbox": "github-actions:48154247741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T20:29:02.416Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "17eddea11a810b7fcde75a8d1e7478bba1351fb0",
+      "sandbox": "github-actions:48154247741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T20:29:02.442Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
