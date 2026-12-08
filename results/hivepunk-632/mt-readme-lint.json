@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "mt-readme-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "51bccb25d3b2312f27a1914579652297b017dc0e",
+  "tree": "0e646a948247ebc4c91b9cc936629898e3241418",
+  "check_sha256": "7efb1319caddd5722ba902fb94a5be0a2f4b45eaea704e9c333cfc871078747f",
+  "at": "2026-12-08T10:45:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48042832286",
+  "tail": "FAIL t_clean_passes: AssertionError(['title: missing top-level title'])\nPASS empty_sections\nPASS parse_api\nREADME.md: untested: missing UNTESTED or limitations note\nreadme_check: files=1 clean=0 files_with_problems=1 problems=1\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('GOAL.md', 'Usage'))\nself_test: 9 check(s), 2 failed",
+  "gates": {
+    "v": 1,
+    "commit": "51bccb25d3b2312f27a1914579652297b017dc0e",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-readme-lint/sub/README.md",
+        "namedIn": "tools/mt-readme-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48042832286",
+    "tested_sha": "51bccb25d3b2312f27a1914579652297b017dc0e",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "7efb1319caddd5722ba902fb94a5be0a2f4b45eaea704e9c333cfc871078747f",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
