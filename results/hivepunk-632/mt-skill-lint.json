@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "mt-skill-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "d95964b8f8583ca375897239d1cd0af5ba7d4832",
+  "tree": "b61500cbd1c4f4ba75cbb75634dffd864833abaf",
+  "check_sha256": "2359b6b29870f0e68f60cca9bc54a8cc3a95ff1cb3c294971ddcac3d7049b271",
+  "at": "2026-12-08T10:10:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48036864140",
+  "tail": "PASS binary_refs\nPASS parse_front_matter_api\nSKILL.md: binary: .dll reference; binary: .dylib reference; binary: .exe reference; binary: .so reference\nskill_check: files=1 clean=0 files_with_problems=1 problems=4\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "d95964b8f8583ca375897239d1cd0af5ba7d4832",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-skill-lint/sub/SKILL.md",
+        "namedIn": "tools/mt-skill-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48036864140",
+    "tested_sha": "d95964b8f8583ca375897239d1cd0af5ba7d4832",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "2359b6b29870f0e68f60cca9bc54a8cc3a95ff1cb3c294971ddcac3d7049b271",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
