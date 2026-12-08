@@ -49,8 +49,15 @@ def untested(changed, records):
     return sorted(p for p in changed if os.path.basename(p) not in set(records))
 
 
+# 8 Dec 2026 (host-checks run 48042549692): the temporary clone's removal failed with "Directory not empty:
+# .git/objects" and the check exited 1 with a traceback, no finding. A blob-less clone fetches on `git show`, and git
+# may start its automatic maintenance or gc after a fetch, detached, still writing objects while the folder is removed.
+# No automatic maintenance or gc runs here, and a removal that still fails does not decide the check.
+GIT_QUIET = ["-c", "maintenance.auto=false", "-c", "maintenance.autoDetach=false", "-c", "gc.auto=0", "-c", "gc.autoDetach=false"]
+
+
 def git(*args, cwd=None):
-    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", *GIT_QUIET, *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
 
 def live(guard_path, results_dir):
@@ -67,7 +74,7 @@ def live(guard_path, results_dir):
         except (OSError, ValueError):
             unread.append(f"{repo} {tool}: no runner record at {record_path}")
             continue
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             try:
                 git("clone", "--quiet", "--filter=blob:none", "--no-checkout", f"https://github.com/{owner}/{repo}.git", tmp)
                 files = [line[len(f"tools/{tool}/"):] for line in git("ls-tree", "-r", "--name-only", "HEAD", f"tools/{tool}/", cwd=tmp).splitlines()]
