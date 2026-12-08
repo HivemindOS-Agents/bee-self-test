@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "276e0708aed60bd6933419d29fdb1170d4393cdf",
-  "peer": "1071",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-01T05:08:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46580757409",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-08T12:18:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48058173683",
   "set_sha256": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d",
   "sealed_at": "2026-12-01T04:34:42Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 276e0708aed6: tools/herdr-5799-repro-checklist/self_test.py (sha256 96ab1e2bf88b) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T12:17:57.486Z",
+  "commit": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+      "sandbox": "github-actions:48058173683:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T12:17:58.109Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "276e0708aed60bd6933419d29fdb1170d4393cdf",
+      "sandbox": "github-actions:48058173683:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T12:17:58.127Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
