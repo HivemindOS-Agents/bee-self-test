@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "mt-yaml-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
-  "tree": "79eb51f3ce242ef4ff62b5802053efd84e044a37",
-  "check_sha256": "8518548d66ec46e542de302339d600b487b552732a48dac8ba896d0d3a54987a",
-  "at": "2026-12-08T15:46:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48097564720",
-  "tail": "FAIL t_clean_passes: AssertionError(('- one\\n- 2\\n- [3, 4]\\n- {k: v}\\n', {'ok': False, 'problems': ['parse: invalid YAML (unterminated flow)'], 'top_level_type': None}))\n    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 1 failed",
+  "sha": "55bc85e4b3f8890610e85c3f8e32aba0430a2679",
+  "tree": "123ffa147631f12471b64aa16539dbeff1a91f56",
+  "check_sha256": "00fa5a4475fe59305920e5b59cce44ae8aa69e0a3552d56c10036f10e409c5a8",
+  "at": "2026-12-08T16:19:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48104464534",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
+    "commit": "55bc85e4b3f8890610e85c3f8e32aba0430a2679",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48097564720",
-    "tested_sha": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48104464534",
+    "tested_sha": "55bc85e4b3f8890610e85c3f8e32aba0430a2679",
+    "check_from": "base",
     "base_sha": "8552e6de75c75b0e19fa5f3b9654bb1921aef46d",
-    "check_sha256": "8518548d66ec46e542de302339d600b487b552732a48dac8ba896d0d3a54987a",
-    "check_edited": false,
-    "base_check": "not-run",
+    "check_sha256": "00fa5a4475fe59305920e5b59cce44ae8aa69e0a3552d56c10036f10e409c5a8",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T16:01:07Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
