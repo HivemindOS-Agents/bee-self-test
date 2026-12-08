@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 12/13",
   "scorerCommit": "2ec9907f52de661307190fe9d1f6e8b13d0dcbcc",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-01T04:58:20Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46579532554",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-08T22:18:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48174968479",
   "set_sha256": "7e6b4ce741d7b129a2b20fd180db3bb7def857635c96b28a8293c71df5aa14fd",
   "sealed_at": "2026-11-21T08:11:46Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "7e6b4ce741d7b129a2b20fd180db3bb7def857635c96b28a8293c71df5aa14fd",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2ec9907f52de: tools/fixprotocol-modifyliquidities-reentrancy-cases/self_test.py (sha256 7e6b4ce741d7) comes to failed, 12/13 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T22:18:47.887Z",
+  "commit": "2ec9907f52de661307190fe9d1f6e8b13d0dcbcc",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2ec9907f52de661307190fe9d1f6e8b13d0dcbcc",
+      "sandbox": "github-actions:48174968479:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:18:48.598Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 12/13"
+    },
+    {
+      "n": 2,
+      "commit": "2ec9907f52de661307190fe9d1f6e8b13d0dcbcc",
+      "sandbox": "github-actions:48174968479:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:18:48.621Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 12/13"
+    }
+  ]
 }
