@@ -3,24 +3,19 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "3555af47ad544840c54a3dc0d4ac6a700e82219b",
-  "tree": "6cd1bb0e80202cdbcb65b4e0ec7dbccffd8350e3",
-  "check_sha256": "172f84f6653200c5076464f56b8936af924e3b78e2931ced4cdff31d3c256749",
-  "at": "2026-12-06T00:02:52Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585591195",
-  "tail": "ok  51. --dry-run (--batch-stdin) exits 0 writes nothing\nok  52. --dry-run --json validates: bad row exits 2, no stdout, writes nothing\nok  53. --dry-run --json (stdin) bad row exits 2 writes nothing\nok  54. --dry-run --json duplicate exits 2 writes nothing\nok  55. --dry-run with --force exits 2\nok  56. --dry-run --json over existing files exits 0 and leaves them untouched\nok  57. non-dry-run still refuses existing after dry-run\nall checks passed",
+  "sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
+  "tree": "d02ba94a6d6f9825784225d4936360c36794fdc1",
+  "check_sha256": "d504fbe5747755493713f313c45c2b4e1be6109ba946e366b42d2c19fbbf092e",
+  "at": "2026-12-08T11:13:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48047462089",
+  "tail": "ok 34. CLI validate ok\nok 35. CLI generate\nok 36. CLI bad space exits 2 empty stdout\nok 37. CLI no args exits 2\nok 38. CLI stdin not read\nok 39. CLI validate missing exits 2\nok 40. no writes in tool folder\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "3555af47ad544840c54a3dc0d4ac6a700e82219b",
+    "commit": "36829a24547bf698c6ea8663e1b29228aa2b530d",
     "refused": false,
     "d1": [
       {
-        "path": "tools/hf-space-mcp-config/out/a.mcp.json",
-        "namedIn": "tools/hf-space-mcp-config/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/hf-space-mcp-config/out/b.mcp.json",
+        "path": "tools/hf-space-mcp-config/o/a.b",
         "namedIn": "tools/hf-space-mcp-config/self_test.py",
         "refuses": false
       }
@@ -35,11 +30,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47585591195",
-    "tested_sha": "3555af47ad544840c54a3dc0d4ac6a700e82219b",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48047462089",
+    "tested_sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
     "check_from": "same-change",
-    "base_sha": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
-    "check_sha256": "172f84f6653200c5076464f56b8936af924e3b78e2931ced4cdff31d3c256749",
+    "base_sha": "3555af47ad544840c54a3dc0d4ac6a700e82219b",
+    "check_sha256": "d504fbe5747755493713f313c45c2b4e1be6109ba946e366b42d2c19fbbf092e",
     "check_edited": true,
     "base_check": "failed",
     "new_check_on_base": "failed",
@@ -52,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T00:32:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
