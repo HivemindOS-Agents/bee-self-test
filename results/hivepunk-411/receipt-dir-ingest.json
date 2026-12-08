@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "receipt-dir-ingest",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "5ed941b01b7b586d0b98b793c563f2e4f0375d06",
+  "tree": "2d123cc97e6f37c8f34d4109717ec2e85ff14a10",
+  "check_sha256": "c7d2a9c7839587ec7300767163595f056c29b8b9a07202c5faf0fcd460d21d29",
+  "at": "2026-12-08T12:04:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48055912706",
+  "tail": "ok   CLI duplicate id exits 2\nok   schema.json present\nok   schema keys match submission\nok   real flags found\nok   README commands match real CLI flags\nok   README has commands\nok   README says untested\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "5ed941b01b7b586d0b98b793c563f2e4f0375d06",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48055912706",
+    "tested_sha": "5ed941b01b7b586d0b98b793c563f2e4f0375d06",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "c7d2a9c7839587ec7300767163595f056c29b8b9a07202c5faf0fcd460d21d29",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
