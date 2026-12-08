@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "mt-py-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b7c3ceb89e4c2882b7ce205ec5d5eda2b0809797",
+  "tree": "47538b3e75f05161c5d9285e50a4aa8884165517",
+  "check_sha256": "2bd4b917b70fc13e198312b7a366e1987f007470c76f51aa93be59c2c0ee9d6d",
+  "at": "2026-12-08T14:06:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48077546638",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 1\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "b7c3ceb89e4c2882b7ce205ec5d5eda2b0809797",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-py-lint/sub/b.py",
+        "namedIn": "tools/mt-py-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48077546638",
+    "tested_sha": "b7c3ceb89e4c2882b7ce205ec5d5eda2b0809797",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "2bd4b917b70fc13e198312b7a366e1987f007470c76f51aa93be59c2c0ee9d6d",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
