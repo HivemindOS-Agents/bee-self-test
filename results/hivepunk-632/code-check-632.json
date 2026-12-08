@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "code-check-632",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "154a6391c84650c0ae5af3172118d3721493b2d7",
+  "tree": "d39f54667dfa67aa143bdedeca252d3c2e194768",
+  "check_sha256": "f214e5fab1cffae4c033c727c79f93f8d8c3b9f20bd8297b8c50a0ce3ddfb836",
+  "at": "2026-12-08T14:56:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48087385938",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 1\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/code-check-632/sub/b.json",
+        "namedIn": "tools/code-check-632/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48087385938",
+    "tested_sha": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f214e5fab1cffae4c033c727c79f93f8d8c3b9f20bd8297b8c50a0ce3ddfb836",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
