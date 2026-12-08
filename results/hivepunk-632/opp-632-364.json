@@ -3,19 +3,19 @@
   "tool": "opp-632-364",
   "result": "success",
   "file": "self_test.py",
-  "sha": "30b9c3c1e9b295809f430050bfebfdd70591263d",
-  "tree": "307195212fb12f3fd37655a25cbaf4e4b9562f29",
-  "check_sha256": "92028151682c9d14934e2378d1e64cac1ae9e25de10b44d822e8111175ff1f96",
-  "at": "2026-12-08T14:40:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48084061814",
-  "tail": "  }\n}\nPASS good_snapshot_clean\nPASS cron_values\nPASS json_shape_stable\nPASS cli_and_exits\nPASS readme_goal_and_no_network\nself_test: 6 check(s), 0 failed",
+  "sha": "c1cabd47bd42b33af9864752c9ff5d86ce712974",
+  "tree": "9e6dce2f955caca297c2334051403e73df3fa682",
+  "check_sha256": "6b85e827f90849f45e87a200da5004e36c7f1777abb4529072da92cba6019707",
+  "at": "2026-12-08T17:28:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118655950",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 4\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "30b9c3c1e9b295809f430050bfebfdd70591263d",
+    "commit": "c1cabd47bd42b33af9864752c9ff5d86ce712974",
     "refused": false,
     "d1": [
       {
-        "path": "tools/opp-632-364/skills/demo-skill/SKILL.md",
+        "path": "tools/opp-632-364/sub/snap.md",
         "namedIn": "tools/opp-632-364/self_test.py",
         "refuses": false
       }
@@ -30,11 +30,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48084061814",
-    "tested_sha": "30b9c3c1e9b295809f430050bfebfdd70591263d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118655950",
+    "tested_sha": "c1cabd47bd42b33af9864752c9ff5d86ce712974",
     "check_from": "same-change",
     "base_sha": "185e481dc910130b8639f772e27b80087aa16158",
-    "check_sha256": "92028151682c9d14934e2378d1e64cac1ae9e25de10b44d822e8111175ff1f96",
+    "check_sha256": "6b85e827f90849f45e87a200da5004e36c7f1777abb4529072da92cba6019707",
     "check_edited": true,
     "base_check": "failed",
     "new_check_on_base": "failed",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T14:55:15Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
