@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "offline-task-marker-scan",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "bc4953fb8834cdf33013bcc337e17039f3c0eea7",
+  "tree": "e694b5a18ac57f543d5ee36fccdfbab7231d4511",
+  "check_sha256": "ba765f03c40d38b1cfe1d9de96ecd9397bb8e057385a6a60e5175bf9a4d21c9e",
+  "at": "2026-12-08T17:07:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48114297683",
+  "tail": "FAIL: count [{'file': 'a.md', 'line': 2, 'marker': 'TODO', 'text': 'TODO add examples'}, {'file': 'a.md', 'line': 4, 'marker': 'FIXME', 'text': 'FIXME: fix slug'}, {'file': 'b.md', 'line': 2, 'marker'\nFAIL: case-sensitive\nFAIL: json-fields {'tool': 'offline-task-marker-scan', 'dataset': 'hivepunk-547-db38b7a4/offline-task-marker-scan-v1', 'format': 'json-report', 'query': '', 'marker': '', 'valid': True, 'file_count': \nFAIL: csv-rows-count [['file', 'line', 'marker', 'text'], ['a.md', '2', 'TODO', 'TODO add examples'], ['a.md', '4', 'FIXME', 'FIXME: fix slug'], ['b.md', '2', 'FIXME', 'NOTE check this TODO and FIXME'\nPASS: csv-empty\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "bc4953fb8834cdf33013bcc337e17039f3c0eea7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48114297683",
+    "tested_sha": "bc4953fb8834cdf33013bcc337e17039f3c0eea7",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ba765f03c40d38b1cfe1d9de96ecd9397bb8e057385a6a60e5175bf9a4d21c9e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
