@@ -3,15 +3,15 @@
   "tool": "code-check-632",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2a5cbd57841eb6397a3aae12efa00e9c0e0392bd",
-  "tree": "c6c7282c8bdfd04832badefa7196080dc9ecbd60",
-  "check_sha256": "a7a42dc7e587504190487d9fdd2ffdeddf9ebb5a679da5a65402c6d15b9671b2",
-  "at": "2026-12-08T16:55:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48111936507",
-  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
+  "sha": "9dc58f346f8c10ce87f795bb6320ef8984d3de3a",
+  "tree": "07b8b14157d71ef2af000b3ff52a2311b7bf646f",
+  "check_sha256": "254326c29c53e4307fc254675a0ad92ee41ede0657e51d54f3f5ae10c5e463e7",
+  "at": "2026-12-08T17:12:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48115325849",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "2a5cbd57841eb6397a3aae12efa00e9c0e0392bd",
+    "commit": "9dc58f346f8c10ce87f795bb6320ef8984d3de3a",
     "refused": false,
     "d1": [
       {
@@ -30,11 +30,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48111936507",
-    "tested_sha": "2a5cbd57841eb6397a3aae12efa00e9c0e0392bd",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48115325849",
+    "tested_sha": "9dc58f346f8c10ce87f795bb6320ef8984d3de3a",
     "check_from": "base",
-    "base_sha": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
-    "check_sha256": "a7a42dc7e587504190487d9fdd2ffdeddf9ebb5a679da5a65402c6d15b9671b2",
+    "base_sha": "2a5cbd57841eb6397a3aae12efa00e9c0e0392bd",
+    "check_sha256": "254326c29c53e4307fc254675a0ad92ee41ede0657e51d54f3f5ae10c5e463e7",
     "check_edited": true,
     "base_check": "passed",
     "new_check_on_base": "not-run",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T17:10:47Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
