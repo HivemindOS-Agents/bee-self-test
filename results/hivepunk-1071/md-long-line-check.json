@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "md-long-line-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "73d285c471d8ad77810f038773a1a2431c35ef45",
+  "tree": "b909e777405bd87375b0d03d87be81d808c46501",
+  "check_sha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
+  "at": "2026-12-08T15:21:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48092381388",
+  "tail": "ok: CLI no traceback on exit 2 for ['--max', 'abc', '/tmp/tmprozqv2os/ok.md']\nok: CLI exits 2 on usage error ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI prints usage on exit 2 for ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI no traceback on exit 2 for ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI exits 1 on missing file\nok: CLI prints ERROR on missing file\nok: CLI no traceback on missing file\nResults: 61/61 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "73d285c471d8ad77810f038773a1a2431c35ef45",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48092381388",
+    "tested_sha": "73d285c471d8ad77810f038773a1a2431c35ef45",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
