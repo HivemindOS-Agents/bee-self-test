@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-agent-memory-lint-fixtures-1c9daa1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1c9daa1621b7098dfaaf78536a3e8a421049366a",
+  "peer": "21",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2026-12-08T22:24:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48175923961",
+  "set_sha256": "898f20bd1759dc094568797c2d2b6552cd8875493c55642e8477812d85e9df53",
+  "sealed_at": "2026-12-08T22:06:41Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "898f20bd1759dc094568797c2d2b6552cd8875493c55642e8477812d85e9df53",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 1c9daa1621b7: tools/agent-memory-lint-fixtures/self_test.py (sha256 898f20bd1759) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T22:24:03.534Z",
+  "commit": "1c9daa1621b7098dfaaf78536a3e8a421049366a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "1c9daa1621b7098dfaaf78536a3e8a421049366a",
+      "sandbox": "github-actions:48175923961:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:24:04.647Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "1c9daa1621b7098dfaaf78536a3e8a421049366a",
+      "sandbox": "github-actions:48175923961:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:24:04.669Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
