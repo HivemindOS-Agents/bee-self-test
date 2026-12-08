@@ -3,15 +3,15 @@
   "tool": "attribution-docs-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "3196f31501189c3d53322528a0aeb59bc7788041",
-  "tree": "f97fd91a8beea7d5097514c8e2b9c25e694fcac4",
+  "sha": "3a5c08e83d91e32eb6a3605bbdd7df2d7e6cc35a",
+  "tree": "34015253fe11669f9a8ea891a995b0e7c0683a3f",
   "check_sha256": "503013ed696305f1fe368006706a6293229bc340266bf9c8094bc4a26ffd54c1",
-  "at": "2026-12-08T18:17:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48128383197",
+  "at": "2026-12-08T18:50:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48134991985",
   "tail": "PASS bad_doc_reports_disclosure_and_labels\nPASS aeon_doc_without_pin_reported\nPASS disclosure_must_be_in_first_five_lines\nPASS empty_dir_and_cli_errors\nPASS json_shape\nFAIL t_readme_and_goal_record_disclosure_and_untested: AssertionError()\nPASS no_network_tokens_in_tool\nself_test: 8 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "3196f31501189c3d53322528a0aeb59bc7788041",
+    "commit": "3a5c08e83d91e32eb6a3605bbdd7df2d7e6cc35a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48128383197",
-    "tested_sha": "3196f31501189c3d53322528a0aeb59bc7788041",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48134991985",
+    "tested_sha": "3a5c08e83d91e32eb6a3605bbdd7df2d7e6cc35a",
     "check_from": "none",
     "base_sha": "6e168ddbbd80516f83e67119391d4b16830d3fa5",
     "check_sha256": "503013ed696305f1fe368006706a6293229bc340266bf9c8094bc4a26ffd54c1",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T18:32:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
