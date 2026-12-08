@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "md-long-line-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "73d285c471d8ad77810f038773a1a2431c35ef45",
-  "tree": "b909e777405bd87375b0d03d87be81d808c46501",
+  "sha": "1a7f5a47ffae50ca1f4a092985c326d5f136c63d",
+  "tree": "6d1cc0e20b232ffee520a66b75779ed1f0780b7e",
   "check_sha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
-  "at": "2026-12-08T15:21:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48092381388",
-  "tail": "ok: CLI no traceback on exit 2 for ['--max', 'abc', '/tmp/tmprozqv2os/ok.md']\nok: CLI exits 2 on usage error ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI prints usage on exit 2 for ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI no traceback on exit 2 for ['--max', '-1', '/tmp/tmprozqv2os/ok.md']\nok: CLI exits 1 on missing file\nok: CLI prints ERROR on missing file\nok: CLI no traceback on missing file\nResults: 61/61 checks passed",
+  "at": "2026-12-08T17:29:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118915388",
+  "tail": "FAIL: parse_args default max -- got (['a.md'], 120, False, False)\nFAIL: parse_args --max N -- got (['a.md'], 80, False, False)\nFAIL: parse_args --max=N after file -- got (['a.md'], 100, False, False)\nok: CLI no traceback on exit 2 for ['--max', 'abc', '/tmp/tmp6cotxl5w/ok.md']\nok: CLI exits 2 on usage error ['--max', '-1', '/tmp/tmp6cotxl5w/ok.md']\nok: CLI prints usage on exit 2 for ['--max', '-1', '/tmp/tmp6cotxl5w/ok.md']\nok: CLI no traceback on exit 2 for ['--max', '-1', '/tmp/tmp6cotxl5w/ok.md']\nok: CLI exits 1 on missing file\nok: CLI prints ERROR on missing file\nok: CLI no traceback on missing file\nResults: 58/61 checks passed",
   "gates": {
     "v": 1,
-    "commit": "73d285c471d8ad77810f038773a1a2431c35ef45",
+    "commit": "1a7f5a47ffae50ca1f4a092985c326d5f136c63d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48092381388",
-    "tested_sha": "73d285c471d8ad77810f038773a1a2431c35ef45",
-    "check_from": "same-change",
-    "base_sha": null,
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118915388",
+    "tested_sha": "1a7f5a47ffae50ca1f4a092985c326d5f136c63d",
+    "check_from": "none",
+    "base_sha": "73d285c471d8ad77810f038773a1a2431c35ef45",
     "check_sha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "check_edited": false,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T15:35:38Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
