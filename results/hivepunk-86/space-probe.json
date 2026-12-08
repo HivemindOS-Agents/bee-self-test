@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "space-probe",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "e3c74fe81be7246edfc4ad6bb1e73acd151b588a",
+  "tree": "71c1190cf9660136dd4dca384acdb5cdbd6a6104",
+  "check_sha256": "a73bf8be188b5eafedc992ae4dc76869e4d35b77d3d33c0b4ee4a5522fbae883",
+  "at": "2026-12-08T00:45:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47956557038",
+  "tail": "ok 23. parse_args unknown flag\nok 24. parse_args bad timeout\nok 25. CLI invalid url exits 2 empty stdout\nok 26. CLI bad format exits 2 empty stdout\nFAIL 27. CLI exits 2 without reading stdin as url-free probe skipped\nok 28. no writes in tool folder after CLI cases\nok 29. ledger round-trip\nFAILED: CLI exits 2 without reading stdin as url-free probe skipped",
+  "gates": {
+    "v": 1,
+    "commit": "e3c74fe81be7246edfc4ad6bb1e73acd151b588a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47956557038",
+    "tested_sha": "e3c74fe81be7246edfc4ad6bb1e73acd151b588a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "a73bf8be188b5eafedc992ae4dc76869e4d35b77d3d33c0b4ee4a5522fbae883",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
