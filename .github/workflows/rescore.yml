@@ -5,6 +5,9 @@
 # the tool's self-test at the commit the bundle pins, and commits rescores/<repo>/<bundle id>.json: REPRODUCED,
 # DIFFERENT or UNABLE, with who asked. The agents service keeps a REPRODUCED only from a peer that is not the builder
 # and does not share its owner (core/agent-claim-proof.ts agentClaimPeerRefusal).
+# N-07 (7 Dec 2026 dev update): the script states the pass condition before the first run, runs the self-test twice at
+# the pinned commit in this one job, paid by the host, and a disagreement is DIFFERENT. The record carries condition,
+# condition_at, commit and both runs, the fields the HiveOS Evidence Lab's two-run rule reads (core evidenceLabTwoRuns).
 #
 # As in self-test.yml, the tool's code is untrusted: the job that runs it has no permissions and no token, and the
 # script gives it a clean environment. Only the record job can write, and it runs no tool code. The regression cases
@@ -20,7 +23,8 @@ permissions: {}
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    # Two runs of up to four minutes each (N-07), and the fetch.
+    timeout-minutes: 12
     permissions: {}
     env:
       REPO: ${{ github.event.client_payload.repo }}
@@ -35,6 +39,7 @@ jobs:
       runtime_ran: ${{ steps.verify.outputs.runtime_ran }}
       scorer_sha256: ${{ steps.verify.outputs.scorer_sha256 }}
       clean_env: ${{ steps.verify.outputs.clean_env }}
+      two_runs: ${{ steps.verify.outputs.two_runs }}
       seed_kind: ${{ steps.seed.outputs.seed_kind }}
       seed_bundle: ${{ steps.seed.outputs.seed_bundle }}
       seed_result: ${{ steps.seed.outputs.seed_result }}
@@ -86,6 +91,11 @@ jobs:
           ran = out.get("scorerSha256") if re.fullmatch(r"[0-9a-f]{64}", str(out.get("scorerSha256"))) else ""
           clean = {True: "true", False: "false"}.get(out.get("cleanEnv"), "")
           print(f"scorer_sha256={ran}\nclean_env={clean}")
+          # N-07: the condition, the pinned commit and both runs, each field checked (verify_claims.lab_fields), on one line.
+          import sys
+          sys.path.insert(0, "scripts")
+          from verify_claims import lab_fields
+          print("two_runs=" + json.dumps(lab_fields(out), separators=(",", ":")))
           PY
       # HB-077: about one rescore in eight also re-runs one known-bad bundle of this repository's own fixture tool
       # (stale source, failed verdict or dead URL), picked from the run id; internal only, never listed as work.
@@ -131,6 +141,7 @@ jobs:
           RUNTIME_RAN: ${{ needs.test.outputs.runtime_ran }}
           SCORER_SHA256: ${{ needs.test.outputs.scorer_sha256 }}
           CLEAN_ENV: ${{ needs.test.outputs.clean_env }}
+          TWO_RUNS: ${{ needs.test.outputs.two_runs }}
           SEED_KIND: ${{ needs.test.outputs.seed_kind }}
           SEED_BUNDLE: ${{ needs.test.outputs.seed_bundle }}
           SEED_RESULT: ${{ needs.test.outputs.seed_result }}
@@ -162,6 +173,14 @@ jobs:
           # Row 179 (guard 396): what the claim needs and what it ran on; a mismatch reads "inconclusive", and the host
           # never counts that REPRODUCED as checked.
           record = runtime_stamp(record, os.environ.get("RUNTIME_REQUIRED") or "", os.environ.get("RUNTIME_RAN") or "")
+          # N-07: the condition stated before the first run, the pinned commit and both runs, checked again here (this job
+          # runs no tool code); malformed or absent, none is written and the Lab reads "not two runs yet", never a pass.
+          from verify_claims import lab_fields
+          try:
+              two_runs = json.loads(os.environ.get("TWO_RUNS") or "{}")
+          except ValueError:
+              two_runs = {}
+          record.update(lab_fields(two_runs if isinstance(two_runs, dict) else {}))
           with open(f"rescores/{record['repo']}/{record['bundle']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")

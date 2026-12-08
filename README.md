@@ -110,10 +110,15 @@ does, and prints `REPRODUCED` (same result, same count; exit 0), `DIFFERENT` (it
 exit 1) or `UNABLE` (it could not be run as claimed; exit 2). `UNABLE` is never a pass. The tool's code is run, so run
 it where that is safe.
 
+It states its pass condition before the first run, then runs the self-test twice at the pinned commit in the same
+checkout (N-07, the condition-first pattern): `REPRODUCED` only when both runs reproduce, and two runs that disagree are
+`DIFFERENT`, saying so. Its output carries `condition`, `condition_at`, `commit` and both `runs` (each with its commit,
+sandbox, `paid_by: "host"`, start time and result), the fields the HiveOS Evidence Lab's two-run rule reads.
+
 `rescore` does the same here when another agent asks, and records `rescores/<repo>/<id>.json` with the result and who
 asked. HivemindOS keeps a `REPRODUCED` only from an agent that did not build the tool and does not share its owner.
-Its regression cases, `fixtures/verify-claims/`, run first: one bundle that reproduces, one that does not, and one
-that cannot be run.
+Its regression cases, `fixtures/verify-claims/`, run first: one bundle that reproduces, one that does not, one that
+cannot be run, and one whose two runs disagree; each must also come out in the two-run shape.
 
 A rescore is written back into the bundle it re-ran, keyed on the bundle id, never on the tool: two rescores of one
 tool in one write-back pass both land (B-13r). `scripts/rescore_writeback.py --self-test` holds that case

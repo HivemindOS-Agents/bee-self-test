@@ -16,8 +16,15 @@ runner does (no token, a clean environment, four minutes), and prints one of:
   UNABLE      it could not be run as claimed (no commit, another file,  exit 2
               no interpreter, a timeout): never a pass
 
+N-07 of the 7 Dec 2026 dev update (Enclaus's condition-first pattern): before the first run the record states its pass
+condition (`condition`, `condition_at`); the self-test then runs twice on the pinned commit (`commit`), in one checkout
+in this one job (`sandbox`), run by the host with no agent funds (`paid_by: "host"`), each run kept in `runs`. Both
+runs REPRODUCED is REPRODUCED; runs that disagree are a fail, DIFFERENT, saying so. The HiveOS Evidence Lab judges these
+fields by its two-run rule (hivemindos-core hivemind-os/src/shared/hive/core/evidence-lab-labels.ts evidenceLabTwoRuns);
+lab_fields gives them in that shape, checked, for the rescore record.
+
 The tool's code is run. Run this where that is safe, as the runner does: a job with no permissions and no secrets."""
-import hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, urllib.request
+import datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import runtime_verdict  # noqa: E402
@@ -138,6 +145,74 @@ def run(root: pathlib.Path, path: str, sha256: str, seen: dict | None = None) ->
 def said(result: str, passed: int | None, total: int | None) -> str:
     return f"{result}, {passed}/{total}" if total is not None else f"{result}, no count line"
 
+# ---- N-07: the condition first, two runs, a disagreement fails ------------------------------------------------------
+
+RUNS_EACH = 2
+STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$")
+WORDS = re.compile(r"^[A-Za-z0-9 ,./:()_'-]{1,300}$")
+SANDBOX = re.compile(r"^[A-Za-z0-9:._-]{1,120}$")
+
+def stamp() -> str:
+    """UTC now to the millisecond, so a condition stated just before its first run reads as before it."""
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+def sandbox() -> str:
+    """This job: on GitHub Actions its run, attempt and job (one machine, one checkout for both runs); elsewhere this
+    process."""
+    run, attempt, job = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_RUN_ATTEMPT", "1"), os.environ.get("GITHUB_JOB", "")
+    if re.fullmatch(r"[0-9]{1,20}", run) and re.fullmatch(r"[0-9]{1,6}", attempt) and re.fullmatch(r"[A-Za-z0-9_-]{1,60}", job):
+        return f"github-actions:{run}:{attempt}:{job}"
+    return f"local:{os.getpid()}"
+
+def condition(commit: str, path: str, sha256: str, want: tuple[str, int | None, int | None]) -> str:
+    count = f", {want[1]}/{want[2]} checks" if want[2] is not None else ""
+    return (f"REPRODUCED at {commit[:12]}: {path} (sha256 {sha256[:12]}) comes to {want[0]}{count}, "
+            f"the same on both of {RUNS_EACH} runs in one sandbox, run by the host with no agent funds")
+
+def twice(root: pathlib.Path, path: str, sha256: str, commit: str, want: tuple, seen: dict) -> list[dict]:
+    """The self-test run RUNS_EACH times in the same checkout, each run kept as the Lab reads it."""
+    box, runs = sandbox(), []
+    for n in range(1, RUNS_EACH + 1):
+        started = stamp()
+        try:
+            got = run(root, path, sha256, seen)
+            outcome, observed = ("REPRODUCED" if got == want else "DIFFERENT"), said(*got)
+        except Unable as why:
+            outcome, observed = "UNABLE", str(why)
+        runs.append({"n": n, "commit": commit, "sandbox": box, "paid_by": "host", "started_at": started,
+                     "result": "pass" if outcome == "REPRODUCED" else "fail", "outcome": outcome, "observed": observed[:200]})
+    return runs
+
+def settle(runs: list[dict]) -> tuple[str, str]:
+    """The record's result from its runs: the same outcome twice is that outcome; a disagreement is a fail."""
+    outcomes = {r["outcome"] for r in runs}
+    if len(outcomes) == 1:
+        seen = list(dict.fromkeys(r["observed"] for r in runs))
+        return runs[0]["outcome"], ", then ".join(seen)
+    return "DIFFERENT", "the two runs disagree, so it fails: " + ", then ".join(r["observed"] for r in runs)
+
+def lab_fields(out: dict) -> dict:
+    """The two-run fields of a run's output, each checked, for the rescore record: condition, condition_at, commit and
+    runs. Anything malformed gives none of them, which the Lab reads as not two runs yet, never a pass."""
+    try:
+        # A run that could not start (the commit could not be fetched) keeps its stated condition with no runs.
+        cond, at, commit, runs = out.get("condition"), out.get("condition_at"), out.get("commit"), out.get("runs", [])
+        if not (isinstance(cond, str) and WORDS.match(cond) and isinstance(at, str) and STAMP.match(at)
+                and isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit) and isinstance(runs, list) and len(runs) <= RUNS_EACH):
+            return {}
+        kept = []
+        for n, r in enumerate(runs, 1):
+            if not (isinstance(r, dict) and r.get("n") == n and r.get("commit") == commit and isinstance(r.get("sandbox"), str) and SANDBOX.match(r["sandbox"])
+                    and r.get("paid_by") == "host" and isinstance(r.get("started_at"), str) and STAMP.match(r["started_at"])
+                    and r.get("result") in ("pass", "fail") and r.get("outcome") in ("REPRODUCED", "DIFFERENT", "UNABLE")
+                    and (r["result"] == "pass") == (r["outcome"] == "REPRODUCED")):
+                return {}
+            observed = re.sub(r"[^A-Za-z0-9 ,./:()'-]", "", str(r.get("observed") or ""))[:200]
+            kept.append({k: r[k] for k in ("n", "commit", "sandbox", "paid_by", "started_at", "result", "outcome")} | {"observed": observed})
+        return {"condition": cond, "condition_at": at, "commit": commit, "runs": kept}
+    except (AttributeError, TypeError):
+        return {}
+
 def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
     out = {"v": 1, "kind": "claim-rescore-run", "bundle": bundle.get("id"), "claim": (bundle.get("claim") or {}).get("text"), "result": "UNABLE", "observed": ""}
     try:
@@ -152,6 +227,11 @@ def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
         if isinstance(bundle.get("at"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", bundle["at"]):
             out["sealedAt"] = bundle["at"]
         want = expected(bundle)
+        # N-07: the pass condition, stated before anything is fetched or run.
+        out["commit"] = commit
+        out["condition"], out["condition_at"] = condition(commit, path, sha256, want), stamp()
+        if root is None:
+            print(f"condition {out['condition']} (stated {out['condition_at']})", file=sys.stderr, flush=True)
         # HB-081: the sha256 of the file it ran (or found) and whether the run's environment was clean, so the agents
         # service's requirement ledger can check the bundle's last two lines (pinned-file, clean-env).
         seen: dict = {}
@@ -159,27 +239,55 @@ def verify(bundle: dict, root: pathlib.Path | None = None) -> dict:
             with tempfile.TemporaryDirectory(prefix="verify-claims-") as work:
                 fetched = fetch(repo, commit, tool, pathlib.Path(work) / "repo")
                 out["scorerSha256"] = file_sha256(fetched, path)
-                got = run(fetched, path, sha256, seen)
+                out["runs"] = twice(fetched, path, sha256, commit, want, seen)
         else:
             out["scorerSha256"] = file_sha256(root, path)
-            got = run(root, path, sha256, seen)
+            out["runs"] = twice(root, path, sha256, commit, want, seen)
         if "cleanEnv" in seen:
             out["cleanEnv"] = seen["cleanEnv"]
-        out["observed"] = said(*got)
-        out["result"] = "REPRODUCED" if got == want else "DIFFERENT"
+        out["result"], out["observed"] = settle(out["runs"])
     except Unable as why:
         out["observed"] = str(why)
     return out
 
 CODES = {"REPRODUCED": 0, "DIFFERENT": 1, "UNABLE": 2}
 
+# A fixture case's folder is named for its result; `disagree` passes once and fails once, which is DIFFERENT.
+CASE_RESULT = {"disagree": "DIFFERENT"}
+
+def two_run_problems(got: dict) -> list[str]:
+    """What keeps a run's output from the Lab's two-run shape (N-07): its condition stated before the first run, two
+    runs at the pinned commit in one sandbox, host-paid, and a disagreement never REPRODUCED."""
+    lab, out = lab_fields(got), []
+    if not lab:
+        return ["its two-run fields are missing or malformed"]
+    runs = lab["runs"]
+    if len(runs) != RUNS_EACH:
+        out.append(f"{len(runs)} runs, not {RUNS_EACH}")
+    if runs and lab["condition_at"] > min(r["started_at"] for r in runs):
+        out.append("its condition was stated after its first run")
+    if len({r["sandbox"] for r in runs}) != 1:
+        out.append("its runs were not in one sandbox")
+    if len({r["result"] for r in runs}) > 1 and got.get("result") != "DIFFERENT":
+        out.append("its runs disagree and it is not a fail")
+    if got.get("result") == "REPRODUCED" and any(r["result"] != "pass" for r in runs):
+        out.append("REPRODUCED without two passing runs")
+    return out
+
 def fixtures(folder: pathlib.Path) -> int:
     bad = 0
     for case in sorted(p for p in folder.iterdir() if p.is_dir()):
-        want = case.name.upper()
+        want = CASE_RESULT.get(case.name, case.name.upper())
         bundle = load(str(case / "bundle.json"))
-        got = verify(bundle, case / "root")
+        # Run on a copy: a self-test may write beside itself, and the second run must find what the first left.
+        with tempfile.TemporaryDirectory(prefix="verify-claims-case-") as work:
+            shutil.copytree(case / "root", pathlib.Path(work) / "root")
+            got = verify(bundle, pathlib.Path(work) / "root")
         ok = got["result"] == want
+        problems = two_run_problems(got)
+        if problems:
+            ok = False
+            print(f"     {case.name}: {'; '.join(problems)}")
         # HB-081: a run that ran says which file it ran and that its environment was clean.
         if want in ("REPRODUCED", "DIFFERENT"):
             ok = ok and got.get("scorerSha256") == bundle["scorer"]["sha256"] and got.get("cleanEnv") is True

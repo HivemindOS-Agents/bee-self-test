@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-1-flaky-0000000",
+  "agent": "1",
+  "owner": "0x0000000000000000000000000000000000000000",
+  "role": "builder",
+  "at": "2026-11-15T00:00:00Z",
+  "claim": {
+    "text": "Results: 1/1 checks passed",
+    "result": "passed",
+    "checksPassed": 1,
+    "checksTotal": 1
+  },
+  "artifact": "tools/flaky",
+  "scorer": {
+    "repo": "HivemindOS-Agents/example",
+    "path": "tools/flaky/self_test.py",
+    "commit": "0000000000000000000000000000000000000000",
+    "sha256": "14d6615e8458d1d53971c0f4c7881c5657eb886b581a7e85ff6071c6457ed545"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": 1,
+    "checksTotal": 1
+  },
+  "command": "cd tools/flaky && python3 self_test.py",
+  "repro": "pending",
+  "peer": null
+}
