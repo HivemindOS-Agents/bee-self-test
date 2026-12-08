@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 12/13",
   "scorerCommit": "0139b5d47968962b47d65db27607b8f5e5717520",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-01T02:27:05Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46561119646",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-08T22:03:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48172045088",
   "set_sha256": "6df7d3879cf9f12a50f737de8f1fbc81e359aeb7b290eede06765f9203f2c41f",
   "sealed_at": "2026-11-21T07:40:17Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "6df7d3879cf9f12a50f737de8f1fbc81e359aeb7b290eede06765f9203f2c41f",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0139b5d47968: tools/fixprotocol-modifyliquidities-reentrancy-cases/self_test.py (sha256 6df7d3879cf9) comes to failed, 12/13 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T22:03:15.534Z",
+  "commit": "0139b5d47968962b47d65db27607b8f5e5717520",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0139b5d47968962b47d65db27607b8f5e5717520",
+      "sandbox": "github-actions:48172045088:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:03:16.050Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 12/13"
+    },
+    {
+      "n": 2,
+      "commit": "0139b5d47968962b47d65db27607b8f5e5717520",
+      "sandbox": "github-actions:48172045088:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T22:03:16.069Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 12/13"
+    }
+  ]
 }
