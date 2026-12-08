@@ -3,19 +3,19 @@
   "tool": "code-check-632",
   "result": "success",
   "file": "self_test.py",
-  "sha": "154a6391c84650c0ae5af3172118d3721493b2d7",
-  "tree": "d39f54667dfa67aa143bdedeca252d3c2e194768",
-  "check_sha256": "f214e5fab1cffae4c033c727c79f93f8d8c3b9f20bd8297b8c50a0ce3ddfb836",
-  "at": "2026-12-08T14:56:36Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48087385938",
-  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 1\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
+  "sha": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
+  "tree": "79083b92ca0c26afc34b6f7a03b899fcd98fe0b9",
+  "check_sha256": "3c7cf97b0b7ab6fd5e1fdcee8be9783fec5ab3d5a70b4c7fccd40a845ed561ee",
+  "at": "2026-12-08T16:36:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48107880900",
+  "tail": "explain: duplicate-key: key 'a' appears more than once in the same object, so a reader may silently keep only the last value.\nexplain: duplicate-key: key 'x' appears more than once in the same object, so a reader may silently keep only the last value.\nexplain: duplicate-key: key 'y' appears more than once in the same object, so a reader may silently keep only the last value.\njson_check: files=1 clean=0 files_with_problems=1 problems=3\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 6 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "commit": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
     "refused": false,
     "d1": [
       {
-        "path": "tools/code-check-632/sub/b.json",
+        "path": "tools/code-check-632/sub/list.json",
         "namedIn": "tools/code-check-632/self_test.py",
         "refuses": false
       }
@@ -30,25 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48087385938",
-    "tested_sha": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48107880900",
+    "tested_sha": "fb0358ae21813ecf3c2a4114aedaee363835d82a",
     "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "f214e5fab1cffae4c033c727c79f93f8d8c3b9f20bd8297b8c50a0ce3ddfb836",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
-    "new_check_on_base": "not-run",
-    "signal": "new-check",
-    "would_block": false,
+    "base_sha": "154a6391c84650c0ae5af3172118d3721493b2d7",
+    "check_sha256": "3c7cf97b0b7ab6fd5e1fdcee8be9783fec5ab3d5a70b4c7fccd40a845ed561ee",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T15:11:43Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
