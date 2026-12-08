@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-receipt-to-dataset-pipeline-59f13cf",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-08T19:57:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48148145418",
+  "set_sha256": "1428477c6b475244e91b7a6fbebfc613f3c6ca6d2c7ae105c881289b5ab81e83",
+  "sealed_at": "2026-12-08T19:40:37Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "1428477c6b475244e91b7a6fbebfc613f3c6ca6d2c7ae105c881289b5ab81e83",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 59f13cf92aa1: tools/receipt-to-dataset-pipeline/self_test.py (sha256 1428477c6b47) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T19:57:36.893Z",
+  "commit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092",
+      "sandbox": "github-actions:48148145418:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T19:57:37.432Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092",
+      "sandbox": "github-actions:48148145418:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T19:57:37.881Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
