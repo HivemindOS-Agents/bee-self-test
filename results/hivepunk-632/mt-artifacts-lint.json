@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "mt-artifacts-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "cf33a356f4c1272640801b32f7667816316adb71",
-  "tree": "39e837f0efa438dd98a68a30277cd723128bd6f4",
-  "check_sha256": "1a77e05e93cfc1697220de5cc114bb8fd0d03963216959fb050dbbc79f7e0532",
-  "at": "2026-12-08T09:37:14Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48031230023",
-  "tail": "FAIL t_clean_file_passes: AssertionError({'duplicate_urls': [], 'entries_missing_url': [], 'empty_sections': [{'section': 'Artifacts', 'line': 1}], 'totals': {'entries': 3, 'sections': 3, 'duplicate_u\nFAIL t_dirty_file_reports_all_three: TypeError(\"'<' not supported between instances of 'dict' and 'dict'\")\nPASS trailing_punctuation_and_numbered_entries\nFAIL t_same_section_name_sections_counted_separately: AssertionError({'duplicate_urls': [], 'entries_missing_url': [], 'empty_sections': [], 'totals': {'entries': 1, 'sections': 2, 'duplicate_urls': 0\nPASS empty_text_and_no_headings\nPASS extract_urls_and_parse_api\nPASS cli_errors_and_exit_codes\nFAIL t_json_shape_stable: TypeError(\"'<' not supported between instances of 'dict' and 'dict'\")\nPASS readme_goal_and_no_network\nself_test: 10 check(s), 4 failed",
+  "sha": "4e80579bdf70536cea195805c61766679472ea9d",
+  "tree": "c221eb89c1a47313143fd4819a21e7f13910638c",
+  "check_sha256": "712eb8419ed9109e3c2d2cc466d4c19b3c30a2f0373f485285190104a410dfaf",
+  "at": "2026-12-08T09:53:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48033929933",
+  "tail": "PASS trailing_punctuation_and_numbered_entries\nPASS same_section_name_sections_counted_separately\nPASS empty_text_and_no_headings\nPASS extract_urls_and_parse_api\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 10 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "cf33a356f4c1272640801b32f7667816316adb71",
+    "commit": "4e80579bdf70536cea195805c61766679472ea9d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48031230023",
-    "tested_sha": "cf33a356f4c1272640801b32f7667816316adb71",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "1a77e05e93cfc1697220de5cc114bb8fd0d03963216959fb050dbbc79f7e0532",
-    "check_edited": null,
-    "base_check": "not-run",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48033929933",
+    "tested_sha": "4e80579bdf70536cea195805c61766679472ea9d",
+    "check_from": "base",
+    "base_sha": "cf33a356f4c1272640801b32f7667816316adb71",
+    "check_sha256": "712eb8419ed9109e3c2d2cc466d4c19b3c30a2f0373f485285190104a410dfaf",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T09:51:56Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
