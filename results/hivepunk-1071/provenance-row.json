@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "provenance-row",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "b42eba290470a31a21e261244eb2fab787c1b658",
-  "tree": "2cbd446b38fc91b39c2274a6ef26c43a8b587808",
+  "sha": "bb174ccf7148ec6632eacfddfa2bf760473af356",
+  "tree": "03f2a4b6ffef01f2da842bb9431d2a78f0994bf5",
   "check_sha256": "69679a7a5cce0e539b01048dab2f7159a5123ce17d6f5a284075d8da36e54e7c",
-  "at": "2026-12-08T21:20:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48164077880",
-  "tail": "Traceback (most recent call last):\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/provenance-row/self_test.py\", line 18, in main\n    assert pr.check_issue_cell(row) == \"ok: Issue cell is example-repo/issues#58\"\n           ~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/provenance-row/provenance_row.py\", line 32, in check_issue_cell\n    raise ValueError(\"Issue cell is not repo/issues#N: \" + value)\nValueError: Issue cell is not repo/issues#N: example-repo/issues#58",
+  "at": "2026-12-08T21:53:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48170297643",
+  "tail": "usage: provenance_row.py ROW [EXPECTED_ISSUE]\nok: Issue cell is example-repo/issues#58\nok: Issue cell is example-repo/issues#58\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "b42eba290470a31a21e261244eb2fab787c1b658",
+    "commit": "bb174ccf7148ec6632eacfddfa2bf760473af356",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48164077880",
-    "tested_sha": "b42eba290470a31a21e261244eb2fab787c1b658",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48170297643",
+    "tested_sha": "bb174ccf7148ec6632eacfddfa2bf760473af356",
+    "check_from": "base",
+    "base_sha": "b42eba290470a31a21e261244eb2fab787c1b658",
     "check_sha256": "69679a7a5cce0e539b01048dab2f7159a5123ce17d6f5a284075d8da36e54e7c",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T21:36:34Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
