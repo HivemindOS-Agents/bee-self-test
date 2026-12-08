@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-hf-card-completeness-863df04",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "863df048cca10a2ef6e4def83ed4314e15985847",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-08T10:36:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48041365842",
+  "set_sha256": "8cf7a075959daa75c24b4c2ae0606a8f996c9420e1191b3e0580d53cf972bbb0",
+  "sealed_at": "2026-12-08T10:19:43Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8cf7a075959daa75c24b4c2ae0606a8f996c9420e1191b3e0580d53cf972bbb0",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 863df048cca1: tools/hf-card-completeness/self_test.py (sha256 8cf7a075959d) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-08T10:36:13.853Z",
+  "commit": "863df048cca10a2ef6e4def83ed4314e15985847",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "863df048cca10a2ef6e4def83ed4314e15985847",
+      "sandbox": "github-actions:48041365842:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T10:36:14.479Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "863df048cca10a2ef6e4def83ed4314e15985847",
+      "sandbox": "github-actions:48041365842:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-08T10:36:14.879Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
