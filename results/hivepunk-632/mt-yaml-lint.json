@@ -3,15 +3,15 @@
   "tool": "mt-yaml-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "b5376b19a1190612d7baf6df7998989ec77f0454",
-  "tree": "b1537b9fd3efc3652415b5f226466cf00cd03f96",
-  "check_sha256": "6e74ff50999edfb27de73387a7155f82dde3f31ca623b03e67bef47043169699",
-  "at": "2026-12-08T11:53:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48054045486",
-  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('yaml_check.py', 'yaml'))\nself_test: 8 check(s), 1 failed",
+  "sha": "fb49c868ff96358c7a4b95d69cab9b52f431ccaa",
+  "tree": "7bf2ce30826faac079dfae64b4f16146c39cb183",
+  "check_sha256": "fa68f9ccda62c1f016298fe5465efcf4fa2bd5f7b508ffe190dcc62ed9c75cb6",
+  "at": "2026-12-08T12:27:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48059707744",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('self_test.py', 'import yaml'))\nself_test: 8 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "b5376b19a1190612d7baf6df7998989ec77f0454",
+    "commit": "fb49c868ff96358c7a4b95d69cab9b52f431ccaa",
     "refused": false,
     "d1": [
       {
@@ -30,12 +30,12 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48054045486",
-    "tested_sha": "b5376b19a1190612d7baf6df7998989ec77f0454",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48059707744",
+    "tested_sha": "fb49c868ff96358c7a4b95d69cab9b52f431ccaa",
     "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "6e74ff50999edfb27de73387a7155f82dde3f31ca623b03e67bef47043169699",
-    "check_edited": null,
+    "base_sha": "b5376b19a1190612d7baf6df7998989ec77f0454",
+    "check_sha256": "fa68f9ccda62c1f016298fe5465efcf4fa2bd5f7b508ffe190dcc62ed9c75cb6",
+    "check_edited": true,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T12:08:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
