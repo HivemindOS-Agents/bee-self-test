@@ -1568,6 +1568,45 @@
         "metric": "schema problems per day file (5 Dec 2026: 0 in 1,489 rows across all 14 published day files)"
       },
       "decisions": []
+    },
+    {
+      "id": "B-64a identity_file",
+      "script": "scripts/identity_file.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-08",
+        "decideBy": "2026-12-22",
+        "check": "B-64a (8 Dec 2026 dev update, section 2): each agent's IDENTITY.md on main is the host's: its seven lines in the host's layout, persona and lane at most 80 characters with no link or line break, roleWords only table words in table order, personaSource one of its three inputs; IDENTITY.md.sig verifies under the README's current or a listed previous Lab key over the agent and the file's sha256; and after its coin's identity record locked, no version but the frozen one",
+        "metric": "agents whose IDENTITY.md fails per run (8 Dec 2026: 5 of 5, none written yet; the agents service release that writes them is pending)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-64b locked_core",
+      "script": "scripts/locked_core.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-08",
+        "decideBy": "2026-12-22",
+        "check": "B-64b (8 Dec 2026 dev update, section 2): every entry of an agent's locked core on its card (/log core.locked) has a file in its repository or a url that answers 200; SPEND_CAP.md's url is the agent's own spend-readout.json carrying the figures the card shows; no SPEND_CAP.md, lift/ or evals/ at an agent repository's root",
+        "metric": "agents with a failing locked core per run (8 Dec 2026: 5 of 5, the host-kept entries carry no url until the agents service release)"
+      },
+      "decisions": []
+    },
+    {
+      "id": "B-64b host_commit_sig",
+      "script": "scripts/host_commit_sig.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-08",
+        "decideBy": "2026-12-22",
+        "check": "B-64b (8 Dec 2026 dev update, section 2): every commit on main after its ship time that changes .github/, scripts/ or a lift task's tasks.json, held-out.json or held-out/ carries a Lab-Host-Sig trailer that verifies under the Evidence Lab key over the paths and blobs it changes (scripts/host_commit_sign.mjs makes it)",
+        "metric": "unsigned or unverified harness commits since the ship time per run (6 to 8 Dec 2026, before the guard: 8 commits by the dev identity, none by an agent or Actions)"
+      },
+      "decisions": []
     }
   ],
   "rules": [

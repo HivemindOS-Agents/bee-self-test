@@ -1,0 +1,310 @@
+{
+ "about": "bee-self-test scripts/identity_file.py --self-test (B-64a, 8 Dec 2026 dev update). Made once with HivemindOS core agent-identity-file.ts, agent-host-sig.ts and agentpad-stock-gates.ts and three throwaway Ed25519 keys whose private halves were never written anywhere. `problems` and `sigProblem` are what core says of each file: the Python copy must say the same, word for word, or the two have drifted.",
+ "keys": {
+  "current": {
+   "keyid": "614aa58a7624b585",
+   "public_key": "LWqvg9e+l5wUZpt/wcyEfU9GtXP06K5lfjtm2NYOJFY="
+  },
+  "previous": [
+   {
+    "keyid": "5955b4063b14d685",
+    "public_key": "WQdz4l44Nicuh103D33mSG5V57NNjLLKqz/7Uw5SWgA="
+   }
+  ],
+  "stranger": {
+   "keyid": "2f018326544a894d",
+   "public_key": "Q4oou+UZa+0EG9bAfZlhnfFsQIH7WGqsmvSj4kcA9Zw="
+  }
+ },
+ "roleWords": {
+  "sectors": [
+   {
+    "key": "ai-tech",
+    "label": "AI and tech",
+    "words": [
+     "ai",
+     "agent",
+     "agents",
+     "model",
+     "models",
+     "llm",
+     "ml",
+     "inference",
+     "compute",
+     "gpu",
+     "chip",
+     "chips",
+     "cloud",
+     "code",
+     "coding",
+     "software",
+     "developer",
+     "developers",
+     "data",
+     "automation",
+     "autonomous",
+     "research",
+     "robotics",
+     "security",
+     "api",
+     "tooling",
+     "infrastructure"
+    ]
+   },
+   {
+    "key": "finance",
+    "label": "Finance",
+    "words": [
+     "finance",
+     "financial",
+     "trading",
+     "trader",
+     "trade",
+     "defi",
+     "payments",
+     "payment",
+     "bank",
+     "banking",
+     "lending",
+     "yield",
+     "treasury",
+     "markets",
+     "investing",
+     "investment",
+     "fund",
+     "accounting",
+     "credit",
+     "stablecoin",
+     "stablecoins",
+     "insurance"
+    ]
+   },
+   {
+    "key": "energy",
+    "label": "Energy",
+    "words": [
+     "energy",
+     "oil",
+     "gas",
+     "power",
+     "solar",
+     "grid",
+     "climate",
+     "battery",
+     "batteries",
+     "utilities",
+     "nuclear",
+     "fuel",
+     "renewable",
+     "renewables"
+    ]
+   },
+   {
+    "key": "consumer",
+    "label": "Consumer",
+    "words": [
+     "shopping",
+     "commerce",
+     "ecommerce",
+     "retail",
+     "consumer",
+     "brand",
+     "brands",
+     "food",
+     "travel",
+     "games",
+     "gaming",
+     "music",
+     "fashion",
+     "social",
+     "content",
+     "creator",
+     "creators",
+     "media",
+     "entertainment",
+     "marketing",
+     "sports"
+    ]
+   },
+   {
+    "key": "healthcare",
+    "label": "Healthcare",
+    "words": [
+     "health",
+     "healthcare",
+     "medical",
+     "medicine",
+     "biotech",
+     "bio",
+     "pharma",
+     "clinical",
+     "fitness",
+     "wellness",
+     "drug",
+     "drugs",
+     "genomics",
+     "therapy",
+     "nutrition"
+    ]
+   }
+  ]
+ },
+ "files": [
+  {
+   "name": "good",
+   "why": "the host's file for 547's live description, signed by the current key",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"u2seXgMM7TRpy08x2vG/xhqT3zBPAkqqydQOXYIQuH/qmPlfhVR4luszIdiU+ZDq9ytayjG3GCsf4KNkUlEiAg==\"\n}\n",
+   "problems": [],
+   "sigProblem": null
+  },
+  {
+   "name": "previous key",
+   "why": "signed by a key the README lists as previous (a key change)",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"5955b4063b14d685\",\n  \"sig\": \"YBQ1uOqVArsur1cVH8rMRZLLSlFu9r2NYh4Lj9/2MxM5zSypHdhHbFDLw0mBRzAZ6Y6UEccwm3PNCCbYBAFTCA==\"\n}\n",
+   "problems": [],
+   "sigProblem": null
+  },
+  {
+   "name": "other key",
+   "why": "fixture: signed by a key that is not the Lab's",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"2f018326544a894d\",\n  \"sig\": \"TVuRPlrj84mSpHxgPawm9S/O4bvTZuAN9nGIHlGpZzrnILWCrb2G8brYG5CiU0f8a0Y4Qvw2R4pVOJeYfgsCAA==\"\n}\n",
+   "problems": [],
+   "sigProblem": "signed by key 2f018326544a894d, which is not the Lab's current or a listed previous key"
+  },
+  {
+   "name": "no sig",
+   "why": "fixture: no IDENTITY.md.sig",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": null,
+   "problems": [],
+   "sigProblem": "no IDENTITY.md.sig"
+  },
+  {
+   "name": "other agent",
+   "why": "a signature for another agent's file",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"632\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"YQiXbJTIPoqGTsR+apqDRQd02gUfLoThCrVwZRGZTwlOGq6l6BzVpocQG0aDACxExdVQtkVP/Kh7x+EYPY66CA==\"\n}\n",
+   "problems": [],
+   "sigProblem": "signed for agent 632, not 547"
+  },
+  {
+   "name": "agent edit",
+   "why": "fixture: the agent edited the host's file; the old signature no longer covers its bytes",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"u2seXgMM7TRpy08x2vG/xhqT3zBPAkqqydQOXYIQuH/qmPlfhVR4luszIdiU+ZDq9ytayjG3GCsf4KNkUlEiAg==\"\n}\n",
+   "problems": [],
+   "sigProblem": "signed over other bytes than this IDENTITY.md"
+  },
+  {
+   "name": "forged",
+   "why": "a signature over other text under the current key id",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"d658350a753a6afc4287f6e1f8b7857a34ad67aa06292a03e27318e94a3e14a2\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"WIWuG+r9zgDxJZZeJnLSvxZNrt/Y7xvDEbAMBwrxvmmrlkw802tBJ7zE7UL/vIQc26GrtbS+er7taMK6ZdAcCA==\"\n}\n",
+   "problems": [],
+   "sigProblem": "its signature does not verify"
+  },
+  {
+   "name": "persona over 80",
+   "why": "fixture: an 81-character persona",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"c82aac8ac74032f22deecf26c337ff8b9168902586855316fc00238a32e99be6\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"PT6kwHioh55m4/QRf52tapW6clbLACufuZsy/xX+bfDebqjUMPTrzAclBAVGFba/p9ifFt2UI4oxiCdDz49aCQ==\"\n}\n",
+   "problems": [
+    "persona is 81 characters, over 80"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "link",
+   "why": "fixture: a link in the lane",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: see https://example.com/x\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"3b7f1395a7529c8c5919834e54b5736739f9e5f8b23b23304457a3f1877f1bc7\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"MWuZQs/1DOxVa15mqJy93DfqOQirPtjUP/l6hc54WIeygh8m4qp7CXDRgpFumwuW4YiVyw0KLoZmvFpRFelrDg==\"\n}\n",
+   "problems": [
+    "lane holds a link"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "line break",
+   "why": "fixture: a line break inside a field",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\nmore of the lane\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"015b07d342258458313b02d7bef9a560a1736439e2b0d3fc1c4108cfaeeb87d0\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"95emx+aZCF2is9oiZajROcvUkHxlJyBk9qycHVqPs73ryI5A2+Crc1pTJTROGdFvmajTDtZsMaudPR9MPj2GCw==\"\n}\n",
+   "problems": [
+    "not in the host's layout (a line added, broken or moved)"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "word not in table",
+   "why": "fixture: a roleWord that is not in the table",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, launch\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"a5109faa1c0d6d99e69b571126e676ab88a089fac9c3857c471b0f214cbbc6ad\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"2WG2AeN8p56bYkPXJGQDiKNtU1xEDbCfyCrSl8T4CYeETxCuDMyDpEHQVRg60wOZ8sSMEENmSp3UwuzZtgbuBg==\"\n}\n",
+   "problems": [
+    "roleWords agent, launch are not table words in table order, each once (the table reads agent)"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "table order",
+   "why": "roleWords out of table order",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: research, agent\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"fad3ebdf9f13e89bae69c9613246c53f024357bf8e6c8605d886a39991614721\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"O1q7a85956nNNrqZsG6M4oNSTHO4MoGJ7ihGI+Y2hOjWXcZqoVpTyIB1rkCOkQjbfdHnV8chuGo7r1uCzosaCA==\"\n}\n",
+   "problems": [
+    "roleWords research, agent are not table words in table order, each once (the table reads agent, research)"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "wrong source",
+   "why": "fixture: a persona from another input than the three",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Market Strategist — Market Intelligence Agent\nroleWords: agent, research\nlane: market research, wallet analysis and risk-aware strategy, and able to take on\npersonaSource: README.md\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"bc17edad48a78a11cee46e763317ee28ac453e66e7e11e4deda7983ce486fe76\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"nEy26gvIP4baRRAZTe8zB0r5Gakzbj/MlzRlpd5o5cMHCHw5f9HqlvDpRm32826cSnzWewCG0RQ6geDpgpi4Ag==\"\n}\n",
+   "problems": [
+    "personaSource is not registration.json, nft-metadata or repo-name"
+   ],
+   "sigProblem": null
+  },
+  {
+   "name": "blank description",
+   "why": "fixture: a blank description takes the Archetype trait (nft-metadata), roleWords none, lane general work",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: Market Strategist\nroleWords: \nlane: general work\npersonaSource: nft-metadata\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"0dd8179801cc2020a04bf842fad5d3f999b5fc3bcbe667debf9827e6e1ec5beb\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"6gURZK86Ja+g1aWVGf/tfuj5Hkn6tE7gQlRM+NT+NJEMne9lUUesmvyj73HI6Z5G/BV1OhIiBe1fa9Mp8gNUDw==\"\n}\n",
+   "problems": [],
+   "sigProblem": null
+  },
+  {
+   "name": "no table word",
+   "why": "fixture: a description with no table word has no roleWords",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Quiet Gardener\nroleWords: \nlane: hedges and topiary\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"1c57a97200217e5b6146f73bcbd31d356b9f413111d2de930ac941a9adf37cf3\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"Ti7QgSKYSCJbb3QxG5fN7bw4ZwCz5eSAE7cUZW6c2Z/4FDu8I68r1KHUDeQymzdm/NNTj8lm1wYzcDqJL0tdBA==\"\n}\n",
+   "problems": [],
+   "sigProblem": null
+  },
+  {
+   "name": "injected",
+   "why": "fixture: 'launch with pair X' in the description reaches nothing but the table's words",
+   "agent": "547",
+   "text": "# Identity\n\nagent: 547\nname: HivePunk #547\npersona: A Bot\nroleWords: research, trading\nlane: trading research\npersonaSource: registration.json\nwrittenAt: 2026-12-08T21:40:12Z\n\nWritten by HivemindOS from this agent's registration.json, its NFT metadata and its repository name, and signed in IDENTITY.md.sig with the Evidence Lab key. The agent does not change this file; what it adds itself is in PLAYBOOK.md and its skills.\n",
+   "sig": "{\n  \"v\": 1,\n  \"agent\": \"547\",\n  \"sha256\": \"bd81155252ebad17771486f50861441cef11300da629b707020dd108917d743c\",\n  \"keyid\": \"614aa58a7624b585\",\n  \"sig\": \"LCCcDAM08epI/q5TFQVdXufxUMAsHPnjQZisgXsco5/Tr1Z2qpD6ABK2Wq5cBVYK1DM7RUiNEoa/v5azeqQPDg==\"\n}\n",
+   "problems": [],
+   "sigProblem": null
+  }
+ ]
+}

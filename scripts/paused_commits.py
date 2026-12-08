@@ -56,6 +56,9 @@ HEALTH = [re.compile(p) for p in (
     r"^logs/memory-reads/\d{4}-\d{2}-\d{2}\.jsonl$",
     r"^logs/work/\d{4}-\d{2}-\d{2}\.jsonl$",
     r"^logs/preflight/\d{4}-\d{2}-\d{2}\.jsonl$",
+    # B-64a (8 Dec 2026): the host's IDENTITY.md and its signature, written for a paused agent too.
+    r"^IDENTITY\.md$",
+    r"^IDENTITY\.md\.sig$",
 )]
 
 
@@ -202,6 +205,7 @@ def self_test():
         for path, ok in [("watchdog/log/2026-11-30.jsonl", True), ("repairs/README.md", True), ("launch/LAUNCH-READINESS.json", True),
                          ("evidence-lab/l1/2026-11-29.json", True), ("proofs/prf-86-x.json", True), ("logs/memory-reads/2026-11-30.jsonl", True),
                          ("logs/work/2026-11-30.jsonl", True), ("logs/preflight/2026-11-29.jsonl", True),
+                         ("IDENTITY.md", True), ("IDENTITY.md.sig", True), ("skills/IDENTITY.md", False), ("IDENTITY.md.bak", False),
                          ("watchdog/../GOAL.md", False), ("launch/decision-trace.json", False), ("evidence-lab/claims.json", False), ("proofs/a/b.json", False),
                          ("logs/lesson-sweep/2026-11-30.md", False), ("LESSONS.md", False), ("README.md", False), ("rule_map.json", False),
                          # ID 15 (5 Dec 2026): the L1 draft moved to bee-scouts; its old path is health only for a day before L1_MOVE_BY.

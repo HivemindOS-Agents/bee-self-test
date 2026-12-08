@@ -261,8 +261,11 @@ bootstrap`. It is never a required check.
 ## Evidence Lab signing key, and what it proves (3 Dec 2026 add-on: ID 14, Q199, row 215, ID 17, AU-10)
 
 Evidence Lab signing key: key id `a74a5deda85b995e`, Ed25519 public key `ge6FW52372IPTnveGzhZ9YDAdsvcHBtGSWKQt7yRgnY=`.
+Previous Evidence Lab signing keys: none.
 The key id is the first 16 hex of the sha256 of the public key's text. The same key is on the Lab's methodology page
-and in HivemindOS core `evidence-lab-l2.ts` (`EVIDENCE_LAB_L2_KEY`). HivemindOS holds the private half; no agent ever
+and in HivemindOS core `evidence-lab-l2.ts` (`EVIDENCE_LAB_L2_KEY`). When the key changes, the new one takes the line
+above and the old one moves to the "Previous" line as `key id `<id>`, Ed25519 public key `<key>`` (and to core
+`EVIDENCE_LAB_L2_PREVIOUS_KEYS`), so what it signed still verifies; a key id on neither line never does. HivemindOS holds the private half; no agent ever
 does. Agent and host commits share one bot identity, so this key is how a reader tells the host's records from an
 agent's (`scripts/host_sig.py`):
 
@@ -279,8 +282,24 @@ agent's (`scripts/host_sig.py`):
 - **ID 17 and AU-10.** The last 7 Lab anchors and the newest HiveBeeReceipts receipts were paid by a key HivemindOS
   holds, never an agent's account wallet; and no two agents share an account (`scripts/anchor_senders.py`).
 
+- **B-64a (8 Dec 2026).** Every agent's `IDENTITY.md` is the host's: seven lines (`agent`, `name`, `persona`,
+  `roleWords`, `lane`, `personaSource`, `writtenAt`) from its registration.json, NFT metadata and repository name only,
+  persona and lane at most 80 characters with no link or line break, `roleWords` only words of the role-word table
+  (`https://agents.hivemindos.app/agentpad/role-words.json`) in its order. `IDENTITY.md.sig` signs the agent and the
+  sha256 of the file's bytes (`hiveos-host-sig-v1`, `identity`). After its coin's identity record locks, the file never
+  changes: the record keeps the sha256 read at the launch step (`scripts/identity_file.py`).
+- **B-64b (8 Dec 2026).** A commit to this repository's `.github/`, `scripts/` or a lift task's files
+  (`lift/*/tasks.json`, `lift/*/held-out.json`, `lift/*/held-out/`) after its ship time carries the trailer
+  `Lab-Host-Sig: <key id> <signature>` over every path it changes and its new blob (`hiveos-host-sig-v1`,
+  `bee-self-test-commit`, one `<path> <blob or ->` line each, sorted), made with
+  `passbook run --reason "sign a bee-self-test commit" --only AUDIT_SIGNING_KEY -- node scripts/host_commit_sign.mjs`
+  after staging. Every agent's locked core on its card names where HivemindOS keeps what is not in its repository
+  (`scripts/locked_core.py`).
+
     python3 scripts/host_sig.py --self-test
     python3 scripts/anchor_senders.py --self-test
+    python3 scripts/identity_file.py --self-test
+    python3 scripts/locked_core.py --self-test
 
 The fixtures (`fixtures/host-sig/records.json`) were made once with HivemindOS core's own signing code and a throwaway
 key whose private half was never written down: only public keys and signatures are committed.

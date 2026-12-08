@@ -1,0 +1,118 @@
+{
+ "about": "bee-self-test scripts/host_commit_sig.py --self-test (B-64b, 8 Dec 2026 dev update). The trailers were made once with HivemindOS core agent-host-sig.ts agentHostCommitText and three throwaway Ed25519 keys whose private halves were never written anywhere. The self-test commits these files in order into a new repository; `finding` is whether the check must name the commit. The ship time is 2026-12-09T00:00:00Z.",
+ "shipTime": "2026-12-09T00:00:00Z",
+ "keys": {
+  "current": {
+   "keyid": "05160d7fd05196e0",
+   "public_key": "UbcQ5lOtyUXP8CTL68Ypt6Nvty8QPSe4S68MlTkanvI="
+  },
+  "previous": {
+   "keyid": "9b6eafe60e86c663",
+   "public_key": "w0SjWNH0FfExeDHfTQsThphEfm7Aw8KgK8blE6P9j8o="
+  },
+  "stranger": {
+   "keyid": "0c73eb69788c17d6",
+   "public_key": "6skBDIX4phCGOvbPmYsq36pM6226GvtUTZkjPHKhknA="
+  }
+ },
+ "commits": [
+  {
+   "name": "before the ship time, unsigned",
+   "at": "2026-12-08T10:00:00Z",
+   "files": {
+    "scripts/a.py": "a0\n",
+    "lift/t/tasks.json": "[]\n",
+    "README.md": "r\n"
+   },
+   "trailer": null,
+   "finding": false
+  },
+  {
+   "name": "signed by the current key",
+   "at": "2026-12-09T10:00:00Z",
+   "files": {
+    "scripts/a.py": "a1\n",
+    "lift/t/tasks.json": "[1]\n",
+    "README.md": "r1\n"
+   },
+   "trailer": "Lab-Host-Sig: 05160d7fd05196e0 OVpFSf9LuvuTe1Svoem2JdBPZKpvYT14d7Q9rY04ScZAw7u9Ggl7I7OcSV1lS+lhPpqoSPWLoTEohqFF2de1Dw==",
+   "finding": false
+  },
+  {
+   "name": "unsigned",
+   "at": "2026-12-09T11:00:00Z",
+   "files": {
+    "scripts/b.py": "b\n"
+   },
+   "trailer": null,
+   "finding": true
+  },
+  {
+   "name": "signed for other bytes",
+   "at": "2026-12-09T12:00:00Z",
+   "files": {
+    "scripts/a.py": "a2\n"
+   },
+   "trailer": "Lab-Host-Sig: 05160d7fd05196e0 FZH7olciJ+qxRS3VQcDwSCbY449LUvn9eb3mtXtcqID9YSzBYmxv5FT0ib7LCbqnZ6Kl1J4vl0slkNAt5jj8Dw==",
+   "finding": true
+  },
+  {
+   "name": "signed by another key",
+   "at": "2026-12-09T13:00:00Z",
+   "files": {
+    ".github/workflows/x.yml": "on: push\n"
+   },
+   "trailer": "Lab-Host-Sig: 0c73eb69788c17d6 ospCfpDZkuj56y/0r/Ap/AM34tkgzI4rFv/IpX3seI45cIfax/EQc1TCN/fRpkj+RnYDjmCMkpmz7DxyR0p1Bg==",
+   "finding": true
+  },
+  {
+   "name": "a removal, signed",
+   "at": "2026-12-09T14:00:00Z",
+   "files": {
+    "scripts/b.py": null
+   },
+   "trailer": "Lab-Host-Sig: 05160d7fd05196e0 FDJXVYGDMsTL9KNwQaCBKSqkI+AVwsOr0ao65zbzgr7m2MetV5FZpo/cdAoU0Ur11GtwSfSe4b2H0VB74L90DQ==",
+   "finding": false
+  },
+  {
+   "name": "only unguarded files",
+   "at": "2026-12-09T15:00:00Z",
+   "files": {
+    "README.md": "r2\n",
+    "lift/t/runs/1.json": "{}\n",
+    "fixtures/f.json": "1\n"
+   },
+   "trailer": null,
+   "finding": false
+  },
+  {
+   "name": "held-out answers, signed by the previous key",
+   "at": "2026-12-09T16:00:00Z",
+   "files": {
+    "lift/t/held-out/1.json": "h\n",
+    "lift/t/held-out.json": "[h]\n"
+   },
+   "trailer": "Lab-Host-Sig: 9b6eafe60e86c663 s9+EkJV1R1S23/TZrsx1xEb3GsJ7yxtxIawUe27QBkKtRUjJW9emvjdT+6p8SkM8qI0fp6OT+c8LOEtGNssmBg==",
+   "finding": false
+  },
+  {
+   "name": "held-out answer changed, unsigned",
+   "at": "2026-12-09T17:00:00Z",
+   "files": {
+    "lift/t/held-out/1.json": "h2\n"
+   },
+   "trailer": null,
+   "finding": true
+  },
+  {
+   "name": "a signature that covers less than the commit",
+   "at": "2026-12-09T18:00:00Z",
+   "files": {
+    "scripts/a.py": "a3\n",
+    "scripts/c.py": "c\n"
+   },
+   "trailer": "Lab-Host-Sig: 05160d7fd05196e0 0dMeceO+3d4eCo5HjaleL5icNR6+eqrAvx8QVT+U7GNaXM4YhRPSibx1NZxGp1fngrxsx7P6/EZW46jTjzxgBw==",
+   "finding": true
+  }
+ ]
+}

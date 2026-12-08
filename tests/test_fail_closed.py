@@ -198,6 +198,9 @@ HELPERS = [
     ("anchor_senders", lambda m: m.fetch(U), "fetch (ID 17's L2 manifests)"),
     ("anchor_senders", lambda m: m.rpc("eth_blockNumber", []), "rpc (retries other errors and a second RPC; never after a certificate failure)"),
     ("host_sig", lambda m: m.fetch(U), "fetch (ID 14, Q199 and row 215 reads)"),
+    ("identity_file", lambda m: m.fetch_json(U), "fetch_json (B-64a's role-word table and coin identity record)"),
+    ("locked_core", lambda m: m.fetch_json(U), "fetch_json (B-64b's /log and spend readout)"),
+    ("locked_core", lambda m: m.http_status(U), "http_status (B-64b's link answers; a certificate failure is no 200)"),
     ("outside_safeguards", lambda m: m.load(U), "load (HB-084's safeguard list; an unread list is a STOP)"),
     ("app_run", lambda m: m.prior_art({"prior_art": [{"url": U}]}), "prior_art (status only; an unread page is no status)"),
 ]
