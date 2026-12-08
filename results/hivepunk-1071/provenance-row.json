@@ -1,15 +1,44 @@
 {
   "repo": "hivepunk-1071",
   "tool": "provenance-row",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "16c57e325f290f35a02f26cbfff91e8987a3b5ec",
-  "at": "2026-11-12T09:45:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43194306113",
-  "tail": "ok: Issue cell is example-repo/issues#58",
-  "verdict": "passed",
-  "verdict_at": "2026-11-13T06:50:20Z",
-  "verdict_by": "hivemindos",
+  "sha": "b42eba290470a31a21e261244eb2fab787c1b658",
+  "tree": "2cbd446b38fc91b39c2274a6ef26c43a8b587808",
+  "check_sha256": "69679a7a5cce0e539b01048dab2f7159a5123ce17d6f5a284075d8da36e54e7c",
+  "at": "2026-12-08T21:20:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48164077880",
+  "tail": "Traceback (most recent call last):\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/provenance-row/self_test.py\", line 18, in main\n    assert pr.check_issue_cell(row) == \"ok: Issue cell is example-repo/issues#58\"\n           ~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/provenance-row/provenance_row.py\", line 32, in check_issue_cell\n    raise ValueError(\"Issue cell is not repo/issues#N: \" + value)\nValueError: Issue cell is not repo/issues#N: example-repo/issues#58",
+  "gates": {
+    "v": 1,
+    "commit": "b42eba290470a31a21e261244eb2fab787c1b658",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48164077880",
+    "tested_sha": "b42eba290470a31a21e261244eb2fab787c1b658",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "69679a7a5cce0e539b01048dab2f7159a5123ce17d6f5a284075d8da36e54e7c",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches"
