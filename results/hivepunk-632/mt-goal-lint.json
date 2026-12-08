@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "mt-goal-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "162426f3a21cb9a8f3340a448852736e594baa32",
+  "tree": "25cdd5d70da8be29b498c7584e275caa71410aa7",
+  "check_sha256": "4fda95bb74675b100e2f675bfb9fdbca453fda18fe0467e80ad792f1a1bb401b",
+  "at": "2026-12-08T10:27:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48039858767",
+  "tail": "PASS tasks_rules\nPASS parse_api\nGOAL.md: done: missing Done section; goal: missing Goal section; tasks: missing Tasks section; why: missing Why section\ngoal_check: files=1 clean=0 files_with_problems=1 problems=4\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "162426f3a21cb9a8f3340a448852736e594baa32",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-goal-lint/sub/GOAL.md",
+        "namedIn": "tools/mt-goal-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48039858767",
+    "tested_sha": "162426f3a21cb9a8f3340a448852736e594baa32",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4fda95bb74675b100e2f675bfb9fdbca453fda18fe0467e80ad792f1a1bb401b",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
