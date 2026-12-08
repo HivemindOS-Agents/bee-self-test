@@ -3,17 +3,28 @@
   "tool": "mt-code-line-stats",
   "result": "success",
   "file": "self_test.py",
-  "sha": "4b791a8b303e4adf9389abadf62f911d72973062",
-  "tree": "8e936ae2afd608648b8a23df903d8448e18251d8",
-  "check_sha256": "e10f68619938287b6ec5ea60f7bb28a7593194fcecc7d3cedcbe14faa23c5029",
-  "at": "2026-12-08T01:32:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47963313260",
-  "tail": "b.json: invalid: JSONDecodeError: Expecting value at line 1 column 7\n    \"valid\": 1\n  }\n}\nPASS all_valid_dir_cli_zero\nPASS empty_dir_and_cli_errors\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
+  "sha": "f0bda0fc32465cd1b8f661f87229acbd7563a782",
+  "tree": "26efe636152b29a8468fccd468e9c2615c788550",
+  "check_sha256": "9cc78fbdd2746b00b171cf196184196a298afcbb13bb8daa62591f6c3fdf1a4b",
+  "at": "2026-12-08T01:48:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47965633959",
+  "tail": "    \"broken\": 0,\n    \"files\": 2,\n    \"links\": 1\n  }\n}\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "4b791a8b303e4adf9389abadf62f911d72973062",
+    "commit": "f0bda0fc32465cd1b8f661f87229acbd7563a782",
     "refused": false,
-    "d1": [],
+    "d1": [
+      {
+        "path": "tools/mt-code-line-stats/sub/page.md",
+        "namedIn": "tools/mt-code-line-stats/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/mt-code-line-stats/sub/missing.md",
+        "namedIn": "tools/mt-code-line-stats/self_test.py",
+        "refuses": false
+      }
+    ],
     "d5": [],
     "d22": []
   },
@@ -24,11 +35,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47963313260",
-    "tested_sha": "4b791a8b303e4adf9389abadf62f911d72973062",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47965633959",
+    "tested_sha": "f0bda0fc32465cd1b8f661f87229acbd7563a782",
     "check_from": "same-change",
-    "base_sha": "d673f32fdf44cd5d84bc6312cccf45dbc8c1f58e",
-    "check_sha256": "e10f68619938287b6ec5ea60f7bb28a7593194fcecc7d3cedcbe14faa23c5029",
+    "base_sha": "4b791a8b303e4adf9389abadf62f911d72973062",
+    "check_sha256": "9cc78fbdd2746b00b171cf196184196a298afcbb13bb8daa62591f6c3fdf1a4b",
     "check_edited": true,
     "base_check": "failed",
     "new_check_on_base": "failed",
@@ -41,8 +52,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T01:47:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
