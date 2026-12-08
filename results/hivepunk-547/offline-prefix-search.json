@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "offline-prefix-search",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ef37e6478336f14763569c1943413f77a5748940",
+  "tree": "b52392a321a0ca2b5fc7cbfe5f7443a9caf21aff",
+  "check_sha256": "89870445d16fdfab7314d3a7fadc45e111f1db13c6396e18b32505dd0137278a",
+  "at": "2026-12-08T20:43:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48157045940",
+  "tail": "FAIL: columns [{'file': 'a.md', 'line': 2, 'column': 5, 'text': 'The catalog catalogues cat.'}, {'file': 'a.md', 'line': 2, 'column': 13, 'text': 'The catalog catalogues cat.'}, {'file': 'a.md', 'line\nFAIL: narrower-cata [{'file': 'a.md', 'line': 2, 'column': 5, 'text': 'The catalog catalogues cat.'}, {'file': 'a.md', 'line': 2, 'column': 13, 'text': 'The catalog catalogues cat.'}, {'file': 'a.md',\nPASS: app-no-network-refs\nPASS: app-hooks\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "ef37e6478336f14763569c1943413f77a5748940",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48157045940",
+    "tested_sha": "ef37e6478336f14763569c1943413f77a5748940",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "89870445d16fdfab7314d3a7fadc45e111f1db13c6396e18b32505dd0137278a",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
