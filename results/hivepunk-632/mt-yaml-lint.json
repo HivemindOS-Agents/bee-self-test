@@ -3,15 +3,15 @@
   "tool": "mt-yaml-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "4d891f2abfc578cdda3f4dbba61c17cf0a3b3e90",
-  "tree": "43bf4a766d1e798f17321eb6c730895a191b2ed9",
+  "sha": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
+  "tree": "79eb51f3ce242ef4ff62b5802053efd84e044a37",
   "check_sha256": "8518548d66ec46e542de302339d600b487b552732a48dac8ba896d0d3a54987a",
-  "at": "2026-12-08T15:13:16Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48090762436",
-  "tail": "FAIL t_clean_passes: AssertionError(('name: example\\nvalues:\\n  - 1\\n  - 2\\nnested:\\n  a: true\\n  b: null\\n', {'ok': True, 'problems': [], 'top_level_type': 'mapping'}))\nFAIL t_parse_errors: AssertionError(('a: [1, 2\\n', {'ok': True, 'problems': [], 'top_level_type': 'mapping'}))\nFAIL t_duplicate_keys: AssertionError({'ok': False, 'problems': [\"duplicate-key: 'a'\", \"duplicate-key: 'x'\"], 'top_level_type': 'mapping'})\nFAIL t_top_level_types: AssertionError(('a: 1\\n', {'ok': True, 'problems': [], 'top_level_type': 'mapping'}))\n    \"files_with_problems\": 1,\n    \"problems\": 2\n  }\n}\nPASS cli_errors_and_exit_codes\nFAIL t_json_shape_stable: AssertionError()\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 6 failed",
+  "at": "2026-12-08T15:46:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48097564720",
+  "tail": "FAIL t_clean_passes: AssertionError(('- one\\n- 2\\n- [3, 4]\\n- {k: v}\\n', {'ok': False, 'problems': ['parse: invalid YAML (unterminated flow)'], 'top_level_type': None}))\n    \"files_with_problems\": 1,\n    \"problems\": 3\n  }\n}\nPASS cli_errors_and_exit_codes\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 8 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "4d891f2abfc578cdda3f4dbba61c17cf0a3b3e90",
+    "commit": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
     "refused": false,
     "d1": [
       {
@@ -30,8 +30,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48090762436",
-    "tested_sha": "4d891f2abfc578cdda3f4dbba61c17cf0a3b3e90",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48097564720",
+    "tested_sha": "fd80d5ebb28c417490d0bf5b0956ea72819acc5f",
     "check_from": "none",
     "base_sha": "8552e6de75c75b0e19fa5f3b9654bb1921aef46d",
     "check_sha256": "8518548d66ec46e542de302339d600b487b552732a48dac8ba896d0d3a54987a",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-08T15:28:24Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
