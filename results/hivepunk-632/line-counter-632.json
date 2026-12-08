@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "line-counter-632",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "35951c284961b325bab29b62cd857e8a5d1b7e81",
+  "tree": "5e856dea587d40dd0ff88e00ea311eec75527c15",
+  "check_sha256": "0867678917b1e26d96712cd29eed9035f7566e60d4f7b87c25321964e1465e08",
+  "at": "2026-12-08T19:56:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48147854826",
+  "tail": "PASS cli_and_exits\nPASS summary\nPASS only_errors\nPASS explain\nPASS count_only\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 9 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "35951c284961b325bab29b62cd857e8a5d1b7e81",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/line-counter-632/sub/b.py",
+        "namedIn": "tools/line-counter-632/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48147854826",
+    "tested_sha": "35951c284961b325bab29b62cd857e8a5d1b7e81",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0867678917b1e26d96712cd29eed9035f7566e60d4f7b87c25321964e1465e08",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
