@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "mt-search-code-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "bb6115682da4e288a072e9a15762cca276f61e1a",
+  "tree": "fb2f60bffcf646f8c9f68f62ade288f4ac8e8757",
+  "check_sha256": "d45627876d79b3119bd359730cccf06add6163e69836951f904413e23cafbe05",
+  "at": "2026-12-08T20:12:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48151003570",
+  "tail": "usage: code_search.py [--json] [--ignore-case] [--count] [--only-files] [--summary] <dir> <query>\nerror: missing directory /home/runner/work/bee-self-test/bee-self-test/work/tools/mt-search-code-632/search-tmp-missing-xyz\nFAIL t_found: AssertionError()\nPASS none_and_exits\nPASS count_only_files_summary\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 5 check(s), 1 failed",
+  "gates": {
+    "v": 1,
+    "commit": "bb6115682da4e288a072e9a15762cca276f61e1a",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-search-code-632/sub/b.py",
+        "namedIn": "tools/mt-search-code-632/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48151003570",
+    "tested_sha": "bb6115682da4e288a072e9a15762cca276f61e1a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "d45627876d79b3119bd359730cccf06add6163e69836951f904413e23cafbe05",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
