@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hive-receipt-validator",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "a16847faa214c43b7187465c52a1c7953d19c21a",
-  "tree": "c3535ef67bc39ee13ef517635ff29dbb35d21df6",
-  "check_sha256": "5cd93c567b18145c9253e490185a14648cf7347ff16baaf96a78a11404523ab4",
-  "at": "2026-12-06T12:36:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47650230499",
-  "tail": "ok   README make_submission commands exit 0\nok   checker accepts a good README\nok   checker flags a misspelled flag\nok   checker flags a missing value\nok   checker flags a missing script\nok   checker flags undocumented real flag\nok   checker flags unknown prose flag\nSELF-TEST PASSED",
+  "sha": "b8ba70c0bd1c23f0604de63feb771df10f24a83f",
+  "tree": "7297f2f57eb71e7e6e5e25b2a989847b2c2570e7",
+  "check_sha256": "9d425dd4ca91a298c4d50ac659d794a15519d9ac9e211d184c7c4deac4ba09e5",
+  "at": "2026-12-08T00:33:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47954779100",
+  "tail": "ok   schema receipts minItems 1\nok   README mentions untested\nok   README links schema.json\nok   real flags found\n     readme problem: unrecognised command '[{\"id\": \"receipt-1\", \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}]'\nFAIL README commands match real CLI flags\nok   README has commands\nSELF-TEST FAILED (1)",
   "gates": {
     "v": 1,
-    "commit": "a16847faa214c43b7187465c52a1c7953d19c21a",
+    "commit": "b8ba70c0bd1c23f0604de63feb771df10f24a83f",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47650230499",
-    "tested_sha": "a16847faa214c43b7187465c52a1c7953d19c21a",
-    "check_from": "base",
-    "base_sha": "98c64bf5ff18428e7b96198ea252ca007c67c9fc",
-    "check_sha256": "5cd93c567b18145c9253e490185a14648cf7347ff16baaf96a78a11404523ab4",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47954779100",
+    "tested_sha": "b8ba70c0bd1c23f0604de63feb771df10f24a83f",
+    "check_from": "none",
+    "base_sha": "a16847faa214c43b7187465c52a1c7953d19c21a",
+    "check_sha256": "9d425dd4ca91a298c4d50ac659d794a15519d9ac9e211d184c7c4deac4ba09e5",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-06T12:52:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
