@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "mt-search-offline-fts",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "7cf993bd16d6f0a2e5d5d91132c57cdc585aaa1e",
-  "tree": "13f86c5b31760aa73653291a012992d0d04fee61",
-  "check_sha256": "4a910444b9b63dca178806ecac1c4b41901a018ce4d3c4ac5f2407f0dbbf4f67",
-  "at": "2026-12-08T09:28:23Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48029686974",
-  "tail": "PASS: json-count\nPASS: json-roundtrip\nPASS: json-empty-valid-false\nPASS: cli-exit-0\nPASS: cli-json\nPASS: cli-exit-1-none\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "sha": "d5f97976514c750a04edeecbadefa57ae5465b62",
+  "tree": "800048fd98328246b854c381b949d1aaececc5ff",
+  "check_sha256": "f79b2445249b832d1ac515f017f99a668a48c090dedbb1c3abe8bc7107b7ee44",
+  "at": "2026-12-08T09:47:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48032917203",
+  "tail": "FAIL: phrase-nomatch-nonadjacent\nPASS: phrase-json-fields\nPASS: phrase-json-roundtrip\nPASS: phrase-json-nomatch\nPASS: phrase-cli-exit-0\nPASS: phrase-cli-exit-1\nPASS: phrase-cli-json\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "7cf993bd16d6f0a2e5d5d91132c57cdc585aaa1e",
+    "commit": "d5f97976514c750a04edeecbadefa57ae5465b62",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48029686974",
-    "tested_sha": "7cf993bd16d6f0a2e5d5d91132c57cdc585aaa1e",
-    "check_from": "base",
-    "base_sha": "ffb841801850beb971daa2cea2f812d6f48f5f26",
-    "check_sha256": "4a910444b9b63dca178806ecac1c4b41901a018ce4d3c4ac5f2407f0dbbf4f67",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48032917203",
+    "tested_sha": "d5f97976514c750a04edeecbadefa57ae5465b62",
+    "check_from": "none",
+    "base_sha": "7cf993bd16d6f0a2e5d5d91132c57cdc585aaa1e",
+    "check_sha256": "f79b2445249b832d1ac515f017f99a668a48c090dedbb1c3abe8bc7107b7ee44",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T09:43:48Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
