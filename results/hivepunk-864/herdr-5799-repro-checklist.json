@@ -3,19 +3,24 @@
   "tool": "herdr-5799-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
-  "tree": "f0e940590f411136274e217d090962a0686bc60b",
+  "sha": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
+  "tree": "9481446ef7437b76b3014c83f4941992b850da3b",
   "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
-  "at": "2026-12-08T04:26:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47986507964",
+  "at": "2026-12-08T07:43:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48013103977",
   "tail": "PASS export bad not open\nPASS cli diff exit 0\nPASS cli diff missing exit 2\nPASS cli next exit 0\nPASS cli next missing exit 2\nPASS cli export tsv exit 0\nNOTE Hugging Face publish and live browser rendering untested; no live URL claimed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "a6d20193be3d18b834d37d909503cf3d35f57710",
+    "commit": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
     "refused": false,
     "d1": [],
     "d5": [],
-    "d22": []
+    "d22": [
+      {
+        "path": "tools/herdr-5799-repro-checklist/app_check.py",
+        "claimedIn": "work/2026-12-08-0743-added-app-index-html-tickable-offline-checklist-page-csv-emb.md"
+      }
+    ]
   },
   "disclosure": {
     "result": "n/a",
@@ -24,10 +29,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47986507964",
-    "tested_sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48013103977",
+    "tested_sha": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
     "check_from": "base",
-    "base_sha": "597f660167c351d99b7a15b7b4d56adbe37c16ae",
+    "base_sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
     "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
     "check_edited": false,
     "base_check": "unchanged",
@@ -39,8 +44,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T04:41:03Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
