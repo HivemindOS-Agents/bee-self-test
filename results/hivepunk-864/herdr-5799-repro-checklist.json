@@ -3,15 +3,15 @@
   "tool": "herdr-5799-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "597f660167c351d99b7a15b7b4d56adbe37c16ae",
-  "tree": "1cf46c708abddc642d873704637211468a5d5eb7",
+  "sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
+  "tree": "f0e940590f411136274e217d090962a0686bc60b",
   "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
-  "at": "2026-12-08T02:16:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47969471997",
+  "at": "2026-12-08T04:26:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47986507964",
   "tail": "PASS export bad not open\nPASS cli diff exit 0\nPASS cli diff missing exit 2\nPASS cli next exit 0\nPASS cli next missing exit 2\nPASS cli export tsv exit 0\nNOTE Hugging Face publish and live browser rendering untested; no live URL claimed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "597f660167c351d99b7a15b7b4d56adbe37c16ae",
+    "commit": "a6d20193be3d18b834d37d909503cf3d35f57710",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47969471997",
-    "tested_sha": "597f660167c351d99b7a15b7b4d56adbe37c16ae",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47986507964",
+    "tested_sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
     "check_from": "base",
-    "base_sha": "90d34bfca9e78ad8a111ab5f3b77b957e4eaaef3",
+    "base_sha": "597f660167c351d99b7a15b7b4d56adbe37c16ae",
     "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T02:47:20Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
