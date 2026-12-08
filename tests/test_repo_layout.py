@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import repo_layout as rl  # noqa: E402
 
 RULES = rl.rules()
-HOST = (ROOT / "fixtures" / "repo-layout" / "gitattributes-632-7f935b7.txt").read_text()
+# The host's text as its core writes it since 8 Dec 2026 (P-08 added artifacts/); 632's capture at 7f935b7 is the list before it.
+HOST = (ROOT / "fixtures" / "repo-layout" / "gitattributes-core-2026-12-08.txt").read_text()
 ORG = "HivemindOS-Agents"
 HEALTH = {"code_files": 80, "code_test_files": 32, "code_bytes": 407776, "docs_files": 931, "logs_data_files": 480, "media_bytes": 6384208,
           "code_file_share": 0.0517, "code_nonmedia_byte_share": 0.0831}

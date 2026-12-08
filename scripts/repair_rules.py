@@ -471,6 +471,11 @@ def guard_345(health, side_files, now):
                 reopened[rid] = max(reopened.get(rid, ts(rec["at"])), ts(rec["at"]))
     for r in health.get("repairs") or []:
         state = r.get("state")
+        # A reopen of an earlier episode is not this one's: 1071's rp-1071-s-build-tool e1 was reopened on 30 Nov, and its
+        # e5 regression (first failure 22:34 UTC 7 Dec, recurred 08:53 UTC 8 Dec) read as a stale reopen on 8 Dec.
+        start = r.get("firstFailureAt")
+        if start and r.get("id") in reopened and reopened[r["id"]] < ts(start):
+            continue
         if state in ("OPEN", "REPAIR_ATTEMPTED", "REGRESSED") and ((r.get("delivery") or {}).get("state") == "unknown") and r.get("id") in reopened:
             if now - reopened[r["id"]] > CHECK_IN:
                 out.append(("reopened_delivery_unknown", f"{r['id']}: reopened {stamp(reopened[r['id']])}, delivery still unknown after one check-in"))
@@ -879,6 +884,13 @@ def self_test():
     got = guard_345(h, side, now)
     want("345 a reopen 3 h old with delivery unknown, and a park 53 h old", [c for c, _ in got] == ["reopened_delivery_unknown", "stale_park"] and "fixprotocol" in got[0][1] and "propose" in got[1][1], got)
     want("345 a funds pause holds a park", guard_345({**h, "funding": {"state": labels.FUNDS_STATUS}}, side, now) == [got[0]])
+    # 8 Dec 2026: 1071's live row, a new episode's regression, beside its e1 reopen of 30 Nov: not a stale reopen.
+    h1071 = {"repairs": [{"id": "rp-1071-s-build-tool", "kind": "step:build-tool", "state": "REGRESSED", "firstFailureAt": "2026-12-07T22:34:55.382Z",
+                          "recurredAt": "2026-12-08T08:53:27.837Z", "delivery": {"state": "unknown", "at": None}}]}
+    side1071 = {"rp-1071-s-build-tool--e1": {".reopen.json": {"repair": "rp-1071-s-build-tool", "at": "2026-11-30T17:04:19Z"}}}
+    want("345 a reopen of an earlier episode is not the current one's", guard_345(h1071, side1071, T("2026-12-08T10:22:00Z")) == [])
+    side1071b = {"rp-1071-s-build-tool--e5": {".reopen.json": {"repair": "rp-1071-s-build-tool", "at": "2026-12-08T00:30:00Z"}}}
+    want("345 a reopen inside the current episode still counts", [c for c, _ in guard_345(h1071, side1071b, T("2026-12-08T10:22:00Z"))] == ["reopened_delivery_unknown"])
     gfx = json.load(open(fixture("hivepunk-547", "repairs", "rp-547-t-gfx950-step-headings-check--e1.json")))
     want("345 547 gfx950 e1: test_edit_released", test_edit_released("rp-547-t-gfx950-step-headings-check--e1", gfx, {}) is not None)
     want("345 with a reopen beside it: not counted", test_edit_released("x", gfx, {".reopen.json": {"at": "2026-11-30T12:00:00Z"}}) is None)

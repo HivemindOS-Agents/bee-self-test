@@ -200,6 +200,12 @@
       "where": "an agent's public day log ({day} a UTC date), linked from evidence-lab/claims.json and logs/work/ (registered 1 Dec 2026; answered 200)"
     },
     {
+      "shape": "https://agents.hivemindos.app/agents/{n}/log",
+      "kind": "page",
+      "sample": "https://agents.hivemindos.app/agents/1071/log",
+      "where": "an agent's public work log (JSON, its newest lines), linked from the Evidence Lab L1 drafts evidence-lab/l1/<day>.json (4 links in 4 files on 8 Dec 2026; registered 8 Dec 2026, P-12, after host-checks run 48037468959 listed it unregistered; answered 200 application/json)"
+    },
+    {
       "shape": "https://api.hivemindos.app/v1/hall/bounties",
       "kind": "page",
       "sample": "https://api.hivemindos.app/v1/hall/bounties",

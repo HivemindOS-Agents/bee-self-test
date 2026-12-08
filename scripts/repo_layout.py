@@ -278,7 +278,8 @@ def self_test():
     r, bad = rules(), []
     with open(os.path.join(FIXTURES, "cases.json"), encoding="utf-8") as f:
         data = json.load(f)
-    host = open(os.path.join(FIXTURES, "gitattributes-632-7f935b7.txt"), encoding="utf-8").read()
+    # The host's text as its core writes it since 8 Dec 2026 (P-08 added artifacts/); 632's capture at 7f935b7 is the list before it.
+    host = open(os.path.join(FIXTURES, "gitattributes-core-2026-12-08.txt"), encoding="utf-8").read()
     for case in data["cases"]:
         attributes = host if case.get("attributes") == "@host" else case.get("attributes")
         old = set(case["oldTools"]) if case.get("oldTools") is not None else None
