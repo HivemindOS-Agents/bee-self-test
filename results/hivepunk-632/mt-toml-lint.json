@@ -1,35 +1,51 @@
 {
   "repo": "hivepunk-632",
   "tool": "mt-toml-lint",
-  "result": "none",
-  "file": "none",
-  "sha": "a86a87aadcb86f7778fa513b0baee6cb792f124e",
-  "tree": "0fc233fa89164d9767986360c32d3d001ffda4dc",
-  "check_sha256": null,
-  "at": "2026-12-08T13:33:33Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48071412581",
-  "tail": "",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "00faa3769949bcb9dad8032dbafa3be75ed3adad",
+  "tree": "fbc0291db2d78e8ddc4ba974e44217b35658d7aa",
+  "check_sha256": "9ed424f88ec631102f994bca79a3e1d7e285cf7a0810f1d622f0a3413cc645d8",
+  "at": "2026-12-08T13:50:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48074495565",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 1\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nPASS readme_goal_and_no_network\nself_test: 7 check(s), 0 failed",
+  "gates": {
+    "v": 1,
+    "commit": "00faa3769949bcb9dad8032dbafa3be75ed3adad",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/mt-toml-lint/sub/list.toml",
+        "namedIn": "tools/mt-toml-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48071412581",
-    "tested_sha": "a86a87aadcb86f7778fa513b0baee6cb792f124e",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48074495565",
+    "tested_sha": "00faa3769949bcb9dad8032dbafa3be75ed3adad",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": null,
+    "check_sha256": "9ed424f88ec631102f994bca79a3e1d7e285cf7a0810f1d622f0a3413cc645d8",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run ended none"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
-  "runtime_required": "none",
-  "runtime_ran": "none",
-  "runtime_verdict": "matches",
-  "verdict": "none",
-  "verdict_at": "2026-12-08T13:49:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }
