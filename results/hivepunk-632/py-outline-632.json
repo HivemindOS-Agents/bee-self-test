@@ -3,15 +3,15 @@
   "tool": "py-outline-632",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "f3c91a15088878ad225245e74dd6accaf14c0730",
-  "tree": "7c445f1acbb112ec88026aaa71ffdc9349b27149",
+  "sha": "e270172b7d3acbe3b7b20bf5107f1c9f9243906a",
+  "tree": "ccfee137e607cf34da5d6b31d6e61ea60f00e077",
   "check_sha256": "ce0f9c53f7da9e8c207da8340f3bf8a91bf34b15da5b392c5ab6099b808fa5a9",
-  "at": "2026-12-09T12:52:20Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48306022094",
-  "tail": "FAIL t_outline: AssertionError({'os': 1, 'system': 2, 'CONST': 4, 'Widget': 7, 'top': 14})\nPASS ext_and_json\nPASS no_nested_and_names_only\nFAIL t_kind: IndexError('list index out of range')\nPASS kind_exit_based_on_filtered\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 7 check(s), 2 failed",
+  "at": "2026-12-09T13:26:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48312198889",
+  "tail": "FAIL t_outline: AssertionError({'os': 1, 'system': 2, 'CONST': 4, 'Widget': 7, 'top': 14})\nPASS ext_and_json\nPASS no_nested_and_names_only\nPASS kind\nPASS kind_exit_based_on_filtered\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 7 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "f3c91a15088878ad225245e74dd6accaf14c0730",
+    "commit": "e270172b7d3acbe3b7b20bf5107f1c9f9243906a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48306022094",
-    "tested_sha": "f3c91a15088878ad225245e74dd6accaf14c0730",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48312198889",
+    "tested_sha": "e270172b7d3acbe3b7b20bf5107f1c9f9243906a",
     "check_from": "none",
     "base_sha": "ba24633cf9d3181c11a66a2ea745a28e0fafe661",
     "check_sha256": "ce0f9c53f7da9e8c207da8340f3bf8a91bf34b15da5b392c5ab6099b808fa5a9",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T13:07:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
