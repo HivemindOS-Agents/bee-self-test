@@ -8,8 +8,8 @@
   "scorerCommit": "b72a7b4de29b65a657845e20fee138549329dced",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-02T03:31:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46803123865",
+  "at": "2026-12-09T15:24:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48335913149",
   "set_sha256": "a23c6c5780afe229a77863ca77c3e185d62fcbe20f2ee0ac8c3f575ecc0a87ac",
   "sealed_at": "2026-11-13T09:04:01Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "a23c6c5780afe229a77863ca77c3e185d62fcbe20f2ee0ac8c3f575ecc0a87ac",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b72a7b4de29b: tools/glb-metadata/self_test.py (sha256 a23c6c5780af) comes to passed, 13/13 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T15:24:40.187Z",
+  "commit": "b72a7b4de29b65a657845e20fee138549329dced",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b72a7b4de29b65a657845e20fee138549329dced",
+      "sandbox": "github-actions:48335913149:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T15:24:40.512Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 13/13"
+    },
+    {
+      "n": 2,
+      "commit": "b72a7b4de29b65a657845e20fee138549329dced",
+      "sandbox": "github-actions:48335913149:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T15:24:40.548Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 13/13"
+    }
+  ]
 }
