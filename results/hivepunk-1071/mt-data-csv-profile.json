@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mt-data-csv-profile",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "eb5f458af14eb3e44ac29ee25ff93189b06eb5c4",
+  "tree": "28ff9f01e906f24102db47b92070f3a48f18c721",
+  "check_sha256": "7528c28de8a0b1b25839ee3a375162e7345d99acce7bb708bc9dd5ceac0386e6",
+  "at": "2026-12-09T05:31:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48236580437",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 69, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 21, in main\n    assert m.profile_csv_text(\"a,b\\n\")[\"row_count\"] == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "eb5f458af14eb3e44ac29ee25ff93189b06eb5c4",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48236580437",
+    "tested_sha": "eb5f458af14eb3e44ac29ee25ff93189b06eb5c4",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "7528c28de8a0b1b25839ee3a375162e7345d99acce7bb708bc9dd5ceac0386e6",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
