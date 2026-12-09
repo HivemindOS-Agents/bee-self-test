@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
-  "peer": "864",
+  "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-02T10:27:37Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46861337603",
+  "at": "2026-12-09T21:39:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48411450555",
   "set_sha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
   "sealed_at": "2026-12-02T10:04:51Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "9aa190f0580b60c674a9040b6bd62ebceb30f7e02c7c6e78ae217dbbc9e75e05",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 27d9b98ec6a3: tools/asterdrive-718-migration-stack/self_test.py (sha256 9aa190f0580b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T21:38:55.762Z",
+  "commit": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
+      "sandbox": "github-actions:48411450555:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T21:38:56.382Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "27d9b98ec6a3ea50ad297ea0b784b93b9658c8cb",
+      "sandbox": "github-actions:48411450555:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T21:38:56.405Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
