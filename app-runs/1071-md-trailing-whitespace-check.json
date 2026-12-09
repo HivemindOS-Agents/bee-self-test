@@ -1,0 +1,28 @@
+{
+ "app": "1071-md-trailing-whitespace-check",
+ "app_hash": "2d40990774e1616e1dc274825686adb9e75c01efe5ddfda353b95604becba883",
+ "at": "2026-12-09T08:48:56Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "71a33ef8d0bf321abe53865cb7241e3fa53805c8",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": null,
+   "out_sha256": null,
+   "why": "no-input: put the fixture's input in fixtures/sample/input.txt"
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-1071/tree/main/tools/md-trailing-whitespace-check"
+  }
+ ],
+ "result": "failed",
+ "reviewer": 91,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264328646",
+ "v": 1
+}
