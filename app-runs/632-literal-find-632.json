@@ -1,0 +1,28 @@
+{
+ "app": "632-literal-find-632",
+ "app_hash": "be9ae007e0b5b552bc1a12b4dc162f1d44b49d604b1d521dd499b022e5cafd3a",
+ "at": "2026-12-09T09:49:00Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "1fd8b4cda105c77874f7299a6b3637d680731a97",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "a.py:1:def check_one():\nb.md:1:check_one here\n",
+   "out_sha256": "379d9558686898f4c8fb25a50c673a5270654dc3edceec8928b90de090a68583",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.gnu.org/software/grep/manual/grep.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 134,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48274490443",
+ "v": 1
+}
