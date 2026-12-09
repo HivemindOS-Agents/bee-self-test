@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "publish-dataset-usage-guide",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "821318d7ca5813b7c49ce0dd07825ebe90e33a76",
+  "tree": "4d7cba4c55c9f88b1b90d89ac0398bd7c5c5968f",
+  "check_sha256": "04712b9c2427210fb2371065c9a1db4b00c2cb10d7c6b53ae47df3a694e34b04",
+  "at": "2026-12-09T21:07:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48405423985",
+  "tail": "FAIL USAGE.md untested closed-folder run\nFAIL check_usage passes on USAGE.md\nFAIL cli on USAGE.md exit0\nFAIL cli default path exit0\nPASS cli bad args exit2\nPASS synthetic bad file fails\nPASS bad file names missing flags\nPASS cli bad file exit1\nFAIL copy of USAGE passes\nPASS missing file reported\nNOTE synthetic copies only; no network; no upload; no publish or live URL claimed\n--- 5 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "821318d7ca5813b7c49ce0dd07825ebe90e33a76",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48405423985",
+    "tested_sha": "821318d7ca5813b7c49ce0dd07825ebe90e33a76",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "04712b9c2427210fb2371065c9a1db4b00c2cb10d7c6b53ae47df3a694e34b04",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
