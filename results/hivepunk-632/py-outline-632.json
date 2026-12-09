@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "py-outline-632",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "e3dbf6a3bd0a89b335d4314bb95f5f8c884fe642",
-  "tree": "9c1df28abd1478796396f5753ea62bf419bf73b0",
-  "check_sha256": "55165ad78bcccc35100a7292c88e5c3291ac1db275cf17762773800961d5becf",
-  "at": "2026-12-09T08:15:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48259027994",
-  "tail": "PASS outline\nPASS ext_and_json\nPASS no_nested_and_names_only\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 5 check(s), 0 failed",
+  "sha": "4cab0caf0592fad39f0eb1181784ecdce3a60e0e",
+  "tree": "05dfb204dd78bb1caf7f382c222e8e605fce12a4",
+  "check_sha256": "40263fa4f20464d625f0a355834c24915307fe98dcaa758e204dd6a5ac456e38",
+  "at": "2026-12-09T08:32:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48261703915",
+  "tail": "PASS outline\nPASS ext_and_json\nPASS no_nested_and_names_only\nFAIL t_kind: AssertionError((['--kind', 'function', '--no-nested'], 0, 'a.py:1:def top\\nsub/d.pyi:1:def stub\\n'))\nFAIL t_kind_exit_based_on_filtered: AttributeError(\"'str' object has no attribute 'parent'\")\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 7 check(s), 2 failed",
   "gates": {
     "v": 1,
-    "commit": "e3dbf6a3bd0a89b335d4314bb95f5f8c884fe642",
+    "commit": "4cab0caf0592fad39f0eb1181784ecdce3a60e0e",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48259027994",
-    "tested_sha": "e3dbf6a3bd0a89b335d4314bb95f5f8c884fe642",
-    "check_from": "same-change",
-    "base_sha": "8d989d5551440e171253d70bab83ea792c38bab0",
-    "check_sha256": "55165ad78bcccc35100a7292c88e5c3291ac1db275cf17762773800961d5becf",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48261703915",
+    "tested_sha": "4cab0caf0592fad39f0eb1181784ecdce3a60e0e",
+    "check_from": "none",
+    "base_sha": "e3dbf6a3bd0a89b335d4314bb95f5f8c884fe642",
+    "check_sha256": "40263fa4f20464d625f0a355834c24915307fe98dcaa758e204dd6a5ac456e38",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T08:30:46Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
