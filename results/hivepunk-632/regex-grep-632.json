@@ -3,15 +3,15 @@
   "tool": "regex-grep-632",
   "result": "success",
   "file": "self_test.py",
-  "sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
-  "tree": "d5aaf1cd24c56df03c5fec83ee0d28dbb4e0d1ca",
+  "sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
+  "tree": "0558d8337121055ae36b34e535789b086fb17c75",
   "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
-  "at": "2026-12-09T07:42:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48254214361",
+  "at": "2026-12-09T08:49:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264445199",
   "tail": "PASS found\nPASS none_and_exits\nPASS ext_max_count\nPASS json_shape\nPASS readme_and_no_network\nself_test: 5 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
+    "commit": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48254214361",
-    "tested_sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264445199",
+    "tested_sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
     "check_from": "base",
-    "base_sha": "2addb9e3c1d6ff5d2e95ea753b10ce1c7a88ee90",
+    "base_sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
     "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T07:57:38Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
