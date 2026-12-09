@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "punctuation-line-search",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "639e1a4c642fe21e6d275dec2bdf17c53de936f3",
+  "tree": "d1703e8f75aa78f3e65ede7cd3a2d63a4ba630df",
+  "check_sha256": "ee5f4f0b50a6df53b077cb5ca5a45cb57be339709be89544d28a412fe79bb3b0",
+  "at": "2026-12-09T12:57:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48307061853",
+  "tail": "PASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-json\nFAIL: cli-csv (0, 'file,line,column,text,count,punct\\ndoc.md,1,1,cat.,1,.\\ndoc.md,3,1,\"a, b!\",2,\",;!\"\\n')\nPASS: cli-exit-1-none\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "639e1a4c642fe21e6d275dec2bdf17c53de936f3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48307061853",
+    "tested_sha": "639e1a4c642fe21e6d275dec2bdf17c53de936f3",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ee5f4f0b50a6df53b077cb5ca5a45cb57be339709be89544d28a412fe79bb3b0",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
