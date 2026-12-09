@@ -1,0 +1,28 @@
+{
+ "app": "547-offline-word-frequency",
+ "app_hash": "9d19bc142f4c0cce4efbf0d1d7c8ea34b0058f9d949bb6f17787140a68963e61",
+ "at": "2026-12-09T07:48:44Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "8ff5cb646dd94061cd8b996549a91a63614b0010",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "No matches.\n",
+   "out_sha256": "2e09ba1e0563faa0a5fc972fc4e27e655bde3258d7d58b50a6acafff9d94cc3c",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 404,
+   "url": "https://www.textcompare.org/word-frequency/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 425,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48255076117",
+ "v": 1
+}
