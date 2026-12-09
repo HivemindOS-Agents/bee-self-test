@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-space-id-normalize-ee9ada0",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "ee9ada0b25480a1bccea40645ae95831fc3c135f",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-09T10:46:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48284530594",
+  "set_sha256": "3fff44a3382ba2d6fb602b8d64066c4de84bda292c92ff5c228ba00492b147c8",
+  "sealed_at": "2026-12-09T10:04:42Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "3fff44a3382ba2d6fb602b8d64066c4de84bda292c92ff5c228ba00492b147c8",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ee9ada0b2548: tools/space-id-normalize/self_test.py (sha256 3fff44a3382b) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T10:46:19.605Z",
+  "commit": "ee9ada0b25480a1bccea40645ae95831fc3c135f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ee9ada0b25480a1bccea40645ae95831fc3c135f",
+      "sandbox": "github-actions:48284530594:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T10:46:20.629Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ee9ada0b25480a1bccea40645ae95831fc3c135f",
+      "sandbox": "github-actions:48284530594:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T10:46:20.961Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
