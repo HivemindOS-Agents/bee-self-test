@@ -214,6 +214,126 @@
       "added": "2026-12-02",
       "batch": 1,
       "commands_note": "npm test runs test/smoke.mjs as a plain script with no summary; the same file under node's test runner, which counts the file as one test."
+    },
+    {
+      "repo": "holistis/bug-bounty-intelligence-mcp",
+      "name": "bug-bounty-intelligence-mcp",
+      "commit": "4976e7f819e7978c6539c34864d3360bdda970fb",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists + github-topics screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "Nullclear-Protocol/nullclear",
+      "name": "nullclear",
+      "commit": "aae984dcc8c8d38db6b281ba78efd8a7f1d2c232",
+      "dir": ".",
+      "install": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+      "build": "pnpm install --frozen-lockfile --offline",
+      "test": "pnpm test",
+      "source": "awesome-lists + github-topics screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "MikeyPetrillo/Agent402",
+      "name": "Agent402",
+      "commit": "f08dc3cbbe138bfcf83147c4c5bcc6db55a91bdf",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists + github-topics screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "cammac-creator/ibanforge",
+      "name": "ibanforge",
+      "commit": "ed33b80663a8d1be6e4b4a6fe3e36ce8b36e83e5",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "armanalabsai/arlcoin.io",
+      "name": "arlcoin.io",
+      "commit": "1625450514489886de646570c78dc3e556837ff8",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "jdhart81/viridis-agent-fleet",
+      "name": "viridis-agent-fleet",
+      "commit": "e61a74eb8cbf7f47ffa2bb3441896c7dce66fe3a",
+      "dir": ".",
+      "install": "pip install --only-binary=:all: pytest==9.2.0",
+      "build": "pip install --no-index .",
+      "test": "python -m pytest -q",
+      "source": "awesome-lists screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "BlockRunAI/ClawRouter",
+      "name": "ClawRouter",
+      "commit": "4a8f71681e8416cd6e4ca9c03798f268b587c668",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "github-topics screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "domondi1/inferrail",
+      "name": "Inferrail Address Intelligence",
+      "commit": "702454310cd2e0ed144c587c0636b8b99df32fc4",
+      "dir": ".",
+      "install": "pip install --only-binary=:all: pytest==9.2.0",
+      "build": "pip install --no-index .",
+      "test": "python -m pytest -q",
+      "source": "mcp-registry screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "alexar76/warden",
+      "name": "warden",
+      "commit": "58fcce6958a9c60c6ab04114e4e594160e136fdb",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
+    },
+    {
+      "repo": "agent402-dev/agent402-toolkit",
+      "name": "agent402-toolkit",
+      "commit": "063cfd1f3254ca23a6b4cc4dd614986268bd4f5b",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "github-topics screen, 2026-12-09",
+      "added": "2026-12-09",
+      "batch": 2
     }
   ]
 }
