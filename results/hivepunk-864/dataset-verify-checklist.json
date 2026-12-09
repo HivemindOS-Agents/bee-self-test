@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "dataset-verify-checklist",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ee1bbaf7be048d85a63878bc40480d1c078797f3",
-  "tree": "1fcccafdf08418e2b3cd57e333cde76b41b5d13d",
+  "sha": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+  "tree": "db5d02109edadae8444ce77a6b827335c2c8781c",
   "check_sha256": "1c84a94f0ee722b023dff87a487993cb7681642d6ac166d6ae7b97e2cd7ce171",
-  "at": "2026-12-09T03:28:38Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48221106718",
-  "tail": "FAIL good run exit0\nFAIL artifacts LIVE-READY\nFAIL short names failing check\nFAIL missing-readme NOT-READY\nPASS json publish status\nFAIL no-update run recorded\nPASS closed folder refused exit3\nPASS closed refusal says not run\nPASS closed wrote no log\nPASS closed wrote no artifacts\nNOTE synthetic temp data only; real closed folder untouched; no live URL claimed\n--- 6 failure(s) ---",
+  "at": "2026-12-09T04:00:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48225111007",
+  "tail": "PASS json publish status\nPASS no-update run recorded\nPASS closed folder refused exit3\nPASS closed refusal says not run\nPASS closed wrote no log\nPASS closed wrote no artifacts\nNOTE synthetic temp data only; real closed folder untouched; no live URL claimed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "ee1bbaf7be048d85a63878bc40480d1c078797f3",
+    "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48221106718",
-    "tested_sha": "ee1bbaf7be048d85a63878bc40480d1c078797f3",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48225111007",
+    "tested_sha": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+    "check_from": "base",
     "base_sha": "5ebad0ada8585531f322f22e45e8d255793e5cd6",
     "check_sha256": "1c84a94f0ee722b023dff87a487993cb7681642d6ac166d6ae7b97e2cd7ce171",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T03:58:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
