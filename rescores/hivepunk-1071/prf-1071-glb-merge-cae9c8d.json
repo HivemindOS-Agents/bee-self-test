@@ -8,8 +8,8 @@
   "scorerCommit": "cae9c8d41e9e6e4845a175544376bf8738867d92",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-02T03:15:56Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46801251186",
+  "at": "2026-12-09T14:02:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48318967077",
   "set_sha256": "e588a983506fdcbb12c82eedbd8922717f8811a7960ee5d24774ecf50ae04532",
   "sealed_at": "2026-11-09T10:38:29Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "e588a983506fdcbb12c82eedbd8922717f8811a7960ee5d24774ecf50ae04532",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at cae9c8d41e9e: tools/glb-merge/self_test.py (sha256 e588a983506f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T14:02:02.002Z",
+  "commit": "cae9c8d41e9e6e4845a175544376bf8738867d92",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "cae9c8d41e9e6e4845a175544376bf8738867d92",
+      "sandbox": "github-actions:48318967077:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T14:02:02.356Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "cae9c8d41e9e6e4845a175544376bf8738867d92",
+      "sandbox": "github-actions:48318967077:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T14:02:04.313Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
