@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "opp-632-448",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "433cacb345d25eff704f7eab4131449f6bbce2a5",
+  "tree": "3fd28bf7f705f552407ff63a5fccfa4bea9c1efa",
+  "check_sha256": "8cb879b3bd70c53364303b50f8ab734b6c0629b003e7b216e7c678847b5dd1c9",
+  "at": "2026-12-09T20:36:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48399551938",
+  "tail": "PASS clean_exit0\nPASS flagged_exit1\nFAIL t_text_and_units: AssertionError([{'name': 'Utility-Knife', 'class': 'utility knife', 'mass_kg': 0.453592}])\nPASS bad_inputs_exit2\nPASS custom_config\nPASS docs_and_ranges\nself_test: 6 check(s), 1 failed",
+  "gates": {
+    "v": 1,
+    "commit": "433cacb345d25eff704f7eab4131449f6bbce2a5",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48399551938",
+    "tested_sha": "433cacb345d25eff704f7eab4131449f6bbce2a5",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "8cb879b3bd70c53364303b50f8ab734b6c0629b003e7b216e7c678847b5dd1c9",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
