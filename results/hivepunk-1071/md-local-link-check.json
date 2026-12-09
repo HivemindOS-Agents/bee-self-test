@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "md-local-link-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "859f1349cbeae3e29cd67d39eeca0fe8dc7bf924",
-  "tree": "08fb6326fb777f7b11786c89bb15dfcaa0b21cf0",
+  "sha": "48ebc61daa27d9c4fcf1a95913188410cb9f8080",
+  "tree": "ed055ea53dc28e32891ec9559ec745def6ca42a6",
   "check_sha256": "6170f5c3971257ed6b0e631f491d326aaad4250af5ff7e5bd13baa1de839256f",
-  "at": "2026-12-09T09:08:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267505547",
-  "tail": "  File \"./md_local_link_check.py\", line 81\n    for m in LINK_RE.finditer(line)::\n                                    ^\nSyntaxError: invalid syntax",
+  "at": "2026-12-09T09:41:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48273244415",
+  "tail": "    }\n  ]\n}\nok: /tmp/tmpna6v0mod/bad.md lines=3 links=3 local=2 external=0 anchors=0 empty=1 missing=1\nFINDING /tmp/tmpna6v0mod/bad.md: line 1: empty link target\nFINDING /tmp/tmpna6v0mod/bad.md: line 2: missing local target: nope.md\nFINDING /tmp/tmpna6v0mod/bad.md: line 3: empty link text\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "859f1349cbeae3e29cd67d39eeca0fe8dc7bf924",
+    "commit": "48ebc61daa27d9c4fcf1a95913188410cb9f8080",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267505547",
-    "tested_sha": "859f1349cbeae3e29cd67d39eeca0fe8dc7bf924",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48273244415",
+    "tested_sha": "48ebc61daa27d9c4fcf1a95913188410cb9f8080",
+    "check_from": "same-change",
     "base_sha": "93787825a67105c8a96cd5a612d2e90d21388908",
     "check_sha256": "6170f5c3971257ed6b0e631f491d326aaad4250af5ff7e5bd13baa1de839256f",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T09:23:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
