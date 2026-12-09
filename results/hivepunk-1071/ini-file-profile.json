@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "ini-file-profile",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c972691fac0acd764c344a020be290ee1fdd9807",
+  "tree": "c435f9325608daf89f02883670db8b561f5de3bc",
+  "check_sha256": "f34f7ceb698507d1e03dec4bd22ae532a288aaf4ea890ec85cea71ca19c52cee",
+  "at": "2026-12-09T16:09:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48345279645",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/ini-file-profile/self_test.py\", line 71, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/ini-file-profile/self_test.py\", line 39, in main\n    assert p[\"sections\"] == [\"a\", \"b\"] and p[\"key_count\"] == 5, p\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'section_count': 2, 'sections': ['a', 'b'], 'keys_by_section': {'a': ['x', 'y'], 'b': ['x']}, 'key_count': 4, 'empty_value_count': 0, 'findings': ['duplicate key in section a: x', 'du",
+  "gates": {
+    "v": 1,
+    "commit": "c972691fac0acd764c344a020be290ee1fdd9807",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48345279645",
+    "tested_sha": "c972691fac0acd764c344a020be290ee1fdd9807",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "f34f7ceb698507d1e03dec4bd22ae532a288aaf4ea890ec85cea71ca19c52cee",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
