@@ -3,15 +3,15 @@
   "tool": "digit-line-search",
   "result": "success",
   "file": "self_test.py",
-  "sha": "d136f0fb2f1dff002733a6089ac7f5a82dc5bdbf",
-  "tree": "6650e75dc49399fdb6763dd8574bdfc982201645",
-  "check_sha256": "1e9007a1ee8aef42a0ce04f8e396a2dcab1e703a87641fec2e21f069e29cfb05",
-  "at": "2026-12-09T12:40:46Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48304034059",
+  "sha": "9ef202abd96c8a0bfc5ac50302e9dd713d32986e",
+  "tree": "28870470e32350bea7be75ded219f42d56f89e10",
+  "check_sha256": "6629388c890321ad5178cac4e8b07f064c08fbb957c47f81b5a16a45287edcaa",
+  "at": "2026-12-09T14:06:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48319726351",
   "tail": "PASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-json\nPASS: cli-csv\nPASS: cli-exit-1-none\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "d136f0fb2f1dff002733a6089ac7f5a82dc5bdbf",
+    "commit": "9ef202abd96c8a0bfc5ac50302e9dd713d32986e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48304034059",
-    "tested_sha": "d136f0fb2f1dff002733a6089ac7f5a82dc5bdbf",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48319726351",
+    "tested_sha": "9ef202abd96c8a0bfc5ac50302e9dd713d32986e",
     "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "1e9007a1ee8aef42a0ce04f8e396a2dcab1e703a87641fec2e21f069e29cfb05",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
-    "new_check_on_base": "not-run",
-    "signal": "new-check",
-    "would_block": false,
+    "base_sha": "d136f0fb2f1dff002733a6089ac7f5a82dc5bdbf",
+    "check_sha256": "6629388c890321ad5178cac4e8b07f064c08fbb957c47f81b5a16a45287edcaa",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T12:56:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
