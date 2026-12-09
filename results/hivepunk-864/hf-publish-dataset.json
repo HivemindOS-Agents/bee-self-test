@@ -3,15 +3,15 @@
   "tool": "hf-publish-dataset",
   "result": "success",
   "file": "self_test.py",
-  "sha": "e8e84a47e805a692da3e6343046c5efc34ca3371",
-  "tree": "f24a0b27ae44d922389c07f73fc8c079f486bb1d",
-  "check_sha256": "5393d7ccd063c57796c02decf4e82bd504961b5d1f2d11c7eccea631c0b14ab0",
-  "at": "2026-12-09T10:32:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48282085841",
-  "tail": "PASS cli --fetch-url uses fetcher\nPASS cli failing folder exit1\nPASS cli not-a-dir exit2\nPASS cli bad name exit2\nPASS nothing written to folder\nPASS no ARTIFACTS/SELF_TEST_LOG written\nNOTE synthetic temp data only; no network; no upload; no publish claimed\n--- 0 failure(s) ---",
+  "sha": "0c629e37ba9cac4494b43f18755384990ff4f6de",
+  "tree": "8d43768e91a03704f063b212115bb6d39289a647",
+  "check_sha256": "bef2c2fd32394edd6714adbba725d42e580185de5a84c337d57468eb4d1d0a90",
+  "at": "2026-12-09T13:14:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48310015600",
+  "tail": "PASS verify left csv/readme unchanged\nPASS verify 14 rows fails\nPASS verify row_count check named\nPASS cli verify short exit1\nPASS short ARTIFACTS records failure\nPASS cli verify json parses\nNOTE synthetic temp data only; no network; no upload; no publish claimed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "e8e84a47e805a692da3e6343046c5efc34ca3371",
+    "commit": "0c629e37ba9cac4494b43f18755384990ff4f6de",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48282085841",
-    "tested_sha": "e8e84a47e805a692da3e6343046c5efc34ca3371",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "5393d7ccd063c57796c02decf4e82bd504961b5d1f2d11c7eccea631c0b14ab0",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48310015600",
+    "tested_sha": "0c629e37ba9cac4494b43f18755384990ff4f6de",
+    "check_from": "base",
+    "base_sha": "e8e84a47e805a692da3e6343046c5efc34ca3371",
+    "check_sha256": "bef2c2fd32394edd6714adbba725d42e580185de5a84c337d57468eb4d1d0a90",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T10:47:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
