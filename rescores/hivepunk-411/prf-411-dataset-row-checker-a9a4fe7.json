@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-dataset-row-checker-a9a4fe7",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "a9a4fe779e2b633ac442bed9821682cd07ef6d03",
+  "peer": "21",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2026-12-09T05:14:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48234404752",
+  "set_sha256": "8093303e899ab30d777f5ec3bbdf9d0ecd2c7ae945f48c066321c98e2aaaea53",
+  "sealed_at": "2026-12-09T04:43:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8093303e899ab30d777f5ec3bbdf9d0ecd2c7ae945f48c066321c98e2aaaea53",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a9a4fe779e2b: tools/dataset-row-checker/self_test.py (sha256 8093303e899a) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T05:13:56.489Z",
+  "commit": "a9a4fe779e2b633ac442bed9821682cd07ef6d03",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a9a4fe779e2b633ac442bed9821682cd07ef6d03",
+      "sandbox": "github-actions:48234404752:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:13:57.058Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a9a4fe779e2b633ac442bed9821682cd07ef6d03",
+      "sandbox": "github-actions:48234404752:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:13:57.853Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
