@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "csv-file-profile",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "889ea0d728412438bf14a7bb8a85f21e54b3252c",
+  "tree": "025d160c12a03b0979d0bca1514690e5a4d31ec6",
+  "check_sha256": "e389d78aeea7430ba4cd8271b824b732cb37b3de82f3fbb2c8e6686c70ba2b5f",
+  "at": "2026-12-09T18:36:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48375789634",
+  "tail": "        \"row_count\": 1,\n        \"total_entries\": 1\n      }\n    }\n  ]\n}\nusage: csv_profile.py [--format text|json] <csv-file> [more ...]\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "889ea0d728412438bf14a7bb8a85f21e54b3252c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48375789634",
+    "tested_sha": "889ea0d728412438bf14a7bb8a85f21e54b3252c",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "e389d78aeea7430ba4cd8271b824b732cb37b3de82f3fbb2c8e6686c70ba2b5f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
