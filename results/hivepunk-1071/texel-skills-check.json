@@ -3,15 +3,15 @@
   "tool": "texel-skills-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "5cd8d64234e02669a2b83ebba20d4d27708e9eb2",
-  "tree": "9b18e00e112f06b782be39be6eca2fd14e8308a4",
+  "sha": "0181296603b25049a2ce8d934c47f9bfd170f16b",
+  "tree": "5a62fc7938fee81b9f60ea5311018db6d245b22a",
   "check_sha256": "6d354744c769d5f0a7f123fceba57d211e7c83e875aa74c1e5f436772637819b",
-  "at": "2026-12-09T01:08:55Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48202200228",
+  "at": "2026-12-09T01:41:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48206929619",
   "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Texel)",
   "gates": {
     "v": 1,
-    "commit": "5cd8d64234e02669a2b83ebba20d4d27708e9eb2",
+    "commit": "0181296603b25049a2ce8d934c47f9bfd170f16b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,8 +28,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48202200228",
-    "tested_sha": "5cd8d64234e02669a2b83ebba20d4d27708e9eb2",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48206929619",
+    "tested_sha": "0181296603b25049a2ce8d934c47f9bfd170f16b",
     "check_from": "none",
     "base_sha": "6ee52124a9b4b0667d7a7c5490958cedad68c845",
     "check_sha256": "6d354744c769d5f0a7f123fceba57d211e7c83e875aa74c1e5f436772637819b",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T01:24:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
