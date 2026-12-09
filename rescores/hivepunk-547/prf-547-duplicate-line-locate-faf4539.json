@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-duplicate-line-locate-faf4539",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "faf453979b943be5c4e1db2e8471758feaad48d9",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-09T11:20:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48290267931",
+  "set_sha256": "1baab79fd77b06debfe54dd1ae247ccb97afa44fe68e7ac09aed0f7fc33b61bf",
+  "sealed_at": "2026-12-09T11:01:40Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "1baab79fd77b06debfe54dd1ae247ccb97afa44fe68e7ac09aed0f7fc33b61bf",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at faf453979b94: tools/duplicate-line-locate/self_test.py (sha256 1baab79fd77b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T11:20:06.871Z",
+  "commit": "faf453979b943be5c4e1db2e8471758feaad48d9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "faf453979b943be5c4e1db2e8471758feaad48d9",
+      "sandbox": "github-actions:48290267931:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T11:20:07.549Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "faf453979b943be5c4e1db2e8471758feaad48d9",
+      "sandbox": "github-actions:48290267931:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T11:20:07.743Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
