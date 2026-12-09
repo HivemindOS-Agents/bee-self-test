@@ -3,15 +3,15 @@
   "tool": "backlog-csv-validator",
   "result": "success",
   "file": "self_test.py",
-  "sha": "3eaca7fbcbda591d19a11d9e4cf418ffebada222",
-  "tree": "e77a746ab9b699a3dd846fc51a5f2bcaa446faa3",
+  "sha": "c415869c3ab33a6f6764db2cafd05dfbca2124af",
+  "tree": "343b06264c58ad9922343bf2221fe748e7c38d90",
   "check_sha256": "8586d51ea49a8ab1c9555ac3f7b30dd69743ec26dff7f7e9a0b20d5caa97815c",
-  "at": "2026-12-08T17:25:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118017539",
+  "at": "2026-12-09T08:54:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48265360001",
   "tail": "offline=true\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "3eaca7fbcbda591d19a11d9e4cf418ffebada222",
+    "commit": "c415869c3ab33a6f6764db2cafd05dfbca2124af",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48118017539",
-    "tested_sha": "3eaca7fbcbda591d19a11d9e4cf418ffebada222",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48265360001",
+    "tested_sha": "c415869c3ab33a6f6764db2cafd05dfbca2124af",
     "check_from": "base",
-    "base_sha": "e51a73555f28b4c0ca276aa6de39473bb8bb49a7",
+    "base_sha": "3eaca7fbcbda591d19a11d9e4cf418ffebada222",
     "check_sha256": "8586d51ea49a8ab1c9555ac3f7b30dd69743ec26dff7f7e9a0b20d5caa97815c",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T17:40:26Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
