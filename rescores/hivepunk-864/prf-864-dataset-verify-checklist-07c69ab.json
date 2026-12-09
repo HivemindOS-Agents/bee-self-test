@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-864",
+  "bundle": "prf-864-dataset-verify-checklist-07c69ab",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-09T04:43:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48230610848",
+  "set_sha256": "1c84a94f0ee722b023dff87a487993cb7681642d6ac166d6ae7b97e2cd7ce171",
+  "sealed_at": "2026-12-09T04:00:38Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "1c84a94f0ee722b023dff87a487993cb7681642d6ac166d6ae7b97e2cd7ce171",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 07c69ab8b526: tools/dataset-verify-checklist/self_test.py (sha256 1c84a94f0ee7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T04:43:29.042Z",
+  "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+      "sandbox": "github-actions:48230610848:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T04:43:29.770Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce",
+      "sandbox": "github-actions:48230610848:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T04:43:30.715Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
