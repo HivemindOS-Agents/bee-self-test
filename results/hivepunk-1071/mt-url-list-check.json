@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mt-url-list-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "0c290193b84ddeb402efbf2d9b1014f45f3b85fe",
+  "tree": "29b851cfcfcb479be19a45072f48e7c66ea80fd3",
+  "check_sha256": "f5987fe007b14cd9915146b01fd1a86da8b7bac743ec6f9e2c0410e83e60895e",
+  "at": "2026-12-09T06:53:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48247331967",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-url-list-check/self_test.py\", line 102, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-url-list-check/self_test.py\", line 32, in main\n    assert p[\"findings\"] == [\"line 1: missing scheme\"], p\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'total_lines': 1, 'blank_lines': 0, 'comment_lines': 0, 'entry_count': 1, 'valid_count': 0, 'invalid_lines': [], 'missing_scheme_lines': [1], 'unsupported_scheme_lines': [], 'missing_",
+  "gates": {
+    "v": 1,
+    "commit": "0c290193b84ddeb402efbf2d9b1014f45f3b85fe",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48247331967",
+    "tested_sha": "0c290193b84ddeb402efbf2d9b1014f45f3b85fe",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "f5987fe007b14cd9915146b01fd1a86da8b7bac743ec6f9e2c0410e83e60895e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
