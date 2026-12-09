@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "space-mcp-config-from-ref",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "174b349308684cf9f7d8af1fdcbedeeffd85b8ee",
-  "tree": "10f53deb3e4d95c88859d458cc302c2200fc8c09",
+  "sha": "c2cfc4685ca29b80e4c7efa66b57028d1da27451",
+  "tree": "2b3dbf87466ab9154b291416761ab0aa7f8b9c60",
   "check_sha256": "b646c740bc3e988583cf203f45ccc59aa339db5950afa76a3544dac407b5d94e",
-  "at": "2026-12-09T15:18:49Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48334612333",
-  "tail": "FAIL 53. validate positive streamable\nFAIL 57. validate positive multi\nFAIL 80. CLI validate mismatch exit2\nFAIL 81. CLI validate good exit0\nok 83. CLI validate bad JSON exit2\nok 84. CLI validate missing exit2\nok 85. CLI validate stdin not read\nok 86. CLI validate no value exit2 envelope\nok 87. CLI validate+ref exit2\nok 88. CLI validate+transport exit2\nok 89. CLI validate sample exit0\nFAILED: validate positive streamable, validate positive multi, CLI validate mismatch exit2, CLI validate good exit0",
+  "at": "2026-12-09T16:21:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48347942205",
+  "tail": "ok 83. CLI validate bad JSON exit2\nok 84. CLI validate missing exit2\nok 85. CLI validate stdin not read\nok 86. CLI validate no value exit2 envelope\nok 87. CLI validate+ref exit2\nok 88. CLI validate+transport exit2\nok 89. CLI validate sample exit0\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "174b349308684cf9f7d8af1fdcbedeeffd85b8ee",
+    "commit": "c2cfc4685ca29b80e4c7efa66b57028d1da27451",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48334612333",
-    "tested_sha": "174b349308684cf9f7d8af1fdcbedeeffd85b8ee",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48347942205",
+    "tested_sha": "c2cfc4685ca29b80e4c7efa66b57028d1da27451",
+    "check_from": "base",
     "base_sha": "a6774dd33217b0857c2c1e3c2ec2d2850ab45ec0",
     "check_sha256": "b646c740bc3e988583cf203f45ccc59aa339db5950afa76a3544dac407b5d94e",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T15:48:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
