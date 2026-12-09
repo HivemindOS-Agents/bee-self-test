@@ -3,15 +3,15 @@
   "tool": "regex-grep-632",
   "result": "success",
   "file": "self_test.py",
-  "sha": "2addb9e3c1d6ff5d2e95ea753b10ce1c7a88ee90",
-  "tree": "6845659cefcb62f6881a4b8203ebd3823104aa60",
-  "check_sha256": "858c2e2bda72eba463689f4b985ea985513c9d0859ca36c9fc8829915d9f78ee",
-  "at": "2026-12-09T07:25:26Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48251821282",
-  "tail": "./regex_grep.py:11: SyntaxWarning: \"\\s\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\s\"? A raw string is also an option.\n  through shells/JSON) is also tried in its single-escaped form (r'def\\s+check_'),\nPASS found\nPASS none_and_exits\nPASS ext_max_count\nPASS json_shape\nPASS readme_and_no_network\nself_test: 5 check(s), 0 failed",
+  "sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
+  "tree": "d5aaf1cd24c56df03c5fec83ee0d28dbb4e0d1ca",
+  "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
+  "at": "2026-12-09T07:42:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48254214361",
+  "tail": "PASS found\nPASS none_and_exits\nPASS ext_max_count\nPASS json_shape\nPASS readme_and_no_network\nself_test: 5 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "2addb9e3c1d6ff5d2e95ea753b10ce1c7a88ee90",
+    "commit": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
     "refused": false,
     "d1": [
       {
@@ -30,23 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48251821282",
-    "tested_sha": "2addb9e3c1d6ff5d2e95ea753b10ce1c7a88ee90",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48254214361",
+    "tested_sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
     "check_from": "base",
-    "base_sha": "abb9cfc1811abea874abe1ce2ade8f912080b834",
-    "check_sha256": "858c2e2bda72eba463689f4b985ea985513c9d0859ca36c9fc8829915d9f78ee",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "2addb9e3c1d6ff5d2e95ea753b10ce1c7a88ee90",
+    "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T07:41:06Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
