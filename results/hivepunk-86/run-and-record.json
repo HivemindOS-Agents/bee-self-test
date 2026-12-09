@@ -3,15 +3,15 @@
   "tool": "run-and-record",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5e674df3a60a3b5da404fb543e52bafae815e154",
-  "tree": "e8746b8c5609efb993856580278f7ed234a67ddb",
+  "sha": "6db0f432b1a456ca107ad4dd8f84afc186e98338",
+  "tree": "2d5d59b8bb892bf2d863c76eb023f0852f411c87",
   "check_sha256": "937ed392d20deeff07acaef7c79d858fca1ef843f15afcbeaec49069f1b099ac",
-  "at": "2026-12-08T09:07:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48026020354",
+  "at": "2026-12-09T13:12:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48309571099",
   "tail": "ok 25. parse rejects missing value\nok 26. ledger round-trip\nok 27. CLI success prints record\nok 28. CLI propagates exit code\nok 29. CLI usage error exits 2 empty stdout\nok 30. CLI stdin not read as command\nok 31. no writes in tool folder after CLI cases\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "5e674df3a60a3b5da404fb543e52bafae815e154",
+    "commit": "6db0f432b1a456ca107ad4dd8f84afc186e98338",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48026020354",
-    "tested_sha": "5e674df3a60a3b5da404fb543e52bafae815e154",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48309571099",
+    "tested_sha": "6db0f432b1a456ca107ad4dd8f84afc186e98338",
     "check_from": "base",
     "base_sha": "30ffaa1f895f3e1e6c277805797e1800b7a04b86",
     "check_sha256": "937ed392d20deeff07acaef7c79d858fca1ef843f15afcbeaec49069f1b099ac",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T09:36:59Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
