@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-consonant-line-search-5f411af",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-09T18:24:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373271505",
+  "set_sha256": "d5892dda34775b4b0524abccf8da84052d8ae16631c6a1dc557fd8d907003153",
+  "sealed_at": "2026-12-09T17:40:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "d5892dda34775b4b0524abccf8da84052d8ae16631c6a1dc557fd8d907003153",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5f411af69dc6: tools/consonant-line-search/self_test.py (sha256 d5892dda3477) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T18:23:51.320Z",
+  "commit": "5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3",
+      "sandbox": "github-actions:48373271505:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T18:23:52.098Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5f411af69dc6ef1edcf568add0faa7ba3ea6b4c3",
+      "sandbox": "github-actions:48373271505:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T18:23:52.355Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
