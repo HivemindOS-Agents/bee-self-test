@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "domondi1/inferrail",
+  "name": "Inferrail Address Intelligence",
+  "commit": "702454310cd2e0ed144c587c0636b8b99df32fc4",
+  "dir": ".",
+  "command": "python -m pytest -q",
+  "lockfile_sha256": null,
+  "ran_at": "2026-12-09T06:07:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48241090811",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-12-09",
+  "runner_image": "ubuntu26 20261129.15.1",
+  "parser": "8bb18dfa520d outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its test step read a credential's environment variable (OPENAI_API_KEY)",
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.12",
+  "runtime_verdict": "matches"
+}
