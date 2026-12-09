@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "hf-spaces-mcp-inventory",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "3a62010f4e17cc99494f39666536e6d32808aef9",
-  "tree": "a17430edaf0218fa15b8c7d6e82a1cf8a0ab655d",
-  "check_sha256": "699740808bba3dc17fcc9305a16499333885a81c8d171980a905090ef26ba25c",
-  "at": "2026-12-09T15:59:46Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48343253444",
-  "tail": "offline=true\nself-test: 59 checks, all passed\nSELFTEST PASS",
+  "sha": "fe30012af85d5276aa641c1acc926009d4b56e12",
+  "tree": "5164293c2623f1673f9ce7158dae3cdaa0a9c918",
+  "check_sha256": "49088d1d74e9c2a8236755964cf153341507290481de053d4fda9b4155270d82",
+  "at": "2026-12-09T18:09:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48370276406",
+  "tail": "FAIL package custom title: got '' want '# My Title X'\nself-test: 88 checks, 1 failed",
   "gates": {
     "v": 1,
-    "commit": "3a62010f4e17cc99494f39666536e6d32808aef9",
+    "commit": "fe30012af85d5276aa641c1acc926009d4b56e12",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48343253444",
-    "tested_sha": "3a62010f4e17cc99494f39666536e6d32808aef9",
-    "check_from": "base",
-    "base_sha": "da450fd674c085e35407008c160534098fc45742",
-    "check_sha256": "699740808bba3dc17fcc9305a16499333885a81c8d171980a905090ef26ba25c",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48370276406",
+    "tested_sha": "fe30012af85d5276aa641c1acc926009d4b56e12",
+    "check_from": "none",
+    "base_sha": "3a62010f4e17cc99494f39666536e6d32808aef9",
+    "check_sha256": "49088d1d74e9c2a8236755964cf153341507290481de053d4fda9b4155270d82",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T16:14:26Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
