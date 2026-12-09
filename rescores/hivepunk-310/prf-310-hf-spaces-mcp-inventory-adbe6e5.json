@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-hf-spaces-mcp-inventory-adbe6e5",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "adbe6e522fc98ad99e6192560cf0f9b84715bd28",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-09T21:39:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48411572847",
+  "set_sha256": "5c95ccb3083868a1850fb58888376f9a5a2bf23aea0743f0d8a9d660a6f465f0",
+  "sealed_at": "2026-12-09T21:13:16Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5c95ccb3083868a1850fb58888376f9a5a2bf23aea0743f0d8a9d660a6f465f0",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at adbe6e522fc9: tools/hf-spaces-mcp-inventory/self_test.py (sha256 5c95ccb30838) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T21:39:28.093Z",
+  "commit": "adbe6e522fc98ad99e6192560cf0f9b84715bd28",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "adbe6e522fc98ad99e6192560cf0f9b84715bd28",
+      "sandbox": "github-actions:48411572847:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T21:39:28.608Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "adbe6e522fc98ad99e6192560cf0f9b84715bd28",
+      "sandbox": "github-actions:48411572847:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T21:39:28.841Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
