@@ -3,15 +3,15 @@
   "tool": "space-ref-batch",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
-  "tree": "63e977f6cbb039408295b392868d81bddee909bb",
-  "check_sha256": "5f9151a69ded1dc8c119a3b02bd6d835190ad09b9109684b0d416b3eb0fab443",
-  "at": "2026-12-09T18:27:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373889957",
-  "tail": "ok 20. CLI good exit0 sorted\nok 21. CLI sse\nok 22. CLI mix exit2\nok 23. CLI missing exit2 envelope\nok 24. CLI bad transport exit2\nok 25. CLI stdin ignored\nok 26. CLI no file exit2\nall checks passed",
+  "sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
+  "tree": "2977ce345f245ba622654479484ac60dbc749c8d",
+  "check_sha256": "b2c764519f1908ae31056bfc8a49b9796829fceded952fd67e6fb1fd1bee9f63",
+  "at": "2026-12-09T20:17:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48395811576",
+  "tail": "ok 91. CLI double-slash invalid streamable-http\nok 92. CLI double-slash invalid sse\nok 93. CLI mix exit2\nok 94. CLI missing exit2 envelope\nok 95. CLI bad transport exit2\nok 96. CLI stdin ignored\nok 97. CLI no file exit2\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
+    "commit": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373889957",
-    "tested_sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "5f9151a69ded1dc8c119a3b02bd6d835190ad09b9109684b0d416b3eb0fab443",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48395811576",
+    "tested_sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
+    "check_from": "base",
+    "base_sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
+    "check_sha256": "b2c764519f1908ae31056bfc8a49b9796829fceded952fd67e6fb1fd1bee9f63",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T18:56:49Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
