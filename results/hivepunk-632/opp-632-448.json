@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "opp-632-448",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ea8494925ae140424cae5a1a0899c7310d7ec496",
-  "tree": "01b3363998396df67d3b08fd6afb0f982d17ad60",
+  "sha": "fb18fdd23e66ba81fa33dee4965a38952c46e15e",
+  "tree": "c43cf9091fa676ae12393334a73642c26e6f5e57",
   "check_sha256": "0a8907b1ef39a1f02d7119c764d138ddbce345d48aa8b7a817cc4472b86b28ec",
-  "at": "2026-12-09T21:28:29Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48409421266",
-  "tail": "PASS bad_inputs_exit2\nPASS custom_config\nPASS report_generation\nPASS dir_scan\nPASS dir_unknown_and_bad\nPASS docs_and_ranges\nFAIL t_app_page: AssertionError(('utilityknifemax', 1))\nself_test: 10 check(s), 1 failed",
+  "at": "2026-12-09T22:01:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48415489567",
+  "tail": "PASS bad_inputs_exit2\nPASS custom_config\nPASS report_generation\nPASS dir_scan\nPASS dir_unknown_and_bad\nPASS docs_and_ranges\nPASS app_page\nself_test: 10 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "ea8494925ae140424cae5a1a0899c7310d7ec496",
+    "commit": "fb18fdd23e66ba81fa33dee4965a38952c46e15e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48409421266",
-    "tested_sha": "ea8494925ae140424cae5a1a0899c7310d7ec496",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48415489567",
+    "tested_sha": "fb18fdd23e66ba81fa33dee4965a38952c46e15e",
+    "check_from": "same-change",
     "base_sha": "433cacb345d25eff704f7eab4131449f6bbce2a5",
     "check_sha256": "0a8907b1ef39a1f02d7119c764d138ddbce345d48aa8b7a817cc4472b86b28ec",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T21:43:16Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
