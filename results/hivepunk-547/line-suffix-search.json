@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "line-suffix-search",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "13b099120d5316d890f9ba7f3c413e40473db8c6",
-  "tree": "8cf3d99a78e2ea06f9a1df0ef4383f08445d9bb4",
-  "check_sha256": "fef8b6ee9958c3b56da3894e05ba88b3e2dc62bcb48c7a0c8f63ecf8dbb66d2d",
-  "at": "2026-12-09T02:19:20Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48212045534",
-  "tail": "FAIL: suffix-count [{'file': 'a.md', 'line': 1, 'column': 1, 'text': 'the cat'}, {'file': 'a.md', 'line': 5, 'column': 1, 'text': 'dog cat'}, {'file': 'b.txt', 'line': 1, 'column': 1, 'text': 'wildcat\nFAIL: suffix-positions [{'file': 'a.md', 'line': 1, 'column': 1, 'text': 'the cat'}, {'file': 'a.md', 'line': 5, 'column': 1, 'text': 'dog cat'}, {'file': 'b.txt', 'line': 1, 'column': 1, 'text': 'wil\nFAIL: json-fields {'tool': 'line-suffix-search', 'format': 'json-report', 'suffix': 'cat', 'ignore_case': False, 'valid': True, 'file_count': 2, 'match_count': 3, 'matches': [{'file': 'a.md', 'line': \nPASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "sha": "3f8d00021dc8e39548e98e945801b89a61e5967e",
+  "tree": "ab57a8c13ad3254caf675c7d2cde4f1db47209fb",
+  "check_sha256": "89267e284916d038cf41840b85305da13c18bd0965e83dfd38babdb2f8b7af05",
+  "at": "2026-12-09T02:36:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48214345149",
+  "tail": "PASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "13b099120d5316d890f9ba7f3c413e40473db8c6",
+    "commit": "3f8d00021dc8e39548e98e945801b89a61e5967e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48212045534",
-    "tested_sha": "13b099120d5316d890f9ba7f3c413e40473db8c6",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48214345149",
+    "tested_sha": "3f8d00021dc8e39548e98e945801b89a61e5967e",
+    "check_from": "same-change",
     "base_sha": "b3f81dc346baaea51c3b93bcd73da2c735fb3eeb",
-    "check_sha256": "fef8b6ee9958c3b56da3894e05ba88b3e2dc62bcb48c7a0c8f63ecf8dbb66d2d",
+    "check_sha256": "89267e284916d038cf41840b85305da13c18bd0965e83dfd38babdb2f8b7af05",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T02:34:11Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
