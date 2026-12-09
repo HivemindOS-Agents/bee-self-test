@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "jsonl-file-profile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "45763529784e8b7107a2ac1af93c27a397086e8c",
-  "tree": "c30db8544655714b11aa0dcdc89cc510081d9718",
+  "sha": "415f821684871862964ea10910067757b973a5e3",
+  "tree": "2f9294bada5a42d6c2fbc0ce56ce1ca719cc3fa3",
   "check_sha256": "575fe689e718521db9682da71d14469ac92d18e26a85e3eccc34dbe4a17b58de",
-  "at": "2026-12-09T19:09:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48382349590",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-file-profile/self_test.py\", line 79, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-file-profile/self_test.py\", line 31, in main\n    assert m.profile_jsonl_text(\"\\n\\n\")[\"blank_line_count\"] == 3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "at": "2026-12-09T19:25:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48385542990",
+  "tail": "          \"string\": 0\n        }\n      }\n    }\n  ]\n}\nusage: jsonl_profile.py [--format text|json] <jsonl-file> [more ...]\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "45763529784e8b7107a2ac1af93c27a397086e8c",
+    "commit": "415f821684871862964ea10910067757b973a5e3",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48382349590",
-    "tested_sha": "45763529784e8b7107a2ac1af93c27a397086e8c",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48385542990",
+    "tested_sha": "415f821684871862964ea10910067757b973a5e3",
+    "check_from": "same-change",
     "base_sha": "7e3ad0aefea00db8d22d309f65dbd3dd44593225",
     "check_sha256": "575fe689e718521db9682da71d14469ac92d18e26a85e3eccc34dbe4a17b58de",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T19:23:40Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
