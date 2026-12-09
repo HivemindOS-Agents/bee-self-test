@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "whole-word-search",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "30876dd2feca5fd4dd4205116aa29508d09b64e8",
-  "tree": "dde4100b1397a2838c63e385bd0060fcdc94103b",
-  "check_sha256": "94ebaf5b10330e78a6ac14b933fcddb5c8b9af11fce6b71b99c0684cc5a48c43",
-  "at": "2026-12-09T02:53:05Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48216534761",
-  "tail": "FAIL: punctuation-boundaries\nPASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "sha": "91d835f4546450ea9ed558045f6f6c6ffda89eac",
+  "tree": "39892f697285a3798795943f7641550b5998f47e",
+  "check_sha256": "751e5949e4f65f358aec08f8b546166c2024cbd14130f9aa29b59b21c8f7e3eb",
+  "at": "2026-12-09T03:08:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48218598378",
+  "tail": "PASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nPASS: cli-json\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "30876dd2feca5fd4dd4205116aa29508d09b64e8",
+    "commit": "91d835f4546450ea9ed558045f6f6c6ffda89eac",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48216534761",
-    "tested_sha": "30876dd2feca5fd4dd4205116aa29508d09b64e8",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48218598378",
+    "tested_sha": "91d835f4546450ea9ed558045f6f6c6ffda89eac",
+    "check_from": "base",
     "base_sha": "2dc55b6b8ee09ed099cd2d40b2bcd6699d5b4326",
-    "check_sha256": "94ebaf5b10330e78a6ac14b933fcddb5c8b9af11fce6b71b99c0684cc5a48c43",
+    "check_sha256": "751e5949e4f65f358aec08f8b546166c2024cbd14130f9aa29b59b21c8f7e3eb",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T03:07:43Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
