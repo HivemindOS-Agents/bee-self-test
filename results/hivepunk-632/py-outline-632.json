@@ -3,15 +3,15 @@
   "tool": "py-outline-632",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "05706ce21bbf65e64d6c2eabfa102406aa448548",
-  "tree": "94d7e6d9e2edec5853dcef3d831e4ed201b536c1",
-  "check_sha256": "40263fa4f20464d625f0a355834c24915307fe98dcaa758e204dd6a5ac456e38",
-  "at": "2026-12-09T09:06:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267282492",
-  "tail": "PASS outline\nPASS ext_and_json\nPASS no_nested_and_names_only\nFAIL t_kind: AssertionError((['--kind', 'function', '--no-nested'], 0, 'a.py:1:def top\\n'))\nFAIL t_kind_exit_based_on_filtered: AttributeError(\"'str' object has no attribute 'parent'\")\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 7 check(s), 2 failed",
+  "sha": "4c01ba646b9279590319b9422b2866665f427d81",
+  "tree": "0bb8ec9abe10ec96da183faf2b04e05b84994e39",
+  "check_sha256": "4214da90bcec2a7509c74f5c9b3e8026a88b08d1551c9e71fa1f7889efad9dca",
+  "at": "2026-12-09T09:40:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48273175543",
+  "tail": "PASS outline\nPASS ext_and_json\nPASS no_nested_and_names_only\nFAIL t_kind: AssertionError((['--kind', 'function', '--no-nested'], 0, 'a.py:1:def top\\nsub/d.pyi:1:def stub\\n'))\nPASS kind_exit_based_on_filtered\nPASS none_and_exits\nPASS readme_and_no_network\nself_test: 7 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "05706ce21bbf65e64d6c2eabfa102406aa448548",
+    "commit": "4c01ba646b9279590319b9422b2866665f427d81",
     "refused": false,
     "d1": [
       {
@@ -30,11 +30,11 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48267282492",
-    "tested_sha": "05706ce21bbf65e64d6c2eabfa102406aa448548",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48273175543",
+    "tested_sha": "4c01ba646b9279590319b9422b2866665f427d81",
     "check_from": "none",
     "base_sha": "e3dbf6a3bd0a89b335d4314bb95f5f8c884fe642",
-    "check_sha256": "40263fa4f20464d625f0a355834c24915307fe98dcaa758e204dd6a5ac456e38",
+    "check_sha256": "4214da90bcec2a7509c74f5c9b3e8026a88b08d1551c9e71fa1f7889efad9dca",
     "check_edited": true,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T09:22:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
