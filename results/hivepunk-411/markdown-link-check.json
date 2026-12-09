@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "markdown-link-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+  "tree": "6891ac8dc95548e29aa702849bbf2cb8acec246f",
+  "check_sha256": "6e70ef0c0607fa2b2159f06c7f00f30b28b9f7b6df1805716e34f7a0c4685df1",
+  "at": "2026-12-09T19:45:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48389586033",
+  "tail": "ok   missing --root exits 2\nok   missing --root with --out writes nothing\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/markdown-link-check/sub/pic.png",
+        "namedIn": "tools/markdown-link-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48389586033",
+    "tested_sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "6e70ef0c0607fa2b2159f06c7f00f30b28b9f7b6df1805716e34f7a0c4685df1",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
