@@ -3,15 +3,15 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
-  "tree": "d02ba94a6d6f9825784225d4936360c36794fdc1",
-  "check_sha256": "d504fbe5747755493713f313c45c2b4e1be6109ba946e366b42d2c19fbbf092e",
-  "at": "2026-12-08T11:13:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48047462089",
-  "tail": "ok 34. CLI validate ok\nok 35. CLI generate\nok 36. CLI bad space exits 2 empty stdout\nok 37. CLI no args exits 2\nok 38. CLI stdin not read\nok 39. CLI validate missing exits 2\nok 40. no writes in tool folder\nall checks passed",
+  "sha": "da6136c87303ed8f69675697a28df68c437a28bf",
+  "tree": "980c7ff290f587f41688abcf21ab0fe0b675c65f",
+  "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
+  "at": "2026-12-09T00:38:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48197649206",
+  "tail": "ok 52. CLI generate\nok 53. CLI bad space exits 2 empty stdout\nok 54. CLI no args exits 2\nok 55. CLI stdin not read\nok 56. CLI validate missing exits 2\nok 57. validator CLI missing exits 2\nok 58. no writes in tool folder\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "36829a24547bf698c6ea8663e1b29228aa2b530d",
+    "commit": "da6136c87303ed8f69675697a28df68c437a28bf",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48047462089",
-    "tested_sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
-    "check_from": "same-change",
-    "base_sha": "3555af47ad544840c54a3dc0d4ac6a700e82219b",
-    "check_sha256": "d504fbe5747755493713f313c45c2b4e1be6109ba946e366b42d2c19fbbf092e",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48197649206",
+    "tested_sha": "da6136c87303ed8f69675697a28df68c437a28bf",
+    "check_from": "base",
+    "base_sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
+    "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "passed",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T11:42:52Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
