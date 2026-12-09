@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "dataset-row-checker",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+  "tree": "4c3e2628e0868f1d392cd4719e081ddc01f6143c",
+  "check_sha256": "584e72fc7952fb87bb68861dd0fc917489086d439ba80e7d478648563e3ba956",
+  "at": "2026-12-09T01:26:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48204765975",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/dataset-row-checker/self_test.py\", line 114, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/dataset-row-checker/self_test.py\", line 78, in main\n    case(\"tampered receipt sha256\", mutated(rows, **{0: {\"sha256\": H_B}}), False, \"receipts_sha256 does not match\")\n                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: keywords must be strings",
+  "gates": {
+    "v": 1,
+    "commit": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48204765975",
+    "tested_sha": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "584e72fc7952fb87bb68861dd0fc917489086d439ba80e7d478648563e3ba956",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
