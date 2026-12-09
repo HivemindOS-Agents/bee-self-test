@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mt-env-file-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "f4df69d3685c94c2fcd75186aa3b0f6d341cab7f",
+  "tree": "264ab3b2ca2ef0c8e990b7d7e2cdd30560a8ea2a",
+  "check_sha256": "292e62a9ad6e9bfbdf8bcae4ad88b6eb01d01915fd2e96e4711c5dc870a8c3fd",
+  "at": "2026-12-09T07:26:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48251987497",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-env-file-check/self_test.py\", line 111, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-env-file-check/self_test.py\", line 48, in main\n    assert p[\"whitespace_around_equals_lines\"] == [2], p\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'total_lines': 3, 'blank_lines': 0, 'comment_lines': 0, 'entry_count': 3, 'valid_count': 1, 'keys': ['A', 'B', 'C'], 'missing_equals_lines': [], 'invalid_key_lines': [], 'empty_value_",
+  "gates": {
+    "v": 1,
+    "commit": "f4df69d3685c94c2fcd75186aa3b0f6d341cab7f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48251987497",
+    "tested_sha": "f4df69d3685c94c2fcd75186aa3b0f6d341cab7f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "292e62a9ad6e9bfbdf8bcae4ad88b6eb01d01915fd2e96e4711c5dc870a8c3fd",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
