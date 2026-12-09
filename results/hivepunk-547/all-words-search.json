@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "all-words-search",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "dffd0c3ecf49e7863953e05102a4f209f420ef7a",
+  "tree": "9df41cd0a85b0f727f860be22ce8282727579a52",
+  "check_sha256": "a4428f627cb14d35fcce8b1e1e8a1e5f9c76f526a8cb4e4221fd39433517e5b1",
+  "at": "2026-12-09T05:25:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48235877392",
+  "tail": "FAIL: all-count [{'file': 'a.md', 'line': 1, 'column': 1, 'text': 'cat sat'}, {'file': 'a.md', 'line': 2, 'column': 1, 'text': 'sat cat'}, {'file': 'a.md', 'line': 4, 'column': 1, 'text': 'dog sat cat\nFAIL: all-positions [{'file': 'a.md', 'line': 1, 'column': 1, 'text': 'cat sat'}, {'file': 'a.md', 'line': 2, 'column': 1, 'text': 'sat cat'}, {'file': 'a.md', 'line': 4, 'column': 1, 'text': 'dog sat\nFAIL: case-sensitive\nFAIL: json-fields {'tool': 'all-words-search', 'format': 'json-report', 'terms': ['cat', 'sat'], 'ignore_case': False, 'valid': True, 'file_count': 2, 'match_count': 5, 'matches': [{'file': 'a.md', 'l\nPASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-exit-1-none\nFAIL: cli-json (0, '{\\n  \"file_count\": 1,\\n  \"format\": \"json-report\",\\n  \"ignore_case\": true,\\n  \"match_count\": 5,\\n  \"matches\": [\\n    {\\n      \"column\": 1,\\n      \"file\": \"doc.md\",\\n      \"line\": 1,\nPASS: cli-csv\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "dffd0c3ecf49e7863953e05102a4f209f420ef7a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48235877392",
+    "tested_sha": "dffd0c3ecf49e7863953e05102a4f209f420ef7a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "a4428f627cb14d35fcce8b1e1e8a1e5f9c76f526a8cb4e4221fd39433517e5b1",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
