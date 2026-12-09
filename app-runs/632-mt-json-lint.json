@@ -1,0 +1,28 @@
+{
+ "app": "632-mt-json-lint",
+ "app_hash": "9003a8d91ba7f3e43ff166bf9df074ed51fd66b5351b81545efc286b2ce62d20",
+ "at": "2026-12-09T08:48:54Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "71a33ef8d0bf321abe53865cb7241e3fa53805c8",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "data.json: ok top_level_type=object\njson_check: files=1 clean=1 files_with_problems=0 problems=0\n",
+   "out_sha256": "19b49453ccdaf3ead9c6788da8f55deebc5f463b7a60b2a6403834cdf3f188b0",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://jsonlint.com/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 134,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264329089",
+ "v": 1
+}
