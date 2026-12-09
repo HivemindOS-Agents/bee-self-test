@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "space-ref-batch",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
-  "tree": "9d8410c0cc8070191ca8f570ce9c04aaed22d0ef",
-  "check_sha256": "8a144842cab4699304defd0eda0c9919d9ff684db60e38ba025149f25c6bbf36",
-  "at": "2026-12-09T21:20:04Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48407796246",
-  "tail": "FAIL 84. dedupe streamable-http\nFAIL 87. dedupe sse\nok 107. CLI dedupe streamable-http\nok 108. CLI no-dedupe default streamable-http\nok 109. CLI dedupe sse\nok 110. CLI no-dedupe default sse\nok 111. CLI dedupe all-valid exit0 streamable-http\nok 112. CLI dedupe all-valid exit0 sse\nok 113. CLI dedupe=value exit2\nFAILED: dedupe streamable-http, dedupe sse",
+  "sha": "5f5d92050eff03a33356700f2673f135129ce8e3",
+  "tree": "77b15d9e58e8b1c5bcc451ed1f1f4511cd43461c",
+  "check_sha256": "72c21a396bc4814842d6b7c51cf2a9c8de215c6e1ef35475ea298117014a3155",
+  "at": "2026-12-09T22:22:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48419457556",
+  "tail": "ok 107. CLI dedupe streamable-http\nok 108. CLI no-dedupe default streamable-http\nok 109. CLI dedupe sse\nok 110. CLI no-dedupe default sse\nok 111. CLI dedupe all-valid exit0 streamable-http\nok 112. CLI dedupe all-valid exit0 sse\nok 113. CLI dedupe=value exit2\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
+    "commit": "5f5d92050eff03a33356700f2673f135129ce8e3",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48407796246",
-    "tested_sha": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48419457556",
+    "tested_sha": "5f5d92050eff03a33356700f2673f135129ce8e3",
+    "check_from": "same-change",
     "base_sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
-    "check_sha256": "8a144842cab4699304defd0eda0c9919d9ff684db60e38ba025149f25c6bbf36",
+    "check_sha256": "72c21a396bc4814842d6b7c51cf2a9c8de215c6e1ef35475ea298117014a3155",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T21:50:26Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
