@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "regex-grep-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "dd088846fbb6d8a1f529a35384d03fa16c7489ba",
+  "tree": "017f42576a4dad18e026700cdceb6374051529fd",
+  "check_sha256": "e75b517739f9932afe72320c85d8def9110754839975b6cac89fada5bdd0028b",
+  "at": "2026-12-09T05:55:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48239706208",
+  "tail": "FAIL t_found: AssertionError({'pattern': 'def\\\\\\\\s+check_', 'ignore_case': False, 'extensions': ['.py', '.md', '.txt', '.js', '.ts', '.html', '.css', '.json'], 'match_count': 0, 'file_count': 0, 'coun\nPASS none_and_exits\nFAIL t_ext_max_count: AssertionError({'pattern': 'check', 'ignore_case': False, 'extensions': ['.py'], 'match_count': 1, 'file_count': 1, 'counts': {'a.py': 1}, 'truncated': False, 'matches': [{'path'\nPASS json_shape\nPASS readme_and_no_network\nself_test: 5 check(s), 2 failed",
+  "gates": {
+    "v": 1,
+    "commit": "dd088846fbb6d8a1f529a35384d03fa16c7489ba",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/regex-grep-632/sub/e.py",
+        "namedIn": "tools/regex-grep-632/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48239706208",
+    "tested_sha": "dd088846fbb6d8a1f529a35384d03fa16c7489ba",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e75b517739f9932afe72320c85d8def9110754839975b6cac89fada5bdd0028b",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
