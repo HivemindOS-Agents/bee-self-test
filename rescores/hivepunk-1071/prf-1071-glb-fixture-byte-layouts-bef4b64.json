@@ -8,8 +8,8 @@
   "scorerCommit": "bef4b64a7808f0bb732fb97b8199f31426559612",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-01T21:40:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46751467889",
+  "at": "2026-12-09T05:21:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48235385892",
   "set_sha256": "2ef985e39750d8c88424c9d45de6a3d03498cf10311121a4d81dffcd720fbf5f",
   "sealed_at": "2026-11-16T17:18:04Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "2ef985e39750d8c88424c9d45de6a3d03498cf10311121a4d81dffcd720fbf5f",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at bef4b64a7808: tools/glb-fixture-byte-layouts/self_test.py (sha256 2ef985e39750) comes to passed, 34/34 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T05:21:33.150Z",
+  "commit": "bef4b64a7808f0bb732fb97b8199f31426559612",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "bef4b64a7808f0bb732fb97b8199f31426559612",
+      "sandbox": "github-actions:48235385892:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:21:33.854Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 34/34"
+    },
+    {
+      "n": 2,
+      "commit": "bef4b64a7808f0bb732fb97b8199f31426559612",
+      "sandbox": "github-actions:48235385892:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:21:33.897Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 34/34"
+    }
+  ]
 }
