@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "json-shape-diff",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e1743fd1b029818831e2b4549157fd8eedd754e3",
+  "tree": "9a017a559adf05e9d9fd4aab60f4183d92a8f0da",
+  "check_sha256": "265f708dfba56c7fa0b78603913996119bc4a3c2bd68877fe6ad023a72c02ea1",
+  "at": "2026-12-09T15:52:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48341823912",
+  "tail": "ERROR /tmp/tmp_gqmntdq/bad.json: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nusage: json_shape_diff.py [--format text|json] <file-a> <file-b>\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "e1743fd1b029818831e2b4549157fd8eedd754e3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48341823912",
+    "tested_sha": "e1743fd1b029818831e2b4549157fd8eedd754e3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "265f708dfba56c7fa0b78603913996119bc4a3c2bd68877fe6ad023a72c02ea1",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
