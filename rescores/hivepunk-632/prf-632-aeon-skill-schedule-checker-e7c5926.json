@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-aeon-skill-schedule-checker-e7c5926",
+  "result": "DIFFERENT",
+  "observed": "passed, no count line",
+  "scorerCommit": "e7c5926bc169a5c3f0d43147afb92b75e318bd42",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-09T05:32:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48236731274",
+  "set_sha256": "c349221790c952695c0398f7902d8b14e9ecb9470d3ac281d0dc47f95a986ab1",
+  "sealed_at": "2026-12-09T04:44:30Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "c349221790c952695c0398f7902d8b14e9ecb9470d3ac281d0dc47f95a986ab1",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e7c5926bc169: tools/aeon-skill-schedule-checker/self_test.py (sha256 c349221790c9) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T05:32:08.073Z",
+  "commit": "e7c5926bc169a5c3f0d43147afb92b75e318bd42",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e7c5926bc169a5c3f0d43147afb92b75e318bd42",
+      "sandbox": "github-actions:48236731274:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:32:09.111Z",
+      "result": "fail",
+      "outcome": "DIFFERENT",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e7c5926bc169a5c3f0d43147afb92b75e318bd42",
+      "sandbox": "github-actions:48236731274:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T05:32:09.150Z",
+      "result": "fail",
+      "outcome": "DIFFERENT",
+      "observed": "passed, no count line"
+    }
+  ]
+}
