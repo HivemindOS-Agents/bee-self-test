@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "space-ref-batch",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
+  "tree": "63e977f6cbb039408295b392868d81bddee909bb",
+  "check_sha256": "5f9151a69ded1dc8c119a3b02bd6d835190ad09b9109684b0d416b3eb0fab443",
+  "at": "2026-12-09T18:27:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373889957",
+  "tail": "ok 20. CLI good exit0 sorted\nok 21. CLI sse\nok 22. CLI mix exit2\nok 23. CLI missing exit2 envelope\nok 24. CLI bad transport exit2\nok 25. CLI stdin ignored\nok 26. CLI no file exit2\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48373889957",
+    "tested_sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5f9151a69ded1dc8c119a3b02bd6d835190ad09b9109684b0d416b3eb0fab443",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
