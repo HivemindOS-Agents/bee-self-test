@@ -3,15 +3,15 @@
   "tool": "aeon-skill-schedule-checker",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "15dd70f3239a8832a3be92be192fc89a0a453d87",
-  "tree": "2b5c5715bee74541bfc80bca47abba85a6c66df4",
+  "sha": "046b1653608ac7543519a9fcd3a67e1db844ad73",
+  "tree": "a7fb04c6f85ea32cd97fb458f9601c3f4124c396",
   "check_sha256": "bbdfb5f0fe8a56a5ec85739d019230e5d6e70924fa31aced7294372680c81359",
-  "at": "2026-12-09T04:10:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48226400119",
+  "at": "2026-12-09T04:28:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48228581297",
   "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Aeon)",
   "gates": {
     "v": 1,
-    "commit": "15dd70f3239a8832a3be92be192fc89a0a453d87",
+    "commit": "046b1653608ac7543519a9fcd3a67e1db844ad73",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,8 +28,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48226400119",
-    "tested_sha": "15dd70f3239a8832a3be92be192fc89a0a453d87",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48228581297",
+    "tested_sha": "046b1653608ac7543519a9fcd3a67e1db844ad73",
     "check_from": "none",
     "base_sha": "b8d4386ba76afdcbef80af8ca9b612c30876b978",
     "check_sha256": "bbdfb5f0fe8a56a5ec85739d019230e5d6e70924fa31aced7294372680c81359",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T04:26:08Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
