@@ -3,15 +3,15 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "da6136c87303ed8f69675697a28df68c437a28bf",
-  "tree": "980c7ff290f587f41688abcf21ab0fe0b675c65f",
+  "sha": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
+  "tree": "abd0c8c68b44321efa4abb0e9ccde9b989475da9",
   "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
-  "at": "2026-12-09T00:38:04Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48197649206",
+  "at": "2026-12-09T02:45:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48215509632",
   "tail": "ok 52. CLI generate\nok 53. CLI bad space exits 2 empty stdout\nok 54. CLI no args exits 2\nok 55. CLI stdin not read\nok 56. CLI validate missing exits 2\nok 57. validator CLI missing exits 2\nok 58. no writes in tool folder\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "da6136c87303ed8f69675697a28df68c437a28bf",
+    "commit": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48197649206",
-    "tested_sha": "da6136c87303ed8f69675697a28df68c437a28bf",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48215509632",
+    "tested_sha": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
     "check_from": "base",
-    "base_sha": "36829a24547bf698c6ea8663e1b29228aa2b530d",
+    "base_sha": "da6136c87303ed8f69675697a28df68c437a28bf",
     "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T01:07:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
