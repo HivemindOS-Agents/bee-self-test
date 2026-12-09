@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-dataset-card-check-fa7ee3d",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "fa7ee3d2667ea3918fe71c354a775c00716b002c",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-09T01:58:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48209142838",
+  "set_sha256": "ea3410f52d96eb1e6638af929a67c1ef1faae554adc901f2f941ca5b19f457f8",
+  "sealed_at": "2026-12-09T01:33:46Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "ea3410f52d96eb1e6638af929a67c1ef1faae554adc901f2f941ca5b19f457f8",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fa7ee3d2667e: tools/dataset-card-check/self_test.py (sha256 ea3410f52d96) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T01:57:51.244Z",
+  "commit": "fa7ee3d2667ea3918fe71c354a775c00716b002c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fa7ee3d2667ea3918fe71c354a775c00716b002c",
+      "sandbox": "github-actions:48209142838:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T01:57:51.837Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fa7ee3d2667ea3918fe71c354a775c00716b002c",
+      "sandbox": "github-actions:48209142838:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T01:57:52.500Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
