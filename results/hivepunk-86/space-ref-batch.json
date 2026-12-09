@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "space-ref-batch",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
-  "tree": "2977ce345f245ba622654479484ac60dbc749c8d",
-  "check_sha256": "b2c764519f1908ae31056bfc8a49b9796829fceded952fd67e6fb1fd1bee9f63",
-  "at": "2026-12-09T20:17:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48395811576",
-  "tail": "ok 91. CLI double-slash invalid streamable-http\nok 92. CLI double-slash invalid sse\nok 93. CLI mix exit2\nok 94. CLI missing exit2 envelope\nok 95. CLI bad transport exit2\nok 96. CLI stdin ignored\nok 97. CLI no file exit2\nall checks passed",
+  "sha": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
+  "tree": "9d8410c0cc8070191ca8f570ce9c04aaed22d0ef",
+  "check_sha256": "8a144842cab4699304defd0eda0c9919d9ff684db60e38ba025149f25c6bbf36",
+  "at": "2026-12-09T21:20:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48407796246",
+  "tail": "FAIL 84. dedupe streamable-http\nFAIL 87. dedupe sse\nok 107. CLI dedupe streamable-http\nok 108. CLI no-dedupe default streamable-http\nok 109. CLI dedupe sse\nok 110. CLI no-dedupe default sse\nok 111. CLI dedupe all-valid exit0 streamable-http\nok 112. CLI dedupe all-valid exit0 sse\nok 113. CLI dedupe=value exit2\nFAILED: dedupe streamable-http, dedupe sse",
   "gates": {
     "v": 1,
-    "commit": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
+    "commit": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48395811576",
-    "tested_sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
-    "check_from": "base",
-    "base_sha": "5f3ddc067d2000e63af0b9c63b7bebf917d9a282",
-    "check_sha256": "b2c764519f1908ae31056bfc8a49b9796829fceded952fd67e6fb1fd1bee9f63",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48407796246",
+    "tested_sha": "0e47ff474465a8a8551e201074ee6bd03a7d98d0",
+    "check_from": "none",
+    "base_sha": "4a4cfd11550bcac6026b556c15aa8c0a857462a1",
+    "check_sha256": "8a144842cab4699304defd0eda0c9919d9ff684db60e38ba025149f25c6bbf36",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T20:47:52Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
