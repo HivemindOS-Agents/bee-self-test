@@ -3,15 +3,15 @@
   "tool": "hf-space-mcp-config",
   "result": "success",
   "file": "self_test.py",
-  "sha": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
-  "tree": "abd0c8c68b44321efa4abb0e9ccde9b989475da9",
-  "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
-  "at": "2026-12-09T02:45:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48215509632",
-  "tail": "ok 52. CLI generate\nok 53. CLI bad space exits 2 empty stdout\nok 54. CLI no args exits 2\nok 55. CLI stdin not read\nok 56. CLI validate missing exits 2\nok 57. validator CLI missing exits 2\nok 58. no writes in tool folder\nall checks passed",
+  "sha": "c5932b3e1946a2887fbe50b3cf995f7a25cc9ebe",
+  "tree": "07269bbd7c3c582431901e83d14abcd36f1be447",
+  "check_sha256": "14dac6374fbf3ad89cefd8dfc4197eddb093c8bcb86553d46a52941e3da9a93b",
+  "at": "2026-12-09T03:47:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48223519699",
+  "tail": "ok 72. CLI stdin not read\nok 73. CLI validate missing exits 2\nok 74. validator CLI missing exits 2\nok 75. validator --json missing exits 2 schema\nok 76. base CLI validate --json missing exits 2 schema\nok 77. validator --json stdin not read\nok 78. no writes in tool folder\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
+    "commit": "c5932b3e1946a2887fbe50b3cf995f7a25cc9ebe",
     "refused": false,
     "d1": [
       {
@@ -30,23 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48215509632",
-    "tested_sha": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
-    "check_from": "base",
-    "base_sha": "da6136c87303ed8f69675697a28df68c437a28bf",
-    "check_sha256": "9016b7dcac30e0204ce379bbfd1fc3b30eee307ea48a3b1037a2cf82f010f759",
-    "check_edited": false,
-    "base_check": "unchanged",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
-    "reasons": [],
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48223519699",
+    "tested_sha": "c5932b3e1946a2887fbe50b3cf995f7a25cc9ebe",
+    "check_from": "same-change",
+    "base_sha": "a3a841d66b7bd31286ecd730b3866c5a781ee844",
+    "check_sha256": "14dac6374fbf3ad89cefd8dfc4197eddb093c8bcb86553d46a52941e3da9a93b",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
+    "reasons": [
+      "the base check fails on the new code, and the edited check fails the base code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T03:15:02Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
