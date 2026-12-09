@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-backlog-csv-validator-6d9bebf",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-09T11:36:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48293063889",
+  "set_sha256": "8586d51ea49a8ab1c9555ac3f7b30dd69743ec26dff7f7e9a0b20d5caa97815c",
+  "sealed_at": "2026-12-09T11:04:42Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8586d51ea49a8ab1c9555ac3f7b30dd69743ec26dff7f7e9a0b20d5caa97815c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6d9bebfe48d7: tools/backlog-csv-validator/self_test.py (sha256 8586d51ea49a) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T11:36:24.578Z",
+  "commit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c",
+      "sandbox": "github-actions:48293063889:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T11:36:24.959Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6d9bebfe48d7c7de4978107047335ddadfe0b50c",
+      "sandbox": "github-actions:48293063889:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T11:36:25.463Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
