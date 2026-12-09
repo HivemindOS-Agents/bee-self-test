@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-dataset-row-checker-909acee",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-09T01:42:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48207086619",
+  "set_sha256": "584e72fc7952fb87bb68861dd0fc917489086d439ba80e7d478648563e3ba956",
+  "sealed_at": "2026-12-09T01:26:11Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "584e72fc7952fb87bb68861dd0fc917489086d439ba80e7d478648563e3ba956",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 909acee49f3a: tools/dataset-row-checker/self_test.py (sha256 584e72fc7952) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T01:42:28.527Z",
+  "commit": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+      "sandbox": "github-actions:48207086619:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T01:42:29.226Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "909acee49f3a6832dc29fe4d0c04b415418bb111",
+      "sandbox": "github-actions:48207086619:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T01:42:29.387Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
