@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "hf-publish-dataset",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e8e84a47e805a692da3e6343046c5efc34ca3371",
+  "tree": "f24a0b27ae44d922389c07f73fc8c079f486bb1d",
+  "check_sha256": "5393d7ccd063c57796c02decf4e82bd504961b5d1f2d11c7eccea631c0b14ab0",
+  "at": "2026-12-09T10:32:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48282085841",
+  "tail": "PASS cli --fetch-url uses fetcher\nPASS cli failing folder exit1\nPASS cli not-a-dir exit2\nPASS cli bad name exit2\nPASS nothing written to folder\nPASS no ARTIFACTS/SELF_TEST_LOG written\nNOTE synthetic temp data only; no network; no upload; no publish claimed\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "e8e84a47e805a692da3e6343046c5efc34ca3371",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48282085841",
+    "tested_sha": "e8e84a47e805a692da3e6343046c5efc34ca3371",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5393d7ccd063c57796c02decf4e82bd504961b5d1f2d11c7eccea631c0b14ab0",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
