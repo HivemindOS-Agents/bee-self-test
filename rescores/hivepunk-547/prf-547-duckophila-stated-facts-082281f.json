@@ -8,8 +8,8 @@
   "scorerCommit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-01T19:04:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46722112290",
+  "at": "2026-12-09T02:55:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48216833351",
   "set_sha256": "1faf14c6eca4370040724c1f9647e8770738e04a487dcfc71038890b9a960ce3",
   "sealed_at": "2026-11-20T16:26:56Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "1faf14c6eca4370040724c1f9647e8770738e04a487dcfc71038890b9a960ce3",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 082281f00ad3: tools/duckophila-stated-facts/self_test.py (sha256 1faf14c6eca4) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-09T02:55:03.799Z",
+  "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7",
+      "sandbox": "github-actions:48216833351:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T02:55:04.344Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "082281f00ad3ebdbaeb8af4c5f5b1e018a25b6e7",
+      "sandbox": "github-actions:48216833351:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-09T02:55:04.358Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
