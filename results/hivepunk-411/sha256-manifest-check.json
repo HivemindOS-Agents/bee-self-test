@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "sha256-manifest-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+  "tree": "7017ae0a4c68496fd7211e086d27e8a5a34d2b74",
+  "check_sha256": "628e085734ff4bf1d393a628ab940a439790c58a1d27b0aa4aaba2b0b326c56e",
+  "at": "2026-12-10T01:18:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48447264204",
+  "tail": "FAIL clean verify exits 0 with empty output\nFAIL tamper exits 1 with exact mismatch row\nFAIL missing exits 1 with exact missing row\nFAIL extra exits 1 with exact extra row\nok   malformed manifest (extra key) exits 2, empty stdout\nok   malformed manifest (escaping path) exits 2, empty stdout\nok   malformed manifest (duplicate) exits 2, empty stdout\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST FAILED (5)",
+  "gates": {
+    "v": 1,
+    "commit": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/sha256-manifest-check/sub/b.bin",
+        "namedIn": "tools/sha256-manifest-check/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/sha256-manifest-check/sub/c.txt",
+        "namedIn": "tools/sha256-manifest-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48447264204",
+    "tested_sha": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "628e085734ff4bf1d393a628ab940a439790c58a1d27b0aa4aaba2b0b326c56e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
