@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "status-note",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "12d3409f3a980ac50c2e082e602741fb896df765",
+  "tree": "1e7f235daac386752ed9701bc086defcfd46e570",
+  "check_sha256": "9b72515a427127927c2f206fb9b55750eea83b4b1e7a602c9e9667fe2e62b457",
+  "at": "2026-12-10T08:01:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48500698906",
+  "tail": "ok 10. empty root CLI exit0 + placeholder\nok 11. missing root exit2 empty stdout\nok 12. file-as-root exit2 empty stdout\nok 13. bad arg exit2 empty stdout\nok 14. --root no value exit2 empty stdout\nok 15. missing log exit2 empty stdout\nok 16. default root is parent tools dir\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "12d3409f3a980ac50c2e082e602741fb896df765",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48500698906",
+    "tested_sha": "12d3409f3a980ac50c2e082e602741fb896df765",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "9b72515a427127927c2f206fb9b55750eea83b4b1e7a602c9e9667fe2e62b457",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
