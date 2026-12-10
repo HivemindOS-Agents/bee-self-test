@@ -8,8 +8,8 @@
   "scorerCommit": "9906157823b6f23e76159e7af71cc0a464dd390c",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T11:29:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47096340901",
+  "at": "2026-12-10T11:43:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48538180776",
   "set_sha256": "6293d893ce231c3e5f70ffa4b509522d85e71d45746724f4ac93d6f7c0509e3b",
   "sealed_at": "2026-12-03T11:09:46Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "6293d893ce231c3e5f70ffa4b509522d85e71d45746724f4ac93d6f7c0509e3b",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9906157823b6: tools/uniswap-v4-hook-check/self_test.py (sha256 6293d893ce23) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T11:43:06.909Z",
+  "commit": "9906157823b6f23e76159e7af71cc0a464dd390c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9906157823b6f23e76159e7af71cc0a464dd390c",
+      "sandbox": "github-actions:48538180776:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T11:43:07.663Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9906157823b6f23e76159e7af71cc0a464dd390c",
+      "sandbox": "github-actions:48538180776:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T11:43:07.710Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
