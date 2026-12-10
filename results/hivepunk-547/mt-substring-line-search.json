@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "mt-substring-line-search",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+  "tree": "384ae526c5a9c001da30ece376a3be0fa284432e",
+  "check_sha256": "927ff7e51d20f3ae22e9f9e02b5e73a273c9eeadc9b2c91c368e3aa7eea56d63",
+  "at": "2026-12-10T10:17:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48523375341",
+  "tail": "FAIL: needle-a [{'file': 'a.md', 'line': 1, 'column': 2, 'text': 'Cat.', 'count': 1, 'needle': 'a'}, {'file': 'a.md', 'line': 2, 'column': 2, 'text': 'cat dog cat', 'count': 2, 'needle': 'a'}]\nPASS: csv-empty\nPASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-json\nPASS: cli-csv\nPASS: cli-exit-1-none\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48523375341",
+    "tested_sha": "872608ef14ecd9ef9ec533f61e9a91037f96aa9a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "927ff7e51d20f3ae22e9f9e02b5e73a273c9eeadc9b2c91c368e3aa7eea56d63",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
