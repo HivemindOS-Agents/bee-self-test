@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-markdown-link-check-e5870a5",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-10T05:26:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48479462270",
+  "set_sha256": "284cf1781641213e541ba3f842e730722a33114011d3409e08df5b47513002e3",
+  "sealed_at": "2026-12-10T05:07:35Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "284cf1781641213e541ba3f842e730722a33114011d3409e08df5b47513002e3",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e5870a512746: tools/markdown-link-check/self_test.py (sha256 284cf1781641) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T05:25:51.302Z",
+  "commit": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+      "sandbox": "github-actions:48479462270:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T05:25:51.622Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+      "sandbox": "github-actions:48479462270:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T05:25:52.498Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
