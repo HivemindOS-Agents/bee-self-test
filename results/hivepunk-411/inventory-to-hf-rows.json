@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "inventory-to-hf-rows",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0",
+  "tree": "d4f07724d531eebee966a80cc49423b070a9e433",
+  "check_sha256": "42a044a7306e723ff4d13266a373b32f5d851e1f06a48bdc3e5130a91a96dba0",
+  "at": "2026-12-10T17:00:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48599766460",
+  "tail": "ok   malformed stdin exits 2 writing nothing\nok   missing input file exits 2 writing nothing\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48599766460",
+    "tested_sha": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "42a044a7306e723ff4d13266a373b32f5d851e1f06a48bdc3e5130a91a96dba0",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
