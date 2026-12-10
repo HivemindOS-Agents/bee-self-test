@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr-verify-unified",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e137a1a792e09cc586656290658949a8c886dd4b",
+  "tree": "21292c6370f1a028884a997d7e8890cd61667493",
+  "check_sha256": "d6ba06b169aa7eeecd094b7397d71de34f3efb1f2d01c58775cb63fdfb7e0b8b",
+  "at": "2026-12-10T14:19:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566364627",
+  "tail": "PASS missing folder exit2\nPASS bad name exit2\nPASS source csv unchanged\nPASS source readme unchanged\nPASS no upload action\nNOTE synthetic temp data only; no network; no upload; no publish or live URL claimed\nNOTE real dataset folder and real observed HTTP status are untested here\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "e137a1a792e09cc586656290658949a8c886dd4b",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566364627",
+    "tested_sha": "e137a1a792e09cc586656290658949a8c886dd4b",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "d6ba06b169aa7eeecd094b7397d71de34f3efb1f2d01c58775cb63fdfb7e0b8b",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
