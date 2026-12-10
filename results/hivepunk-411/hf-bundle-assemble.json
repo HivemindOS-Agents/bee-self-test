@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-bundle-assemble",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "39b408ca1d475c558f95df832d723e8d28886c76",
+  "tree": "bb53faed8c1c033de67b0296c63d4e0678251514",
+  "check_sha256": "fe8cf772d2d188e5ce927e8364965300ff23f86dfb6c2a3fda96b5f96fbe6f32",
+  "at": "2026-12-10T23:28:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48672570891",
+  "tail": "ok   missing target parent exits 2 creating nothing\nok   input inside target exits 2 leaving input untouched\nok   schema.json matches bundle and row shape\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "39b408ca1d475c558f95df832d723e8d28886c76",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48672570891",
+    "tested_sha": "39b408ca1d475c558f95df832d723e8d28886c76",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "fe8cf772d2d188e5ce927e8364965300ff23f86dfb6c2a3fda96b5f96fbe6f32",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
