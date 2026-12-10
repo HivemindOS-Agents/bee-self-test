@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-csv-data-profile-c641f6a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-10T05:23:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48479125669",
+  "set_sha256": "8d9aca8224a83f3ecdb3d0fb7fef13b1a7c517218afdc204876a67d2a255b857",
+  "sealed_at": "2026-12-10T04:57:36Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8d9aca8224a83f3ecdb3d0fb7fef13b1a7c517218afdc204876a67d2a255b857",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at c641f6a7d4b2: tools/csv-data-profile/self_test.py (sha256 8d9aca8224a8) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T05:23:19.970Z",
+  "commit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b",
+      "sandbox": "github-actions:48479125669:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T05:23:20.589Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "c641f6a7d4b2e8d3a6b73e2d687c7d8f154dd34b",
+      "sandbox": "github-actions:48479125669:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T05:23:20.617Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
