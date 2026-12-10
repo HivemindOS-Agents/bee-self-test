@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-sha256-manifest-check-9efe295",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-10T01:35:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48449644390",
+  "set_sha256": "628e085734ff4bf1d393a628ab940a439790c58a1d27b0aa4aaba2b0b326c56e",
+  "sealed_at": "2026-12-10T01:18:44Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "628e085734ff4bf1d393a628ab940a439790c58a1d27b0aa4aaba2b0b326c56e",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9efe295c83fb: tools/sha256-manifest-check/self_test.py (sha256 628e085734ff) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T01:35:30.387Z",
+  "commit": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+      "sandbox": "github-actions:48449644390:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T01:35:30.928Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+      "sandbox": "github-actions:48449644390:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T01:35:31.912Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
