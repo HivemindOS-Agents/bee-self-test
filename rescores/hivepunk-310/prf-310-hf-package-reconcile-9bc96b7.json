@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-hf-package-reconcile-9bc96b7",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "9bc96b7698b8cc1cc05a57597df01df87524b968",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-10T15:18:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48578666273",
+  "set_sha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
+  "sealed_at": "2026-12-10T14:52:53Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9bc96b7698b8: tools/hf-package-reconcile/self_test.py (sha256 331ed55caed5) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T15:18:48.627Z",
+  "commit": "9bc96b7698b8cc1cc05a57597df01df87524b968",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9bc96b7698b8cc1cc05a57597df01df87524b968",
+      "sandbox": "github-actions:48578666273:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T15:18:49.557Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9bc96b7698b8cc1cc05a57597df01df87524b968",
+      "sandbox": "github-actions:48578666273:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T15:18:49.793Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
