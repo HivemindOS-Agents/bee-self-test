@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "67962632c5d1172f5bfcce0a4dacef1c8cf0a67d",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-02T18:28:55Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46940566215",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-10T02:23:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48455991828",
   "set_sha256": "c24f7a381915cc8b521d999c52d1727d0273a24260bfe8d48f2da9e6cfccb5fc",
   "sealed_at": "2026-12-02T16:36:41Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "c24f7a381915cc8b521d999c52d1727d0273a24260bfe8d48f2da9e6cfccb5fc",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 67962632c5d1: tools/fixprotocol-modifyliquidities-nonreentrant/self_test.py (sha256 c24f7a381915) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T02:23:00.017Z",
+  "commit": "67962632c5d1172f5bfcce0a4dacef1c8cf0a67d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "67962632c5d1172f5bfcce0a4dacef1c8cf0a67d",
+      "sandbox": "github-actions:48455991828:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T02:23:00.616Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "67962632c5d1172f5bfcce0a4dacef1c8cf0a67d",
+      "sandbox": "github-actions:48455991828:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T02:23:00.649Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
