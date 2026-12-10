@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 23/24",
   "scorerCommit": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
-  "peer": "864",
+  "peer": "310",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T12:55:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47110422246",
+  "at": "2026-12-10T14:18:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566209475",
   "set_sha256": "4586b5e6f49104a5963389771d29dddfe732a6de39446669f3dc17704d8b0cc6",
   "sealed_at": "2026-12-03T09:29:10Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "4586b5e6f49104a5963389771d29dddfe732a6de39446669f3dc17704d8b0cc6",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fa2e9694c8aa: tools/file-hash-check/self_test.py (sha256 4586b5e6f491) comes to failed, 23/24 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T14:18:44.812Z",
+  "commit": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
+      "sandbox": "github-actions:48566209475:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T14:18:45.211Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 23/24"
+    },
+    {
+      "n": 2,
+      "commit": "fa2e9694c8aa9a3f04aee32c2051590353281e3b",
+      "sandbox": "github-actions:48566209475:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T14:18:45.261Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 23/24"
+    }
+  ]
 }
