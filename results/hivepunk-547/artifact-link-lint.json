@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "artifact-link-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c82fd339aa49268176ea27d0b5270b7672efa8ba",
+  "tree": "8c6d79761926f9c7455c36c86959e565d98fd2fc",
+  "check_sha256": "5c6dcdffc1a0665b9bd1cc8e9318a8b4cdb47f61c672057ebe55db457d43a56f",
+  "at": "2026-12-10T20:32:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48641152897",
+  "tail": "PASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-json\nPASS: cli-csv\nPASS: cli-exit-1-missing\nPASS: cli-json-missing\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c82fd339aa49268176ea27d0b5270b7672efa8ba",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/artifact-link-lint/sub/c.md",
+        "namedIn": "tools/artifact-link-lint/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48641152897",
+    "tested_sha": "c82fd339aa49268176ea27d0b5270b7672efa8ba",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5c6dcdffc1a0665b9bd1cc8e9318a8b4cdb47f61c672057ebe55db457d43a56f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
