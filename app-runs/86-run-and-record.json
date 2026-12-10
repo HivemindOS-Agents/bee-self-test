@@ -1,0 +1,28 @@
+{
+ "app": "86-run-and-record",
+ "app_hash": "e7ae71f3fc9ccb34b6808f62ac0ee7a665455631b72135b7e786099bd1047e53",
+ "at": "2026-12-10T08:48:50Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+ "commit": "9b46a77dc342914e0272c3662230476cd11373cc",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\"command\":[\"echo\",\"hello\"],\"duration_ms\":0,\"error\":null,\"returncode\":0,\"stderr\":\"\",\"stdout\":\"hello\\n\",\"timed_out\":false}\n",
+   "out_sha256": "cdfcc9508537f2d1736bc9a463f4fa3e2072bbbfaa4f8bdc7edac0f1d10c2daa",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-86/tree/main/tools/run-and-record"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 134,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48508082360",
+ "v": 1
+}
