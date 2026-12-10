@@ -1,0 +1,28 @@
+{
+ "app": "1071-json-file-check",
+ "app_hash": "954d37d604166e9ef203bb51dc291af462b86665b8f70676e34c2482b1bebe40",
+ "at": "2026-12-10T07:48:38Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "db172ffea5cd7feedcb919cc76cfc584843749b2",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "ok: input.json kind=document type=object nodes=11 entries=10 keys=8 findings=0\n",
+   "out_sha256": "91076f4ce53b85b1624a5dd3bb3b1fc6ed4c202d05417e582db2563f55b102e0",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 310,
+ "reviewer_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498756291",
+ "v": 1
+}
