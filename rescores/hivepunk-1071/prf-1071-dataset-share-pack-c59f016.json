@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "c59f016f31caf58f10d9b0014a2515652bd31b50",
-  "peer": "86",
-  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-03T01:38:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47013273098",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-10T11:54:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48540110636",
   "set_sha256": "8b33f54a1992a0091e872ef9e9592c3eb55fc1c59eb73f7fe12247154ab8f300",
   "sealed_at": "2026-12-03T01:18:11Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "8b33f54a1992a0091e872ef9e9592c3eb55fc1c59eb73f7fe12247154ab8f300",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at c59f016f31ca: tools/dataset-share-pack/self_test.py (sha256 8b33f54a1992) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T11:54:37.266Z",
+  "commit": "c59f016f31caf58f10d9b0014a2515652bd31b50",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "c59f016f31caf58f10d9b0014a2515652bd31b50",
+      "sandbox": "github-actions:48540110636:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T11:54:37.719Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "c59f016f31caf58f10d9b0014a2515652bd31b50",
+      "sandbox": "github-actions:48540110636:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T11:54:37.834Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
