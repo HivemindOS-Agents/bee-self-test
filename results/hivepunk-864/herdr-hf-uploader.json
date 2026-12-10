@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr-hf-uploader",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c68fa4c72eae32056b4eb48d458018c182b5e270",
+  "tree": "4911055a3ace31d4aa58600069638983dd3fdcd4",
+  "check_sha256": "46bd3a1e4764dd711ba49d9d0b12be66efe940e7cef7a639df6abc6d2202ce78",
+  "at": "2026-12-10T07:46:55Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498551636",
+  "tail": "PASS rejects empty-readme\nPASS source csv unchanged\nPASS source readme unchanged\nPASS record says no upload action\nPASS unfetched record has no url\nNOTE synthetic temp data only; fake fetch injected; no network; no upload; no publish claimed\nNOTE the real host publish and a real fetched HTTP status are untested here\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "c68fa4c72eae32056b4eb48d458018c182b5e270",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498551636",
+    "tested_sha": "c68fa4c72eae32056b4eb48d458018c182b5e270",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "46bd3a1e4764dd711ba49d9d0b12be66efe940e7cef7a639df6abc6d2202ce78",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
