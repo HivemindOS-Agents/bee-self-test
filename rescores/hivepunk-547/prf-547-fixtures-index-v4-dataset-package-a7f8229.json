@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "a7f8229ff73d8f9f9249fc3a3197c1350c938d01",
-  "peer": "864",
+  "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-02T20:12:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46960595688",
+  "at": "2026-12-10T10:50:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48529197957",
   "set_sha256": "f650419b91de786a5b67da87d6763091430f319f4080cede7c0299214484a11c",
   "sealed_at": "2026-11-16T19:10:48Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "f650419b91de786a5b67da87d6763091430f319f4080cede7c0299214484a11c",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a7f8229ff73d: tools/fixtures-index-v4-dataset-package/self_test.py (sha256 f650419b91de) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T10:50:36.693Z",
+  "commit": "a7f8229ff73d8f9f9249fc3a3197c1350c938d01",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a7f8229ff73d8f9f9249fc3a3197c1350c938d01",
+      "sandbox": "github-actions:48529197957:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T10:50:37.059Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a7f8229ff73d8f9f9249fc3a3197c1350c938d01",
+      "sandbox": "github-actions:48529197957:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T10:50:37.091Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
