@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "tsv-file-profile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "fafbd12ac58c52e9caf89fed972d30e22adecafe",
-  "tree": "76b2bf34de93e2b99525cff1ec691b380f52a63f",
-  "check_sha256": "c755891de483374031e6f8110f853ba4965491d09bc1f6ec068f5d7f7c9eb54f",
-  "at": "2026-12-10T01:36:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48449743031",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tsv-file-profile/self_test.py\", line 74, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tsv-file-profile/self_test.py\", line 22, in main\n    assert p[\"ok\"] is True and p[\"total_cells\"] == 3 and p[\"empty_cell_count\"] == 1, p\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'kind': 'document', 'columns': ['a', 'b'], 'keys': ['a', 'b'], 'key_count': 2, 'column_count': 2, 'row_count': 1, 'total_entries': 1, 'total_cells': 3, 'blank_rows': 0, 'empty_cell_co",
+  "sha": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289",
+  "tree": "4a6da77d84e3b37c2e7b2ad3ccd608dc8e49158c",
+  "check_sha256": "43455b7e2dcd0b82147c4e18ed8594a66c80a9c05d8a28aa6be8ee72a951a522",
+  "at": "2026-12-10T01:53:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48452000274",
+  "tail": "        \"total_cells\": 1,\n        \"total_entries\": 1\n      }\n    }\n  ]\n}\nusage: tsv_file_profile.py [--format text|json] <tsv-file> [...]\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "fafbd12ac58c52e9caf89fed972d30e22adecafe",
+    "commit": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48449743031",
-    "tested_sha": "fafbd12ac58c52e9caf89fed972d30e22adecafe",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48452000274",
+    "tested_sha": "6c6c2fa8b537023385c1e91e3cf89bb57f82c289",
+    "check_from": "base",
     "base_sha": "361b130b5e47ab975d1274eb85fac70c51477a1d",
-    "check_sha256": "c755891de483374031e6f8110f853ba4965491d09bc1f6ec068f5d7f7c9eb54f",
+    "check_sha256": "43455b7e2dcd0b82147c4e18ed8594a66c80a9c05d8a28aa6be8ee72a951a522",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-10T01:51:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
