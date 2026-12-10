@@ -3,15 +3,15 @@
   "tool": "markdown-link-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "e369dfb58f4ee123c545979c74cb4ce28df3a61b",
-  "tree": "a186b74186b0cc6e31682e8eead1664ffc76d9f5",
+  "sha": "1f358c7a7e196f72c5fd2567afee08e035e5d380",
+  "tree": "f6ac091462b5f463268c6c133d34cbda6925f8a7",
   "check_sha256": "2456bd27a401acd0ab4dbb49af3f3d9d2f0c9345f4494d75f31d11b0e746f108",
-  "at": "2026-12-10T05:40:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48481271701",
+  "at": "2026-12-10T07:52:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48499353656",
   "tail": "ok   nonexistent root exits 2 with stderr error\nok   root that is a file exits 2\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "e369dfb58f4ee123c545979c74cb4ce28df3a61b",
+    "commit": "1f358c7a7e196f72c5fd2567afee08e035e5d380",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48481271701",
-    "tested_sha": "e369dfb58f4ee123c545979c74cb4ce28df3a61b",
-    "check_from": "same-change",
-    "base_sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48499353656",
+    "tested_sha": "1f358c7a7e196f72c5fd2567afee08e035e5d380",
+    "check_from": "base",
+    "base_sha": "e369dfb58f4ee123c545979c74cb4ce28df3a61b",
     "check_sha256": "2456bd27a401acd0ab4dbb49af3f3d9d2f0c9345f4494d75f31d11b0e746f108",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
-    "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
-    ],
+    "check_edited": false,
+    "base_check": "unchanged",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-10T05:55:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
