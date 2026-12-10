@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "hf-package-reconcile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "9bc96b7698b8cc1cc05a57597df01df87524b968",
-  "tree": "f42726a43ff0ae11ddcddcc166193bf297c6af45",
+  "sha": "b8bfe20a720783e535b1f682888df37ed1a7978d",
+  "tree": "39252ec96578ea1746d94b42268e73855d8c6f78",
   "check_sha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
-  "at": "2026-12-10T14:52:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48573161935",
-  "tail": "FAIL pass ok: got False want True\nFAIL pass all true: got [True, True, True, False, True] want [True, True, True, True, True]\nFAIL pass subset ok: got False want True\nFAIL pass 2 rows: got False want True\nFAIL cli exit 0: got 1 want 0\nFAIL cli prints 5 PASS: got 4 want 5\nFAIL cli no FAIL: got True want False\nself-test: 29 checks, 7 failed",
+  "at": "2026-12-10T15:25:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48580069768",
+  "tail": "offline=true\nself-test: 29 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "9bc96b7698b8cc1cc05a57597df01df87524b968",
+    "commit": "b8bfe20a720783e535b1f682888df37ed1a7978d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48573161935",
-    "tested_sha": "9bc96b7698b8cc1cc05a57597df01df87524b968",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48580069768",
+    "tested_sha": "b8bfe20a720783e535b1f682888df37ed1a7978d",
+    "check_from": "base",
     "base_sha": "f967b3946ce15e4c21c816edad309b4916c905ea",
     "check_sha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
     "check_edited": false,
-    "base_check": "not-run",
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-10T15:07:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
