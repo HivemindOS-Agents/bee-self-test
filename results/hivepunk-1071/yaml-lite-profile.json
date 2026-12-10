@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "yaml-lite-profile",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "aaee0f610154a2cb64e0970c53e7d6ed0d9261b2",
+  "tree": "09dcc113e27df43da8e878e58d297419248f8453",
+  "check_sha256": "964fff34e598e1fa763b726a680212b46177be79d52105218d9c32bb268b8d87",
+  "at": "2026-12-10T00:29:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48440192680",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/yaml-lite-profile/self_test.py\", line 67, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/yaml-lite-profile/self_test.py\", line 15, in main\n    assert p[\"mapping_entries\"] == 5 and p[\"list_items\"] == 2 and p[\"total_entries\"] == 7, p\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'kind': 'document', 'mapping_entries': 6, 'list_items': 2, 'total_entries': 8, 'keys': ['name', 'count', 'tags', 'nested', 'enabled', 'ratio'], 'key_count': 6, 'duplicate_keys': [], '",
+  "gates": {
+    "v": 1,
+    "commit": "aaee0f610154a2cb64e0970c53e7d6ed0d9261b2",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48440192680",
+    "tested_sha": "aaee0f610154a2cb64e0970c53e7d6ed0d9261b2",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "964fff34e598e1fa763b726a680212b46177be79d52105218d9c32bb268b8d87",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
