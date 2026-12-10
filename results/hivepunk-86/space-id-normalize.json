@@ -3,23 +3,17 @@
   "tool": "space-id-normalize",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "90b1bc568e889b7953160959e5fcb82f5eb424d9",
-  "tree": "fdfcf6ad168bab646458a117879e613ba855c11b",
-  "check_sha256": "3fff44a3382ba2d6fb602b8d64066c4de84bda292c92ff5c228ba00492b147c8",
-  "at": "2026-12-09T11:07:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48288059616",
-  "tail": "",
+  "sha": "81743c9f9052a0b38502bf59533c6b2c3d0313cd",
+  "tree": "9d2f2f097eb0621044bc5545a53a13a458fb0194",
+  "check_sha256": "076c56d3a85109a2cd15d6d1ad8f378e5ddf2637e84e9489d2fbdf2ece286caa",
+  "at": "2026-12-10T11:27:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48535490804",
+  "tail": "FAIL 60. CLI components exact exit0\nok 66. CLI bad flag exit2 empty stdout\nok 67. CLI empty arg exit2 empty stdout\nok 68. CLI whitespace arg exit2 empty stdout\nok 69. CLI one bad among good exit2 empty stdout\nok 70. CLI unicode arg exit2 empty stdout\nok 71. CLI overlong arg exit2 empty stdout\nok 72. CLI --space-id=value exit2 empty stdout\nFAILED: CLI components exact exit0",
   "gates": {
     "v": 1,
-    "commit": "90b1bc568e889b7953160959e5fcb82f5eb424d9",
+    "commit": "81743c9f9052a0b38502bf59533c6b2c3d0313cd",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/space-id-normalize/o/a.b.c",
-        "namedIn": "tools/space-id-normalize/self_test.py",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -30,12 +24,12 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48288059616",
-    "tested_sha": "90b1bc568e889b7953160959e5fcb82f5eb424d9",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48535490804",
+    "tested_sha": "81743c9f9052a0b38502bf59533c6b2c3d0313cd",
     "check_from": "none",
     "base_sha": "ee9ada0b25480a1bccea40645ae95831fc3c135f",
-    "check_sha256": "3fff44a3382ba2d6fb602b8d64066c4de84bda292c92ff5c228ba00492b147c8",
-    "check_edited": false,
+    "check_sha256": "076c56d3a85109a2cd15d6d1ad8f378e5ddf2637e84e9489d2fbdf2ece286caa",
+    "check_edited": true,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
@@ -47,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T11:37:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
