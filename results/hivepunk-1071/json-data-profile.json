@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "json-data-profile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
-  "tree": "c160e8d947ed04c43712e675463fe949fa54d73d",
-  "check_sha256": "c0203439e13d7ffe271c2074d7047aaebd10c25357efb3d0e828afa8a70243bb",
-  "at": "2026-12-10T06:04:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48484411572",
-  "tail": "  File \"./self_test.py\", line 38\n    for text in ('{\"a\":1,}', \"{'a':1}\", \"not json\", '{\"a\": [1,2}').\n                                                                   ^\nSyntaxError: invalid syntax",
+  "sha": "d048cd1a86220ab88684258c9b622ca1aa594097",
+  "tree": "265ff446b9764872458698491e13186a498a2a10",
+  "check_sha256": "92cbd8b8a11595faffde80eca9bae273d058b1973b2c9c4dd603fcbbaf843684",
+  "at": "2026-12-10T06:21:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48486617578",
+  "tail": "        \"top_level_type\": \"object\",\n        \"total_entries\": 8\n      }\n    }\n  ]\n}\nusage: json_data_profile.py [--format text|json] <json-file> [...]\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
+    "commit": "d048cd1a86220ab88684258c9b622ca1aa594097",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48484411572",
-    "tested_sha": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "c0203439e13d7ffe271c2074d7047aaebd10c25357efb3d0e828afa8a70243bb",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48486617578",
+    "tested_sha": "d048cd1a86220ab88684258c9b622ca1aa594097",
+    "check_from": "same-change",
+    "base_sha": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
+    "check_sha256": "92cbd8b8a11595faffde80eca9bae273d058b1973b2c9c4dd603fcbbaf843684",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "passed",
+    "signal": "loosened",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check also passes the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-10T06:19:54Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
