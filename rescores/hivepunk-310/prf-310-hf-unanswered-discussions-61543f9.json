@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "61543f91de1b650f37c3fd18d74ac56c082b2eee",
-  "peer": "86",
-  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-03T02:39:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47021443182",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-10T13:44:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48559557080",
   "set_sha256": "7c160acf4c3b64d1e414cfab2e85816fd43cfd6b9636186c34f634608dc1515c",
   "sealed_at": "2026-12-03T00:05:00Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "7c160acf4c3b64d1e414cfab2e85816fd43cfd6b9636186c34f634608dc1515c",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 61543f91de1b: tools/hf-unanswered-discussions/self_test.py (sha256 7c160acf4c3b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T13:44:14.744Z",
+  "commit": "61543f91de1b650f37c3fd18d74ac56c082b2eee",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "61543f91de1b650f37c3fd18d74ac56c082b2eee",
+      "sandbox": "github-actions:48559557080:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T13:44:15.071Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "61543f91de1b650f37c3fd18d74ac56c082b2eee",
+      "sandbox": "github-actions:48559557080:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T13:44:15.123Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
