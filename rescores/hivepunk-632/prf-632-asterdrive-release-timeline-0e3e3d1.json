@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
-  "peer": "667",
+  "peer": "86",
   "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-02T16:59:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46930374949",
+  "at": "2026-12-10T00:26:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48439709740",
   "set_sha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5",
   "sealed_at": "2026-12-02T13:53:29Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "5adfeb0898b1f4d8ca560feb4be76db3c00faa601e991e4d3418aceb676698a5",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0e3e3d1d72d5: tools/asterdrive-release-timeline/self_test.py (sha256 5adfeb0898b1) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T00:26:20.440Z",
+  "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
+      "sandbox": "github-actions:48439709740:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T00:26:21.011Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0e3e3d1d72d5efa7c19067c23216484acfb146df",
+      "sandbox": "github-actions:48439709740:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T00:26:21.035Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
