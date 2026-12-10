@@ -3,15 +3,15 @@
   "tool": "hf-mcp-spaces-inventory",
   "result": "success",
   "file": "self_test.py",
-  "sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
-  "tree": "0dfd53b7547bc7b0a09e988665054f84abf53331",
+  "sha": "5847974fd44f09b3965a8cf5873f24e81066d518",
+  "tree": "a516afaf99da41fba1b1a3315472eaef435d99e2",
   "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
-  "at": "2026-12-10T05:20:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420",
+  "at": "2026-12-10T07:48:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498825595",
   "tail": "error: refusing non-list page from https://huggingface.co/api/spaces?filter=mcp-server&limit=100\noffline=true\nself-test: 35 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
+    "commit": "5847974fd44f09b3965a8cf5873f24e81066d518",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420",
-    "tested_sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498825595",
+    "tested_sha": "5847974fd44f09b3965a8cf5873f24e81066d518",
     "check_from": "base",
-    "base_sha": "3c1fe7a90f0f4bb0e7c95b04a6780623729f465e",
+    "base_sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
     "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-10T05:35:13Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
