@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 23/24",
   "scorerCommit": "60e5060d974377089ed022474f6a8f224ce031f2",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-03T07:58:56Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47062421415",
+  "peer": "21",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2026-12-10T09:02:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48510414538",
   "set_sha256": "7778be6318d19f29ed8bb05c23bfd1f2c9721fa77fe1c852a29777e102fd1231",
   "sealed_at": "2026-12-03T07:34:37Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "7778be6318d19f29ed8bb05c23bfd1f2c9721fa77fe1c852a29777e102fd1231",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 60e5060d9743: tools/artifacts-manifest-check/self_test.py (sha256 7778be6318d1) comes to failed, 23/24 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-10T09:02:22.278Z",
+  "commit": "60e5060d974377089ed022474f6a8f224ce031f2",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "60e5060d974377089ed022474f6a8f224ce031f2",
+      "sandbox": "github-actions:48510414538:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T09:02:23.115Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 23/24"
+    },
+    {
+      "n": 2,
+      "commit": "60e5060d974377089ed022474f6a8f224ce031f2",
+      "sandbox": "github-actions:48510414538:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-10T09:02:23.148Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 23/24"
+    }
+  ]
 }
