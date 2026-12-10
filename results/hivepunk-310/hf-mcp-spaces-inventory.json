@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "hf-mcp-spaces-inventory",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3c1fe7a90f0f4bb0e7c95b04a6780623729f465e",
-  "tree": "9b7f041d3ae2938ef0f651a6f9e3572e0c08c7ff",
+  "sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
+  "tree": "0dfd53b7547bc7b0a09e988665054f84abf53331",
   "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
-  "at": "2026-12-10T04:47:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48474557082",
-  "tail": "error: refusing non-list page from https://huggingface.co/api/spaces?filter=mcp-server&limit=100\nFAIL inv stats: got {'entries_seen': 4, 'skipped_no_id': 1, 'duplicates_removed': 1} want {'entries_seen': 5, 'skipped_no_id': 1, 'duplicates_removed': 1}\nself-test: 35 checks, 1 failed",
+  "at": "2026-12-10T05:20:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420",
+  "tail": "error: refusing non-list page from https://huggingface.co/api/spaces?filter=mcp-server&limit=100\noffline=true\nself-test: 35 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "3c1fe7a90f0f4bb0e7c95b04a6780623729f465e",
+    "commit": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48474557082",
-    "tested_sha": "3c1fe7a90f0f4bb0e7c95b04a6780623729f465e",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48478717420",
+    "tested_sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
+    "check_from": "base",
+    "base_sha": "3c1fe7a90f0f4bb0e7c95b04a6780623729f465e",
     "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-10T05:02:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
