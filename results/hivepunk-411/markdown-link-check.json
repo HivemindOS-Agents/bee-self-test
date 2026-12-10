@@ -1,21 +1,21 @@
 {
   "repo": "hivepunk-411",
   "tool": "markdown-link-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
-  "tree": "6891ac8dc95548e29aa702849bbf2cb8acec246f",
-  "check_sha256": "6e70ef0c0607fa2b2159f06c7f00f30b28b9f7b6df1805716e34f7a0c4685df1",
-  "at": "2026-12-09T19:45:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48389586033",
-  "tail": "ok   missing --root exits 2\nok   missing --root with --out writes nothing\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 2\nSELF-TEST PASSED",
+  "sha": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+  "tree": "108683d9a6e147e873dbe09378b42a69edb23b51",
+  "check_sha256": "284cf1781641213e541ba3f842e730722a33114011d3409e08df5b47513002e3",
+  "at": "2026-12-10T05:07:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48477056227",
+  "tail": "FAIL inline links exact output, exit 1\nFAIL --out equals stdout and exits 1\nFAIL anchor check on this tree adds nothing\nFAIL clean tree exits 0 with empty output\nok   nonexistent root exits 2 with stderr error\nok   root that is a file exits 2\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST FAILED (8)",
   "gates": {
     "v": 1,
-    "commit": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+    "commit": "e5870a5127468e73dbdee5f7975867411ff20a6a",
     "refused": false,
     "d1": [
       {
-        "path": "tools/markdown-link-check/sub/pic.png",
+        "path": "tools/markdown-link-check/sub/c.md",
         "namedIn": "tools/markdown-link-check/self_test.py",
         "refuses": false
       }
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48389586033",
-    "tested_sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "6e70ef0c0607fa2b2159f06c7f00f30b28b9f7b6df1805716e34f7a0c4685df1",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48477056227",
+    "tested_sha": "e5870a5127468e73dbdee5f7975867411ff20a6a",
+    "check_from": "none",
+    "base_sha": "4e52728a4551ff9ca59bc551cef067cc490e71e9",
+    "check_sha256": "284cf1781641213e541ba3f842e730722a33114011d3409e08df5b47513002e3",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T20:00:19Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
