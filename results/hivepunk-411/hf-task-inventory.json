@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-task-inventory",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "a938c92070eeafbf20528613c22648d0bdb8331c",
+  "tree": "12f0f34220d4ccd7ba4db02364d4d336c2bc4571",
+  "check_sha256": "df75968790f9deb79dfaf15461f5fd07fbd8e5351d9562bbcce54a258f66b48d",
+  "at": "2026-12-10T14:18:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566100925",
+  "tail": "FAIL stdout equals exact expected JSONL\nFAIL non-task and deep-only folders ignored\nFAIL --out file equals exact expected JSONL\nFAIL --out inside task folder excluded from file_count\nok   nonexistent root exits 2 with stderr error, writes nothing\nok   root that is a file exits 2 writing nothing\nok   unwritable --out exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST FAILED (4)",
+  "gates": {
+    "v": 1,
+    "commit": "a938c92070eeafbf20528613c22648d0bdb8331c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566100925",
+    "tested_sha": "a938c92070eeafbf20528613c22648d0bdb8331c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "df75968790f9deb79dfaf15461f5fd07fbd8e5351d9562bbcce54a258f66b48d",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
