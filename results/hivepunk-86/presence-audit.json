@@ -1,35 +1,45 @@
 {
   "repo": "hivepunk-86",
   "tool": "presence-audit",
-  "result": "none",
-  "file": "none",
-  "sha": "a92ce329c5abc1ffee34bab9d379993de7da1eee",
-  "tree": "eb3317c6a1249f7c45c1417e00b33ff68c276fb9",
-  "check_sha256": null,
-  "at": "2026-12-10T04:05:24Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48469272674",
-  "tail": "",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f50184d7615a014cae066379b08255c6628b6347",
+  "tree": "72f66a921b26a63026c7860a72dbf4b579ce4e8a",
+  "check_sha256": "62a20ea5e824b59dfceb8435b01442283a97381e724f112096c3e37dc219bb7d",
+  "at": "2026-12-10T05:06:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48476976740",
+  "tail": "ok 6. CLI equals json.dumps sorted\nok 7. empty root library []\nok 8. empty root CLI [] exit0\nok 9. missing root CLI exit2 empty stdout\nok 10. file-as-root CLI exit2 empty stdout\nok 11. bad arg CLI exit2 empty stdout\nok 12. default root is parent tools dir\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "f50184d7615a014cae066379b08255c6628b6347",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48469272674",
-    "tested_sha": "a92ce329c5abc1ffee34bab9d379993de7da1eee",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48476976740",
+    "tested_sha": "f50184d7615a014cae066379b08255c6628b6347",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": null,
+    "check_sha256": "62a20ea5e824b59dfceb8435b01442283a97381e724f112096c3e37dc219bb7d",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run ended none"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
-  "runtime_required": "none",
-  "runtime_ran": "none",
-  "runtime_verdict": "matches",
-  "verdict": "none",
-  "verdict_at": "2026-12-10T04:35:12Z",
-  "verdict_by": "hivemindos"
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }
