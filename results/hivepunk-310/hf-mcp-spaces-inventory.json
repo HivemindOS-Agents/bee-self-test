@@ -3,23 +3,17 @@
   "tool": "hf-mcp-spaces-inventory",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5847974fd44f09b3965a8cf5873f24e81066d518",
-  "tree": "a516afaf99da41fba1b1a3315472eaef435d99e2",
-  "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
-  "at": "2026-12-10T07:48:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498825595",
-  "tail": "error: refusing non-list page from https://huggingface.co/api/spaces?filter=mcp-server&limit=100\noffline=true\nself-test: 35 checks, all passed\nSELFTEST PASS",
+  "sha": "840bc825510b3ec765d6f8287c8c51e920c826d2",
+  "tree": "129a19ed447b7c92bad654e04b6fe3a05c987150",
+  "check_sha256": "c85b545d1f8b1ec0929740e9218a839ff61771798579177bc0dd86ffdab8c278",
+  "at": "2026-12-10T11:07:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48532015625",
+  "tail": "error: --package-out needs --fetch-date YYYY-MM-DD\nerror: refusing non-list page from https://huggingface.co/api/spaces?filter=mcp-server&limit=100\noffline=true\nself-test: 51 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "5847974fd44f09b3965a8cf5873f24e81066d518",
+    "commit": "840bc825510b3ec765d6f8287c8c51e920c826d2",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/hf-mcp-spaces-inventory/hf-mcp-spaces-inventory/1.0",
-        "namedIn": "tools/hf-mcp-spaces-inventory/README.md",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -30,23 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498825595",
-    "tested_sha": "5847974fd44f09b3965a8cf5873f24e81066d518",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48532015625",
+    "tested_sha": "840bc825510b3ec765d6f8287c8c51e920c826d2",
     "check_from": "base",
-    "base_sha": "7215dae574abfc4ed40921b7c3c8470ed107ca79",
-    "check_sha256": "09cd48f8e47bc8875e0e4f9d1fcab926d2e26060e08b86af438252e409e3eeb6",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "5847974fd44f09b3965a8cf5873f24e81066d518",
+    "check_sha256": "c85b545d1f8b1ec0929740e9218a839ff61771798579177bc0dd86ffdab8c278",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-10T08:04:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
