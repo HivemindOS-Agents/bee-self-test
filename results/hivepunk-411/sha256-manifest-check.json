@@ -3,15 +3,15 @@
   "tool": "sha256-manifest-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "f2a55f2acef1938bf4e85960ffa0547cef920e84",
-  "tree": "36cc2af0ec9f62dc846a6ad57fcd401a2c940077",
+  "sha": "bce1f379412e07c59b1c6618a981e60f31c0a73e",
+  "tree": "51622baec66ab2b619d26ee1a8b885571099afd2",
   "check_sha256": "70f8db5d6b33310991b6774f3fc1a346c887b0a88aa76cb3e1e0de8623f3762c",
-  "at": "2026-12-10T01:51:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48451788946",
+  "at": "2026-12-10T10:03:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48520964639",
   "tail": "ok   malformed manifest (extra key) exits 2, empty stdout\nok   malformed manifest (escaping path) exits 2, empty stdout\nok   malformed manifest (duplicate) exits 2, empty stdout\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "f2a55f2acef1938bf4e85960ffa0547cef920e84",
+    "commit": "bce1f379412e07c59b1c6618a981e60f31c0a73e",
     "refused": false,
     "d1": [
       {
@@ -35,25 +35,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48451788946",
-    "tested_sha": "f2a55f2acef1938bf4e85960ffa0547cef920e84",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48520964639",
+    "tested_sha": "bce1f379412e07c59b1c6618a981e60f31c0a73e",
     "check_from": "base",
-    "base_sha": "9efe295c83fba0baab78d9cceb3aba14e269767f",
+    "base_sha": "f2a55f2acef1938bf4e85960ffa0547cef920e84",
     "check_sha256": "70f8db5d6b33310991b6774f3fc1a346c887b0a88aa76cb3e1e0de8623f3762c",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-10T02:06:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
