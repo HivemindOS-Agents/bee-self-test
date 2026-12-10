@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "opp-632-462",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "b3067b71163da342f4188ae6b4cd7a510f3f4dde",
-  "tree": "5f96aea23ec13277de1d2d34c4b95e6b69279646",
+  "sha": "58266124162dd0459857e264b921a385d5ed487b",
+  "tree": "1af88fcbeeef6e52774a8a7b848cb81a7599e9c8",
   "check_sha256": "b959872c6dd43cf8d050b7cec8d72caf90a657f788c7128e987ffa7661d76c1d",
-  "at": "2026-12-10T16:30:43Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48593562051",
-  "tail": "Traceback (most recent call last):\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 345, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/decoder.py\", line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\njson.decoder.JSONDecodeError: Expecting ',' delimiter: line 28 column 3 (char 5463)",
+  "at": "2026-12-10T16:47:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48597113650",
+  "tail": "PASS unknown_profile_id_raises\nPASS cli_validate_exit0\nPASS cli_json_exit0\nPASS cli_score_exit0\nPASS cli_invalid_exit1\nPASS cli_no_args_exit2\nPASS cli_missing_exit2\nself_test: 20 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "b3067b71163da342f4188ae6b4cd7a510f3f4dde",
+    "commit": "58266124162dd0459857e264b921a385d5ed487b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48593562051",
-    "tested_sha": "b3067b71163da342f4188ae6b4cd7a510f3f4dde",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48597113650",
+    "tested_sha": "58266124162dd0459857e264b921a385d5ed487b",
+    "check_from": "base",
+    "base_sha": "b3067b71163da342f4188ae6b4cd7a510f3f4dde",
     "check_sha256": "b959872c6dd43cf8d050b7cec8d72caf90a657f788c7128e987ffa7661d76c1d",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-10T16:45:48Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
