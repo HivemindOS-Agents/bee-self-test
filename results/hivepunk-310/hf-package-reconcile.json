@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "hf-package-reconcile",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "f967b3946ce15e4c21c816edad309b4916c905ea",
+  "tree": "ee2457e8ee15226759cbe8adb47e134f4997adea",
+  "check_sha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
+  "at": "2026-12-10T14:20:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566574618",
+  "tail": "  File \"./reconcile.py\", line 281\n    &nbsp;   run(\"manifest\", check_manifest, pkgdir, manifest)\n    ^\nSyntaxError: invalid syntax",
+  "gates": {
+    "v": 1,
+    "commit": "f967b3946ce15e4c21c816edad309b4916c905ea",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566574618",
+    "tested_sha": "f967b3946ce15e4c21c816edad309b4916c905ea",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "331ed55caed5a54e1c14cf3963dbb80702bc7cfa5591e8468770b496c4bae924",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
