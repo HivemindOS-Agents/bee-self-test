@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "opp-632-447",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "afe0313f386291fa0f5f120ea0d64ad591b58376",
-  "tree": "3682c259be73a422c34df27618c1791c3108ae3a",
-  "check_sha256": "6e99ce39de27da972a88692c05030219ef41155646524f586f89bd9ab34dc30e",
-  "at": "2026-12-09T20:04:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48393247681",
-  "tail": "PASS missing_and_partial\nPASS two_modules_distinguished\nPASS distinct_entries_not_repeated_terms\nPASS exact_ids\nPASS cli_files_and_errors\nPASS docs\nFAIL t_app_page: AssertionError('entry split on closing tags missing')\nself_test: 8 check(s), 1 failed",
+  "sha": "2382e9d8c9341e22bc481dd98d6e0aed80592132",
+  "tree": "a5259bf21c6d5e214ac1413e156f025d35e0d9d4",
+  "check_sha256": "1966b592a9dd6d911ac37eb300ccf339d5f5c8826413036381b31629e4d8ed52",
+  "at": "2026-12-10T08:12:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48502409050",
+  "tail": "PASS indexed\nPASS missing_and_partial\nPASS two_modules_distinguished\nPASS distinct_entries_not_repeated_terms\nPASS exact_ids\nPASS cli_files_and_errors\nPASS docs\nself_test: 7 check(s), 0 failed",
   "gates": {
     "v": 1,
-    "commit": "afe0313f386291fa0f5f120ea0d64ad591b58376",
+    "commit": "2382e9d8c9341e22bc481dd98d6e0aed80592132",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48393247681",
-    "tested_sha": "afe0313f386291fa0f5f120ea0d64ad591b58376",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48502409050",
+    "tested_sha": "2382e9d8c9341e22bc481dd98d6e0aed80592132",
+    "check_from": "base",
     "base_sha": "f2a745edb084195ecf2d1c3c1ddb16aaf6001965",
-    "check_sha256": "6e99ce39de27da972a88692c05030219ef41155646524f586f89bd9ab34dc30e",
-    "check_edited": true,
-    "base_check": "not-run",
+    "check_sha256": "1966b592a9dd6d911ac37eb300ccf339d5f5c8826413036381b31629e4d8ed52",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T20:18:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
