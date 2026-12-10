@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "json-data-profile",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
+  "tree": "c160e8d947ed04c43712e675463fe949fa54d73d",
+  "check_sha256": "c0203439e13d7ffe271c2074d7047aaebd10c25357efb3d0e828afa8a70243bb",
+  "at": "2026-12-10T06:04:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48484411572",
+  "tail": "  File \"./self_test.py\", line 38\n    for text in ('{\"a\":1,}', \"{'a':1}\", \"not json\", '{\"a\": [1,2}').\n                                                                   ^\nSyntaxError: invalid syntax",
+  "gates": {
+    "v": 1,
+    "commit": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48484411572",
+    "tested_sha": "3913f2c2d70c99682bc09fa3a8c1bdbf64b22e08",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "c0203439e13d7ffe271c2074d7047aaebd10c25357efb3d0e828afa8a70243bb",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
