@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "text-json-reconcile-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+  "tree": "b96c9d0a8b2321e8979225f76154e8d9ba6d743c",
+  "check_sha256": "e627f0e132c21f49d50fd0fce5ea572d9fc9f4a4586be576a4be6872f87ee0f1",
+  "at": "2026-12-10T21:56:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48656843221",
+  "tail": "offline=true\nself-test: 70 checks, all passed\nSELFTEST PASS",
+  "gates": {
+    "v": 1,
+    "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/text-json-reconcile-check/hf-package-reconcile/reconcile.py",
+        "namedIn": "tools/text-json-reconcile-check/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48656843221",
+    "tested_sha": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "e627f0e132c21f49d50fd0fce5ea572d9fc9f4a4586be576a4be6872f87ee0f1",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
