@@ -1,0 +1,28 @@
+{
+ "app": "1071-slate-csv-profile",
+ "app_hash": "20a48a2769f88e2f2b072bb1d080a1f63862460e46bdcbe1814c8313b644ae23",
+ "at": "2026-12-10T07:48:48Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "db172ffea5cd7feedcb919cc76cfc584843749b2",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "ok: input.csv lines=3 records=2 columns=3 duplicates=0\n",
+   "out_sha256": "6f65ff0adb5c2f1d3b87b4461d691c317c2d27da2c78350077935dd7e5787581",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/jqnatividad/qsv"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 228,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48498756902",
+ "v": 1
+}
