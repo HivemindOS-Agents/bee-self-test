@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "duration-parse",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "05363e57c6398bc02986536c400199b2211daea6",
+  "tree": "d0a8a3244f2677ecd3ff3691d2bb3c49a8adf1b3",
+  "check_sha256": "fb4af0454ae96d8a5c81f58225f80ff4826fce56edd4109fe28b6cdf490a856e",
+  "at": "2026-12-11T09:47:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48757368076",
+  "tail": "FAIL cli_multi_text :: (2, '', 'usage: duration_parse.py [-h] [--json] durations [durations ...]\\nduration_parse.py: error: unrecognized arguments: -PT15M\\n')\nFAIL cli_json_negative_fractional :: (2, '', 'usage: duration_parse.py [-h] [--json] durations [durations ...]\\nduration_parse.py: error: the following arguments are required: durations\\n')\nPASS cli_invalid_exit2_'bogus'\nPASS cli_invalid_exit2_''\nPASS cli_mixed_invalid_exit2_no_partial\nPASS cli_json_invalid_exit2\nPASS cli_no_args_exit2\nPASS cli_unknown_flag_exit2\nPASS cli_help_exit0\nself_test: 2 failure(s)",
+  "gates": {
+    "v": 1,
+    "commit": "05363e57c6398bc02986536c400199b2211daea6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48757368076",
+    "tested_sha": "05363e57c6398bc02986536c400199b2211daea6",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "fb4af0454ae96d8a5c81f58225f80ff4826fce56edd4109fe28b6cdf490a856e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
