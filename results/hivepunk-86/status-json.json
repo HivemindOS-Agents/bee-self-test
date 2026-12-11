@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "status-json",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "62d75ce90d3cd38b36d3db692f65933465d2cd2b",
+  "tree": "d82ad3048f288825fa4d28e38f74b0b7a13cc992",
+  "check_sha256": "f76b40e46f7f507cdf5d048dd8dca462eb5726ccc64669206d5b3d2efbdfca8f",
+  "at": "2026-12-11T10:50:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48767363141",
+  "tail": "ok 48. bad args ['--json=x'] exit2 empty stdout\nok 49. bad args ['--strict=x', '/tmp/tmpgzlw_u7r/good'] exit2 empty stdout\nok 50. bad args ['--run-self-tests=x'] exit2 empty stdout\nok 51. bad args ['--timeout=0', '--json', '/tmp/tmpgzlw_u7r/good'] exit2 empty stdout\nok 52. bad args ['--timeout', '--json'] exit2 empty stdout\nok 53. bad args ['/tmp/tmpgzlw_u7r/good', 'extra'] exit2 empty stdout\nok 54. bad args ['--json', '/tmp/tmpgzlw_u7r/good', 'extra'] exit2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "62d75ce90d3cd38b36d3db692f65933465d2cd2b",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48767363141",
+    "tested_sha": "62d75ce90d3cd38b36d3db692f65933465d2cd2b",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f76b40e46f7f507cdf5d048dd8dca462eb5726ccc64669206d5b3d2efbdfca8f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
