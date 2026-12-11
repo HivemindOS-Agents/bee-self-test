@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "markdown-link-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "b28a3b85621272259be8d4d21f6da65c43607faf",
+  "tree": "f0910e47a326bb74421cdf270cfb3e54af11135c",
+  "check_sha256": "c81a78575f3f112882e99db4733f4dedda4f5304fe4528765b3a7991648062c2",
+  "at": "2026-12-11T12:59:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48787485149",
+  "tail": "PASS: passing-links\nFAIL: exception IndexError('list index out of range')\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "b28a3b85621272259be8d4d21f6da65c43607faf",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48787485149",
+    "tested_sha": "b28a3b85621272259be8d4d21f6da65c43607faf",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "c81a78575f3f112882e99db4733f4dedda4f5304fe4528765b3a7991648062c2",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
