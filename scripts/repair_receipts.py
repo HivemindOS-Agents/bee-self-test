@@ -176,9 +176,12 @@ def side_problems(suffix, rec, base):
     return p
 
 
-def judge_close_problem(r, judgement_of, reopened, stopped_keys=()):
+def judge_close_problem(r, judgement_of, reopened, stopped_keys=(), records=lambda lo, hi: []):
     """R3's judge part (guard 340): a step close whose step's own judge failed or has no file, and no reopen beside it. A
-    backfilled receipt of a close before guard 340 existed records it as it was (GUARD_340_FROM)."""
+    backfilled receipt of a close before guard 340 existed records it as it was (GUARD_340_FROM). A build step's close
+    with no judgement file that rests on a passing runner record is judged, read as guard 340 reads it
+    (repair_rules._receipt_findings: BUILD_PLAYS and runner_judged over `records`, this repository's runner records of
+    the agent); Hive's reply of 11 Dec 2026, HC-1: 28 such closes were counted here and nowhere else."""
     if (r.get("close") or {}).get("kind") not in STEP_CLOSES or reopened:
         return None
     if r.get("backfilled") and closed_at(r) is not None and closed_at(r) < GUARD_340_FROM:
@@ -188,6 +191,9 @@ def judge_close_problem(r, judgement_of, reopened, stopped_keys=()):
         return None
     ok, why = repair_rules.may_close(r["close"]["closedBy"], judgement_of)
     if ok:
+        return None
+    play = str(r.get("artifact") or str(r.get("repairKind") or "").split(":", 1)[-1])
+    if why == "closed_without_judge" and play in repair_rules.BUILD_PLAYS and repair_rules.runner_judged(r["close"]["closedBy"], closed_at(r), records):
         return None
     said = "whose own judge failed" if why == "closed_on_failed_judge" else "with no judgement file"
     return f"R3 closed on a step {said} ({key[:80]}), and no .reopen.json beside it (guard 340)"
@@ -412,7 +418,7 @@ def closed_at(r):
         return None
 
 
-def read_receipts(repo, now, report, since=None):
+def read_receipts(repo, now, report, since=None, records=lambda lo, hi: []):
     """Its repairs/ folder. This check owns the receipts (<repair>--e<k>.json), their rechecks, and the host's reopens,
     relabels and recheck corrections beside them; an honest-failure row (<repair>--e<k>.honest-failure.json) is
     kept_rules.py's, and is left to it. since (--judge-days): a problem of a receipt, or of a file beside it, whose
@@ -464,7 +470,7 @@ def read_receipts(repo, now, report, since=None):
         si.default_used(f"{os.path.basename(os.path.normpath(repo))} work/", "absent from this clone: R3's judge part (guard 340) is not read")
     for base, r in receipts.items():
         if judgement_of is not None and isinstance(r.get("close"), dict):
-            line = judge_close_problem(r, judgement_of, bool(side.get(base, {}).get(".reopen.json")), judgement_of.stopped)
+            line = judge_close_problem(r, judgement_of, bool(side.get(base, {}).get(".reopen.json")), judgement_of.stopped, records)
             if line:
                 put(base, [f"{base}.json: {line}"])
     for name in sorted(os.listdir(folder)):
@@ -497,7 +503,8 @@ def check_agent(repo, now, health_dir=None, since=None):
     report = {"agent": n, "receipts": 0, "byCloseKind": {k: 0 for k in CLOSE_KINDS}, "rechecks": {"held": 0, "recurred": 0, "due": 0},
               "lessons": {"lines": 0, "byBucket": {}, "unrouted": []}, "problems": [], "watchdog": {"noRepair": [], "contradictions": []},
               "stops": [], "unread": []}
-    read_receipts(repo, now, report, since)
+    # The runner records of this agent in this clone's own history, as repair_rules.py detect reads them (guard 340).
+    read_receipts(repo, now, report, since, repair_rules.RunnerRecords(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), n).around)
     failures, text, path = [], None, os.path.join(repo, "LESSONS.md")
     if not os.path.exists(path):
         report["unread"].append("LESSONS.md")
@@ -702,6 +709,18 @@ def self_test():
     got = read_receipts(os.path.join(rules, "hivepunk-1071"), ts("2026-11-30T15:00:00Z"), blank())
     if r3(got) != ["rp-1071-s-build-tool--e1.json", "rp-1071-s-publish-dataset--e3.json", "rp-1071-s-research--e1.json"] or sum("no judgement file" in p for p in got["problems"]) != 1:
         bad.append(f"340: 1071's three step closes: got {got['problems']}")
+    # HC-1 (Hive's reply, 11 Dec 2026): a build step's close with no judgement file whose runner record passed is judged,
+    # as guard 340 reads it; 28 such closes were counted here and nowhere else. The record must pass and be the build's.
+    build = os.path.join(rules, "hivepunk-1071")
+    at = ts("2026-11-29T18:08:36.451Z")
+    run = lambda result, when=at: (lambda lo, hi: [{"at": repair_rules.stamp(when), "result": result}] if lo <= when <= hi else [])
+    r3s = lambda records: sorted(p.split(":")[0] for p in read_receipts(build, ts("2026-11-30T15:00:00Z"), blank(), None, records)["problems"] if " R3 " in p)
+    if r3s(run("success")) != ["rp-1071-s-publish-dataset--e3.json", "rp-1071-s-research--e1.json"]:
+        bad.append(f"HC-1: a passing runner record judges the build close: got {r3s(run('success'))}")
+    if r3s(run("failure")) != r3(got):
+        bad.append(f"HC-1: a failed runner record judges nothing: got {r3s(run('failure'))}")
+    if r3s(run("success", at + datetime.timedelta(days=1))) != r3(got):
+        bad.append("HC-1: a passing record a day after the close judges nothing")
     root = tempfile.mkdtemp(prefix="repair-receipts-")
     try:
         copy = os.path.join(root, "hivepunk-1071")
