@@ -169,6 +169,10 @@ always fails the run; a check with no lifecycle there is enforced; one that is o
 the run until its decide-by date, and then fails the run unless the host records a decision (enforce, retired, or
 one extend with a reason). It blocks the dev's merge and tells the team; it never stops an agent. The same script's
 lint fails any workflow here that swallows a check's failure or uses an action by a tag instead of a commit SHA.
+The verdict also lists every failing and every report-only check, by its id, in the run's summary: GitHub shows only
+10 annotations a step. Its `history` fails a `shadow.json` change that moves an enforced check back with no decision
+line, and from 11 Dec 2026 one that drops or rewrites a recorded enforce (a retired line after it stops a check) or
+adds an entry whose reason does not name its check (`tests/test_live_gate.py`).
 
 A workflow that is never scheduled and has not run in 14 days says `(manual-only)` in its name, and is never
 counted as observed (`scripts/workflow_age.py`).

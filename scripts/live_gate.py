@@ -23,9 +23,14 @@ It is a CI rule: it fails a workflow run, which blocks the dev's merge and tells
     python3 scripts/live_gate.py run ID -- COMMAND...    # run a live check; its output as it comes, its exit recorded
     python3 scripts/live_gate.py unread ID WHAT          # an input of check ID could not be read
     python3 scripts/live_gate.py verdict [--shadow shadow.json] [--today YYYY-MM-DD]
+                                                         # also appends every failing and report-only check, each by its
+                                                         # id, to $GITHUB_STEP_SUMMARY when it is set (HC-1, 11 Dec 2026:
+                                                         # GitHub shows 10 annotations a step, and runs had 13 failing)
     python3 scripts/live_gate.py lint WORKFLOW.yml...    # see below
     python3 scripts/live_gate.py history [--since ISO]   # every shadow.json change since then: an enforced check moved
-                                                         # back to report-only must add a decision line (P-12 guard)
+                                                         # back to report-only must add a decision line (P-12 guard);
+                                                         # from 11 Dec 2026 (HC-1) a recorded enforce is never dropped,
+                                                         # and a new entry's every reason names its check
     python3 scripts/live_gate.py --self-test
 
 The record is $LIVE_GATE, else $RUNNER_TEMP/live-gate.jsonl. `run` exits 0 itself, so the live steps after it still say
@@ -140,6 +145,35 @@ def verdict(entries, shadow, today):
     return fails, reports
 
 
+def summary_text(fails, reports, job=None):
+    """Markdown for $GITHUB_STEP_SUMMARY: every failing check and every report-only one, each on its own numbered line.
+    HC-1 (11 Dec 2026, an outside review): GitHub shows at most 10 annotations a step, and the host-checks runs of 17:23
+    and 23:33 UTC 10 Dec had 13 failing checks, so three were named nowhere a reader looks. The summary has no cap."""
+    head = f"## Live gate{f' ({job})' if job else ''}: {len(fails)} failing, {len(reports)} report-only"
+    out = [head, ""]
+    if fails:
+        out += [f"Failing ({len(fails)}), each blocks the run:", ""]
+        out += [f"{n}. {line}" for n, line in enumerate(fails, 1)]
+    else:
+        out.append("Failing: none.")
+    out.append("")
+    if reports:
+        out += [f"Report-only ({len(reports)}), each until its date in shadow.json:", ""]
+        out += [f"{n}. {line}" for n, line in enumerate(reports, 1)]
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def write_summary(fails, reports, path=None, job=None):
+    """Append the summary to $GITHUB_STEP_SUMMARY (or path); nothing when neither is set."""
+    path = path or os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return False
+    with open(path, "a", encoding="utf-8") as out:
+        out.write(summary_text(fails, reports, job if job is not None else os.environ.get("GITHUB_JOB")))
+    return True
+
+
 def read_ledger(path):
     if not os.path.exists(path):
         return []
@@ -217,13 +251,85 @@ def demoted(old_shadow, old_workflow, new_shadow):
     return out
 
 
+# HC-1 (11 Dec 2026, an outside review), two more rules on every shadow.json change from KEEP_FROM on:
+#   - a recorded enforce is never dropped: each enforce decision line in the old file stays, word for word, in the new
+#     one (the P-12 rule above let one go when a decision line was added beside it). To stop an enforced check, add a
+#     retired line after the enforce, with its reason.
+#   - a new entry names its check: every decision line on an entry the old file did not have gives a reason that names
+#     the check, by its id or its designator ("guard 197", "HB-065", "B-08r1", "R3"), so a parked check can be found.
+KEEP_FROM = "2026-12-11T00:00:00Z"
+DESIGNATOR_WORDS = ("guard", "guards", "rule", "rules", "row", "rows", "id")
+
+
+def designator(cid):
+    """The short name a check goes by: its leading words that carry a number ("guard 197", "guards 329 340", "HB-067 G",
+    "B-08r1", "ID 17 AU-10", "R3"); the whole id when it starts with none ("watchdog D-checks")."""
+    words, out = str(cid).split(), []
+    for i, w in enumerate(words):
+        if any(ch.isdigit() for ch in w):
+            out.append(w)
+        elif not out and w.lower() in DESIGNATOR_WORDS and i + 1 < len(words) and any(ch.isdigit() for ch in words[i + 1]):
+            out.append(w)
+        elif out and re.fullmatch(r"[A-Z]", w):
+            out.append(w)
+            break
+        else:
+            break
+    return " ".join(out) if out else str(cid)
+
+
+def names_check(reason, cid):
+    """True when a reason names the check: its whole id, or its designator as words of their own."""
+    text = str(reason or "")
+    if str(cid) in text:
+        return True
+    return bool(re.search(r"(?<![\w-])" + re.escape(designator(cid)) + r"(?![\w-])", text, re.I))
+
+
+def entries(shadow):
+    """{id: entry} over checks and rules: both carry decision lines."""
+    out = {}
+    for kind in ("checks", "rules"):
+        for e in shadow.get(kind) or []:
+            if isinstance(e, dict) and e.get("id"):
+                out[f"{kind[:-1]} {e['id']}" if kind == "rules" else e["id"]] = e
+    return out
+
+
+def kept_and_named(old_shadow, new_shadow):
+    """[(id, why)] for each HC-1 rule a change breaks: an enforce line dropped, or a new entry's reason that does not
+    name its check."""
+    old, new, out = entries(old_shadow), entries(new_shadow), []
+    for key, entry in sorted(old.items()):
+        cid = key[5:] if key.startswith("rule ") else key
+        now = (new.get(key) or {}).get("decisions") or []
+        for d in entry.get("decisions") or []:
+            if isinstance(d, dict) and d.get("decision") == "enforce" and d not in now:
+                out.append((cid, f"its recorded enforce of {d.get('at') or 'no date'} was dropped or rewritten: an enforce is never "
+                                 "taken out; to stop the check, add a retired line after it with its reason"))
+    for key, entry in sorted(new.items()):
+        if key in old:
+            continue
+        cid = key[5:] if key.startswith("rule ") else key
+        for d in entry.get("decisions") or []:
+            if isinstance(d, dict) and not names_check(d.get("reason"), cid):
+                out.append((cid, f"a new entry whose {d.get('decision') or 'decision'} reason does not name the check "
+                                 f"(its id, or {designator(cid)!r})"))
+    return out
+
+
+def change_problems(old_shadow, old_workflow, new_shadow, keep=True):
+    """Every problem of one shadow.json change: P-12's demotion rule, and with keep the HC-1 rules."""
+    return demoted(old_shadow, old_workflow, new_shadow) + (kept_and_named(old_shadow, new_shadow) if keep else [])
+
+
 def demote_fixtures(folder=DEMOTE_FIXTURES):
     """Every case of fixtures/live-gate-demote: [(name, problem)] for each one that does not come out as it says."""
     load = lambda name: json.load(open(os.path.join(folder, name), encoding="utf-8"))
     old, wf = load("old-shadow.json"), open(os.path.join(folder, "old-host-checks.yml"), encoding="utf-8").read()
     bad = []
     for case in load("cases.json")["cases"]:
-        got = [cid for cid, _ in demoted(old, wf, load(case["new"]))]
+        got = sorted({cid for cid, _ in change_problems(old, wf, load(case["new"]))})
         if got != case["fails"]:
             bad.append((case["new"], f"got {got}, want {case['fails']} ({case['why']})"))
     return bad, len(load("cases.json")["cases"])
@@ -237,11 +343,18 @@ def git_show(rev_path, cwd):
 
 
 def history(since=HISTORY_FROM, cwd=None):
-    """[(commit, id, why)] over every commit since `since` that changed shadow.json, each against its parent."""
+    """[(commit, id, why)] over every commit since `since` that changed shadow.json, each against its parent. The HC-1
+    rules hold for a commit made on or after KEEP_FROM; P-12's for every one."""
     cwd = cwd or os.path.join(HERE, "..")
-    revs = subprocess.run(["git", "log", f"--since={since}", "--format=%H", "--", "shadow.json"], cwd=cwd, capture_output=True, text=True, check=True).stdout.split()
+    log = subprocess.run(["git", "log", f"--since={since}", "--format=%H %cI", "--", "shadow.json"], cwd=cwd, capture_output=True, text=True, check=True).stdout
+    revs = [line.split(" ", 1) for line in log.splitlines() if line.strip()]
+    keep_from = datetime.datetime.fromisoformat(KEEP_FROM.replace("Z", "+00:00"))
     out = []
-    for rev in revs:
+    for rev, when in revs:
+        try:
+            keep = datetime.datetime.fromisoformat(when.strip()) >= keep_from
+        except ValueError:
+            keep = True
         old_text, new_text = git_show(f"{rev}^:shadow.json", cwd), git_show(f"{rev}:shadow.json", cwd)
         if old_text is None or new_text is None:
             continue
@@ -251,11 +364,11 @@ def history(since=HISTORY_FROM, cwd=None):
             out.append((rev[:10], "shadow.json", "does not parse"))
             continue
         wf = git_show(f"{rev}^:.github/workflows/host-checks.yml", cwd) or ""
-        out += [(rev[:10], cid, why) for cid, why in demoted(old, wf, new)]
+        out += [(rev[:10], cid, why) for cid, why in change_problems(old, wf, new, keep)]
     return out, len(revs)
 
 
-SELF_TEST_CASES = 24
+SELF_TEST_CASES = 32
 
 
 def self_test():
@@ -318,6 +431,16 @@ def self_test():
     problems, _ = lint_text("f.yml", "          python3 scripts/verify_claims.py x || true  # lint-allowed:\n")
     if len(problems) != 1:
         bad.append(f"lint: lint-allowed with no reason is not allowed: {problems}")
+    # HC-1: the step summary names every failing check, past GitHub's 10 annotations a step.
+    many = [f"guard {n}: exit 1, and shadow.json records enforce" for n in range(401, 414)]
+    text = summary_text(many, ["B-36r goal lint: exit 1, report-only until 2026-12-18"], "fixtures")
+    if sum(1 for line in text.splitlines() if re.match(r"\d+\. guard 4\d\d: ", line)) != 13 or "13 failing, 1 report-only" not in text:
+        bad.append(f"summary: 13 failing checks must be 13 numbered lines: {text}")
+    for cid, want in [("guard 197 progress stalls and siblings", "guard 197"), ("guards 329 340 repair_rules closes", "guards 329 340"),
+                      ("HB-067 B repeat_guard", "HB-067 B"), ("B-08r1 commit_gates sweep", "B-08r1"), ("R3", "R3"),
+                      ("ID 17 AU-10 anchor_senders", "ID 17 AU-10"), ("watchdog D-checks", "watchdog D-checks")]:
+        if designator(cid) != want:
+            bad.append(f"designator of {cid!r}: got {designator(cid)!r}, want {want!r}")
     demote_bad, demote_cases = demote_fixtures()
     bad += [f"shadow.json guard, {name}: {why}" for name, why in demote_bad]
     total = SELF_TEST_CASES + demote_cases
@@ -360,6 +483,7 @@ def main(argv):
             print(f"::warning title=report-only::{line}")
         for line in fails:
             print(f"::error title=live gate::{line}")
+        write_summary(fails, reports)
         print(f"live gate: {len(fails)} failing, {len(reports)} report-only (each with its date in shadow.json)")
         return 1 if fails else 0
     if argv[:1] == ["history"]:
@@ -367,7 +491,8 @@ def main(argv):
         found, read = history(since)
         for rev, cid, why in found:
             print(f"::error title=shadow.json guard::{rev}: {cid}: {why}")
-        print(f"shadow.json guard: {read} change(s) since {since}, {len(found)} enforced check(s) moved back with no decision line")
+        print(f"shadow.json guard: {read} change(s) since {since}, {len(found)} problem(s): an enforced check moved back with no decision "
+              f"line, or from {KEEP_FROM[:10]} a recorded enforce dropped or a new entry's reason that does not name its check")
         return 1 if found else 0
     if argv[:1] == ["lint"] and len(argv) > 1:
         problems, recorded = [], []

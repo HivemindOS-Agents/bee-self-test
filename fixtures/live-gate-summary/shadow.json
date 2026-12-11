@@ -1,0 +1,434 @@
+{
+ "about": "HC-1 (11 Dec 2026): the live gate's record and shadow.json as they stood for host-checks run 48673447123 (23:33 UTC 10 Dec 2026): 13 failing (11 enforced, guards 197 and 280 unlisted), 18 report-only, 3 passing. tests/test_live_gate.py runs `live_gate.py verdict` on them and reads $GITHUB_STEP_SUMMARY.",
+ "checks": [
+  {
+   "id": "HB-060 opportunities_hb060",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-060 opportunities_hb060: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-063 rule_stops 24-hour rule",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-063 rule_stops 24-hour rule: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-058 first_pass_replay",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-058 first_pass_replay: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "guard 422 repair_heal ages",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "guard 422 repair_heal ages: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-067 B repeat_guard",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-067 B repeat_guard: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-068 write-landed detector",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-068 write-landed detector: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "guards 324 343 lesson_sweep",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "guards 324 343 lesson_sweep: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-067 G done_paths",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-067 G done_paths: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "HB-067 C link_registry",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "HB-067 C link_registry: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "guard 356 build_first lesson validators",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "guard 356 build_first lesson validators: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "guard 281 repo layout",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-30",
+    "decideBy": "2026-12-07",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-07",
+     "by": "fixture",
+     "reason": "guard 281 repo layout: 0 on three runs"
+    }
+   ]
+  },
+  {
+   "id": "B-02r step records",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-08r1 commit_gates sweep",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-22r minimum skills",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-24r2 judge test",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-36r goal lint",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-38r1 opportunities_two_authors",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-15",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-64b locked_core",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-22",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-73r readers inventory",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "HB-065 repair_receipts",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "HB-071 security_hygiene",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "HB-100 play_sync",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-19",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "Q198 lesson_lines hold words",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 196 progress-only commits",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-14",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 281 repo layout, report-level",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-14",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 421 repair_heal queue",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-15",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 453 original_assertion",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 454 repair_heal closes",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "rule 3 commit_gates fixed claims",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-14",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "B-13r rescore write-back",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "HB-067 A rule_lifecycle",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 353 build_first playbooks",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-04",
+    "decideBy": "2026-12-10",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  }
+ ]
+}

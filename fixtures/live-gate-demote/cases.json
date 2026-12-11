@@ -1,5 +1,5 @@
 {
- "about": "Guard (P-12, 7 Dec 2026): a shadow.json change that moves an enforced check (a final enforce decision, or a live step in host-checks.yml with no lifecycle) to report-only fails unless the change adds a decision line to it: decision, at, by and reason, each non-empty. scripts/live_gate.py --self-test reads every case; old-shadow.json and old-host-checks.yml are the state before.",
+ "about": "Guard (P-12, 7 Dec 2026): a shadow.json change that moves an enforced check (a final enforce decision, or a live step in host-checks.yml with no lifecycle) to report-only fails unless the change adds a decision line to it: decision, at, by and reason, each non-empty. scripts/live_gate.py --self-test reads every case; old-shadow.json and old-host-checks.yml are the state before. HC-1 (11 Dec 2026): a recorded enforce line is never dropped or rewritten (a retired line after it stops a check), and every decision line on a new entry gives a reason that names its check (its id or designator).",
  "cases": [
   {
    "new": "enforce-dropped-no-line.json",
@@ -24,8 +24,10 @@
   },
   {
    "new": "enforce-dropped-with-line.json",
-   "fails": [],
-   "why": "its decision line says when, who and why"
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "HC-1 (11 Dec 2026): a decision line beside it no longer lets a recorded enforce go; an extend after an enforce is not a way back"
   },
   {
    "new": "retired-with-line.json",
@@ -48,6 +50,39 @@
    "new": "unchanged.json",
    "fails": [],
    "why": "nothing changed"
+  },
+  {
+   "new": "new-entry-reason-named.json",
+   "fails": [],
+   "why": "an unlisted check parked report-only with a decision line whose reason names it (guard 412)"
+  },
+  {
+   "new": "new-entry-reason-unnamed.json",
+   "fails": [
+    "guard 412 fixture_pins"
+   ],
+   "why": "a new entry whose reason does not name the check it parks"
+  },
+  {
+   "new": "new-entry-reason-names-another.json",
+   "fails": [
+    "guard 412 fixture_pins"
+   ],
+   "why": "guard 41 and guard 4121 are other checks: the designator matches as a whole word"
+  },
+  {
+   "new": "enforce-rewritten.json",
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "an enforce line is kept word for word; a correction is a new line"
+  },
+  {
+   "new": "enforce-entry-removed.json",
+   "fails": [
+    "HB-062 health_hb062"
+   ],
+   "why": "taking the entry out takes its enforce record with it"
   }
  ]
 }

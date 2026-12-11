@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "id": "HB-062 health_hb062",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-11-21",
+    "decideBy": "2026-12-05",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "enforce",
+     "at": "2026-12-04",
+     "by": "agent",
+     "reason": "0 for 3 days"
+    }
+   ]
+  },
+  {
+   "id": "B-38r1 opportunities_two_authors",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-01",
+    "decideBy": "2026-12-08",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": []
+  },
+  {
+   "id": "guard 412 fixture_pins",
+   "lifecycle": {
+    "stage": "report-only",
+    "since": "2026-12-11",
+    "decideBy": "2026-12-18",
+    "check": "x",
+    "metric": "y"
+   },
+   "decisions": [
+    {
+     "decision": "extend",
+     "at": "2026-12-11",
+     "decideBy": "2026-12-18",
+     "by": "agent",
+     "reason": "guard 41 fails on one pin; guard 4121 too"
+    }
+   ]
+  }
+ ]
+}
