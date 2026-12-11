@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "trailing-whitespace-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "6e8ae7650c97db30f525cd951edbf7f11aacfd04",
+  "tree": "58dbe237a0b99e2fdc3fb9de21e63fc2c5220ab4",
+  "check_sha256": "3e23120406c2602eeee6d3baa2b0c8b66c760b15078fab46cce257a48c5b4370",
+  "at": "2026-12-11T13:32:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48792909130",
+  "tail": "FAIL: findings-found {'tool': 'trailing-whitespace-lint', 'file': 'a.txt', 'strict': False, 'valid': False, 'finding_count': 3, 'findings': [{'file': 'a.txt', 'line': 2, 'column': 4, 'count': 2, 'text\nPASS: sample-file\nPASS: cli-clean-strict\nPASS: cli-findings-nonstrict-exit0\nPASS: cli-findings-strict-json\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "6e8ae7650c97db30f525cd951edbf7f11aacfd04",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48792909130",
+    "tested_sha": "6e8ae7650c97db30f525cd951edbf7f11aacfd04",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "3e23120406c2602eeee6d3baa2b0c8b66c760b15078fab46cce257a48c5b4370",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
