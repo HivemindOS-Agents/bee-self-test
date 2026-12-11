@@ -43,14 +43,19 @@ def lint(text):
 
 
 def lessons_unvalidated(text, now):
-    """Each "3rd time running" line older than 48 h that names no validator commit."""
+    """Each "3rd time running" line older than 48 h that names no validator commit. The line's own time is the last
+    "YYYY-MM-DD HH:MM UTC" before its "time running" field: a Reason can quote an older time of its own (HC-1, 11 Dec
+    2026: 632's lesson of 10 Dec 04:04 UTC quotes "its split record 2026-12-08 01:48 UTC", and was read as 64 h old at
+    the runs of 17:23 and 23:33 UTC that day, 13 and 19 h after it was written)."""
     out = []
     for line in (text or "").replace("\r", "").split("\n"):
-        if not THIRD.search(line) or VALIDATOR.search(line):
+        third = THIRD.search(line)
+        if not third or VALIDATOR.search(line):
             continue
-        m = WHEN.search(line)
-        if not m:
+        stamps = list(WHEN.finditer(line[:third.start()])) or list(WHEN.finditer(line))
+        if not stamps:
             continue
+        m = stamps[-1]
         at = datetime.datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}:{m.group(3)}:00+00:00")
         if now - at > datetime.timedelta(hours=48):
             out.append(line.strip())
@@ -109,7 +114,16 @@ def self_test():
     ok = len(found) == 1 and "2026-11-28" in found[0]
     failed += not ok
     print(f"{'ok' if ok else 'FAIL'}: guard 356 a 3rd-time lesson older than 48 h with no validator ({len(found)} found, want 1)")
-    total = len(cases) + 1
+    # HC-1: 632's LESSONS.md line 14 at 0a79e0c108 (10 Dec 2026), read at 23:33 UTC that day: its Reason quotes an older
+    # time, and the line's own time (04:04 UTC) is the one before "3rd time running". 19 h old: not yet a finding.
+    quoted = ("- Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/mt-code-line-stats/ "
+              "took its 4 steps (its split record 2026-12-08 01:48 UTC): a further step on it is refused, its own work or an item's. "
+              "· 2026-12-10 04:04 UTC · 3rd time running · source: record-v1 its log at 2026-12-10T04:04Z · sha 361173dc")
+    at_run = datetime.datetime(2026, 12, 10, 23, 33, tzinfo=datetime.timezone.utc)
+    ok2 = lessons_unvalidated(quoted, at_run) == [] and len(lessons_unvalidated(quoted, at_run + datetime.timedelta(hours=29))) == 1
+    failed += not ok2
+    print(f"{'ok' if ok2 else 'FAIL'}: guard 356 a lesson's age is its own time, not a time its Reason quotes (none at 19 h, one at 48 h)")
+    total = len(cases) + 2
     print(f"build first self-test: {total - failed} of {total} passed")
     return 1 if failed else 0
 
