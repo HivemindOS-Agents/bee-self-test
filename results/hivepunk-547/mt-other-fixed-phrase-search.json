@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "mt-other-fixed-phrase-search",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "be295986e9e327125981944d5cba036d4f13269f",
+  "tree": "fc00a4d63ec1f1e62643095bee41d35a4f50a53d",
+  "check_sha256": "93beb43d13ad0e07ba263bf27db1d1aa6d12465ff5f87324d1afd9d89dddd29d",
+  "at": "2026-12-11T11:07:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48770080564",
+  "tail": "FAIL: multiword-phrase [{'file': 'a.txt', 'line': 1, 'column': 5, 'text': 'The Quick Brown fox'}, {'file': 'a.txt', 'line': 5, 'column': 3, 'text': 'a quick brown, again quick brown'}, {'file': 'a.txt\nPASS: readme-usage-untested\nPASS: cli-multiword\nPASS: cli-json\nPASS: cli-csv\nPASS: cli-case-sensitive\nPASS: cli-exit-1-none\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "be295986e9e327125981944d5cba036d4f13269f",
+    "refused": false,
+    "d1": [],
+    "d5": [
+      {
+        "path": "tools/mt-other-fixed-phrase-search/self_test.py",
+        "line": 27,
+        "name": "a"
+      }
+    ],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48770080564",
+    "tested_sha": "be295986e9e327125981944d5cba036d4f13269f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "93beb43d13ad0e07ba263bf27db1d1aa6d12465ff5f87324d1afd9d89dddd29d",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
