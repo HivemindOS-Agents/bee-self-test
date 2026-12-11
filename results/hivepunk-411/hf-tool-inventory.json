@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-tool-inventory",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+  "tree": "f0f156f853ee9125a07f13f0bacb935b2ff0abc4",
+  "check_sha256": "e815dfa8b6c8ee765c93772a2c74d14e2ef3074daccefb0b381f256842b46d5b",
+  "at": "2026-12-11T21:34:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48880483789",
+  "tail": "ok   missing root exits 2\nok   root not a directory exits 2\nok   stray file in tools/ ignored\nFAIL README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST FAILED (1)",
+  "gates": {
+    "v": 1,
+    "commit": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/hf-tool-inventory/data/tools.jsonl",
+        "namedIn": "tools/hf-tool-inventory/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48880483789",
+    "tested_sha": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e815dfa8b6c8ee765c93772a2c74d14e2ef3074daccefb0b381f256842b46d5b",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
