@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "gleam-version-guard",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "a5f00a25d15bb1fd46c50111d40c4692f8c0f3ff",
-  "tree": "f94b3f219f61d4d01eba6a00cbca77ff8f818e43",
+  "sha": "b12bd10ed05843f26bfcf964ce00761cbd26a2ad",
+  "tree": "bb84e38b3caf11d9c99eae59f06421419bb65409",
   "check_sha256": "e710002f0fa664d55089e57584e7f82c997c0d541bb5e3ba15fe5a975ad6df90",
-  "at": "2026-12-11T00:21:48Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48680818994",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/gleam-version-guard/self_test.py\", line 73, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/gleam-version-guard/self_test.py\", line 46, in main\n    assert p[\"kind\"] == \"invalid\" and p[\"findings\"] == [\"invalid TOML\"], (text, p)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('[package]\\nversion = 1.0\\n', {'kind': 'document', 'name': None, 'version': None, 'is_zero_major': False, 'blocked_candidate': False, 'findings': ['missing version'], 'codes': ['missi",
+  "at": "2026-12-11T00:37:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48683200851",
+  "tail": "      },\n      \"errors\": [],\n      \"path\": \"/tmp/tmp34yswp0p/gleam.toml\"\n    }\n  ]\n}\nusage: gleam_version_guard.py [--format text|json] <gleam.toml> [...]\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "a5f00a25d15bb1fd46c50111d40c4692f8c0f3ff",
+    "commit": "b12bd10ed05843f26bfcf964ce00761cbd26a2ad",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48680818994",
-    "tested_sha": "a5f00a25d15bb1fd46c50111d40c4692f8c0f3ff",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48683200851",
+    "tested_sha": "b12bd10ed05843f26bfcf964ce00761cbd26a2ad",
+    "check_from": "base",
+    "base_sha": "a5f00a25d15bb1fd46c50111d40c4692f8c0f3ff",
     "check_sha256": "e710002f0fa664d55089e57584e7f82c997c0d541bb5e3ba15fe5a975ad6df90",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-11T00:36:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
