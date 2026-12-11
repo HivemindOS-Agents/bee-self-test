@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "qwen-backlog-check",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34",
-  "tree": "5e94f97ba69965251ade1c46c279250a8df2765f",
-  "check_sha256": "efa7a1e15ac2d2ec462d011842cdbbe4dbe78cbb583066e24d1b4cbd27a6c8bf",
-  "at": "2026-12-07T15:35:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855905504",
-  "tail": "offline=true\nSELFTEST PASS",
+  "sha": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+  "tree": "35bee2cdb0e64f71158bcb770d79996986b0108a",
+  "check_sha256": "5b82bbaaaf8d480858bb14ae6bfbc8dc5e94f1e28321e84d108e7d2da47d288c",
+  "at": "2026-12-11T01:11:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48687969714",
+  "tail": "Traceback (most recent call last):\n                                              ~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 788, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpvo90a97e/missingcol.json'",
   "gates": {
     "v": 1,
-    "commit": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34",
+    "commit": "0d144ca957d6291a2f1e23391177be9aee4190b3",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47855905504",
-    "tested_sha": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34",
-    "check_from": "base",
-    "base_sha": "1899d5774481b11a75671d8d2e801357e78a4ddf",
-    "check_sha256": "efa7a1e15ac2d2ec462d011842cdbbe4dbe78cbb583066e24d1b4cbd27a6c8bf",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48687969714",
+    "tested_sha": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+    "check_from": "none",
+    "base_sha": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34",
+    "check_sha256": "5b82bbaaaf8d480858bb14ae6bfbc8dc5e94f1e28321e84d108e7d2da47d288c",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-07T15:51:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
