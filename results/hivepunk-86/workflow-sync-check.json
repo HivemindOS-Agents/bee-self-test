@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "workflow-sync-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "d93840d10432e3a2f63f4cbfef403a69110da99e",
+  "tree": "e8d19a4817ffbe2f1caa07f768213f46f40ae513",
+  "check_sha256": "d67809c0c75f64b79c083ad750d3dd2f5896260a70387f15e40abef12e5d4cba",
+  "at": "2026-12-11T03:00:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48702483954",
+  "tail": "ok 17. library sync refuses missing source\nok 18. bad args ['--bogus'] exit2 empty stdout\nok 19. bad args ['--source'] exit2 empty stdout\nok 20. bad args ['--source='] exit2 empty stdout\nok 21. bad args ['--dest'] exit2 empty stdout\nok 22. bad args ['--sync=x'] exit2 empty stdout\nok 23. plain mode missing source exit1 not crash\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "d93840d10432e3a2f63f4cbfef403a69110da99e",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48702483954",
+    "tested_sha": "d93840d10432e3a2f63f4cbfef403a69110da99e",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "d67809c0c75f64b79c083ad750d3dd2f5896260a70387f15e40abef12e5d4cba",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
