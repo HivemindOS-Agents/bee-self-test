@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-jsonl-normalize",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f2ed20099f222bd8229aa4632c87532d46a18b49",
+  "tree": "69e66caec55909e64f3a511476c762eece38c9e0",
+  "check_sha256": "62f8598913f1ec4de4a4138916ea6895f0545901dde46fe02097e154ca22164c",
+  "at": "2026-12-11T06:58:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48732476011",
+  "tail": "ok   unwritable --out exits 2 with no stdout\nok   malformed leaves pre-existing --out untouched\nok   schema.json matches row shape\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "f2ed20099f222bd8229aa4632c87532d46a18b49",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48732476011",
+    "tested_sha": "f2ed20099f222bd8229aa4632c87532d46a18b49",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "62f8598913f1ec4de4a4138916ea6895f0545901dde46fe02097e154ca22164c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
