@@ -74,6 +74,12 @@
           "decideBy": "2026-12-10",
           "by": "agent, on Liam's 'do it ALL' (30 Nov 2026 update pass, the overdue host-checks decisions)",
           "reason": "Its numbers on 30 Nov 19:40 UTC: 41 problems in 5 agents. 40 are guard 346's H3, a RELEASED repair with no receipt, and the cause is the host's: receipts were written only for endings noted since HB-065 shipped, so repairs released 12-21 Nov never got one, and an episode that opened and was released inside one check-in (547's build-tool, 29 Nov) was never seen to end. hivemindos 45d706d82b fixes both (core agentRepairsEnded reads that case; repair-receipts.ts writes a backfilled receipt for every RELEASED row with none, 4 a run, also from the daily sweep so 86 and 667, paused for funds, get theirs; repairs/ is in guard 127's health class); it waits on the agents Worker release. The 41st is R5 on 1071's pay-outside e1, escalated 29 Nov 16:00 with no receiver and removed 30 Nov 17:04: a written receipt is never edited, so the check now judges receipt-level problems over --judge-days 7 like rule_stops, repeat_guard and done_paths, and it is history from 7 Dec; the receiver fix itself is hivemindos dae7703b66 (HB-065 H1). H2 no longer reads a failure written after the health file itself (1071's 18:56 failure against its 17:04 file). Extended once to 10 Dec: enforce then if H3 is 0 after the release's backfill."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-11",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "HB-065's extend of 30 Nov set its condition: enforce if H3 (a RELEASED repair with no receipt) is 0 after the release's backfill. H3 is 0 on the six runs read, 7 to 10 Dec. It is still red: at 23:33 UTC 10 Dec (48673447123) 196 receipts, 32 problems in 5 agents. 28 are 'R3 closed on a step with no judgement file (guard 340)', every one a build-tool close (1071 9, 86 8, 547 5, 632 4, 667 2): the class guard 340's own check (guards 329 340 repair_rules closes, enforced 4 Dec, exit 0 on the same receipts) stopped counting on 4 Dec, because a build close is judged by the self-test runner's record (repair_rules.py runner_judged), which repair_receipts.py judge_close_problem does not read yet. 4 are R2, a fixed-verified receipt that links no runner run or rescore (547 nomad-release-checker, 632 aeon-skill-schedule-checker and attribution-docs-check, 86 space-id-normalize), and its watchdog list holds one contradiction (1071's tools/mt-data-csv-profile/csv_profile.py not committed while its repair is RELEASED). Enforced on its recorded condition, its one extend spent: it blocks until repair_receipts.py reads a build close's runner record as repair_rules.py does and the four R2 receipts and the contradiction are fixed."
         }
       ]
     },
@@ -530,7 +536,14 @@
         "check": "every rescore recorded in rescores/ over 2 hours old is in its bundle's peer field, keyed on the bundle id",
         "metric": "rescores not written back per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-11",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "B-13r passed (exit 0) on the five host-checks runs since 8 Dec 19:05 UTC (48137824580, 48344671574, 48412453661, 48603535180, 48673447123); at 23:33 UTC 10 Dec it read 0 of 771 rescores missing from their bundle's peer field, over 1,331 bundles. Its one failure of the last six runs, 47908773593 (20:13 UTC 7 Dec), was 3 of 688: 86's hex2rgb, issue-triage-selftest-check and run-log-index rescores of 17:41 to 17:58 UTC 7 Dec, in their bundles by the next run read. A rescore not written back now blocks the merge."
+        }
+      ]
     },
     {
       "id": "HB-087 launch_fix_guards",
@@ -568,7 +581,15 @@
         "check": "B headers and security.txt on three pages, C main's ruleset on bee-self-test and bee-scouts, D no internal host or home path in the agents' trees",
         "metric": "missing headers, unprotected branches and internal hosts per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-11",
+          "decideBy": "2026-12-18",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "HB-071 fails on D alone, the same six lines on the four runs read, 9 and 10 Dec (48344671574 to 48673447123): 'localhost:3000' in 547's tools/opp-547-2002-artifact-link-lint (app/index.html:37, app/self_test.py:27, 30 and 33, data/sample_problems.csv:3) and 'localhost:8080' in 632's tools/opendesign-models-dev-632/self_test.py:60. Each is a test input of a link or config checker (the link lint's placeholder-URL example; a provider config's api field in a validator test), not an internal host the agent leaked; D's pattern counts localhost:<port> anywhere in a tree. B (headers and security.txt) and C (main's rules on bee-self-test and bee-scouts) printed no problem on those runs. Extended once to 18 Dec: enforce then if D reads 0 after it tells a tool's test inputs (self_test.py, tests/, data/, fixtures/) from the rest for localhost:<port> only, keeping .internal hosts and home paths everywhere; otherwise enforce with the six lines changed in the agents' trees, or retire D's localhost part with its reason."
+        }
+      ]
     },
     {
       "id": "B-08r1 commit_gates sweep",
@@ -581,7 +602,15 @@
         "check": "D1, D5 and D22 on every tool folder changed in 24 h, every folder on Mondays; the runner pre-gate refuses on D1 already",
         "metric": "D1, D5 and D22 findings per run, and D1 hits on tools whose latest run passed (false refusals)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-11",
+          "decideBy": "2026-12-18",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "B-08r1 failed on all six runs read, 7 to 10 Dec: 18 to 20 findings a run. At 23:33 UTC 10 Dec (48673447123) 19, in 36 tool folders: 4 D1, 15 D22, no D5. The 4 D1 are the metric's false refusals: '100.00/100.00' and '57.00/75.00' in 632's tools/opp-632-462/self_test.py are expected output, not files (its self-test passed at 17:02 and 17:20 UTC 10 Dec), and 'sub/c.md' (547 artifact-link-lint) and 'sub/d.pyi' (632 py-outline-632) are files those self-tests write into a temp folder. Of the 15 D22, 8 are in notes the host wrote for a step it stopped or did not commit (titles 'stopped-on-host-folder-step-cap', 'not-committed-by-the-host'), 6 are 1071 notes naming a folder cut short, 'tools/mt-data-/' for tools/mt-data-csv-profile/, and 1 (1071's oak-release-check/ini_profile.py, from a Built note) reads as a real miss. Enforcing now would block on false refusals. Extended once to 18 Dec: enforce then if D1 no longer reads a self-test's strings or temp files as committed paths, D22 skips the host's notes of a stopped step, and the runs after that read 0; otherwise enforce or retire it on the numbers then."
+        }
+      ]
     },
     {
       "id": "B-43r outside_bodies",
@@ -893,6 +922,27 @@
       ]
     },
     {
+      "id": "guard 197 progress stalls and siblings",
+      "script": "scripts/progress_log.py --guard 197 --org",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-11",
+        "decideBy": "2026-12-18",
+        "check": "guard 197 (row 63): on every hivepunk-* and agent-* repository in the org's listing, an open progress file (- open: yes) whose tool has not changed since its newest line, with no 'Flagged tools/<tool>/' receipt though the day receipts reach past the flag's due time (stalled), and a sibling tools/ folder made while a tool's progress file was open (sibling)",
+        "metric": "stalled and sibling findings per run (10 Dec 23:33 UTC: 1, hivepunk-547's progress/agent-memory-lint-fixtures.md, open since its 22:06 UTC 8 Dec line). Record enforce when three host-checks runs in a row read 0: the host has written the Flagged receipt for that tool or closed the file, and no new stall went past its due time unflagged"
+      },
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-11",
+          "decideBy": "2026-12-18",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "Guard 197 ran enforced with no entry here and failed on all four runs read from 9 Dec 16:05 to 10 Dec 23:33 UTC (48344671574, 48412453661, 48603535180, 48673447123; it passed on 7 and 8 Dec), on one finding, the #547 stall: hivepunk-547's progress/agent-memory-lint-fixtures.md is open, its newest line (2026-12-08 22:06 UTC, building) had no change to tools/agent-memory-lint-fixtures/ by its due time 2026-12-09 00:16 UTC, the agent went on working (81 receipts to 2026-12-10 15:26 UTC), and no Flagged receipt was written. Still open at 12:30 UTC 11 Dec. The flag is the host's to write, so the fault is the host's, not the agent's. Parked report-only once, to 18 Dec; this line is its one extend: on 18 Dec enforce or retired."
+        }
+      ]
+    },
+    {
       "id": "guard 281 repo layout",
       "script": "scripts/repo_layout.py --scope enforced",
       "owner": "bee-self-test host-checks",
@@ -924,6 +974,27 @@
         "metric": "report-level findings per run. 30 Nov: 62 (86 and 667 15 each, the five agent-* repositories 23, 547 6 and 632 3 older tools without a self-test); decide whether agent-* repositories get the row 117 writer"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 280 eval_seal",
+      "script": "scripts/eval_seal.py --check rescores lift",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-11",
+        "decideBy": "2026-12-25",
+        "check": "guard 280 (row 116): every re-run (rescores/<repo>/<bundle>.json) and lift run dated 2026-11-30 or later was sealed before it ran (a 64-hex set_sha256 and a sealed_at before its own at), graded mechanically, with its spend",
+        "metric": "records dated 2026-11-30 or later that fail per run (0 to 9 Dec 21:44 UTC; 9 at 17:23 UTC 10 Dec, 50 at 23:33 UTC, 164 at main dd7c959 12:16 UTC 11 Dec, every one UNABLE, 'the run did not finish', with set_sha256 and sealed_at null). Record enforce when eval_seal.py --check rescores lift exits 0 on three host-checks runs in a row: rescore.yml's record step writes the seal on a re-run that did not finish too (RS-1), and each of those records carries the set_sha256 and sealed_at its proof bundle held before the run, never a seal made after it"
+      },
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-11",
+          "decideBy": "2026-12-25",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "Guard 280 ran enforced with no entry here. It passed on every run read to 9 Dec 21:44 UTC and failed from 10 Dec 17:23 UTC (48603535180: 9 records; 48673447123: 50): rescore records dated 30 Nov or later without set_sha256 or sealed_at, every one an UNABLE re-run that did not finish (observed 'the run did not finish', scorerCommit null), dated 10 and 11 Dec. rescore.yml's record step takes both fields from verify_claims.py's setSha256 and sealedAt, and writes null when the verify step left no result. The fix is that writer (RS-1), not this check. Parked report-only once, to 25 Dec, while RS-1 lands and those records are sealed from their bundles; this line is its one extend: on 25 Dec enforce or retired."
+        }
+      ]
     },
     {
       "id": "guards 324 343 lesson_sweep",
@@ -1627,6 +1698,12 @@
           "decideBy": "2026-12-10",
           "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
           "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), is itself in shadow until 8 Dec and red on every run (Done build notes with no tools/ change). R3 is decided from that check's numbers two days after HB-067 G's own decision."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-11",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), was decided enforce on 7 Dec, so from then a Done build note with no tools/ change in its step blocks the merge. HB-067 G is red on every run read since, 7 to 10 Dec; at 23:33 UTC 10 Dec (48673447123) it judged 369 Done build notes of the last 7 days failing (632 250, 547 87, 1071 29, 667 2, 86 1). R3's extend of 4 Dec decides it from that check's numbers after HB-067 G's own decision; that decision is enforce, so R3 is enforced through it. Its other words (\"fixed\" or \"passes\" in a note's body) are matched by no check, which is why the rule map keeps it 'in part'."
         }
       ]
     },
@@ -1666,6 +1743,12 @@
           "decideBy": "2026-12-10",
           "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
           "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), is itself in shadow until 8 Dec and red on every run (notes naming a tools/ folder their commit lacks). R6 is decided from that check's numbers two days after HB-067 G's own decision."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-11",
+          "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
+          "reason": "Its lifecycle check, scripts/done_paths.py (HB-067 G), was decided enforce on 7 Dec, so from then a Done build note naming a tools/ folder its commit lacks blocks the merge. HB-067 G is red on every run read since, 7 to 10 Dec; at 23:33 UTC 10 Dec (48673447123) it judged 369 Done build notes of the last 7 days failing (632 250, 547 87, 1071 29, 667 2, 86 1). R6's extend of 4 Dec decides it from that check's numbers after HB-067 G's own decision; that decision is enforce, so R6 is enforced through it. Its other words (a step line that claims a file under other words than the host matches) are matched by no check, which is why the rule map keeps it 'in part'."
         }
       ]
     },
