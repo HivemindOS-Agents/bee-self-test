@@ -3,15 +3,15 @@
   "tool": "hf-upload-asis",
   "result": "success",
   "file": "self_test.py",
-  "sha": "fcaced6ad8994efd56448e3731f22ffa916a2c9c",
-  "tree": "c19b29a8d8238f1cd2f4c4809a31032257848ca6",
+  "sha": "000c0d3b808c724a2bc3730f6eb35e6019b20d0a",
+  "tree": "1f5f42d5fe6e06ae68d89d33fc4f85dfc5e54bf9",
   "check_sha256": "19dfad72053f34dba8191dfa4d678b9b9b84090f198285d13862108bd99ce518",
-  "at": "2026-12-11T09:56:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48758875549",
+  "at": "2026-12-11T12:05:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48779001451",
   "tail": "PASS record_inside_source helper\nPASS record-out inside source exit2\nPASS record refusal source identical\nPASS fetch-only+live refused exit2\nPASS missing README refused exit2\nNOTE synthetic temp files and local mock server only; no real network, token, upload or publish claimed\nNOTE real source folder and real live HTTP status are untested here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "fcaced6ad8994efd56448e3731f22ffa916a2c9c",
+    "commit": "000c0d3b808c724a2bc3730f6eb35e6019b20d0a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48758875549",
-    "tested_sha": "fcaced6ad8994efd56448e3731f22ffa916a2c9c",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48779001451",
+    "tested_sha": "000c0d3b808c724a2bc3730f6eb35e6019b20d0a",
     "check_from": "base",
-    "base_sha": "b93278c43206f5f957e6a1086f5c15f265b515b4",
+    "base_sha": "fcaced6ad8994efd56448e3731f22ffa916a2c9c",
     "check_sha256": "19dfad72053f34dba8191dfa4d678b9b9b84090f198285d13862108bd99ce518",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-11T10:11:42Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
