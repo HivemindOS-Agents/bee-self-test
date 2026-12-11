@@ -3,15 +3,15 @@
   "tool": "blank-run-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "ba7ef3bf0c7000e1ea1ad5a7b9ee80b637b40b78",
-  "tree": "338626f392e2ccd73482b690c02d3427890f13ef",
+  "sha": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
+  "tree": "130519f6bacfd17c49ca00341c4da7ce4e644236",
   "check_sha256": "5680bb3b31db1b77dcb3f8e014570aa8156524c76583fb1a0b9f5f24f1ccc656",
-  "at": "2026-12-11T19:45:04Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48861412750",
+  "at": "2026-12-11T20:18:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48867302694",
   "tail": "FAIL: findings-second-run {'tool': 'blank-run-lint', 'file': 'two.txt', 'strict': False, 'valid': False, 'allow_all': False, 'max_blank': 2, 'finding_count': 1, 'findings': [{'file': 'two.txt', 'line'\nPASS: cli-custom-max-1\nPASS: cli-custom-max-3\nPASS: cli-starts-blank-strict\nPASS: cli-negative-max-blank\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "ba7ef3bf0c7000e1ea1ad5a7b9ee80b637b40b78",
+    "commit": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48861412750",
-    "tested_sha": "ba7ef3bf0c7000e1ea1ad5a7b9ee80b637b40b78",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48867302694",
+    "tested_sha": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
     "check_from": "none",
     "base_sha": "292546f8178dcc6789d8af9e8ca1db7ea7ce5869",
     "check_sha256": "5680bb3b31db1b77dcb3f8e014570aa8156524c76583fb1a0b9f5f24f1ccc656",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-11T19:59:47Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
