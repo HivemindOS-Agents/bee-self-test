@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "failure-diff",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "71d0b1328a472f07f977e253862d41c8ec83baf5",
+  "tree": "8a24c31751d6717cdc50f3b499a949d7edcc573c",
+  "check_sha256": "fd3ce5940e3481fc9d33b86aa47befcb503413f038aaddcdbac06cafae796895",
+  "at": "2026-12-11T16:35:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48826668594",
+  "tail": "ok 20. diff run good exit0 no FAIL lines\nok 35. missing root ['--quiet', '--json', '/tmp/tmpj42iutm2/nope'] exit2 empty stdout\nok 36. bad args ['--bogus', '--diff'] exit2 empty stdout\nok 37. bad args ['--diff=x', '/tmp/tmpj42iutm2/good'] exit2 empty stdout\nok 38. bad args ['--json=x'] exit2 empty stdout\nok 39. bad args ['--quiet=x', '/tmp/tmpj42iutm2/good'] exit2 empty stdout\nok 40. bad args ['--diff', '/tmp/tmpj42iutm2/good', 'extra'] exit2 empty stdout\nok 41. bad args ['--timeout=0', '--diff', '/tmp/tmpj42iutm2/good'] exit2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "71d0b1328a472f07f977e253862d41c8ec83baf5",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48826668594",
+    "tested_sha": "71d0b1328a472f07f977e253862d41c8ec83baf5",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "fd3ce5940e3481fc9d33b86aa47befcb503413f038aaddcdbac06cafae796895",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
