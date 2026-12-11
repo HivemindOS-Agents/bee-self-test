@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "hf-rows-diff",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "400fd5efa2b5f3a7eb98ec9b50ed01e23b083788",
+  "tree": "807cd838e85969c6a4b586147a51e7a6f44e0584",
+  "check_sha256": "f6b8ba170d7d6e81f1e726162b1a44e50bba4bab32d4254813f254a43f55fb46",
+  "at": "2026-12-11T04:48:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48715960188",
+  "tail": "ok   missing new file exits 2 with no stdout\nok   schema.json matches output and row shape\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nok   README documents exit 1 and exit 2\nok   README defines changed as both-files only\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "400fd5efa2b5f3a7eb98ec9b50ed01e23b083788",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48715960188",
+    "tested_sha": "400fd5efa2b5f3a7eb98ec9b50ed01e23b083788",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f6b8ba170d7d6e81f1e726162b1a44e50bba4bab32d4254813f254a43f55fb46",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
