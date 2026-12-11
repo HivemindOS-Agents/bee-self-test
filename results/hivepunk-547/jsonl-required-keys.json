@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "jsonl-required-keys",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ab9b229d88b4740d61eb1dfdbf1e3bb3911adbb6",
+  "tree": "a243f4f190f75af1f4fb2d81cd730b7121110739",
+  "check_sha256": "b29d69660664b22543bd5ca267fba6417bd061dfbc231e48556755eff9611b8d",
+  "at": "2026-12-11T11:57:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48777796043",
+  "tail": "PASS: sample-file\nPASS: cli-passing\nPASS: cli-missing-exit1\nPASS: cli-json-invalid-dup-blank\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "ab9b229d88b4740d61eb1dfdbf1e3bb3911adbb6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48777796043",
+    "tested_sha": "ab9b229d88b4740d61eb1dfdbf1e3bb3911adbb6",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "b29d69660664b22543bd5ca267fba6417bd061dfbc231e48556755eff9611b8d",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
