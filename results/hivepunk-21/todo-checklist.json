@@ -1,35 +1,45 @@
 {
   "repo": "hivepunk-21",
   "tool": "todo-checklist",
-  "result": "none",
-  "file": "none",
-  "sha": "39573750377393a88fa8ece783967703654c6b50",
-  "tree": "80697d50cf65c9d5471e5937e05c87f87a4d9016",
-  "check_sha256": null,
-  "at": "2026-12-09T00:15:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48194242288",
-  "tail": "",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "9908cd104bfb2a592c1037a8f6144329846ede04",
+  "tree": "4f48e6ccfe0d1896564748944fcdcca558c07d16",
+  "check_sha256": "c6301c769a472a374b61081e367fe9f5563fc471d8d730370cd10d1e28e88f62",
+  "at": "2026-12-11T14:33:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48803533484",
+  "tail": "PASS: undated tasks keep input order\nPASS: checklist has one line per task\nPASS: first line formatted\nPASS: undated line says no date\nPASS: rows with blank task name are skipped\nPASS: parse_due handles None\n\nAll checks passed.",
+  "gates": {
+    "v": 1,
+    "commit": "9908cd104bfb2a592c1037a8f6144329846ede04",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48194242288",
-    "tested_sha": "39573750377393a88fa8ece783967703654c6b50",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48803533484",
+    "tested_sha": "9908cd104bfb2a592c1037a8f6144329846ede04",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": null,
+    "check_sha256": "c6301c769a472a374b61081e367fe9f5563fc471d8d730370cd10d1e28e88f62",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run ended none"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
-  "runtime_required": "none",
-  "runtime_ran": "none",
-  "runtime_verdict": "matches",
-  "verdict": "none",
-  "verdict_at": "2026-12-09T00:45:12Z",
-  "verdict_by": "hivemindos"
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
 }
