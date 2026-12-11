@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "hf-upload-asis",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b93278c43206f5f957e6a1086f5c15f265b515b4",
+  "tree": "c45c6ab70b7e000a3680cef2edd25c5f94cf01a6",
+  "check_sha256": "5ad63784aff86fb0ae6375757b1a6d00bf31a08f1c53dfcb6ef973cbda7fc0f6",
+  "at": "2026-12-11T07:13:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48734468943",
+  "tail": "PASS cli prints sha256\nPASS cli NOT PUBLISHED\nPASS cli source byte-identical\nPASS missing README refused exit2\nPASS missing README not written\nNOTE synthetic temp files and a local mock server only; no network, no real token, no upload, no publish claimed\nNOTE the real source folder and the real live HTTP status are untested here\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "b93278c43206f5f957e6a1086f5c15f265b515b4",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48734468943",
+    "tested_sha": "b93278c43206f5f957e6a1086f5c15f265b515b4",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5ad63784aff86fb0ae6375757b1a6d00bf31a08f1c53dfcb6ef973cbda7fc0f6",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
