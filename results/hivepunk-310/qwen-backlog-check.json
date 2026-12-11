@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "qwen-backlog-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "354baa6dedf3b89270984e65a3ec072ff5d93782",
-  "tree": "51b517f6889e42fe4830a2356a32d411de6f9f05",
+  "sha": "dbc54f6af1c0368c7019dc3c459f01b7ca2f5e88",
+  "tree": "40a2b00ceec42b42a78fa54358d3810e28d9b76f",
   "check_sha256": "e29f2d7045230afa55c2087eca2811bc18ccce69067ebbb50bf31d8d72ba44d1",
-  "at": "2026-12-11T01:43:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48692429480",
-  "tail": "Traceback (most recent call last):\n                     ~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 788, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp7h4n01wa/report.json'",
+  "at": "2026-12-11T02:15:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48696622890",
+  "tail": "offline=true\nself-test: 40 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "354baa6dedf3b89270984e65a3ec072ff5d93782",
+    "commit": "dbc54f6af1c0368c7019dc3c459f01b7ca2f5e88",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48692429480",
-    "tested_sha": "354baa6dedf3b89270984e65a3ec072ff5d93782",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48696622890",
+    "tested_sha": "dbc54f6af1c0368c7019dc3c459f01b7ca2f5e88",
+    "check_from": "same-change",
     "base_sha": "8d2001cd1f7c5357a704d5815a5af63b1acf1f34",
     "check_sha256": "e29f2d7045230afa55c2087eca2811bc18ccce69067ebbb50bf31d8d72ba44d1",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-11T01:58:25Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
