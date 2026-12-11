@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "text-length-stats",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "1ba37013d4491897db2548b4649aef3ced0719ca",
-  "tree": "fdf4e97d2a04df7431de45b1fc2afc509da44e15",
-  "check_sha256": "b947df894aade49954fa8585717884888d7d35f7219ca5d066b922ffed35ee0d",
-  "at": "2026-12-11T14:58:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48808088380",
-  "tail": "FAIL: totals-match-counter {'tool': 'text-length-stats', 'file': 'a.txt', 'total_characters': 57, 'characters_without_whitespace': 45, 'total_lines': 2, 'total_words': 12, 'unique_words': 9, 'longest_\nFAIL: format-ok\nPASS: readme-usage-untested\nFAIL: sample-file {'tool': 'text-length-stats', 'file': '/home/runner/work/bee-self-test/bee-self-test/work/tools/text-length-stats/sample_data.txt', 'total_characters': 57, 'characters_without_whites\nPASS: cli-ok\nFAIL: cli-json (0, '{\\n  \"characters_without_whitespace\": 45,\\n  \"errors\": [],\\n  \"file\": \"/home/runner/work/bee-self-test/bee-self-test/work/tools/text-length-stats/textstats-test-h08h7dsh/good.txt\",\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "sha": "774fbc5f13b20667c90ff90e95a52a5597ffb2e8",
+  "tree": "81a653dae9f804c929c4652473d6c0bfe8e53438",
+  "check_sha256": "963b6286473cda6b6922795862de5ac1db331ebe4f8b3ef371acef7d7ec76063",
+  "at": "2026-12-11T15:15:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48811266484",
+  "tail": "PASS: readme-usage-untested\nPASS: sample-file\nPASS: cli-ok\nPASS: cli-json\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "1ba37013d4491897db2548b4649aef3ced0719ca",
+    "commit": "774fbc5f13b20667c90ff90e95a52a5597ffb2e8",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48808088380",
-    "tested_sha": "1ba37013d4491897db2548b4649aef3ced0719ca",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "b947df894aade49954fa8585717884888d7d35f7219ca5d066b922ffed35ee0d",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48811266484",
+    "tested_sha": "774fbc5f13b20667c90ff90e95a52a5597ffb2e8",
+    "check_from": "same-change",
+    "base_sha": "1ba37013d4491897db2548b4649aef3ced0719ca",
+    "check_sha256": "963b6286473cda6b6922795862de5ac1db331ebe4f8b3ef371acef7d7ec76063",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "passed",
+    "signal": "loosened",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check also passes the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-11T15:13:13Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
