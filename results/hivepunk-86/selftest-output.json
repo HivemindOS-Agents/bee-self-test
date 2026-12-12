@@ -3,15 +3,15 @@
   "tool": "selftest-output",
   "result": "success",
   "file": "self_test.py",
-  "sha": "522ceede67f636e83739db47281440605fa003e1",
-  "tree": "d5d480d20066e41024107001a57c8ff0e3f46388",
+  "sha": "913ff7f0fd3b16a43219393aa809dcafdf7c1f6d",
+  "tree": "268816ef0ea59d0ee5b799d2c3e891e2382c9800",
   "check_sha256": "d7512ee7d8eb32c1260716b19bfb6f735cca8fab3f001927decb85e09cfb9d6e",
-  "at": "2026-12-12T10:29:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963380961",
+  "at": "2026-12-12T13:56:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48982471450",
   "tail": "ok 53. json write fail exit1 not passed child_exit 3 file written\nok 54. json timeout exit1 not passed status timeout\nok 55. json missing self_test exit1 not passed status missing\nok 56. json errors ['--json', '<tmp>/nope'] exit2 empty stdout no JSON\nok 57. json errors ['--json', '--check', '<tmp>/nope'] exit2 empty stdout no JSON\nok 58. json errors ['--json=x', '<tmp>/good'] exit2 empty stdout no JSON\nok 59. json errors ['--json', '--bogus', '<tmp>/good'] exit2 empty stdout no JSON\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "522ceede67f636e83739db47281440605fa003e1",
+    "commit": "913ff7f0fd3b16a43219393aa809dcafdf7c1f6d",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963380961",
-    "tested_sha": "522ceede67f636e83739db47281440605fa003e1",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48982471450",
+    "tested_sha": "913ff7f0fd3b16a43219393aa809dcafdf7c1f6d",
     "check_from": "base",
-    "base_sha": "5531b2e5992dc112efb0d1f9b2e5d547fd0131bc",
+    "base_sha": "522ceede67f636e83739db47281440605fa003e1",
     "check_sha256": "d7512ee7d8eb32c1260716b19bfb6f735cca8fab3f001927decb85e09cfb9d6e",
-    "check_edited": true,
-    "base_check": "passed",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "a check file changed, and the base check passes on the new code"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T11:00:10Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
