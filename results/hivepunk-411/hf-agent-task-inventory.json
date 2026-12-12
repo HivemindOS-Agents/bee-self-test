@@ -3,15 +3,15 @@
   "tool": "hf-agent-task-inventory",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "eff9a9633f285196d58d2b48fcd0bb4e50a6d10d",
-  "tree": "784bfdf77e2bba1bde0e90e11f2ad4aaaeb6dcab",
+  "sha": "38354c9069fa5bdfbb547570ab2628c009e681c9",
+  "tree": "b23d98f37890ab3fb4660afa7d79d8e21990958c",
   "check_sha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
-  "at": "2026-12-12T10:18:54Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48962422582",
+  "at": "2026-12-12T10:50:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48965254843",
   "tail": "ok   build_rows raises on tampered hash\nok   schema.json present\nok   schema fields match row fields\nok   real flags found\nFAIL README commands match real CLI flags\nok   README has commands\nok   README says untested\nSELF-TEST FAILED (1)",
   "gates": {
     "v": 1,
-    "commit": "eff9a9633f285196d58d2b48fcd0bb4e50a6d10d",
+    "commit": "38354c9069fa5bdfbb547570ab2628c009e681c9",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48962422582",
-    "tested_sha": "eff9a9633f285196d58d2b48fcd0bb4e50a6d10d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48965254843",
+    "tested_sha": "38354c9069fa5bdfbb547570ab2628c009e681c9",
     "check_from": "none",
     "base_sha": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74",
     "check_sha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T10:33:49Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
