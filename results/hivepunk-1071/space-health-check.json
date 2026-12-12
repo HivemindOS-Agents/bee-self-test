@@ -3,15 +3,15 @@
   "tool": "space-health-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5b2d46fa1ab8a45bd9febc3d1bf6feb2b8d896ae",
-  "tree": "d6246b54b52042210e2ef00d8642c5b8b68f3499",
+  "sha": "78959beb9be023971b781c2d7a781b645e25d933",
+  "tree": "948f6a59d41751861217b416e38fd3dcce225c7b",
   "check_sha256": "0b85f676c5a0b0dcd4b3abbfd74add3567cbf309b745d1b88da1e27812bca138",
-  "at": "2026-12-12T00:41:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48907611106",
+  "at": "2026-12-12T00:59:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48909644927",
   "tail": "self-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "5b2d46fa1ab8a45bd9febc3d1bf6feb2b8d896ae",
+    "commit": "78959beb9be023971b781c2d7a781b645e25d933",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48907611106",
-    "tested_sha": "5b2d46fa1ab8a45bd9febc3d1bf6feb2b8d896ae",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48909644927",
+    "tested_sha": "78959beb9be023971b781c2d7a781b645e25d933",
     "check_from": "base",
-    "base_sha": "cd497e4ad281056183bc62eb45c6903b3c288bf2",
+    "base_sha": "5b2d46fa1ab8a45bd9febc3d1bf6feb2b8d896ae",
     "check_sha256": "0b85f676c5a0b0dcd4b3abbfd74add3567cbf309b745d1b88da1e27812bca138",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T00:56:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
