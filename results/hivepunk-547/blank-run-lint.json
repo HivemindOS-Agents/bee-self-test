@@ -3,15 +3,15 @@
   "tool": "blank-run-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "c9ad52685f318b49cba8f33ed67fdb5a8b606943",
-  "tree": "1f25c3f2ecde79023d152b41763b47129ebaf322",
+  "sha": "4a3b6a618a1b278bca5e59e1fea1fcf782c21d4b",
+  "tree": "b9190967462136c7ed5e761296010d130067dbcc",
   "check_sha256": "09c09a8198f1394e8952839f46ed870faba93a7f681c7deaa0840cbe4dfc95d1",
-  "at": "2026-12-12T10:35:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963913655",
+  "at": "2026-12-12T11:24:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48968383952",
   "tail": "FAIL: blank-and-bare\nPASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-blank-run\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "c9ad52685f318b49cba8f33ed67fdb5a8b606943",
+    "commit": "4a3b6a618a1b278bca5e59e1fea1fcf782c21d4b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963913655",
-    "tested_sha": "c9ad52685f318b49cba8f33ed67fdb5a8b606943",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48968383952",
+    "tested_sha": "4a3b6a618a1b278bca5e59e1fea1fcf782c21d4b",
     "check_from": "none",
     "base_sha": "4de75bfd97462fbdb0f014a6c189ddb4ef36cf37",
     "check_sha256": "09c09a8198f1394e8952839f46ed870faba93a7f681c7deaa0840cbe4dfc95d1",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T10:50:15Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
