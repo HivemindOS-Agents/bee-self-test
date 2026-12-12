@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "hr-space-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "575a288cf9bd30faffdfe7ce5448b6969e17e2ec",
-  "tree": "b1087dea86be753276cdc6fe0bb6b1dee21650c8",
+  "sha": "ca698d40b539517d83632d24222cec9e13ef5297",
+  "tree": "5ee88cb80eb37ed056a3b49fca65ec9eda7305ec",
   "check_sha256": "ee5116da5d240d7e21881f3e6d6b538b58ece9c2401539c1a820a0ca00bbb525",
-  "at": "2026-12-12T10:18:48Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48962413355",
-  "tail": "FAIL: blank-and-bare\nPASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-12T11:07:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48966846325",
+  "tail": "PASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "575a288cf9bd30faffdfe7ce5448b6969e17e2ec",
+    "commit": "ca698d40b539517d83632d24222cec9e13ef5297",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48962413355",
-    "tested_sha": "575a288cf9bd30faffdfe7ce5448b6969e17e2ec",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48966846325",
+    "tested_sha": "ca698d40b539517d83632d24222cec9e13ef5297",
+    "check_from": "base",
+    "base_sha": "575a288cf9bd30faffdfe7ce5448b6969e17e2ec",
     "check_sha256": "ee5116da5d240d7e21881f3e6d6b538b58ece9c2401539c1a820a0ca00bbb525",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T10:33:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
