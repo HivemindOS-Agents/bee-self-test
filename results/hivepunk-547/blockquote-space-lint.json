@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "blockquote-space-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
-  "tree": "2fe3ebd514d2586e215e1c25635fbc750e03d256",
+  "sha": "bcd71c611170d75101ef42b3e2a254030c4ce4a1",
+  "tree": "91899296258bbaabc8716ea9b7175b413c306e93",
   "check_sha256": "2232379e392824c1ad26b98c517954c8e4590306977e58884231f84359971538",
-  "at": "2026-12-12T06:17:58Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48940764231",
-  "tail": "FAIL: sample-file {'tool': 'blockquote-space-lint', 'file': '/home/runner/work/bee-self-test/bee-self-test/work/tools/blockquote-space-lint/sample_data.txt', 'strict': False, 'valid': False, 'allow_no\nPASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nFAIL: cli-sample (0, 'FOUND: sample_data.txt (1 findings)\\nsample_data.txt:3:2 blockquote_no_space x1\\n')\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-12T06:34:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48942277075",
+  "tail": "PASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
+    "commit": "bcd71c611170d75101ef42b3e2a254030c4ce4a1",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48940764231",
-    "tested_sha": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48942277075",
+    "tested_sha": "bcd71c611170d75101ef42b3e2a254030c4ce4a1",
+    "check_from": "base",
+    "base_sha": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
     "check_sha256": "2232379e392824c1ad26b98c517954c8e4590306977e58884231f84359971538",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T06:33:21Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
