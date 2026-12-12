@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "skill-pin-checker",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "840eb371da59b40662eeaddd872d3b715c04e37d",
-  "tree": "8863772ace0ded7ad360347b269c258618f673b5",
-  "check_sha256": "3ea9093adab6fc1a5673bd1d1f07780de81395a670c21e9f7043caf4a200b376",
-  "at": "2026-12-09T05:47:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48238612077",
-  "tail": "FAIL: /tmp/tmp6qr76w_z/dirty/pins.txt (npm_hooks=UNKNOWN)\nusage: skill_pin_checker.py [--pins NAME] <pins-file-or-dir> [more ...]\nusage: skill_pin_checker.py [--pins NAME] <pins-file-or-dir> [more ...]\nusage: skill_pin_checker.py [--pins NAME] <pins-file-or-dir> [more ...]\nok: /tmp/tmp6qr76w_z/mypins.txt (npm_hooks=UNKNOWN)\nUNKNOWN /tmp/tmp6qr76w_z/mypins.txt: npm_hooks: UNKNOWN (no npm/hooks config found; not a failure)\nok: /tmp/tmp6qr76w_z/mypins.txt (npm_hooks=UNKNOWN)\nUNKNOWN /tmp/tmp6qr76w_z/mypins.txt: npm_hooks: UNKNOWN (no npm/hooks config found; not a failure)\nself-test: all checks passed",
+  "sha": "64fb90863cb000956eec0ef928fbd4050977aeb8",
+  "tree": "937d4c2974cea3223d0cb9735ad7e961d6c28d25",
+  "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
+  "at": "2026-12-12T14:28:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48985536372",
+  "tail": "FAIL: package.json as dir -> UNKNOWN: got 'none' want 'UNKNOWN'\nself-test: 1 of 20 checks failed",
   "gates": {
     "v": 1,
-    "commit": "840eb371da59b40662eeaddd872d3b715c04e37d",
+    "commit": "64fb90863cb000956eec0ef928fbd4050977aeb8",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48238612077",
-    "tested_sha": "840eb371da59b40662eeaddd872d3b715c04e37d",
-    "check_from": "base",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48985536372",
+    "tested_sha": "64fb90863cb000956eec0ef928fbd4050977aeb8",
+    "check_from": "none",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
-    "check_sha256": "3ea9093adab6fc1a5673bd1d1f07780de81395a670c21e9f7043caf4a200b376",
+    "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T06:02:46Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
