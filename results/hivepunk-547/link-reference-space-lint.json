@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "link-reference-space-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ecb1e2545c31512008659561280e75dc91632078",
+  "tree": "008cecc6bcdd828118dfa757c3695c81a4d417a7",
+  "check_sha256": "4b10f66ebd4f7cbd88b81220054457648092acba91cbc5fca66d679e1a67c1f7",
+  "at": "2026-12-12T07:57:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48949617896",
+  "tail": "FAIL: sample-file {'tool': 'link-reference-space-lint', 'file': '/home/runner/work/bee-self-test/bee-self-test/work/tools/link-reference-space-lint/sample_data.txt', 'strict': False, 'valid': False, '\nPASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nFAIL: cli-sample (0, 'FOUND: sample_data.txt (1 findings)\\nsample_data.txt:2:7 link_ref_no_space x1\\n')\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "ecb1e2545c31512008659561280e75dc91632078",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48949617896",
+    "tested_sha": "ecb1e2545c31512008659561280e75dc91632078",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "4b10f66ebd4f7cbd88b81220054457648092acba91cbc5fca66d679e1a67c1f7",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
