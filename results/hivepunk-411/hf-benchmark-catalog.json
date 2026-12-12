@@ -3,15 +3,15 @@
   "tool": "hf-benchmark-catalog",
   "result": "success",
   "file": "self_test.py",
-  "sha": "26787c8b0306675728c63f5ea8c64453fd552f48",
-  "tree": "bc023757be4ab75324a9d0104e6105e97ebb48f1",
-  "check_sha256": "7131c09f947345d9fd29b6287d6cbf58513d16e93a155192c98b6190c863bdf2",
-  "at": "2026-12-12T12:58:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48976984516",
-  "tail": "ok   help exit 0 and lists flags\nok   README has commands\nok   README says untested\nok   README commands match real CLI flags\nok   real flags found\nok   sample file present\nok   sample validates\nSELF-TEST PASSED",
+  "sha": "c8d2abeb86a6f4784313ae81ecce8769e7769ccd",
+  "tree": "8d66f6584e18d9325a1f285f9d6445f1cbe5711b",
+  "check_sha256": "e6e93e3e4121d992195598959b233c35fee8cff5eb379227ed376fe042b93b40",
+  "at": "2026-12-12T15:06:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48989373873",
+  "tail": "ok   expected_output.jsonl present\nok   expected_output matches CLI output for sample\nok   expected_output rows parse as JSON\nok   expected_output rows have exactly schema fields\nok   expected_output rows canonical sorted keys\nok   expected_output rows sorted by category then id\nok   expected_output revalidates unchanged\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "26787c8b0306675728c63f5ea8c64453fd552f48",
+    "commit": "c8d2abeb86a6f4784313ae81ecce8769e7769ccd",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48976984516",
-    "tested_sha": "26787c8b0306675728c63f5ea8c64453fd552f48",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "7131c09f947345d9fd29b6287d6cbf58513d16e93a155192c98b6190c863bdf2",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48989373873",
+    "tested_sha": "c8d2abeb86a6f4784313ae81ecce8769e7769ccd",
+    "check_from": "base",
+    "base_sha": "26787c8b0306675728c63f5ea8c64453fd552f48",
+    "check_sha256": "e6e93e3e4121d992195598959b233c35fee8cff5eb379227ed376fe042b93b40",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T13:13:15Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
