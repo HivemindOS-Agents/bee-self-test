@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "blank-run-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
-  "tree": "130519f6bacfd17c49ca00341c4da7ce4e644236",
-  "check_sha256": "5680bb3b31db1b77dcb3f8e014570aa8156524c76583fb1a0b9f5f24f1ccc656",
-  "at": "2026-12-11T20:18:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48867302694",
-  "tail": "FAIL: findings-second-run {'tool': 'blank-run-lint', 'file': 'two.txt', 'strict': False, 'valid': False, 'allow_all': False, 'max_blank': 2, 'finding_count': 1, 'findings': [{'file': 'two.txt', 'line'\nPASS: cli-custom-max-1\nPASS: cli-custom-max-3\nPASS: cli-starts-blank-strict\nPASS: cli-negative-max-blank\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "sha": "3e0e80ea4761f22004160fb986ae70f84f70de09",
+  "tree": "d2d1f6fec19953c2b1b4bc877f90636c3e2e8f2b",
+  "check_sha256": "7f23e409b76a3507e144e9601cca2c3880b8b942a8d4ae956caf71dd58391979",
+  "at": "2026-12-12T02:09:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48917361832",
+  "tail": "PASS: cli-custom-max-3\nPASS: cli-allow-all\nPASS: cli-starts-blank-strict\nPASS: cli-negative-max-blank\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
+    "commit": "3e0e80ea4761f22004160fb986ae70f84f70de09",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48867302694",
-    "tested_sha": "9de258e01c472e81df4120fefb08ce61bf21f2f1",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48917361832",
+    "tested_sha": "3e0e80ea4761f22004160fb986ae70f84f70de09",
+    "check_from": "same-change",
     "base_sha": "292546f8178dcc6789d8af9e8ca1db7ea7ce5869",
-    "check_sha256": "5680bb3b31db1b77dcb3f8e014570aa8156524c76583fb1a0b9f5f24f1ccc656",
+    "check_sha256": "7f23e409b76a3507e144e9601cca2c3880b8b942a8d4ae956caf71dd58391979",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "passed",
+    "signal": "loosened",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check also passes the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-11T20:33:03Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
