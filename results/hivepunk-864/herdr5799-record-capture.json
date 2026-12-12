@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "herdr5799-record-capture",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "e5d8607bc31d2473a57d52630edd22e2c3171c6d",
-  "tree": "f66d6583cb3bcb2a01b47fece9c452b206d8a653",
+  "sha": "26829f20274684d1ed087f03f732c9d62f81b8e0",
+  "tree": "c4b8252e5342865b85e369159fe5a55b617028d9",
   "check_sha256": "b845f81ba4bc4c96eed4adcf06fb6ddbc19e808bb034c11034e59d957db561ce",
-  "at": "2026-12-12T15:45:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48993336388",
-  "tail": "PASS artifacts one passed entry\nPASS second pass deduplicated\nPASS fail exit1 record written artifacts unchanged\nPASS fail creates no artifacts\nFAIL not-clean exit1 no artifacts\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 1 failure(s) ---",
+  "at": "2026-12-12T16:17:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48996584369",
+  "tail": "PASS artifacts one passed entry\nPASS second pass deduplicated\nPASS fail exit1 record written artifacts unchanged\nPASS fail creates no artifacts\nPASS not-clean exit1 no artifacts\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "e5d8607bc31d2473a57d52630edd22e2c3171c6d",
+    "commit": "26829f20274684d1ed087f03f732c9d62f81b8e0",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48993336388",
-    "tested_sha": "e5d8607bc31d2473a57d52630edd22e2c3171c6d",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48996584369",
+    "tested_sha": "26829f20274684d1ed087f03f732c9d62f81b8e0",
+    "check_from": "base",
+    "base_sha": "e5d8607bc31d2473a57d52630edd22e2c3171c6d",
     "check_sha256": "b845f81ba4bc4c96eed4adcf06fb6ddbc19e808bb034c11034e59d957db561ce",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T16:00:49Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
