@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "selftest-output",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "889733c2a76903e4a20f3bbff340bbfba7669207",
-  "tree": "d29774b14ccbb67eca6e55c6b01e0cac9679c4f3",
-  "check_sha256": "eb0dccba18456110bd07027f13b8ce373f39f3f2df3c868f9aa1d5eab08cbd8f",
-  "at": "2026-12-12T09:26:36Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48957646690",
-  "tail": "FAIL 25. temp root normalised to <tmp> in output\nok 53. json write fail exit1 not passed child_exit 3 file written\nok 54. json timeout exit1 not passed status timeout\nok 55. json missing self_test exit1 not passed status missing\nok 56. json errors ['--json', '<tmp>/nope'] exit2 empty stdout no JSON\nok 57. json errors ['--json', '--check', '<tmp>/nope'] exit2 empty stdout no JSON\nok 58. json errors ['--json=x', '<tmp>/good'] exit2 empty stdout no JSON\nok 59. json errors ['--json', '--bogus', '<tmp>/good'] exit2 empty stdout no JSON\nFAILED: temp root normalised to <tmp> in output",
+  "sha": "522ceede67f636e83739db47281440605fa003e1",
+  "tree": "d5d480d20066e41024107001a57c8ff0e3f46388",
+  "check_sha256": "d7512ee7d8eb32c1260716b19bfb6f735cca8fab3f001927decb85e09cfb9d6e",
+  "at": "2026-12-12T10:29:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963380961",
+  "tail": "ok 53. json write fail exit1 not passed child_exit 3 file written\nok 54. json timeout exit1 not passed status timeout\nok 55. json missing self_test exit1 not passed status missing\nok 56. json errors ['--json', '<tmp>/nope'] exit2 empty stdout no JSON\nok 57. json errors ['--json', '--check', '<tmp>/nope'] exit2 empty stdout no JSON\nok 58. json errors ['--json=x', '<tmp>/good'] exit2 empty stdout no JSON\nok 59. json errors ['--json', '--bogus', '<tmp>/good'] exit2 empty stdout no JSON\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "889733c2a76903e4a20f3bbff340bbfba7669207",
+    "commit": "522ceede67f636e83739db47281440605fa003e1",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48957646690",
-    "tested_sha": "889733c2a76903e4a20f3bbff340bbfba7669207",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48963380961",
+    "tested_sha": "522ceede67f636e83739db47281440605fa003e1",
+    "check_from": "base",
     "base_sha": "5531b2e5992dc112efb0d1f9b2e5d547fd0131bc",
-    "check_sha256": "eb0dccba18456110bd07027f13b8ce373f39f3f2df3c868f9aa1d5eab08cbd8f",
+    "check_sha256": "d7512ee7d8eb32c1260716b19bfb6f735cca8fab3f001927decb85e09cfb9d6e",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T09:56:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
