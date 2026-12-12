@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hf-agent-task-inventory",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74",
-  "tree": "6665eac0d25339e52868357804112790f622854a",
+  "sha": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+  "tree": "cc32f660d72a052a05d53ac16d25480370fed6ef",
   "check_sha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
-  "at": "2026-12-08T16:24:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48105465223",
-  "tail": "ok   build_rows raises on tampered hash\nok   schema.json present\nok   schema fields match row fields\nok   real flags found\nok   README commands match real CLI flags\nok   README has commands\nok   README says untested\nSELF-TEST PASSED",
+  "at": "2026-12-12T09:47:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48959565586",
+  "tail": "ok   build_rows raises on tampered hash\nok   schema.json present\nok   schema fields match row fields\nok   real flags found\nok   README commands match real CLI flags\nFAIL README has commands\nFAIL README says untested\nSELF-TEST FAILED (2)",
   "gates": {
     "v": 1,
-    "commit": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74",
+    "commit": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48105465223",
-    "tested_sha": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74",
-    "check_from": "same-change",
-    "base_sha": "7dcfdb1d8012c8c0556b6e1c2e9e9c7d80d6cee5",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48959565586",
+    "tested_sha": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+    "check_from": "none",
+    "base_sha": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74",
     "check_sha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "check_edited": false,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T16:39:21Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
