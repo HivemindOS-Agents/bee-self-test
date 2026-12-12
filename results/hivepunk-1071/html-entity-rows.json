@@ -8,7 +8,7 @@
   "check_sha256": "e400a54515bd81dd652f114f039926966f4cdc869a5536eed23d63015ed59abc",
   "at": "2026-12-12T22:34:48Z",
   "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49035091426",
-  "tail": "FAIL: html5 astral single char: got {'name': 'Aopf;', 'codepoint': 120120, 'character': '\ud835\udd38', 'is_ascii': False, 'hex': '1D538'} want {'name': 'Aopf;', 'codepoint': 12024, 'character': '\ud835\udd38', 'is_ascii':\nFAIL: prefix a: got ['alpha', 'amp'] want ['amp', 'alpha']\nself-test: 2 of 80 checks failed",
+  "tail": "FAIL: html5 astral single char: got {'name': 'Aopf;', 'codepoint': 120120, 'character': '𝔸', 'is_ascii': False, 'hex': '1D538'} want {'name': 'Aopf;', 'codepoint': 12024, 'character': '𝔸', 'is_ascii':\nFAIL: prefix a: got ['alpha', 'amp'] want ['amp', 'alpha']\nself-test: 2 of 80 checks failed",
   "gates": {
     "v": 1,
     "commit": "f72d8be4cc78c520ba9dc3b8e6eb378f182d9e94",
@@ -41,5 +41,8 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "verdict": "failed",
+  "verdict_at": "2026-12-12T22:49:34Z",
+  "verdict_by": "hivemindos"
 }
