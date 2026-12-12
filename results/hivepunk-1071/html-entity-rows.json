@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "html-entity-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "f72d8be4cc78c520ba9dc3b8e6eb378f182d9e94",
+  "tree": "98f36c5776084c63b5ee0cbfd2893392b8b168bb",
+  "check_sha256": "e400a54515bd81dd652f114f039926966f4cdc869a5536eed23d63015ed59abc",
+  "at": "2026-12-12T22:34:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49035091426",
+  "tail": "FAIL: html5 astral single char: got {'name': 'Aopf;', 'codepoint': 120120, 'character': '\ud835\udd38', 'is_ascii': False, 'hex': '1D538'} want {'name': 'Aopf;', 'codepoint': 12024, 'character': '\ud835\udd38', 'is_ascii':\nFAIL: prefix a: got ['alpha', 'amp'] want ['amp', 'alpha']\nself-test: 2 of 80 checks failed",
+  "gates": {
+    "v": 1,
+    "commit": "f72d8be4cc78c520ba9dc3b8e6eb378f182d9e94",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49035091426",
+    "tested_sha": "f72d8be4cc78c520ba9dc3b8e6eb378f182d9e94",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e400a54515bd81dd652f114f039926966f4cdc869a5536eed23d63015ed59abc",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
