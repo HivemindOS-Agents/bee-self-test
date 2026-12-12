@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "space-stage-card",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "94c5511b90f59245c4eb2bdbe57c9da8670c404e",
-  "tree": "92ece4d98398d1efa4282f4736522b7495e2b3a8",
+  "sha": "24f3df7d234055475231765c867a83bdbb62e50e",
+  "tree": "b4a7453b2f9858e03683c5d5fbeffa0c8e3b58c3",
   "check_sha256": "688ea0eef6f7a6765ef3448480a5683da9e4feaeae1764159e12f998cb682d19",
-  "at": "2026-12-12T03:28:39Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48925274941",
-  "tail": "Traceback (most recent call last):\n    card = m.render_card(csv_rows)\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/space-stage-card/space_stage_card.py\", line 159, in render_card\n    for stage in sorted(by_stage, key=lambda s: (-by_stage[s], stage)):\n                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/space-stage-card/space_stage_card.py\", line 159, in <lambda>\n    for stage in sorted(by_stage, key=lambda s: (-by_stage[s], stage)):\n                                                               ^^^^^\nNameError: cannot access free variable 'stage' where it is not associated with a value in enclosing scope",
+  "at": "2026-12-12T03:45:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48926818226",
+  "tail": "self-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "94c5511b90f59245c4eb2bdbe57c9da8670c404e",
+    "commit": "24f3df7d234055475231765c867a83bdbb62e50e",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48925274941",
-    "tested_sha": "94c5511b90f59245c4eb2bdbe57c9da8670c404e",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48926818226",
+    "tested_sha": "24f3df7d234055475231765c867a83bdbb62e50e",
+    "check_from": "base",
+    "base_sha": "94c5511b90f59245c4eb2bdbe57c9da8670c404e",
     "check_sha256": "688ea0eef6f7a6765ef3448480a5683da9e4feaeae1764159e12f998cb682d19",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T03:43:33Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
