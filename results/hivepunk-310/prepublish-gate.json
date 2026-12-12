@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "prepublish-gate",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "831e32e11a2134855e1be47d60912fb48807821d",
+  "tree": "75dce622375e340968cb6aef707329ee1c60428d",
+  "check_sha256": "6aca09bf8dc0a9223885bbf30fec234343babfbb9483c4f4008008097a79cb57",
+  "at": "2026-12-12T23:48:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49042104435",
+  "tail": "  File \"./gate.py\", line 23\n    (\"reveal_secret\", re.compile(r\"(?i)\\b(reveal|print|send|expose)\\b.{0,40}\\b(key|token|secret|password|credential)')),\n                                 ^\nSyntaxError: unterminated string literal (detected at line 23)",
+  "gates": {
+    "v": 1,
+    "commit": "831e32e11a2134855e1be47d60912fb48807821d",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/prepublish-gate/sub/b.csv",
+        "namedIn": "tools/prepublish-gate/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49042104435",
+    "tested_sha": "831e32e11a2134855e1be47d60912fb48807821d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "6aca09bf8dc0a9223885bbf30fec234343babfbb9483c4f4008008097a79cb57",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
