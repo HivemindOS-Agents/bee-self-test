@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "list-marker-space-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "2cb93a8217a9321a4c8bd4df7872e0d7d387a9eb",
+  "tree": "f8a09e1d5ea81b62e2184ee270a621ead20f5403",
+  "check_sha256": "bc090c9b85dbaca97f3832a7dbfa347d880a9afce6e0dd5b36f75998c1509c0b",
+  "at": "2026-12-12T05:44:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48937818585",
+  "tail": "PASS: cli-empty-strict\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-json\nPASS: cli-allow-no-space\nPASS: cli-missing-file\nPASS: cli-sample\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "2cb93a8217a9321a4c8bd4df7872e0d7d387a9eb",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48937818585",
+    "tested_sha": "2cb93a8217a9321a4c8bd4df7872e0d7d387a9eb",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "bc090c9b85dbaca97f3832a7dbfa347d880a9afce6e0dd5b36f75998c1509c0b",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
