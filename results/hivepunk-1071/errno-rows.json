@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "errno-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "3fcd514a774cf17202f20f37e4d551e732d4d74d",
+  "tree": "ecd1b4db88d2f6049928445c80c06efbf421d5cc",
+  "check_sha256": "6154020817f69af9e3a2e8f9d0bc09295b91ed1d7a8063d32fb6220f06291880",
+  "at": "2026-12-12T23:10:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49038493144",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/errno-rows/self_test.py\", line 107, in <module>\n    check(\"cli json count matches\", data[\"count\"], len(data[\"entities\"]))\n                                                       ~~~~^^^^^^^^^^^^\nKeyError: 'entities'",
+  "gates": {
+    "v": 1,
+    "commit": "3fcd514a774cf17202f20f37e4d551e732d4d74d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49038493144",
+    "tested_sha": "3fcd514a774cf17202f20f37e4d551e732d4d74d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "6154020817f69af9e3a2e8f9d0bc09295b91ed1d7a8063d32fb6220f06291880",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
