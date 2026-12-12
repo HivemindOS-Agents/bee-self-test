@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "selftest-output",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "d4b2a2b4d1113359ef48c8ad0652be20995d9444",
+  "tree": "e3608ea00312e67844e1e16fd4f369965aca8ef2",
+  "check_sha256": "71d8a4692492ba733d6ba4f4709bd359573c33bde4531d00a187cd959a3aadbf",
+  "at": "2026-12-12T05:15:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48935159286",
+  "tail": "ok 39. cli missing folder ['--check', '/tmp/tmpa99bbjgk/nope'] exit2 empty stdout\nok 40. cli missing folder ['--timeout=1', '/tmp/tmpa99bbjgk/nope'] exit2 empty stdout\nok 41. cli bad args ['--bogus'] exit2 empty stdout\nok 42. cli bad args ['--check=x'] exit2 empty stdout\nok 43. cli bad args ['--timeout=0'] exit2 empty stdout\nok 44. cli bad args ['a', 'b'] exit2 empty stdout\nok 45. cli bad args ['/tmp/tmpa99bbjgk/good', 'extra'] exit2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "d4b2a2b4d1113359ef48c8ad0652be20995d9444",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/selftest-output/FOLDER/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-output/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48935159286",
+    "tested_sha": "d4b2a2b4d1113359ef48c8ad0652be20995d9444",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "71d8a4692492ba733d6ba4f4709bd359573c33bde4531d00a187cd959a3aadbf",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
