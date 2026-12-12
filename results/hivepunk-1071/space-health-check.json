@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "space-health-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "cd497e4ad281056183bc62eb45c6903b3c288bf2",
+  "tree": "b4c197989828c549e25d8b7662bf94293599ac25",
+  "check_sha256": "0b85f676c5a0b0dcd4b3abbfd74add3567cbf309b745d1b88da1e27812bca138",
+  "at": "2026-12-12T00:25:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48905579571",
+  "tail": "self-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "cd497e4ad281056183bc62eb45c6903b3c288bf2",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/space-health-check/alice/my-app_1.2",
+        "namedIn": "tools/space-health-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48905579571",
+    "tested_sha": "cd497e4ad281056183bc62eb45c6903b3c288bf2",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0b85f676c5a0b0dcd4b3abbfd74add3567cbf309b745d1b88da1e27812bca138",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
