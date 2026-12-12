@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "failure-diff",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "9fc010d1d06623b29c627cdf86750e545ec9ff10",
-  "tree": "9156b7960d376c90b78615d29bfdb6008d8ce798",
-  "check_sha256": "f78e6db85b84773b85d8567370844675bbb7e110457d786c3256648a6c63ab02",
-  "at": "2026-12-11T17:39:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48838486575",
-  "tail": "ok 42. diff run good exit0 no FAIL lines\nok 76. bad args ['--max-lines', '0', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 77. bad args ['--max-lines=0', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 78. bad args ['--max-lines', '-1', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 79. bad args ['--max-lines', 'abc', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 80. bad args ['--max-lines', '2.5', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 81. bad args ['--max-lines', '0', '--json', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nok 82. bad args ['--max-lines', 'x', '--quiet', '--json', '--run-self-tests', '--diff', '/tmp/tmpw8vixqyx/good'] exit2 empty stdout\nall checks passed",
+  "sha": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+  "tree": "d74cea99ef53d15b0ff5c442bb74ed95ba42e97d",
+  "check_sha256": "52cdfcea3332b48ff50a70ae0812edff424deac288aa8bebc2c4847e291770bb",
+  "at": "2026-12-12T00:22:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48905182676",
+  "tail": "FAIL 56. failing_lines char cap missing/timeout synth\nok 67. diff run good exit0 no FAIL lines\nok 128. bad args ['--max-chars', 'abc', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 129. bad args ['--max-chars', '2.5', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 130. bad args ['--max-chars', '1.5', '--quiet', '--run-self-tests', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 131. bad args ['--max-chars', '0', '--json', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 132. bad args ['--max-chars', 'x', '--quiet', '--json', '--run-self-tests', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 133. bad args ['--max-chars', ' 5', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nok 134. bad args ['--max-lines', '2', '--max-chars', '0', '--diff', '/tmp/tmpkh4fwg6o/good'] exit2 empty stdout\nFAILED: failing_lines char cap missing/timeout synth",
   "gates": {
     "v": 1,
-    "commit": "9fc010d1d06623b29c627cdf86750e545ec9ff10",
+    "commit": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48838486575",
-    "tested_sha": "9fc010d1d06623b29c627cdf86750e545ec9ff10",
-    "check_from": "same-change",
-    "base_sha": "71d0b1328a472f07f977e253862d41c8ec83baf5",
-    "check_sha256": "f78e6db85b84773b85d8567370844675bbb7e110457d786c3256648a6c63ab02",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48905182676",
+    "tested_sha": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+    "check_from": "none",
+    "base_sha": "9fc010d1d06623b29c627cdf86750e545ec9ff10",
+    "check_sha256": "52cdfcea3332b48ff50a70ae0812edff424deac288aa8bebc2c4847e291770bb",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-11T18:09:20Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
