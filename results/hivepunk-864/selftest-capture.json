@@ -3,15 +3,15 @@
   "tool": "selftest-capture",
   "result": "success",
   "file": "self_test.py",
-  "sha": "53340ada8f4d8f43e8346fc4540db27b394d5819",
-  "tree": "95bf3ea7b873e7bf8270ddc4e65877e970254386",
-  "check_sha256": "c9cb4eef4b0e7b454640a1467c001902e08d6668d5c056522b98925b74b02dc4",
-  "at": "2026-12-12T06:09:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939973020",
+  "sha": "c03adc1ad07c27c93605785bda00c2c159b6e45e",
+  "tree": "a2f2b6cc4930a1b405da1c5c8089661d5a25c7f7",
+  "check_sha256": "84617c3b8293e568639da284bc91fabc30e1a6ba9aef530e40b5aca6558a34ad",
+  "at": "2026-12-12T08:16:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48951304970",
   "tail": "PASS wrapper execute fail exit1 record written\nPASS artifacts unchanged on fail\nPASS artifacts not created on fail with none existing\nPASS wrapper artifacts inside source refused exit2\nPASS artifacts unchanged after refusal\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "53340ada8f4d8f43e8346fc4540db27b394d5819",
+    "commit": "c03adc1ad07c27c93605785bda00c2c159b6e45e",
     "refused": false,
     "d1": [
       {
@@ -30,25 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939973020",
-    "tested_sha": "53340ada8f4d8f43e8346fc4540db27b394d5819",
-    "check_from": "same-change",
-    "base_sha": "91c7082610a2272efb0ade7696154bedfb8bb721",
-    "check_sha256": "c9cb4eef4b0e7b454640a1467c001902e08d6668d5c056522b98925b74b02dc4",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48951304970",
+    "tested_sha": "c03adc1ad07c27c93605785bda00c2c159b6e45e",
+    "check_from": "base",
+    "base_sha": "53340ada8f4d8f43e8346fc4540db27b394d5819",
+    "check_sha256": "84617c3b8293e568639da284bc91fabc30e1a6ba9aef530e40b5aca6558a34ad",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "passed",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T06:23:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
