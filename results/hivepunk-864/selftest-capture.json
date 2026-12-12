@@ -3,17 +3,23 @@
   "tool": "selftest-capture",
   "result": "success",
   "file": "self_test.py",
-  "sha": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
-  "tree": "51fbf0c1aca23f3323ffdc1b1fd4933fb944c3c9",
-  "check_sha256": "4665a0931465697ed16d79017246a408408e6891e81cc08293abf2d16667189a",
-  "at": "2026-12-12T00:13:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48904125699",
-  "tail": "PASS tested folder byte-identical after cli\nPASS out inside folder refused exit2\nPASS folder without self_test.py refused exit2\nPASS missing folder refused exit2\nPASS cli fail exit1 with record written\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
+  "sha": "91c7082610a2272efb0ade7696154bedfb8bb721",
+  "tree": "ab21de78311fbaccce58bf17546f972084d735a6",
+  "check_sha256": "45d03aec076ecf47427eba2abffd4ce8e3589291064cb8de7afcde5abbe2fce9",
+  "at": "2026-12-12T03:28:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48925247845",
+  "tail": "PASS wrapper out inside source refused exit2\nPASS wrapper missing self_test refused exit2\nPASS wrapper execute pass exit0 verbatim\nPASS wrapper execute source unchanged\nPASS wrapper execute fail exit1 record written\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
+    "commit": "91c7082610a2272efb0ade7696154bedfb8bb721",
     "refused": false,
-    "d1": [],
+    "d1": [
+      {
+        "path": "tools/selftest-capture/records/herdr5799-selftest.md",
+        "namedIn": "tools/selftest-capture/README.md",
+        "refuses": false
+      }
+    ],
     "d5": [],
     "d22": []
   },
@@ -24,25 +30,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48904125699",
-    "tested_sha": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "4665a0931465697ed16d79017246a408408e6891e81cc08293abf2d16667189a",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48925247845",
+    "tested_sha": "91c7082610a2272efb0ade7696154bedfb8bb721",
+    "check_from": "base",
+    "base_sha": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
+    "check_sha256": "45d03aec076ecf47427eba2abffd4ce8e3589291064cb8de7afcde5abbe2fce9",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T00:28:56Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
