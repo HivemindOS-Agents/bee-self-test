@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "selftest-capture",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
+  "tree": "51fbf0c1aca23f3323ffdc1b1fd4933fb944c3c9",
+  "check_sha256": "4665a0931465697ed16d79017246a408408e6891e81cc08293abf2d16667189a",
+  "at": "2026-12-12T00:13:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48904125699",
+  "tail": "PASS tested folder byte-identical after cli\nPASS out inside folder refused exit2\nPASS folder without self_test.py refused exit2\nPASS missing folder refused exit2\nPASS cli fail exit1 with record written\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48904125699",
+    "tested_sha": "d11f25a249e05f2c340fc646a29ed3c90664ced3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4665a0931465697ed16d79017246a408408e6891e81cc08293abf2d16667189a",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
