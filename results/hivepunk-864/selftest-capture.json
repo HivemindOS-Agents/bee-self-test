@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "selftest-capture",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "7645ffaaa49aaee87a171c525f4b56aae6f32d4c",
-  "tree": "fa0370c2498fca41fb770bbaad0ba1de57bce265",
-  "check_sha256": "5840e999319f2f63822690d5efa4e0ae8c24a967e4a6251f852373892679bd7f",
-  "at": "2026-12-12T05:37:36Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48937159007",
-  "tail": "PASS artifacts source unchanged line\nPASS artifacts record path and hash\nPASS wrapper execute fail exit1 record written\nFAIL artifacts appended on fail too\nPASS wrapper artifacts inside source refused exit2\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 1 failure(s) ---",
+  "sha": "53340ada8f4d8f43e8346fc4540db27b394d5819",
+  "tree": "95bf3ea7b873e7bf8270ddc4e65877e970254386",
+  "check_sha256": "c9cb4eef4b0e7b454640a1467c001902e08d6668d5c056522b98925b74b02dc4",
+  "at": "2026-12-12T06:09:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939973020",
+  "tail": "PASS wrapper execute fail exit1 record written\nPASS artifacts unchanged on fail\nPASS artifacts not created on fail with none existing\nPASS wrapper artifacts inside source refused exit2\nPASS artifacts unchanged after refusal\nNOTE throwaway fixture folders only; no network, no upload, no publish claimed\nNOTE the real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "7645ffaaa49aaee87a171c525f4b56aae6f32d4c",
+    "commit": "53340ada8f4d8f43e8346fc4540db27b394d5819",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48937159007",
-    "tested_sha": "7645ffaaa49aaee87a171c525f4b56aae6f32d4c",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48939973020",
+    "tested_sha": "53340ada8f4d8f43e8346fc4540db27b394d5819",
+    "check_from": "same-change",
     "base_sha": "91c7082610a2272efb0ade7696154bedfb8bb721",
-    "check_sha256": "5840e999319f2f63822690d5efa4e0ae8c24a967e4a6251f852373892679bd7f",
+    "check_sha256": "c9cb4eef4b0e7b454640a1467c001902e08d6668d5c056522b98925b74b02dc4",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-12T05:52:12Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
