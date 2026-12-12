@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "selftest-normalizer",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "86b14cf74641dad0ccb4bb9401524aabe1a1386d",
+  "tree": "93781ffce600166d06b58d3e81b6a123f2ae9cb1",
+  "check_sha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
+  "at": "2026-12-12T12:53:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48976544481",
+  "tail": "FAIL 10. normalize generic tmp prefix\nFAIL 11. normalize idempotent\nFAIL 20. run_folder pass output temp-normalised\nFAIL 21. render of real pass exact\nok 26. cli --check fresh exit0 silent (reproducible despite temp path)\nFAIL 27. cli second write byte-identical\nok 28. json check fresh\nok 29. cli --check stale exit1 untouched\nok 30. json write fail exit1 child3\nok 31. cli missing folder exit2 empty stdout\nok 32. json bad arg exit2 empty stdout\nFAILED: normalize generic tmp prefix, normalize idempotent, run_folder pass output temp-normalised, render of real pass exact, cli write pass exact deterministic file+stdout, cli second write byte-ide",
+  "gates": {
+    "v": 1,
+    "commit": "86b14cf74641dad0ccb4bb9401524aabe1a1386d",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/selftest-normalizer/FOLDER/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-normalizer/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48976544481",
+    "tested_sha": "86b14cf74641dad0ccb4bb9401524aabe1a1386d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
