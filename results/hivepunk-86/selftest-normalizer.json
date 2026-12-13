@@ -3,15 +3,15 @@
   "tool": "selftest-normalizer",
   "result": "success",
   "file": "self_test.py",
-  "sha": "08baebaaa4f23b1423729e6a83ced16fc8a03d68",
-  "tree": "3b0e7eeee8865d0c1e3f69f76abcc4b8cf98f471",
+  "sha": "8424bc63104e183b1d76aa8fe90d6b262fb648b0",
+  "tree": "30b523103e3e1ffcd091ac2a9e868c09d71c8231",
   "check_sha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
-  "at": "2026-12-12T16:03:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48995078402",
+  "at": "2026-12-13T00:02:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043406688",
   "tail": "ok 26. cli --check fresh exit0 silent (reproducible despite temp path)\nok 27. cli second write byte-identical\nok 28. json check fresh\nok 29. cli --check stale exit1 untouched\nok 30. json write fail exit1 child3\nok 31. cli missing folder exit2 empty stdout\nok 32. json bad arg exit2 empty stdout\nall checks passed",
   "gates": {
     "v": 1,
-    "commit": "08baebaaa4f23b1423729e6a83ced16fc8a03d68",
+    "commit": "8424bc63104e183b1d76aa8fe90d6b262fb648b0",
     "refused": false,
     "d1": [
       {
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48995078402",
-    "tested_sha": "08baebaaa4f23b1423729e6a83ced16fc8a03d68",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49043406688",
+    "tested_sha": "8424bc63104e183b1d76aa8fe90d6b262fb648b0",
     "check_from": "base",
-    "base_sha": "a993de1fa5dc823caf7de0f5fd48d1628c10b45c",
+    "base_sha": "08baebaaa4f23b1423729e6a83ced16fc8a03d68",
     "check_sha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T16:33:24Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
