@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mime-type-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "70161127059af6cd3aad4b485d815a29f8dcc69b",
+  "tree": "1e5f65870713c9c06d6e87987ce029706823579c",
+  "check_sha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336",
+  "at": "2026-12-13T01:59:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49053948849",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mime-type-rows/self_test.py\", line 103, in <module>\n    g = mime_rows.guess_rows(\"notes.txt\")\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mime-type-rows/mime_rows.py\", line 114, in guess_rows\n    guessed, _enc = mimetypes.guess_all_types(filename)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'mimetypes' has no attribute 'guess_all_types'. Did you mean: 'guess_file_type'?",
+  "gates": {
+    "v": 1,
+    "commit": "70161127059af6cd3aad4b485d815a29f8dcc69b",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49053948849",
+    "tested_sha": "70161127059af6cd3aad4b485d815a29f8dcc69b",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "6cdcf95e105f5ad2a3efde816cfc52d7e4084f51a4a9fa7aa6fba8c4566a3336",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
