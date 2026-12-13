@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "selftest-runner-alone",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "36f8438332dbfe433d19dd5a37650f64b7beff39",
+  "tree": "cf61cfadb31de10e6f80108bf24aae4e6f0da1a5",
+  "check_sha256": "aaac5f705a31f11cd9f0f50e75c6cce331c074dcd92bf348b97fe3e9cff71fba",
+  "at": "2026-12-13T22:43:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49174179114",
+  "tail": "FAIL: ran in copy, not source folder -- /tmp/selftest-runner-bqwmcfdr/ok-tool\nPASS: outside probe reports no leak\nPASS: write-back file exists in original folder\nPASS: write-back names tool and exit code\nPASS: write-back contains stdout section\nPASS: write-back contains stderr section\nPASS: find_tool_dir resolves plain name under tools/\nPASS: find_tool_dir returns None for unknown\nself-test: 1 of 20 checks failed: ran in copy, not source folder",
+  "gates": {
+    "v": 1,
+    "commit": "36f8438332dbfe433d19dd5a37650f64b7beff39",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49174179114",
+    "tested_sha": "36f8438332dbfe433d19dd5a37650f64b7beff39",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "aaac5f705a31f11cd9f0f50e75c6cce331c074dcd92bf348b97fe3e9cff71fba",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
