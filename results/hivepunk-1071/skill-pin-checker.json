@@ -3,15 +3,15 @@
   "tool": "skill-pin-checker",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
-  "tree": "70cfb1221d35523ed60d20d1c14e0716ed76e1fd",
+  "sha": "2790a905191435e5af90107c89111e6eb865f413",
+  "tree": "16fbcdb74e279e644c869d91439bf178a28f4240",
   "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
-  "at": "2026-12-13T11:39:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49104924340",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/skill-pin-checker/self_test.py\", line 68, in <module>\n    spc.check_folder(clean)[\"has_package_json\"], False)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'has_package_json'",
+  "at": "2026-12-13T11:58:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49106632365",
+  "tail": "FAIL: bad json -> UNKNOWN: got 'none' want 'UNKNOWN'\nFAIL: non-object json -> UNKNOWN: got 'none' want 'UNKNOWN'\nFAIL: scripts not object -> UNKNOWN: got 'none' want 'UNKNOWN'\nFAIL: package.json as dir -> UNKNOWN: got 'none' want 'UNKNOWN'\nFAIL: cli exit 1 for bad json: got 0 want 1\nFAIL: cli reports UNKNOWN: got False want True\nFAIL: cli json exit 0: got 2 want 0\nFAIL: cli json parses: got False want True\nFAIL: cli exit 2 on no args: got 1 want 2\nFAIL: cli sample exit 1 (has bad json): got 2 want 1\nFAIL: cli sample mentions clean pin: got False want True\nself-test: 13 of 20 checks failed",
   "gates": {
     "v": 1,
-    "commit": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
+    "commit": "2790a905191435e5af90107c89111e6eb865f413",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49104924340",
-    "tested_sha": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49106632365",
+    "tested_sha": "2790a905191435e5af90107c89111e6eb865f413",
     "check_from": "none",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
     "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T11:54:14Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
