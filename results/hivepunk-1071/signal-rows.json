@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "signal-rows",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
-  "tree": "fd947c7fb53df38f86a1e967d010754b889a5f6a",
-  "check_sha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad",
-  "at": "2026-12-13T00:33:46Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49046292362",
-  "tail": "FAIL: prefix+min_num combined: got [] want ['SIGTERM']\nself-test: 1 of 76 checks failed",
+  "sha": "9920a4927595be77be402fe16d8d07e73cceb4ff",
+  "tree": "8bc8598b951d270f96c69bb4fa5ccdf1c907e6b7",
+  "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
+  "at": "2026-12-13T00:50:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49047753117",
+  "tail": "self-test: all checks passed (78 checks)",
   "gates": {
     "v": 1,
-    "commit": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
+    "commit": "9920a4927595be77be402fe16d8d07e73cceb4ff",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49046292362",
-    "tested_sha": "e4a34a29db6f389d0d8b5557a051ba3a4e65d47e",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49047753117",
+    "tested_sha": "9920a4927595be77be402fe16d8d07e73cceb4ff",
+    "check_from": "same-change",
     "base_sha": "01da37e5079e53597454f159ac67348e166e90ac",
-    "check_sha256": "5268d7a9c5581e1f3e59cec49ca0a6093acd41540a3faa3d8d17c7f6450963ad",
-    "check_edited": false,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "passed",
+    "signal": "loosened",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check also passes the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T00:48:45Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
