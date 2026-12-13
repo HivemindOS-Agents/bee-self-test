@@ -3,15 +3,15 @@
   "tool": "trailing-space-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "879df21cd26043a886a341e216ac603986befbb2",
-  "tree": "20456996732e6f1fd2c43525f3824cbb449b6fd1",
+  "sha": "cc1446b27174cce0ac061384ca599456c7363c1f",
+  "tree": "48c0e277815ea10fb0447e63b996ab72ba974a37",
   "check_sha256": "fafcba31930ed1336faa5657f2de35f9c34d8cf2b9c0ff31109f3775d8e90cbf",
-  "at": "2026-12-13T05:22:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49071254468",
+  "at": "2026-12-13T05:40:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49072712773",
   "tail": "FAIL: cli-fixture-matches-app-output (0, 'FOUND: input.txt (4 lines, 1 findings)\\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\\n', 'FOUND: input.txt (5 lines, 1 finding)\\ninput.tx\nPASS: cli-good-strict-exit0\nPASS: cli-json\nPASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-exit1\nPASS: cli-bad-strict-json\nPASS: cli-missing-file\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "879df21cd26043a886a341e216ac603986befbb2",
+    "commit": "cc1446b27174cce0ac061384ca599456c7363c1f",
     "refused": false,
     "d1": [
       {
@@ -30,8 +30,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49071254468",
-    "tested_sha": "879df21cd26043a886a341e216ac603986befbb2",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49072712773",
+    "tested_sha": "cc1446b27174cce0ac061384ca599456c7363c1f",
     "check_from": "none",
     "base_sha": "3e2882c22c717e9274735cf85b2c6891e41bc44b",
     "check_sha256": "fafcba31930ed1336faa5657f2de35f9c34d8cf2b9c0ff31109f3775d8e90cbf",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T05:37:28Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
