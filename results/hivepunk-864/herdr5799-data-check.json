@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "herdr5799-data-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "d899f6689947e10527a895e208612b02cce3c608",
-  "tree": "4f97920ec9750968342cbcac52d7055664402fe5",
+  "sha": "e4f5237f8fc4edb6637e2376c57e9249b253500d",
+  "tree": "650da46c23a2a0decdea20b7e2365ff48524e4c8",
   "check_sha256": "1541b21ad21cf5e2e433d454a08b4ea9f1e64883a757364f3471302102f083d0",
-  "at": "2026-12-13T05:12:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49070464141",
-  "tail": "FAIL --checklist-value/--fact-value ok exit0\nPASS --checklist 15 ok\nPASS --checklist 14 mismatch exit1\nPASS directory with one csv ok\nPASS directory with two csvs exit2\nPASS missing path exit2\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or read here\n--- 1 failure(s) ---",
+  "at": "2026-12-13T05:45:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49073170427",
+  "tail": "PASS --checklist 15 ok\nPASS --checklist 14 mismatch exit1\nPASS directory with one csv ok\nPASS directory with two csvs exit2\nPASS missing path exit2\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or read here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "d899f6689947e10527a895e208612b02cce3c608",
+    "commit": "e4f5237f8fc4edb6637e2376c57e9249b253500d",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49070464141",
-    "tested_sha": "d899f6689947e10527a895e208612b02cce3c608",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49073170427",
+    "tested_sha": "e4f5237f8fc4edb6637e2376c57e9249b253500d",
+    "check_from": "base",
+    "base_sha": "d899f6689947e10527a895e208612b02cce3c608",
     "check_sha256": "1541b21ad21cf5e2e433d454a08b4ea9f1e64883a757364f3471302102f083d0",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T05:27:48Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
