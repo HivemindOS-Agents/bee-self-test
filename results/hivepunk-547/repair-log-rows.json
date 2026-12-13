@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "repair-log-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
+  "tree": "7a572ed3ff9bb691b4ff1ed7f05e99ea0a89c22b",
+  "check_sha256": "60e5290d4d3c3e80ed6dd894682383c5dd3ba11f97b7517c65bc8d7939fa4256",
+  "at": "2026-12-13T04:29:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49066830083",
+  "tail": "PASS: sample-row-count\nPASS: sample-fields-exact\nPASS: sample-null-last-seen\nPASS: sample-duplicate-flagged\nFAIL: exception TypeError('tuple indices must be integers or slices, not str')\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49066830083",
+    "tested_sha": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "60e5290d4d3c3e80ed6dd894682383c5dd3ba11f97b7517c65bc8d7939fa4256",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
