@@ -3,15 +3,15 @@
   "tool": "skill-pin-checker",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "26cfd8b168ea4424355c82096d95801ea46c3a0f",
-  "tree": "ea97cd1594d1024cb7f52bbef8d8612b2ebe4dcf",
+  "sha": "ba328a04c2114f63a60c4d73f1e0901074bd6186",
+  "tree": "9a17e3ad374a6bad45639d363d1d2fc01994ce5f",
   "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
-  "at": "2026-12-13T13:16:07Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49114197957",
-  "tail": "FAIL: no package.json -> none: got 'none' want 'none'\nFAIL: no scripts -> none: got 'none' want 'none'\nFAIL: non-hook scripts -> none: got 'none' want 'none'\nFAIL: hook script -> present: got 'clean' want 'present'\nFAIL: scripts not object -> UNKNOWN: got 'UNKNOWN' want 'UNKNOWN'\nFAIL: package.json as dir -> UNKNOWN: got 'UNKNOWN' want 'UNKNOWN'\nFAIL: report keys: got ['checks', 'checks_by_name', 'detail', 'details', 'directory', 'errors', 'failures', 'findings', 'folder', 'folder_path', 'has_package_json', 'hooks', 'message', 'name', 'npm_ho\nFAIL: cli reports none: got False want True\nFAIL: cli reports UNKNOWN: got False want True\nFAIL: cli exit 2 on no args: got 1 want 2\nFAIL: cli sample mentions clean pin: got False want True\nself-test: 13 of 20 checks failed",
+  "at": "2026-12-13T13:37:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49116311940",
+  "tail": "FAIL: report keys: got ['check_count', 'checked', 'checks', 'checksByName', 'checks_by_name', 'clean', 'count', 'detail', 'details', 'directory', 'errors', 'exact', 'failed', 'failures', 'file', 'find\nFAIL: cli reports none: got False want True\nFAIL: cli reports UNKNOWN: got False want True\nFAIL: cli sample mentions clean pin: got False want True\nself-test: 4 of 20 checks failed",
   "gates": {
     "v": 1,
-    "commit": "26cfd8b168ea4424355c82096d95801ea46c3a0f",
+    "commit": "ba328a04c2114f63a60c4d73f1e0901074bd6186",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49114197957",
-    "tested_sha": "26cfd8b168ea4424355c82096d95801ea46c3a0f",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49116311940",
+    "tested_sha": "ba328a04c2114f63a60c4d73f1e0901074bd6186",
     "check_from": "none",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
     "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T13:30:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
