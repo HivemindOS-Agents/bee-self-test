@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "mt-jsonl-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ecfcff927da06b313e91b4739bc2a076db7ff3c8",
-  "tree": "c4bb14e85af4a0e22394965bcf108d236b6e0322",
-  "check_sha256": "c240611ac7cf799e4ec80ffa001a6b131f945e4140fed2f04ddf9dcca3014f83",
-  "at": "2026-12-13T16:42:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49135723434",
-  "tail": "  File \"./self_test.py\", line 120\n    and [(i[\"line\"], i[\"kind\"]) for i in f[\"issues\"]] == [(2, \"line-too-long\")]\"\n                                                                               ^\nSyntaxError: unterminated string literal (detected at line 120)",
+  "sha": "b9ae10bf76490186fec553b46a85ff6d3d511089",
+  "tree": "5ea5aeecaa3a36143433effc73d7f62fab76510b",
+  "check_sha256": "59e6ffac746fd0a13600c41c92a970bad73d2c84891e6728414c0a3c2491a3b2",
+  "at": "2026-12-13T17:00:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49137624240",
+  "tail": "PASS cli_json_max_chars_null_default\nPASS cli_v2_json_combo\nPASS cli_stdin\nPASS cli_stdin_allow_non_object\nPASS cli_v2_stdin\nPASS cli_missing_file_exit1\nPASS cli_no_args_exit2\nself_test: 0 failure(s)",
   "gates": {
     "v": 1,
-    "commit": "ecfcff927da06b313e91b4739bc2a076db7ff3c8",
+    "commit": "b9ae10bf76490186fec553b46a85ff6d3d511089",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49135723434",
-    "tested_sha": "ecfcff927da06b313e91b4739bc2a076db7ff3c8",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49137624240",
+    "tested_sha": "b9ae10bf76490186fec553b46a85ff6d3d511089",
+    "check_from": "base",
     "base_sha": "177a5632cf505b4d0228bd48745297a19b502d94",
-    "check_sha256": "c240611ac7cf799e4ec80ffa001a6b131f945e4140fed2f04ddf9dcca3014f83",
+    "check_sha256": "59e6ffac746fd0a13600c41c92a970bad73d2c84891e6728414c0a3c2491a3b2",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T16:57:16Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
