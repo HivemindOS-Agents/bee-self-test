@@ -3,15 +3,15 @@
   "tool": "signal-rows",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
-  "tree": "3a624381e237f216b2d4be7016c97305b9e7504d",
+  "sha": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
+  "tree": "8c606a70206ab340829a3fb7925ecc52b997119a",
   "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
-  "at": "2026-12-13T03:25:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49061434453",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/self_test.py\", line 73, in <module>\n    check(\"csv SIGUSR1 row\", [r for r in parsed[1:] if r[1] == \"SIGUSR1\"][0], [\"10\", \"SIGUSR1\", \"false\"])\n                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
+  "at": "2026-12-13T03:59:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49064254652",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/self_test.py\", line 83, in <module>\n    real = tool.build_rows()\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/signal_rows.py\", line 227, in build_rows\n    elif valid_callable is not None:\n         ^^^^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'valid_callable' where it is not associated with a value",
   "gates": {
     "v": 1,
-    "commit": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
+    "commit": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49061434453",
-    "tested_sha": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49064254652",
+    "tested_sha": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
     "check_from": "none",
     "base_sha": "9920a4927595be77be402fe16d8d07e73cceb4ff",
     "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T03:41:18Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
