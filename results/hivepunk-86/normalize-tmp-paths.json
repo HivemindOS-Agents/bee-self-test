@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "normalize-tmp-paths",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "9d63eb51f9c011e427fb2cb36c00751c4d596da2",
+  "tree": "f0c5da4a9d3aebe969e355e5fcb20281ff34679c",
+  "check_sha256": "745fd950fa85f024cfa71a30550c0309e40d0afa3f5ef54eb19ce89f546aad71",
+  "at": "2026-12-13T02:11:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054971425",
+  "tail": "FAIL 3. mac var folders\nFAIL 7. after-root collapse\nFAIL 15. realpath root via symlink spelling\nFAIL 16. realpath root via real spelling\nok 17. realpath gettempdir candidate expands\nok 18. cli file --check dirty untouched\nok 19. cli file --write\nok 20. cli file --json --check clean\nok 21. cli missing file exit2 empty stdout\nok 22. cli --write without file exit2\nFAILED: mac var folders, after-root collapse, realpath root via symlink spelling, realpath root via real spelling",
+  "gates": {
+    "v": 1,
+    "commit": "9d63eb51f9c011e427fb2cb36c00751c4d596da2",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054971425",
+    "tested_sha": "9d63eb51f9c011e427fb2cb36c00751c4d596da2",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "745fd950fa85f024cfa71a30550c0309e40d0afa3f5ef54eb19ce89f546aad71",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
