@@ -3,15 +3,15 @@
   "tool": "skill-pin-checker",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "5ca0a8dc6abc899bc3bb447f9f413e6244293b5d",
-  "tree": "cadfebf0e0ccbb609feef9be4ed0d982cacbe1a3",
+  "sha": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
+  "tree": "2507f16de4032c0e5e016ba3427e543721abde99",
   "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
-  "at": "2026-12-13T16:53:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49136838903",
+  "at": "2026-12-13T17:12:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49138853911",
   "tail": "FAIL: cli reports none: got False want True\nFAIL: cli reports UNKNOWN: got False want True\nFAIL: cli sample mentions clean pin: got False want True\nself-test: 3 of 20 checks failed",
   "gates": {
     "v": 1,
-    "commit": "5ca0a8dc6abc899bc3bb447f9f413e6244293b5d",
+    "commit": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49136838903",
-    "tested_sha": "5ca0a8dc6abc899bc3bb447f9f413e6244293b5d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49138853911",
+    "tested_sha": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
     "check_from": "none",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
     "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T17:07:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
