@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "repair-log-rows",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
-  "tree": "7a572ed3ff9bb691b4ff1ed7f05e99ea0a89c22b",
-  "check_sha256": "60e5290d4d3c3e80ed6dd894682383c5dd3ba11f97b7517c65bc8d7939fa4256",
-  "at": "2026-12-13T04:29:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49066830083",
-  "tail": "PASS: sample-row-count\nPASS: sample-fields-exact\nPASS: sample-null-last-seen\nPASS: sample-duplicate-flagged\nFAIL: exception TypeError('tuple indices must be integers or slices, not str')\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "sha": "1cf8480d5a0d44dfe4dac7a2a8e3f43fb14b775b",
+  "tree": "5405c7d840e94a3d55a1696d323b579f6abf001b",
+  "check_sha256": "f18933307db17e91df965b58ece523d4261a7bb70f312531d7cd5ad4b81f941e",
+  "at": "2026-12-13T04:47:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49068367563",
+  "tail": "PASS: cli-bad-nonstrict-exit0\nPASS: cli-bad-strict-exit1\nPASS: cli-bad-json-errors\nPASS: cli-duplicate-strict-exit1\nPASS: cli-missing-file-exit1\nPASS: cli-missing-json-exit1\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
+    "commit": "1cf8480d5a0d44dfe4dac7a2a8e3f43fb14b775b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49066830083",
-    "tested_sha": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "60e5290d4d3c3e80ed6dd894682383c5dd3ba11f97b7517c65bc8d7939fa4256",
-    "check_edited": null,
-    "base_check": "not-run",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49068367563",
+    "tested_sha": "1cf8480d5a0d44dfe4dac7a2a8e3f43fb14b775b",
+    "check_from": "base",
+    "base_sha": "3a86e0ff081d4abae94e1094ed468f537e5248b0",
+    "check_sha256": "f18933307db17e91df965b58ece523d4261a7bb70f312531d7cd5ad4b81f941e",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T04:45:14Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
