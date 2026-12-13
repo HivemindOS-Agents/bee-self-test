@@ -1,25 +1,19 @@
 {
   "repo": "hivepunk-547",
   "tool": "artifact-link-lint",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "34c04ef8d5b3194e178080f36d3aeadd4fee0089",
-  "tree": "0ca0a0d25c2bb1eaacb38d5a3565e735758e7c8f",
-  "check_sha256": "5c6dcdffc1a0665b9bd1cc8e9318a8b4cdb47f61c672057ebe55db457d43a56f",
-  "at": "2026-12-11T01:25:09Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48689923401",
-  "tail": "PASS: readme-usage-untested\nPASS: cli-exit-0\nPASS: cli-json\nPASS: cli-csv\nPASS: cli-exit-1-missing\nPASS: cli-json-missing\nnetwork: blocked (socket.connect raises)\nself-test: all checks passed",
+  "sha": "fbb6956bae20577efba849c36fc153ee645f4ce0",
+  "tree": "2218733936841d4087c23674c6ecf8ee87be1fcd",
+  "check_sha256": "241c0c5f36aa91d713bc382b2881e2fab1a21a54b0846a0d85d023412c7830a7",
+  "at": "2026-12-13T12:02:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107012837",
+  "tail": "Sorry: IndentationError: unindent does not match any outer indentation level (artifact_link_lint.py, line 115)",
   "gates": {
     "v": 1,
-    "commit": "34c04ef8d5b3194e178080f36d3aeadd4fee0089",
+    "commit": "fbb6956bae20577efba849c36fc153ee645f4ce0",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/artifact-link-lint/sub/c.md",
-        "namedIn": "tools/artifact-link-lint/self_test.py",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -29,24 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48689923401",
-    "tested_sha": "34c04ef8d5b3194e178080f36d3aeadd4fee0089",
-    "check_from": "base",
-    "base_sha": "c82fd339aa49268176ea27d0b5270b7672efa8ba",
-    "check_sha256": "5c6dcdffc1a0665b9bd1cc8e9318a8b4cdb47f61c672057ebe55db457d43a56f",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107012837",
+    "tested_sha": "fbb6956bae20577efba849c36fc153ee645f4ce0",
+    "check_from": "none",
+    "base_sha": "34c04ef8d5b3194e178080f36d3aeadd4fee0089",
+    "check_sha256": "241c0c5f36aa91d713bc382b2881e2fab1a21a54b0846a0d85d023412c7830a7",
+    "check_edited": true,
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-11T01:40:06Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
