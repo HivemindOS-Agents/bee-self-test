@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "json-sidecar-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
+  "tree": "b80a8936ba505298a174c75680105fd4efa8ea41",
+  "check_sha256": "a388e569491727e3d43c02ee4f8fb0a16a3c16b1dff56822a5fd54f1fe6023fc",
+  "at": "2026-12-13T02:03:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054263347",
+  "tail": "PASS fail exit1 sidecar FAILED\nPASS mutating NOT CLEAN sidecar\nPASS out inside refused exit2\nPASS json inside refused exit2 nothing written\nPASS json none prints line no file\nPASS fence longer than tildes\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or confirmed here\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/json-sidecar-check/records/herdr5799-selftest-sidecar.txt",
+        "namedIn": "tools/json-sidecar-check/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/json-sidecar-check/records/herdr5799-selftest-sidecar.txt.json",
+        "namedIn": "tools/json-sidecar-check/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054263347",
+    "tested_sha": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "a388e569491727e3d43c02ee4f8fb0a16a3c16b1dff56822a5fd54f1fe6023fc",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
