@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "signal-rows",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
-  "tree": "8c606a70206ab340829a3fb7925ecc52b997119a",
+  "sha": "e8dbb36c55c33e496de70dd74060d3bff9268be5",
+  "tree": "735b5916427f65663424104ed2a6f5a1beda239e",
   "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
-  "at": "2026-12-13T03:59:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49064254652",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/self_test.py\", line 83, in <module>\n    real = tool.build_rows()\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/signal_rows.py\", line 227, in build_rows\n    elif valid_callable is not None:\n         ^^^^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'valid_callable' where it is not associated with a value",
+  "at": "2026-12-13T04:17:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49065817883",
+  "tail": "self-test: all checks passed (78 checks)",
   "gates": {
     "v": 1,
-    "commit": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
+    "commit": "e8dbb36c55c33e496de70dd74060d3bff9268be5",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49064254652",
-    "tested_sha": "645ab164f5c6fec45d80b3a2c00079b00216ca39",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49065817883",
+    "tested_sha": "e8dbb36c55c33e496de70dd74060d3bff9268be5",
+    "check_from": "base",
     "base_sha": "9920a4927595be77be402fe16d8d07e73cceb4ff",
     "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
     "check_edited": false,
-    "base_check": "not-run",
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T04:13:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
