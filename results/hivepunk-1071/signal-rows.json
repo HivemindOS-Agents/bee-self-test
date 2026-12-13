@@ -3,15 +3,15 @@
   "tool": "signal-rows",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "25ac956b62044ab8011ad45b530ee415f2729e74",
-  "tree": "3504153648542cfdc0771ed3a8bc56876d24e9a8",
+  "sha": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
+  "tree": "3a624381e237f216b2d4be7016c97305b9e7504d",
   "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
-  "at": "2026-12-13T02:52:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49058553801",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/self_test.py\", line 29, in <module>\n    rows = tool.build_rows(members=FAKE, valid=VALID)\nTypeError: build_rows() got an unexpected keyword argument 'members'",
+  "at": "2026-12-13T03:25:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49061434453",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/signal-rows/self_test.py\", line 73, in <module>\n    check(\"csv SIGUSR1 row\", [r for r in parsed[1:] if r[1] == \"SIGUSR1\"][0], [\"10\", \"SIGUSR1\", \"false\"])\n                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
   "gates": {
     "v": 1,
-    "commit": "25ac956b62044ab8011ad45b530ee415f2729e74",
+    "commit": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49058553801",
-    "tested_sha": "25ac956b62044ab8011ad45b530ee415f2729e74",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49061434453",
+    "tested_sha": "4459ff876fc69a0c1b5b3eeadee125f206b0d0cb",
     "check_from": "none",
     "base_sha": "9920a4927595be77be402fe16d8d07e73cceb4ff",
     "check_sha256": "17dd0ee13fc0cac12d73950ea95e24a00feb399d61a78b86e47e6b567fe7c39b",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T03:07:13Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
