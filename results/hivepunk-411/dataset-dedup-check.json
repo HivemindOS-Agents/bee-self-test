@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "dataset-dedup-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "761515213083eccde1b2c6721a4a0e8e3f185bad",
+  "tree": "56afb3682104eed355e20712acd5988abc17dc39",
+  "check_sha256": "ac449d9f9b8fc726ff19d5591eea8cd1b8b9ce58ab1cc91d9b9671bc54a52832",
+  "at": "2026-12-13T15:48:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49129944614",
+  "tail": "FAIL jsonl whole dup\nok   repeated key exit2\nok   unknown flag exit2\nok   help exit0 lists flags\nok   real flags found\nok   README has commands\nok   README says untested\nok   README flags match real CLI\nSELF-TEST FAILED (1)",
+  "gates": {
+    "v": 1,
+    "commit": "761515213083eccde1b2c6721a4a0e8e3f185bad",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49129944614",
+    "tested_sha": "761515213083eccde1b2c6721a4a0e8e3f185bad",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ac449d9f9b8fc726ff19d5591eea8cd1b8b9ce58ab1cc91d9b9671bc54a52832",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
