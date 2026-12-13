@@ -3,15 +3,15 @@
   "tool": "mt-jsonl-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "dfb58af68ea2c964bf0e03b94a3acccaac1a4f9a",
-  "tree": "bd01ed7f232735a5b57f976a91c8a6706676a228",
+  "sha": "37e6128454cb90e706ace28552da5cb84d4e4b50",
+  "tree": "0491ec46cbdb1b25092bc18961e7cf2328ec30fb",
   "check_sha256": "adc6a55392d2509e587daa7bb8c9c58f70456565d07ea04f6d02fcfb1e7b0660",
-  "at": "2026-12-13T16:03:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677",
-  "tail": "FAIL scan_paths_v2 :: {'source': '/tmp/tmp_eztvzot/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmp_eztvzot/ty\nFAIL cli_max_chars_exit1 :: rc=0 out='ok /tmp/tmp_eztvzot/good.jsonl: lines=3 records=2 objects=2 blank_lines=1 issues=0\\n'\nFAIL cli_v2_json_combo :: rc=1 out={'files': [{'blank_lines': 0, 'issues': [{'kind': 'line-too-long', 'line': 2, 'message': 'line is 30 chars, exceeds max 10', 'source': '/tmp/tmp_eztvzot/types.jsonl'\nPASS cli_json_max_chars_null_default\nPASS cli_v2_stdin\nPASS cli_stdin\nPASS cli_stdin_allow_non_object\nPASS cli_missing_file_exit1\nPASS cli_no_args_exit2\nself_test: 3 failure(s)",
+  "at": "2026-12-13T16:23:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49133673529",
+  "tail": "FAIL scan_paths_v2 :: {'source': '/tmp/tmpaewlapq4/types.jsonl', 'ok': False, 'lines': 2, 'blank_lines': 0, 'records': 2, 'objects': 1, 'max_line_chars': 10, 'issues': [{'source': '/tmp/tmpaewlapq4/ty\nFAIL cli_max_chars_exit1 :: rc=0 out='ok /tmp/tmpaewlapq4/good.jsonl: lines=3 records=2 objects=2 blank_lines=1 issues=0\\n'\nFAIL cli_v2_json_combo :: rc=1 out={'files': [{'blank_lines': 0, 'issues': [{'kind': 'line-too-long', 'line': 2, 'message': 'line is 30 chars, exceeds max 10', 'source': '/tmp/tmpaewlapq4/types.jsonl'\nPASS cli_json_max_chars_null_default\nPASS cli_v2_stdin\nPASS cli_stdin\nPASS cli_stdin_allow_non_object\nPASS cli_missing_file_exit1\nPASS cli_no_args_exit2\nself_test: 3 failure(s)",
   "gates": {
     "v": 1,
-    "commit": "dfb58af68ea2c964bf0e03b94a3acccaac1a4f9a",
+    "commit": "37e6128454cb90e706ace28552da5cb84d4e4b50",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49131578677",
-    "tested_sha": "dfb58af68ea2c964bf0e03b94a3acccaac1a4f9a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49133673529",
+    "tested_sha": "37e6128454cb90e706ace28552da5cb84d4e4b50",
     "check_from": "none",
     "base_sha": "177a5632cf505b4d0228bd48745297a19b502d94",
     "check_sha256": "adc6a55392d2509e587daa7bb8c9c58f70456565d07ea04f6d02fcfb1e7b0660",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T16:18:43Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
