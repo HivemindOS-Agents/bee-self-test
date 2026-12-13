@@ -3,28 +3,17 @@
   "tool": "json-sidecar-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
-  "tree": "b80a8936ba505298a174c75680105fd4efa8ea41",
-  "check_sha256": "a388e569491727e3d43c02ee4f8fb0a16a3c16b1dff56822a5fd54f1fe6023fc",
-  "at": "2026-12-13T02:03:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054263347",
-  "tail": "PASS fail exit1 sidecar FAILED\nPASS mutating NOT CLEAN sidecar\nPASS out inside refused exit2\nPASS json inside refused exit2 nothing written\nPASS json none prints line no file\nPASS fence longer than tildes\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or confirmed here\n--- 0 failure(s) ---",
+  "sha": "c609fb80236e63b7d2cd8063a4c439131fe0bbc9",
+  "tree": "4acf867b0f0b06ebc16882eb1852c57ddcbd55c3",
+  "check_sha256": "1e82812d24cd024ff1bf00dd655469895d3447311224ac3d654e7446dd3c6729",
+  "at": "2026-12-13T13:18:55Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49114483059",
+  "tail": "PASS fail exit1 sidecar FAILED\nPASS verify-record with --out refused exit2\nPASS neither --out nor --verify-record exit2\nPASS verify-record missing file exit2\nPASS verify-record incomplete record exit2\nPASS verify-record FAILED record verifies exit0\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
+    "commit": "c609fb80236e63b7d2cd8063a4c439131fe0bbc9",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/json-sidecar-check/records/herdr5799-selftest-sidecar.txt",
-        "namedIn": "tools/json-sidecar-check/README.md",
-        "refuses": false
-      },
-      {
-        "path": "tools/json-sidecar-check/records/herdr5799-selftest-sidecar.txt.json",
-        "namedIn": "tools/json-sidecar-check/README.md",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -35,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49054263347",
-    "tested_sha": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "a388e569491727e3d43c02ee4f8fb0a16a3c16b1dff56822a5fd54f1fe6023fc",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49114483059",
+    "tested_sha": "c609fb80236e63b7d2cd8063a4c439131fe0bbc9",
+    "check_from": "base",
+    "base_sha": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2",
+    "check_sha256": "1e82812d24cd024ff1bf00dd655469895d3447311224ac3d654e7446dd3c6729",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-13T02:18:11Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
