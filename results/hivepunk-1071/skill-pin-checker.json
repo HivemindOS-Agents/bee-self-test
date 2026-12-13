@@ -3,15 +3,15 @@
   "tool": "skill-pin-checker",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "78a75b7893b16b08407b9de3d94d00f79bf0005d",
-  "tree": "28f2132d2b7b23ac58deb968f7d94c29396ba735",
+  "sha": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
+  "tree": "70cfb1221d35523ed60d20d1c14e0716ed76e1fd",
   "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
-  "at": "2026-12-13T11:20:37Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49103178898",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/skill-pin-checker/self_test.py\", line 58, in <module>\n    check(\"no package.json -> none\", spc.npm_hooks_status(clean), \"none\")\n                                     ^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'skill_pin_checker' has no attribute 'npm_hooks_status'",
+  "at": "2026-12-13T11:39:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49104924340",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/skill-pin-checker/self_test.py\", line 68, in <module>\n    spc.check_folder(clean)[\"has_package_json\"], False)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'has_package_json'",
   "gates": {
     "v": 1,
-    "commit": "78a75b7893b16b08407b9de3d94d00f79bf0005d",
+    "commit": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49103178898",
-    "tested_sha": "78a75b7893b16b08407b9de3d94d00f79bf0005d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49104924340",
+    "tested_sha": "c14de698e035e9b5ef1bf8fc2bd698a12543b93a",
     "check_from": "none",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
     "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T11:35:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
