@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "readme-verification-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "db08afd92b76bce70693ba9232023391660333f1",
+  "tree": "ea0d3c30f6558291815f3163d148d2efb907a322",
+  "check_sha256": "f697e3287f278644156c27e028d2228f77e0c90838d1618a3ffed75ce29154d8",
+  "at": "2026-12-13T15:56:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49130850709",
+  "tail": "ok 14. cli json good exit0\nok 15. cli json bare exit1 object\nok 16. cli mixed exit1 two blocks\nok 17. cli bad arg exit2 empty stdout\nok 18. cli missing folder exit2 empty stdout\nok 19. cli --json=value exit2\nok 20. cli file-not-folder exit2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "db08afd92b76bce70693ba9232023391660333f1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49130850709",
+    "tested_sha": "db08afd92b76bce70693ba9232023391660333f1",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "f697e3287f278644156c27e028d2228f77e0c90838d1618a3ffed75ce29154d8",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
