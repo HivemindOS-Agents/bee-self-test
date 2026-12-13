@@ -1,0 +1,66 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "kda-dsa-pr-scan",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "7596cadd3414e740ed81930a16503b986d73dd86",
+  "tree": "f1f7bc20613eeb01c9a12299620f3b26d02bc41a",
+  "check_sha256": "04dfd1b18ace6b28f2e6ef8f333dc133a88a8a7047af116c1c91fe79e2474739",
+  "at": "2026-12-13T01:06:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49049263199",
+  "tail": "self-test: all checks passed (42 checks)",
+  "gates": {
+    "v": 1,
+    "commit": "7596cadd3414e740ed81930a16503b986d73dd86",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/kda-dsa-pr-scan/src/kda.py",
+        "namedIn": "tools/kda-dsa-pr-scan/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/kda-dsa-pr-scan/dsa/score.py",
+        "namedIn": "tools/kda-dsa-pr-scan/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/kda-dsa-pr-scan/core/draft_attention.py",
+        "namedIn": "tools/kda-dsa-pr-scan/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/kda-dsa-pr-scan/a/dsa.py",
+        "namedIn": "tools/kda-dsa-pr-scan/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49049263199",
+    "tested_sha": "7596cadd3414e740ed81930a16503b986d73dd86",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "04dfd1b18ace6b28f2e6ef8f333dc133a88a8a7047af116c1c91fe79e2474739",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
