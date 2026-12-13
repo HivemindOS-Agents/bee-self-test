@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr5799-data-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "d899f6689947e10527a895e208612b02cce3c608",
+  "tree": "4f97920ec9750968342cbcac52d7055664402fe5",
+  "check_sha256": "1541b21ad21cf5e2e433d454a08b4ea9f1e64883a757364f3471302102f083d0",
+  "at": "2026-12-13T05:12:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49070464141",
+  "tail": "FAIL --checklist-value/--fact-value ok exit0\nPASS --checklist 15 ok\nPASS --checklist 14 mismatch exit1\nPASS directory with one csv ok\nPASS directory with two csvs exit2\nPASS missing path exit2\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE no real checklist folder was run or read here\n--- 1 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "d899f6689947e10527a895e208612b02cce3c608",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49070464141",
+    "tested_sha": "d899f6689947e10527a895e208612b02cce3c608",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "1541b21ad21cf5e2e433d454a08b4ea9f1e64883a757364f3471302102f083d0",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
