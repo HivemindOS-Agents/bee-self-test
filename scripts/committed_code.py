@@ -15,7 +15,11 @@ secret-scrub.ts scrubCommittedRefusal holds the same two key patterns as KEY_MAT
 comment or a docstring-like string ('[redacted]', "[redacted]" or `[redacted]` within prose), which the writer never
 produced (it replaced a match, never one with quotes around it). The mark anywhere in code or inside a string that is
 a value (a call's argument, a list item), or unquoted in prose (864's docstring: "the two failed", the mark, "server
-rewrites"), is the writer's.
+rewrites"), is the writer's. One value is the agent's own: a string that is exactly the mark, given as the replacement
+of a substitution (a compiled pattern's .sub or .subn first argument, re.sub's or re.subn's second, str.replace's second,
+or repl=). The writer put the mark where a secret-shaped literal stood, and no tool substitutes a secret into text;
+hivepunk-310's tools/pre-edit-test-replay/replay.py (e7fe7e5, 14 Dec 2026) scrubs its own output that way and failed the
+check on every run. 632's label in a (pattern, label) tuple and 864's is_ip_literal_host call stay the writer's.
 
     python3 scripts/committed_code.py --self-test       the fixtures (no network): fixtures/committed-code/
     python3 scripts/committed_code.py --lint DIR...     each DIR is one agent repository's checkout
@@ -77,6 +81,38 @@ def _string_body(token_text):
     return token_text[m.end():len(token_text) - len(q)], m.end()
 
 
+SUBSTITUTIONS = {"sub": 0, "subn": 0, "replace": 1}  # the replacement's position; re.sub / re.subn take it second
+
+
+def substitution_replacements(tokens):
+    """Indexes of STRING tokens that are a substitution's replacement argument (see the docstring, guard 405)."""
+    out, stack = set(), []  # stack: [replacement position or None, current argument index, saw a keyword name]
+    for i, tok in enumerate(tokens):
+        if tok.type == tokenize.OP and tok.string in "([{":
+            pos = None
+            if tok.string == "(" and i >= 2 and tokens[i - 1].type == tokenize.NAME and tokens[i - 1].string in SUBSTITUTIONS \
+                    and tokens[i - 2].type == tokenize.OP and tokens[i - 2].string == ".":
+                pos = SUBSTITUTIONS[tokens[i - 1].string]
+                if pos == 0 and i >= 3 and tokens[i - 3].type == tokenize.NAME and tokens[i - 3].string == "re":
+                    pos = 1
+            stack.append([pos, 0])
+        elif tok.type == tokenize.OP and tok.string in ")]}":
+            if stack:
+                stack.pop()
+        elif tok.type == tokenize.OP and tok.string == "," and stack:
+            stack[-1][1] += 1
+        elif tok.type == tokenize.STRING and stack and stack[-1][0] is not None and _string_body(tok.string)[0] == MARK:
+            pos, arg = stack[-1]
+            prev = tokens[i - 1]
+            keyword = prev.type == tokenize.OP and prev.string == "=" and tokens[i - 2].string == "repl"
+            nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+            whole = nxt is not None and nxt.type == tokenize.OP and nxt.string in ",)"
+            starts = prev.type == tokenize.OP and prev.string in "(,="
+            if whole and starts and (keyword or (arg == pos and not (prev.string == "="))):
+                out.add(i)
+    return out
+
+
 def redacted_lines(where, text):
     """[(where:line, "guard 405 ...")] for each tools/**/*.py line holding a "[redacted]" its agent did not write."""
     if MARK not in text:
@@ -94,7 +130,12 @@ def redacted_lines(where, text):
         return [(f"{where}:{n}", why) for n, why in sorted(found.items())]
     covered = set()
     prev_significant = None
-    for tok in tokens:
+    replacements = substitution_replacements(tokens)
+    for index, tok in enumerate(tokens):
+        if index in replacements:
+            covered.add(tok.start[0])
+            prev_significant = tok.type
+            continue
         if tok.type in (tokenize.COMMENT, tokenize.STRING):
             body, offset = (tok.string[1:], 1) if tok.type == tokenize.COMMENT else _string_body(tok.string)
             # Prose: a comment, or a string that stands alone as a statement (a docstring or a bare block string).

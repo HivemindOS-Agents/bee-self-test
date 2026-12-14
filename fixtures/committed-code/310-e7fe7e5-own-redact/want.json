@@ -1,0 +1,6 @@
+{
+  "about": "hivepunk-310 e7fe7e5: its own redact() gives the mark as the replacement of SECRET_RX.sub, the agent's own (guard 405 failed host-checks on every run from 14 Dec 2026); so do .subn, re.sub's second argument, str.replace's second and repl=. The mark as re.sub's pattern (line 19) is a value the writer could have made, and stays a finding.",
+  "findings": [
+    "tools/pre-edit-test-replay/replay.py:19 guard 405 redacted_not_written_by_agent"
+  ]
+}
