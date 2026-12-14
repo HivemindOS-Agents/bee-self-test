@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "2b3b9432db139774d919bad3650a593d4dd12ee7",
-  "peer": "21",
-  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
-  "at": "2026-12-07T18:24:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47890146397",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-14T20:30:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49385604617",
   "set_sha256": "12a786c04972e86684f7a3ca14f4add2dedbfc2de7856f97eefba8f76e3025b1",
   "sealed_at": "2026-11-05T01:31:55Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2b3b9432db13: tools/agent-memory-dataset-publisher/self_test.py (sha256 12a786c04972) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T20:30:40.089Z",
+  "commit": "2b3b9432db139774d919bad3650a593d4dd12ee7",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2b3b9432db139774d919bad3650a593d4dd12ee7",
+      "sandbox": "github-actions:49385604617:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:30:40.883Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "2b3b9432db139774d919bad3650a593d4dd12ee7",
+      "sandbox": "github-actions:49385604617:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:30:41.023Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
