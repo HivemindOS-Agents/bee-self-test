@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "pre-edit-test-replay",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
+  "tree": "33f8ee0604f758adce563530e9f445deb63fa864",
+  "check_sha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018",
+  "at": "2026-12-14T15:40:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49324669627",
+  "tail": "history: D1 missing_committed_file: tools/pre-edit-test-replay/tools/demo/impl.py (named in tools/pre-edit-test-replay/self_test.py), reported\ndisclosure: n/a\nguard 405 redacted_not_written_by_agent: work/tools/pre-edit-test-replay/replay.py:18\nguards 403 405 committed_code lint: 1 findings, 0 unread",
+  "gates": {
+    "v": 1,
+    "commit": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/pre-edit-test-replay/tools/demo/impl.py",
+        "namedIn": "tools/pre-edit-test-replay/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49324669627",
+    "tested_sha": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
