@@ -5,10 +5,13 @@
 # when the head drops any: a file removed, a filter narrowed, a job removed, a command line no longer run. Adding is
 # always fine. Peer review of the workflow diff stays; this check is in addition to it.
 #
+# Labelled manual-only (HB-074, row 39): it has no schedule and runs only on a pull request or a push to its own files,
+# so weeks go by with no run (last 30 Nov when HB-074 flagged it on 14 Dec 2026).
+#
 # Required on every pull request that edits a workflow, after its fixtures (drop a job, narrow a filter, drop or change a
 # step, remove the file: each fails; add a job passes). It reads git objects only, runs nothing from the pull request
 # and writes nothing.
-name: workflow-suites
+name: workflow-suites (manual-only)
 on:
   pull_request:
     paths: [".github/workflows/**", "scripts/workflow_suites.py", "fixtures/workflow-suites/**"]
