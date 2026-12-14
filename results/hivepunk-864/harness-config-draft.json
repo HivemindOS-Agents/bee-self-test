@@ -3,15 +3,15 @@
   "tool": "harness-config-draft",
   "result": "success",
   "file": "self_test.py",
-  "sha": "03216d543c86347eec5f223ca0905265a74394fb",
-  "tree": "20b7704aa0d2bdd58ace30cecb29010688f244c5",
-  "check_sha256": "e3325d887414c0397d5cfd6f85e84b3b72d7fda8f6f4ed4e245fbd1068883d1a",
-  "at": "2026-12-14T08:49:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49247831029",
-  "tail": "PASS reject empty install exit2\nPASS reject chained install exit2\nPASS reject pipe exit2\nPASS --out writes new file\nPASS --out refuses overwrite exit2\nPASS sample_input.json present+valid\nNOTE fixtures only; no install/run/smoke command was executed\n--- 0 failure(s) ---",
+  "sha": "c0a3469aa997f781e12eb2be537deb4d5bfc7eda",
+  "tree": "5690f666393eaeaebd1ec58913364ebdd45abd48",
+  "check_sha256": "256e2d2b1524f3a0f41f1595f2cd3b3b01a20d3a0e2370931820cdb02a808653",
+  "at": "2026-12-14T09:45:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49257483033",
+  "tail": "PASS validate yaml PASS exit0 json\nPASS validate json PASS exit0 text\nPASS validate bad slug exit1 json\nPASS validate missing exit2\nPASS validate+generation refused exit2\nPASS sample_input.json present+valid\nNOTE fixtures only; no install/run/smoke command was executed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "03216d543c86347eec5f223ca0905265a74394fb",
+    "commit": "c0a3469aa997f781e12eb2be537deb4d5bfc7eda",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49247831029",
-    "tested_sha": "03216d543c86347eec5f223ca0905265a74394fb",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "e3325d887414c0397d5cfd6f85e84b3b72d7fda8f6f4ed4e245fbd1068883d1a",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49257483033",
+    "tested_sha": "c0a3469aa997f781e12eb2be537deb4d5bfc7eda",
+    "check_from": "base",
+    "base_sha": "03216d543c86347eec5f223ca0905265a74394fb",
+    "check_sha256": "256e2d2b1524f3a0f41f1595f2cd3b3b01a20d3a0e2370931820cdb02a808653",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-14T09:06:02Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
