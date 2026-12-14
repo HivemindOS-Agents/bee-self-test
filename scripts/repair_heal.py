@@ -252,13 +252,23 @@ def check_queue(doc, folders, since=None):
     return out
 
 
+def open_since(row):
+    """When the repair became open this time: its first failure, or the later moment it regressed or was reopened after
+    a close (core agent-repair.ts `regressed.at`, `reopened.at`). A row closed at the day's 06:00 age line and regressed
+    after it keeps its old firstFailureAt; until 15 Dec 2026 guard 422 counted its 50 h from that, and failed on 1071's
+    rp-1071-s-build-tool 30 minutes after it regressed (7 Dec first failure, closed 12 Dec, regressed 14 Dec 20:17)."""
+    times = [ts(row.get("firstFailureAt"))] + [ts((row.get(k) or {}).get("at")) for k in ("regressed", "reopened") if isinstance(row.get(k), dict)]
+    times = [t for t in times if t]
+    return max(times) if times else None
+
+
 def check_ages(docs, ages, weekly_dates, now):
     out = []
     listed = {f"{r.get('agent')}:{r.get('id')}" for r in (ages or {}).get("rows") or []}
     for agent, doc in docs.items():
         for row in doc.get("repairs") or []:
-            first = ts(row.get("firstFailureAt"))
-            if (unresolved(row) or row.get("state") == "STUCK_AFTER_SKIPS") and first and (now - first).total_seconds() > 50 * H and f"{agent}:{row.get('id')}" not in listed:
+            first, since = ts(row.get("firstFailureAt")), open_since(row)
+            if (unresolved(row) or row.get("state") == "STUCK_AFTER_SKIPS") and first and since and (now - since).total_seconds() > 50 * H and f"{agent}:{row.get('id')}" not in listed:
                 out.append(f"#{agent} {row.get('id')}: open {int((now - first).total_seconds() // H)} h and missing from health/repair-ages.json (guard 422)")
     newest = max(weekly_dates) if weekly_dates else None
     if newest is None:
@@ -608,6 +618,14 @@ def self_test():
     want("guard 422 missing", len(check_ages(docs, {"rows": []}, [ts("2026-11-30T00:00:00Z")], now)) == 1)
     want("guard 422 listed", check_ages(docs, {"rows": [{"agent": "547", "id": "rp-547-s-pay-outside"}]}, [ts("2026-11-30T00:00:00Z")], now) == [])
     want("guard 422 weekly late", len(check_ages({}, None, [ts("2026-11-20T00:00:00Z")], now)) == 1)
+    # 1071's rp-1071-s-build-tool: first failure 7 Dec, closed 12 Dec (so absent from the 14 Dec 06:00 age line),
+    # regressed 14 Dec 20:17. Read at 20:47 it is no finding; still missing three days after it regressed, it is one.
+    reg = {"1071": {"repairs": [{"id": "rp-1071-s-build-tool", "state": "REGRESSED", "firstFailureAt": "2026-12-07T22:34:55.382Z", "closedBy": None,
+                                 "regressed": {"at": "2026-12-14T20:17:19.362Z"}, "recurredAt": "2026-12-14T20:17:19.362Z"}]}}
+    weekly = [ts("2026-12-12T00:00:00Z")]
+    want("guard 422 a repair regressed after the day's age line is not yet missing", check_ages(reg, {"rows": []}, weekly, ts("2026-12-14T20:47:00Z")) == [])
+    want("guard 422 a regressed repair still missing past 50 h is", len(check_ages(reg, {"rows": []}, weekly, ts("2026-12-17T06:30:00Z"))) == 1)
+    want("guard 422 the old rule counted from the first failure", ts("2026-12-14T20:47:00Z") - ts(reg["1071"]["repairs"][0]["firstFailureAt"]) > datetime.timedelta(hours=50))
     # Guard 454 (row 220): the add-on's four fixtures first, then the three closes that pass.
     since = ts("2026-12-04T19:00:00Z")
 
