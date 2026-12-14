@@ -3,15 +3,15 @@
   "tool": "harness-config-draft",
   "result": "success",
   "file": "self_test.py",
-  "sha": "902e59f5c31141127e117a3a14977739f175cbd7",
-  "tree": "88de08fe188b0b36b2befe74cddb2aaf98b3e084",
-  "check_sha256": "a92467050ed21b33d952cdab669d3c682b36a5c2d38d74f15a72211a7e2c2e06",
-  "at": "2026-12-14T10:03:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49260704880",
+  "sha": "549797de63660292b22e4c48bbd630fe3ab24614",
+  "tree": "ddf9097ef7523fe763f06436374808d2fc2c957a",
+  "check_sha256": "5eb23f9c8a457e77834eb78fd6f9e7e9a77aed019128dde5cf63f9dfe2a267b3",
+  "at": "2026-12-14T10:22:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49264067335",
   "tail": "PASS batch single-object json refused exit2\nPASS batch missing exit2\nPASS batch+name refused exit2\nPASS batch+validate refused exit2\nPASS sample_input.json present+valid\nPASS sample_batch.json present+2 entries\nNOTE fixtures only; no install/run/smoke command was executed\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "902e59f5c31141127e117a3a14977739f175cbd7",
+    "commit": "549797de63660292b22e4c48bbd630fe3ab24614",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49260704880",
-    "tested_sha": "902e59f5c31141127e117a3a14977739f175cbd7",
-    "check_from": "base",
-    "base_sha": "c0a3469aa997f781e12eb2be537deb4d5bfc7eda",
-    "check_sha256": "a92467050ed21b33d952cdab669d3c682b36a5c2d38d74f15a72211a7e2c2e06",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49264067335",
+    "tested_sha": "549797de63660292b22e4c48bbd630fe3ab24614",
+    "check_from": "same-change",
+    "base_sha": "902e59f5c31141127e117a3a14977739f175cbd7",
+    "check_sha256": "5eb23f9c8a457e77834eb78fd6f9e7e9a77aed019128dde5cf63f9dfe2a267b3",
     "check_edited": true,
-    "base_check": "passed",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-14T10:20:05Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
