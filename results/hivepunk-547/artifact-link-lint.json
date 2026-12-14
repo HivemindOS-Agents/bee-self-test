@@ -3,15 +3,15 @@
   "tool": "artifact-link-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "fbb6956bae20577efba849c36fc153ee645f4ce0",
-  "tree": "2218733936841d4087c23674c6ecf8ee87be1fcd",
+  "sha": "b5ece85618f1611d56a920d8140957c09d895406",
+  "tree": "d297d10ec146dd16aaf659e589ad0b02dc623a13",
   "check_sha256": "241c0c5f36aa91d713bc382b2881e2fab1a21a54b0846a0d85d023412c7830a7",
-  "at": "2026-12-13T12:02:07Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107012837",
-  "tail": "Sorry: IndentationError: unindent does not match any outer indentation level (artifact_link_lint.py, line 115)",
+  "at": "2026-12-14T00:15:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49183682372",
+  "tail": "FAIL: fixture-line-count 12\nFAIL: fixture-link-count 6\nFAIL: fixture-lines [5, 5, 6]\nPASS: stateless\nFAIL: cli-exact-output (0, 'FOUND: sample_data.md (6 links, 3 findings)\\nsample_data.md:5:17 no_scheme: link URL has no scheme: example.com/api\\nsample_data.md:5:46 empty_url: link has an empty URL\\ns\nPASS: cli-strict-exit1\nPASS: cli-json\nPASS: cli-clean-exit0\nPASS: cli-missing-file\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "fbb6956bae20577efba849c36fc153ee645f4ce0",
+    "commit": "b5ece85618f1611d56a920d8140957c09d895406",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49107012837",
-    "tested_sha": "fbb6956bae20577efba849c36fc153ee645f4ce0",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49183682372",
+    "tested_sha": "b5ece85618f1611d56a920d8140957c09d895406",
     "check_from": "none",
     "base_sha": "34c04ef8d5b3194e178080f36d3aeadd4fee0089",
     "check_sha256": "241c0c5f36aa91d713bc382b2881e2fab1a21a54b0846a0d85d023412c7830a7",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T12:16:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
