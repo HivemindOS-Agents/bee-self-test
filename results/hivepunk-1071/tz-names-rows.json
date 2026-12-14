@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "tz-names-rows",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "0e73542e71e4e400f0c83a7eadb96845dc0e8718",
+  "tree": "67125ff385b376fe9ca4b1f87dd4aef2ed4b4643",
+  "check_sha256": "725521b236f70aade4427e64d6a335e936523995ac1710d805bb33badd860c97",
+  "at": "2026-12-14T19:14:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49369996704",
+  "tail": "PASS: api rejects bad chars\nPASS: cli exit 2 on bad chars\nPASS: api rejects absolute path\nPASS: cli exit 2 on absolute path\nPASS: api rejects dot-dot\nPASS: cli exit 2 on dot-dot\nPASS: cli unknown flag exit 2\nself-test: all checks passed (45 checks)",
+  "gates": {
+    "v": 1,
+    "commit": "0e73542e71e4e400f0c83a7eadb96845dc0e8718",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49369996704",
+    "tested_sha": "0e73542e71e4e400f0c83a7eadb96845dc0e8718",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "725521b236f70aade4427e64d6a335e936523995ac1710d805bb33badd860c97",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
