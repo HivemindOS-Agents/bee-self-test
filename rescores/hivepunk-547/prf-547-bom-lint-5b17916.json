@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-bom-lint-5b17916",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5b179162f4b707f22665018b3c2d4803d7fb2532",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-14T23:22:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49418555333",
+  "set_sha256": "13b42dde5a7be4c2a28f370a3ed28542ab395ef78573594bd310046d62e84e50",
+  "sealed_at": "2026-12-11T17:12:51Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "13b42dde5a7be4c2a28f370a3ed28542ab395ef78573594bd310046d62e84e50",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5b179162f4b7: tools/bom-lint/self_test.py (sha256 13b42dde5a7b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T23:22:01.510Z",
+  "commit": "5b179162f4b707f22665018b3c2d4803d7fb2532",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5b179162f4b707f22665018b3c2d4803d7fb2532",
+      "sandbox": "github-actions:49418555333:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T23:22:02.157Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5b179162f4b707f22665018b3c2d4803d7fb2532",
+      "sandbox": "github-actions:49418555333:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T23:22:02.531Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
