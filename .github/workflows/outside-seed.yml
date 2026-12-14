@@ -33,7 +33,7 @@
 name: outside-seed
 on:
   repository_dispatch:
-    types: [outside-check]
+    types: [outside-check, outside-repro]
   workflow_dispatch:
     inputs:
       repo:
@@ -111,20 +111,38 @@ jobs:
       # cannot write node's folder, and an install string may not hold it).
       - name: Package manager shims
         run: corepack enable
-      - name: The entry, from outside/seed.json, or a paid check's repository and commit
+      - name: The entry, from outside/seed.json, or a paid check's or a reproduction's repository and commit
         env:
           WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
           CHECK_ID: ${{ github.event.client_payload.check_id }}
           COMMIT: ${{ github.event.client_payload.commit }}
+          EVENT: ${{ github.event.action }}
+          REPRO: ${{ toJSON(github.event.client_payload) }}
         run: |
           python3 - <<'PY'
-          import json, os, re
+          import json, os, re, sys
+          sys.path.insert(0, "scripts")
+          import outside_record
           want, check, commit = os.environ["WANT"] or "", os.environ.get("CHECK_ID") or "", os.environ.get("COMMIT") or ""
           tmp = os.environ["RUNNER_TEMP"]
           open(os.path.join(tmp, "r.env"), "w").write("state=\n")
-          entry = next((e for e in json.load(open("outside/seed.json"))["entries"] if e["repo"] == want), None)
+          entries = json.load(open("outside/seed.json"))["entries"]
+          entry = next((e for e in entries if e["repo"] == want), None)
           env = open(os.environ["GITHUB_ENV"], "a")
-          if check:
+          if os.environ.get("EVENT") == "outside-repro":
+              # One leg of an outside candidate's reproduction (the agents service, core agent-outside-gate.ts): the
+              # machine account's fork at commit A (the test alone) or B (test and fix), run as a paid check is, with the
+              # target's seed.json commands when it is listed and the fixed list's otherwise. Counts only are recorded.
+              p = outside_record.repro_payload(os.environ.get("REPRO") or "")
+              if not p:
+                  raise SystemExit("not a reproduction: candidate, role, leg, target, repo and commit are required")
+              if outside_record.is_hive(p["target"]):
+                  open(os.path.join(tmp, "r.env"), "a").write("reason=" + outside_record.REFUSED_HIVE + "\n")
+                  env.write("SEED_SKIP=1\n")
+                  raise SystemExit(0)
+              base = next((e for e in entries if e["repo"] == p["target"]), None)
+              entry = dict(base, repo=p["repo"], commit=p["commit"]) if base else {"repo": p["repo"], "commit": p["commit"], "dir": ".", "install": None, "test": None}
+          elif check:
               if not re.fullmatch(r"elc-[0-9a-f]{24}", check) or not re.fullmatch(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}", want) or not re.fullmatch(r"[0-9a-f]{40}", commit):
                   raise SystemExit("not a check: repo, commit and check_id are required")
               if want.split("/")[0].lower() in ("hivemindos-agents", "liamvisionary"):
@@ -361,6 +379,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Record the run, holding a non-pass until 7 days after the first note (scripts/outside_record.py, the same for a free run and a paid check)
         env:
+          EVENT: ${{ github.event.action }}
+          REPRO: ${{ toJSON(github.event.client_payload) }}
           WANT: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
           CHECK_ID: ${{ github.event.client_payload.check_id }}
           COMMIT: ${{ github.event.client_payload.commit }}
@@ -380,6 +400,18 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A reproduction leg: its own record only (outside/repro/), never a results or checks file.
+          if [ "${EVENT:-}" = "outside-repro" ]; then
+            f=$(python3 scripts/outside_record.py repro) || exit 1
+            [ -n "$f" ] || exit 0
+            git add "$f"
+            git diff --cached --quiet && exit 0
+            git commit -q -m "outside-repro: $(basename "$f" .json)"
+            for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; done
+            exit 1
+          fi
           # A paid check whose run job never reported (cancelled, refused input) is recorded as not completed.
           if [ -n "${CHECK_ID:-}" ] && [ -z "${STATE:-}" ] && [ -z "${REASON:-}" ]; then export REASON="couldn't run here: the run did not finish"; fi
           # A paid check moves a listed card only to the repository's current head (scripts/outside_record.py).
@@ -392,8 +424,6 @@ jobs:
           curl -fsS -m 15 "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/outside/lab-invites.jsonl" -o "$RUNNER_TEMP/notes.jsonl" || : > "$RUNNER_TEMP/notes.jsonl"
           export NOTES_FILE="$RUNNER_TEMP/notes.jsonl"
           python3 scripts/outside_record.py write
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p outside/results outside/checks
           git add outside/results outside/checks outside/seed.json
           git diff --cached --quiet && exit 0

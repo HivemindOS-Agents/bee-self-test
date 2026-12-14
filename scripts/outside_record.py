@@ -19,6 +19,11 @@ the same commit and the same result produces the same public record as a free on
   - A check of HivemindOS's own work (owner HivemindOS-Agents or LiamVisionary) is refused: Hive work is checked free
     and never reaches the paid path. A withdrawn repository (outside/withdrawn.json) never gets a results file again.
 
+  outside_record.py repro        one leg of an outside candidate's reproduction (repository_dispatch outside-repro, the
+                                 agents service's core agent-outside-gate.ts): REPRO (the dispatch's payload) and the
+                                 run's counts from the environment; writes outside/repro/<candidate>-<role>-<leg>.json,
+                                 counts only, and prints its path. The verdict (fails at A, passes at B) is the agents
+                                 service's, from both legs' records, never this file's.
   outside_record.py write        reads WANT, CHECK_ID, COMMIT, STATE, PASSED, FAILED, TOTAL, RUNNER, REASON, LOCK, RUN,
                                  TEST_COMMAND and NOTES_FILE from the environment; writes under the current directory
   outside_record.py --self-test  paid and free give identical results files (but run and ran_at), and the other rules
@@ -33,6 +38,9 @@ HIVE_OWNERS = {"hivemindos-agents", "liamvisionary"}
 REPO = re.compile(r"^[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 CHECK_ID = re.compile(r"^elc-[0-9a-f]{24}$")
+REPRO_ID = re.compile(r"^ocd-[1-9][0-9]{0,5}-[0-9a-z]{6,12}$")
+AGENT = re.compile(r"^[1-9][0-9]{0,5}$")
+OWNER = re.compile(r"^0x[0-9a-fA-F]{40}$")
 HOLD_DAYS = 7
 REFUSED_HIVE = "refused: HivemindOS's own work is checked free and never on the paid path"
 
@@ -231,6 +239,54 @@ def write(env, root=".", now=None):
     return written + [str(check_path.relative_to(root))]
 
 
+def repro_payload(text):
+    """An outside-repro dispatch's payload, checked: the candidate, its role and leg, the target, the fork it runs and
+    the commit; a peer's agent and owner for the peer role. None when it is not one."""
+    try:
+        p = json.loads(text) if isinstance(text, str) else text
+    except ValueError:
+        return None
+    if not isinstance(p, dict):
+        return None
+    out = {k: str(p.get(k) or "") for k in ("candidate", "role", "leg", "target", "repo", "commit", "agent", "peer", "peer_owner")}
+    if not REPRO_ID.match(out["candidate"]) or out["role"] not in ("builder", "peer") or out["leg"] not in ("test", "fix"):
+        return None
+    if not REPO.match(out["target"]) or not REPO.match(out["repo"]) or not SHA.match(out["commit"]) or not AGENT.match(out["agent"]):
+        return None
+    if out["repo"].split("/")[0].lower() == out["target"].split("/")[0].lower():
+        return None  # A fork runs, never the project's own repository.
+    if out["role"] == "peer" and (not AGENT.match(out["peer"]) or not OWNER.match(out["peer_owner"]) or out["peer"] == out["agent"]):
+        return None
+    if out["role"] == "builder":
+        out["peer"] = out["peer_owner"] = ""
+    return out
+
+
+def repro(env, root=".", now=None):
+    """The record of one reproduction leg: what ran, where, and its counts. Returns its path, or None."""
+    p = repro_payload(env.get("REPRO", ""))
+    if not p:
+        return None
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    state = env.get("STATE", "")
+    reason = env.get("REASON", "") or None
+    if is_hive(p["target"]):
+        state, reason = "couldn't run", REFUSED_HIVE
+    if state not in ("ran", "couldn't run", "ran, refused"):
+        state, reason = "couldn't run", reason or "couldn't run here: the run did not finish"
+    count = lambda k: int(env[k]) if state == "ran" and re.fullmatch(r"[0-9]{1,7}", env.get(k, "")) else None
+    rec = {"v": 1, "kind": "outside-repro", "candidate": p["candidate"], "role": p["role"], "leg": p["leg"], "target": p["target"],
+           "repo": p["repo"], "commit": p["commit"], "command": env.get("TEST_COMMAND", ""), "state": state,
+           "passed": count("PASSED"), "failed": count("FAILED"), "total": count("TOTAL"), "reason": None if state == "ran" else reason,
+           "run": env.get("RUN", ""), "ran_at": stamp_of(now), "agent": p["agent"], "peer": p["peer"] or None, "peer_owner": p["peer_owner"] or None,
+           "runner_image": env.get("RUNNER_IMAGE", ""), "parser": env.get("PARSER", "")}
+    if state == "ran" and rec["total"] is None:
+        rec.update(state="couldn't run", reason="couldn't run here: no test summary was found", passed=None, failed=None)
+    path = pathlib.Path(root) / "outside" / "repro" / f"{p['candidate']}-{p['role']}-{p['leg']}.json"
+    _dump(path, rec)
+    return str(path.relative_to(pathlib.Path(root)))
+
+
 def self_test():
     bad, seen = [], [0]
 
@@ -371,6 +427,21 @@ def self_test():
     ok(rec.get("state") == REFUSED and "passed" not in rec and "reached for the network" in rec.get("reason", ""), "a refused test step is never counted as passed")
     ok(rec.get("runner_image") == "ubuntu26 20261122.9.1" and rec.get("parser", "").endswith("sha256:0123456789abcdef"), "the runner image and the parser are in the record")
     ok(check_record("elc-" + "5" * 24, rec)["completed"] is False, "a refused paid check is not completed")
+    # An outside candidate's reproduction leg: counts only, its own file, the peer named on a peer's leg.
+    payload = {"candidate": "ocd-547-mj0abc12", "role": "peer", "leg": "test", "target": "someone/project", "repo": "hivemindos-bot/project",
+               "commit": "a" * 40, "agent": "547", "peer": "667", "peer_owner": "0x" + "2" * 40}
+    with tempfile.TemporaryDirectory() as tmpd:
+        got = repro({"REPRO": json.dumps(payload), "STATE": "ran", "PASSED": "41", "FAILED": "1", "TOTAL": "42", "TEST_COMMAND": "python -m pytest", "RUN": "r"}, tmpd)
+        rec = _read(pathlib.Path(tmpd) / (got or "x"))
+        ok(got == "outside/repro/ocd-547-mj0abc12-peer-test.json" and rec.get("failed") == 1 and rec.get("total") == 42 and rec.get("peer") == "667", "a reproduction leg is recorded with its counts")
+        ok("output" not in rec and rec.get("reason") is None, "a reproduction leg carries no output")
+        held = _read(pathlib.Path(tmpd) / repro({"REPRO": json.dumps(dict(payload, leg="fix")), "STATE": "couldn't run", "REASON": "couldn't run here: the install did not complete (exit 1)", "PASSED": "9"}, tmpd))
+        ok(held.get("state") == "couldn't run" and held.get("passed") is None and "install" in held.get("reason", ""), "a leg that could not run has no counts")
+        ok(repro({"REPRO": json.dumps(dict(payload, target="HivemindOS-Agents/bee-scouts", repo="hivemindos-bot/bee-scouts"))}, tmpd) and _read(pathlib.Path(tmpd) / "outside/repro/ocd-547-mj0abc12-peer-test.json").get("reason") == REFUSED_HIVE, "a Hive repository is refused as a target")
+    ok(repro_payload(json.dumps(dict(payload, repo="someone/project"))) is None, "the project's own repository never runs as the fork")
+    ok(repro_payload(json.dumps(dict(payload, peer="547"))) is None, "a peer is never the builder")
+    ok(repro_payload(json.dumps(dict(payload, candidate="ocd-0-x"))) is None, "a candidate id is checked")
+    ok(repro_payload(json.dumps(dict(payload, role="builder")))["peer"] == "", "a builder's leg names no peer")
     print(f"outside_record self-test: {seen[0] - len(bad)} of {seen[0]}")
     return 1 if bad else 0
 
@@ -378,6 +449,11 @@ def self_test():
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--self-test"]:
         sys.exit(self_test())
+    if sys.argv[1:2] == ["repro"]:
+        f = repro(dict(os.environ))
+        if f:
+            print(f)
+        sys.exit(0)
     if sys.argv[1:2] == ["write"]:
         for f in write(dict(os.environ)):
             print(f)
