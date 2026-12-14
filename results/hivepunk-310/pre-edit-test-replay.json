@@ -3,20 +3,20 @@
   "tool": "pre-edit-test-replay",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
-  "tree": "6031a541907b5c216b7d90a76c95f7bbe99f9467",
-  "check_sha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018",
-  "at": "2026-12-14T16:14:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49332131183",
-  "tail": "history: D1 missing_committed_file: tools/pre-edit-test-replay/tools/demo/impl.py (named in tools/pre-edit-test-replay/README.md), reported\ndisclosure: n/a\nguard 405 redacted_not_written_by_agent: work/tools/pre-edit-test-replay/replay.py:21\nguards 403 405 committed_code lint: 1 findings, 0 unread",
+  "sha": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
+  "tree": "f21b2f54917597228373c91804ac567210c6a916",
+  "check_sha256": "393b1ee57d18885463c5cb574148719295da391115258f0578df2c535a746746",
+  "at": "2026-12-14T19:27:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49372606939",
+  "tail": "Traceback (most recent call last):\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/re/_parser.py\", line 834, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 97",
   "gates": {
     "v": 1,
-    "commit": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
+    "commit": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
     "refused": false,
     "d1": [
       {
         "path": "tools/pre-edit-test-replay/tools/demo/impl.py",
-        "namedIn": "tools/pre-edit-test-replay/README.md",
+        "namedIn": "tools/pre-edit-test-replay/self_test.py",
         "refuses": false
       }
     ],
@@ -30,12 +30,12 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49332131183",
-    "tested_sha": "8e1069cf21531b9f3d528a7ceeb7ee4db37d9e42",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49372606939",
+    "tested_sha": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
     "check_from": "none",
     "base_sha": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
-    "check_sha256": "92c70925098285c1256a2d4312fe2a8086036385b8a714156e537c8637d29018",
-    "check_edited": false,
+    "check_sha256": "393b1ee57d18885463c5cb574148719295da391115258f0578df2c535a746746",
+    "check_edited": true,
     "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-14T16:30:51Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
