@@ -1,11 +1,12 @@
 {
-  "at": "2026-12-13T20:14:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49158161347",
+  "at": "2026-12-14T05:36:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49220542684",
   "repos": [
     "agent-13ea30-723",
     "agent-1649cd-4200",
     "agent-1649cd-667",
     "agent-8baf3f-13",
+    "agent-8baf3f-6",
     "agent-92b725-1",
     "agent-a5d603-1",
     "hivepunk-104",
@@ -32,7 +33,19 @@
   "skills": 103,
   "commands": 13,
   "packages": 66,
-  "failures": [],
+  "failures": [
+    {
+      "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:25",
+      "named_by": [
+        "hivepunk-1071:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-547:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-632:skills/huggingface-spaces/SKILL.md:8",
+        "hivepunk-86:skills/huggingface-spaces/SKILL.md:8"
+      ],
+      "command": "pip install -U huggingface_hub && \\",
+      "reason": "huggingface_hub: its registry could not be read, so it fails closed (https://pypi.org/pypi/huggingface-hub/2.5.0/json could not be read (URLError))"
+    }
+  ],
   "warnings": [
     {
       "at": "huggingface/skills@fabc634/skills/huggingface-spaces/references/3d-cuda-extensions.md:65",
