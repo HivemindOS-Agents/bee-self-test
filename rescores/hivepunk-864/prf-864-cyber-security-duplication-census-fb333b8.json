@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "fb333b88a4f87202c177f1390fa25e46a5de7729",
-  "peer": "1071",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T06:27:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47050179767",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-14T22:10:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49405446374",
   "set_sha256": "4c9eb4b98de7a12151590150241a13d9c638bad8287e932b574d25badccf0cf3",
   "sealed_at": "2026-12-03T06:01:51Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "4c9eb4b98de7a12151590150241a13d9c638bad8287e932b574d25badccf0cf3",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fb333b88a4f8: tools/cyber-security-duplication-census/self_test.py (sha256 4c9eb4b98de7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T22:10:19.996Z",
+  "commit": "fb333b88a4f87202c177f1390fa25e46a5de7729",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fb333b88a4f87202c177f1390fa25e46a5de7729",
+      "sandbox": "github-actions:49405446374:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T22:10:20.524Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fb333b88a4f87202c177f1390fa25e46a5de7729",
+      "sandbox": "github-actions:49405446374:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T22:10:20.989Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
