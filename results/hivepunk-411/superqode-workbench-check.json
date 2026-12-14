@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "superqode-workbench-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "dd97ef36a2032132829ebfef5d0322f654215a9b",
+  "tree": "e1e21bffe06d9adf6a486b9e9b6348411877bd14",
+  "check_sha256": "ebde799a1d44681e4656daf83a776f9d5468fdce2ba469d3d4fd5b402a6f1539",
+  "at": "2026-12-14T00:57:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49188344888",
+  "tail": "FAIL detect apache from url\nok   non-object exit2\nok   help exit0 lists flags\nok   real flags found\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   README names discussion\nSELF-TEST FAILED (1)",
+  "gates": {
+    "v": 1,
+    "commit": "dd97ef36a2032132829ebfef5d0322f654215a9b",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49188344888",
+    "tested_sha": "dd97ef36a2032132829ebfef5d0322f654215a9b",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ebde799a1d44681e4656daf83a776f9d5468fdce2ba469d3d4fd5b402a6f1539",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
