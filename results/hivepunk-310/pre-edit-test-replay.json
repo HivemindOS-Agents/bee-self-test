@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "pre-edit-test-replay",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
-  "tree": "f21b2f54917597228373c91804ac567210c6a916",
+  "sha": "d483e87ec91e83d145cc1ad584c4395ebde44db4",
+  "tree": "a628daa83ebc34ff313c0a6390e5528d0422e524",
   "check_sha256": "393b1ee57d18885463c5cb574148719295da391115258f0578df2c535a746746",
-  "at": "2026-12-14T19:27:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49372606939",
-  "tail": "Traceback (most recent call last):\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/re/_parser.py\", line 834, in _parse\n    raise source.error('global flags not at the start '\n                       'of the expression',\n                       source.tell() - start)\nre.PatternError: global flags not at the start of the expression at position 97",
+  "at": "2026-12-14T20:01:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49379531696",
+  "tail": "offline=true\nself-test: 13 checks, all passed\nSELFTEST PASS",
   "gates": {
     "v": 1,
-    "commit": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
+    "commit": "d483e87ec91e83d145cc1ad584c4395ebde44db4",
     "refused": false,
     "d1": [
       {
@@ -29,26 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49372606939",
-    "tested_sha": "715c269cfe3e8e5d8ec9faf81fea4ff9075c5219",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49379531696",
+    "tested_sha": "d483e87ec91e83d145cc1ad584c4395ebde44db4",
+    "check_from": "base",
     "base_sha": "302c0dcce7c19d72f01ff25491ec01a9717e9066",
     "check_sha256": "393b1ee57d18885463c5cb574148719295da391115258f0578df2c535a746746",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-14T19:42:57Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
