@@ -75,6 +75,7 @@ SELF_CHANGE_TESTS = re.compile(r"^Self-change-tests: before (\d+)/(\d+), after (
 SELF_CHANGE_TRAILER = re.compile(r"^Self-change: \S", re.M)
 SKILL_CARD = re.compile(r"^skills/[^/]+/SKILL\.md$")
 BUNDLED = re.compile(r"^- (\S+): (.+)$")
+LESSON_ID = re.compile(r"\blesson (L[0-9a-f]{8})\b")
 
 
 def key_of(reason):
@@ -104,6 +105,14 @@ def swept(lesson, records):
         if (lesson.get("id") and lesson["id"] in line) or (len(key) >= 12 and key in key_of(line.replace("\\u2192", " ").replace("→", " "))):
             return True
     return False
+
+
+def with_id(lesson):
+    """The lesson with the host's id its LESSONS.md line carries ("lesson L27db94fa", core bee-lessons.ts beeLessonFields),
+    so a sweep record that names it by id counts (swept()). Until 15 Dec 2026 the live path never read the id: a sweep
+    line carries the lesson's newest reason, and a lesson whose wording changed after its line was matched by nothing."""
+    m = LESSON_ID.search(lesson.get("line") or "")
+    return {**lesson, "id": m.group(1)} if m and not lesson.get("id") else lesson
 
 
 def failing_first(lesson, runs):
@@ -244,7 +253,7 @@ def check_agent(repo, runner, since, now):
     name = os.path.basename(os.path.normpath(repo))
     start = git_history.midnight(since)
     git_history.prefetch(repo, start, ["LESSONS.md"])
-    lessons = [l for l in new_lessons(repeat_guard.lesson_history(repo, start)) if l["at"] >= git_history.ts(start)]
+    lessons = [with_id(l) for l in new_lessons(repeat_guard.lesson_history(repo, start)) if l["at"] >= git_history.ts(start)]
     git_history.prefetch_head(repo)
     view = sweep_view(lessons, sweep_records(day_files(repo, since)), runs_of(runner, name, since), now)
     head = git_history.git(repo, "show", "HEAD:LESSONS.md", check=False)
@@ -368,6 +377,12 @@ def self_test():
     want("a sweep record two days later is not this lesson's", not swept(lesson, sweep_records({"logs/work/2026-12-01.jsonl": line})))
     want("a sweep record of another lesson is not this one's", not swept(lesson, sweep_records({"logs/work/2026-11-29.jsonl": "Its post did not link the dataset. -> 2 more places -> open"})))
     want("a sweep record by the lesson's id", swept({**lesson, "id": "L-547-0412"}, sweep_records({"work/2026-11-30-0100-sweep.md": "L-547-0412 -> 0 more places -> fixed"})))
+    # 632's LESSONS.md line of 01:34 UTC 11 Dec carries its id; the host's sweep names that lesson with its newest wording.
+    l632 = {"subject": "build-tool", "cause": "In tools/opp-632-462/ only, write a new RECONCILIATION.md mapping each of its 12 criteria ids", "at": T("2026-12-11T01:34:00Z"),
+            "line": "- Failed: Build a small tool in its own repository · Reason: In tools/opp-632-462/ only, write a new RECONCILIATION.md mapping each of its 12 criteria ids · 2026-12-11 01:34 UTC · lesson L27db94fa · causeHash c19a75c12 · state active"}
+    r632 = sweep_records({"logs/lesson-sweep/2026-12-12.md": "- L27db94fa · Its reconciliation table for opp-632-462 did not cite the issue text. → 0 more places → open\n"})
+    want("a sweep record by the id on the lesson's LESSONS.md line", swept(with_id(l632), r632) and not swept(l632, r632), with_id(l632).get("id"))
+    want("a line with no id is left as it is", "id" not in with_id({**l632, "line": "- Failed: x"}))
     runs = [{"at": "2026-11-29T12:00:00Z", "verified_by": {"new_check_on_base": "failed"}}, {"at": "2026-12-03T12:00:00Z", "verified_by": {"new_check_on_base": "failed"}}]
     want("a failing-first test within 48 h", failing_first(lesson, runs[:1]) and not failing_first(lesson, runs[1:]))
     other = {"subject": "publish-dataset", "cause": "No dataset this time: its post about the dataset did not link the dataset.", "at": T("2026-11-29T20:58:00Z")}
