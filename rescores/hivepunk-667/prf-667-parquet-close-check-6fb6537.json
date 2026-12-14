@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "6fb653710451f1feba772c514db0798e2e325870",
-  "peer": "547",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T21:32:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47207700415",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-14T23:36:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49420925870",
   "set_sha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
   "sealed_at": "2026-12-03T20:30:19Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "904a69e70bb4174e59c6414a69bd44917da269b5457131415b1ecdcb8b92ecd6",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6fb653710451: tools/parquet-close-check/self_test.py (sha256 904a69e70bb4) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T23:36:02.138Z",
+  "commit": "6fb653710451f1feba772c514db0798e2e325870",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6fb653710451f1feba772c514db0798e2e325870",
+      "sandbox": "github-actions:49420925870:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T23:36:02.452Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6fb653710451f1feba772c514db0798e2e325870",
+      "sandbox": "github-actions:49420925870:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T23:36:02.577Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
