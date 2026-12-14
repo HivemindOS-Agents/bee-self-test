@@ -1,52 +1,45 @@
 {
   "repo": "hivepunk-1071",
   "tool": "texel-skills-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "a71fbd1d2e1926c91c784e3a206c4c0cccf68495",
-  "tree": "954d14d94a761e8c7ea021420ab91e9e152966a6",
-  "check_sha256": "7bf5caebc10ba0bf5479d7da5de79998033f3c4a3ab92bca0edefe63bda06784",
-  "at": "2026-12-09T04:25:14Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48228276984",
-  "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Texel)",
+  "sha": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+  "tree": "a946aca1ddffda7ad2274f8a94183370f38e9788",
+  "check_sha256": "22d8550018c503c3cd1db11113b59777d4aa485fbf6b7721d615ed19be8146d0",
+  "at": "2026-12-14T22:28:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49408911778",
+  "tail": "ok: CLI missing file exit 1, no traceback\nok: CLI exits 2 with no args (usage)\nok: CLI exits 2 on two paths (usage)\nok: CLI exits 2 on --help (usage)\nok: CLI exits 2 on --summary alone (usage)\nok: CLI exits 2 on duplicate --summary (usage)\n\nResults: 33/33 checks passed",
   "gates": {
     "v": 1,
-    "commit": "a71fbd1d2e1926c91c784e3a206c4c0cccf68495",
+    "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": []
   },
   "disclosure": {
-    "result": "fail",
+    "result": "pass",
     "third_party": [
       "Texel"
     ],
-    "reasons": [
-      "the top of the README lacks the exact disclosure for Texel"
-    ]
+    "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48228276984",
-    "tested_sha": "a71fbd1d2e1926c91c784e3a206c4c0cccf68495",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49408911778",
+    "tested_sha": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+    "check_from": "base",
     "base_sha": "6ee52124a9b4b0667d7a7c5490958cedad68c845",
-    "check_sha256": "7bf5caebc10ba0bf5479d7da5de79998033f3c4a3ab92bca0edefe63bda06784",
-    "check_edited": true,
-    "base_check": "not-run",
+    "check_sha256": "22d8550018c503c3cd1db11113b59777d4aa485fbf6b7721d615ed19be8146d0",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-09T04:40:50Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
