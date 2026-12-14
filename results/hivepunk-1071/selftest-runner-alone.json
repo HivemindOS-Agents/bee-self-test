@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "selftest-runner-alone",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "2360261956f82aa633bc5371a8f03274a4da0986",
-  "tree": "292d03ca85377f80fcdf5535391431d9b81da726",
+  "sha": "8e199ef2624588bef74c6fc0f47de168294aa8cc",
+  "tree": "77a72291ba579cdd3f2576146d5aaad6e59ce57a",
   "check_sha256": "1c8a08654e457621749223adcedf5449cbf2d63880447b8db5af8e3aff1b545b",
-  "at": "2026-12-13T23:18:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49177841249",
-  "tail": "PASS: outside probe reports no leak\nPASS: write-back file exists in original folder\nPASS: write-back names tool and exit code\nPASS: write-back contains stdout section\nPASS: write-back contains stderr section\nPASS: find_tool_dir resolves plain name under tools/\nPASS: find_tool_dir returns None for unknown\nself-test: all checks passed (23 checks)",
+  "at": "2026-12-14T01:21:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49191141488",
+  "tail": "FAIL: missing test flagged -- (2, '', 'missing self_test.py in /tmp/runner-fixtures-_i55cdbu/fixtures/missing-tool\\n')\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/selftest-runner-alone/self_test.py\", line 126, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/selftest-runner-alone/self_test.py\", line 82, in main\n    check(\"missing test still writes output\", os.path.isfile(r[\"output_path\"]))\n                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"<frozen genericpath>\", line 39, in isfile\nTypeError: stat: path should be string, bytes, os.PathLike or integer, not NoneType",
   "gates": {
     "v": 1,
-    "commit": "2360261956f82aa633bc5371a8f03274a4da0986",
+    "commit": "8e199ef2624588bef74c6fc0f47de168294aa8cc",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49177841249",
-    "tested_sha": "2360261956f82aa633bc5371a8f03274a4da0986",
-    "check_from": "same-change",
-    "base_sha": "36f8438332dbfe433d19dd5a37650f64b7beff39",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49191141488",
+    "tested_sha": "8e199ef2624588bef74c6fc0f47de168294aa8cc",
+    "check_from": "none",
+    "base_sha": "2360261956f82aa633bc5371a8f03274a4da0986",
     "check_sha256": "1c8a08654e457621749223adcedf5449cbf2d63880447b8db5af8e3aff1b545b",
-    "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "passed",
-    "signal": "loosened",
-    "would_block": true,
+    "check_edited": false,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check also passes the base code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-13T23:34:41Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
