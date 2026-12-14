@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 25/27",
   "scorerCommit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
-  "peer": "310",
+  "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T11:56:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47100621581",
+  "at": "2026-12-14T22:43:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49411712389",
   "set_sha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
   "sealed_at": "2026-12-03T08:56:34Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "3424fec9d01ef449c340187ba6740bc4a02bdd94fed35eab3f1e997312d033cf",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e2da06abbe18: tools/cursor-restore-retry/self_test.py (sha256 3424fec9d01e) comes to failed, 25/27 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T22:43:32.849Z",
+  "commit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
+      "sandbox": "github-actions:49411712389:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T22:43:33.547Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 25/27"
+    },
+    {
+      "n": 2,
+      "commit": "e2da06abbe18d9ea2372fee9cb3a618db28e7c58",
+      "sandbox": "github-actions:49411712389:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T22:43:36.713Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 25/27"
+    }
+  ]
 }
