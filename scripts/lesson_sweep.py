@@ -127,13 +127,25 @@ def new_lessons(failures):
     return labels.split(kept, text=lambda f: f.get("line") or f.get("cause"))[0]
 
 
-def sweep_view(lessons, records, runs):
+def owed_by(lesson):
+    """When a lesson's sweep and failing-first test are both past due: the end of the day after the lesson's (a sweep
+    record may be dated either day) or 48 h after it (a failing-first test), whichever is later."""
+    next_day_end = (lesson["at"] + datetime.timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return max(next_day_end, lesson["at"] + WINDOW)
+
+
+def sweep_view(lessons, records, runs, now=None):
+    """A lesson with neither is a finding only once both are past due (owed_by); before that it is pending. Until 14 Dec
+    2026 one was a finding as soon as it was written: 547's lesson of 15:25 UTC that day failed host-checks three hours
+    later, with a day and a half of its sweep window still to run."""
     rows = []
     for lesson in lessons:
         s, t = swept(lesson, records), failing_first(lesson, runs)
-        rows.append({"at": lesson["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "play": lesson["subject"], "cause": lesson["cause"][:120], "swept": s, "failingFirst": t})
+        due = now is None or now >= owed_by(lesson)
+        rows.append({"at": lesson["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "play": lesson["subject"], "cause": lesson["cause"][:120], "swept": s, "failingFirst": t, "due": due})
     return {"lessons": len(rows), "noSweep": sum(not r["swept"] for r in rows), "noFailingFirst": sum(not r["failingFirst"] for r in rows),
-            "findings": [r for r in rows if not r["swept"] and not r["failingFirst"]]}
+            "pending": sum(not r["swept"] and not r["failingFirst"] and not r["due"] for r in rows),
+            "findings": [r for r in rows if not r["swept"] and not r["failingFirst"] and r["due"]]}
 
 
 # ------------------------------------------------------------------------------------------------------- fingerprints
@@ -234,7 +246,7 @@ def check_agent(repo, runner, since, now):
     git_history.prefetch(repo, start, ["LESSONS.md"])
     lessons = [l for l in new_lessons(repeat_guard.lesson_history(repo, start)) if l["at"] >= git_history.ts(start)]
     git_history.prefetch_head(repo)
-    view = sweep_view(lessons, sweep_records(day_files(repo, since)), runs_of(runner, name, since))
+    view = sweep_view(lessons, sweep_records(day_files(repo, since)), runs_of(runner, name, since), now)
     head = git_history.git(repo, "show", "HEAD:LESSONS.md", check=False)
     if not head.strip():
         raise si.Stop(si.EMPTY, f"{name} LESSONS.md", "absent or empty at HEAD")
@@ -361,6 +373,13 @@ def self_test():
     other = {"subject": "publish-dataset", "cause": "No dataset this time: its post about the dataset did not link the dataset.", "at": T("2026-11-29T20:58:00Z")}
     got = sweep_view([lesson, other], records, runs[1:])
     want("324: a lesson with neither a sweep nor a failing-first test is the one finding", (got["lessons"], got["noSweep"], got["noFailingFirst"], [f["play"] for f in got["findings"]]) == (2, 1, 2, ["publish-dataset"]), got)
+    # 547's build-tool lesson of 15:25 UTC 14 Dec 2026, read at 18:58 UTC the same day: its sweep may still be dated 14 or
+    # 15 Dec and a failing-first test may come until 16 Dec 15:25. Pending then, a finding once both are past due.
+    fresh = {"subject": "build-tool", "cause": "Extend tools/consecutive-blank-lines-lint/ (replacement for closed blank-run-lint) to generate publishable dataset rows", "at": T("2026-12-14T15:25:00Z")}
+    early, late = sweep_view([fresh], [], [], T("2026-12-14T18:58:17Z")), sweep_view([fresh], [], [], T("2026-12-16T15:25:01Z"))
+    want("324: a lesson inside its sweep window is pending, not a finding", (early["findings"], early["pending"]) == ([], 1), early)
+    want("324: the same lesson past its windows is a finding", ([f["play"] for f in late["findings"]], late["pending"]) == (["build-tool"], 0), late)
+    want("324: owed by the later of the next day's end and 48 h", owed_by(fresh) == T("2026-12-16T15:25:00Z") and owed_by({**fresh, "at": T("2026-12-14T23:00:00Z")}) == T("2026-12-16T23:00:00Z"), owed_by(fresh))
     rows = [{"source": "lessons", "subject": "build-tool", "cause": "Stopped on guard:sibling-folder: a new version would overwrite its README.md", "at": T("2026-11-30T01:29:00Z"), "bucket": "stopped_on_rule"},
             {"source": "lessons", "subject": "propose", "cause": "it had no funds to pay for its thinking call (the service answered 402)", "at": T("2026-11-30T02:00:00Z"), "line": "Went to: no_funds"},
             {"source": "lessons", "subject": "research", "cause": lesson["cause"], "at": lesson["at"], "bucket": "unrouted", "line": "x"},
@@ -495,7 +514,8 @@ def main(argv):
             print(f"{r['repo']}: 343 escalated lesson, no check committed after it: {e['line'][:140]}", file=sys.stderr)
     found = sum(len(r["findings"]) + len(r["escalated"]) for r in reports)
     print(f"lesson sweep: {sum(r['lessons'] for r in reports)} new lessons since {since} ({sum(r['noSweep'] for r in reports)} with no sweep record, "
-          f"{sum(r['noFailingFirst'] for r in reports)} with no failing-first test), {sum(len(r['findings']) for r in reports)} with neither (guard 324); "
+          f"{sum(r['noFailingFirst'] for r in reports)} with no failing-first test), {sum(len(r['findings']) for r in reports)} with neither past their windows (guard 324), "
+          f"{sum(r.get('pending', 0) for r in reports)} with neither still inside them; "
           f"{sum(len(r['escalated']) for r in reports)} escalated lessons with no check commit after 48 h (guard 343), in {len(reports)} repositories", file=sys.stderr)
     return 2 if stops else 1 if found else 0
 
