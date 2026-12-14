@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "duplicate-heading-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+  "tree": "2e3345e3a7ba705d2c10447254474606fa66e0e1",
+  "check_sha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb",
+  "at": "2026-12-14T01:30:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49192128051",
+  "tail": "FAIL: fixture-heading-count 4\nFAIL: fixture-finding-count 1\nFAIL: fixture-kinds ['empty_heading']\nFAIL: fixture-lines [7]\nPASS: stateless\nFAIL: cli-exact-output (0, 'FOUND: sample_data.md (4 headings, 1 finding)\\nsample_data.md:7:1 empty_heading: heading has no text\\n1 finding\\n', 'FOUND: sample_data.md (5 headings, 2 findings)\\nsample_\nPASS: cli-strict-exit1\nFAIL: cli-json (0, '{\\n  \"errors\": [],\\n  \"file\": \"sample_data.md\",\\n  \"finding_count\": 1,\\n  \"findings\": [\\n    {\\n      \"column\": 1,\\n      \"file\": \"sample_data.md\",\\n      \"kind\": \"empty_heading\",\\\nPASS: cli-clean-exit0\nPASS: cli-missing-file\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "gates": {
+    "v": 1,
+    "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49192128051",
+    "tested_sha": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
