@@ -6,7 +6,8 @@ uniswap-v4-upgrade-watch) keeps every file its README names, and its self-test h
                     outside a URL; a bare word with no extension ("reports") is not a file.
   missing(...)      named files that are not in the tool's folder.
   untested(...)     files of the folder changed since the commit its newest runner record tested, other than the
-                    records the host writes after a run (SELFTEST_OUTPUT.md, POST_UPLOAD_CHECK.md).
+                    records the host writes after a run (SELFTEST_OUTPUT.md, POST_UPLOAD_CHECK.md), and a README.md
+                    whose only change is the host's own opportunity link line (link_only).
 
 Nothing in the tool is run: its self-test runs only in self-test.yml, with no token. This reads its files with git.
 
@@ -49,6 +50,18 @@ def untested(changed, records):
     return sorted(p for p in changed if os.path.basename(p) not in set(records))
 
 
+# The host's linker (opportunities_hb060.py LINK_SUBJECT, "HivemindOS linked tools/<x>/ to opp-...") writes one line,
+# "opportunity: opp-<n>-<m>", into a tool's README, with a blank line after it. On 12 Dec 2026 (547 c39a4806) it linked
+# uniswap-v4-upgrade-watch to opp-547-822, and guard 307 read its own host's line as an untested change: red from then
+# on, with nothing the tool could run differently. Only that line is the host's; any other README edit still counts.
+LINK_LINE = re.compile(r"^opportunity: opp-[\w-]+\n(?:\n)?", re.M)
+
+
+def link_only(before, after):
+    """True when two READMEs differ only by the host's opportunity link lines."""
+    return before != after and LINK_LINE.sub("", before or "") == LINK_LINE.sub("", after or "")
+
+
 # 8 Dec 2026 (host-checks run 48042549692): the temporary clone's removal failed with "Directory not empty:
 # .git/objects" and the check exited 1 with a traceback, no finding. A blob-less clone fetches on `git show`, and git
 # may start its automatic maintenance or gc after a fetch, detached, still writing objects while the folder is removed.
@@ -81,6 +94,13 @@ def live(guard_path, results_dir):
                 readme = git("show", f"HEAD:tools/{tool}/README.md", cwd=tmp) if "README.md" in files else ""
                 tested = str(record.get("sha") or "")
                 changed = git("diff", "--name-only", tested, "HEAD", "--", f"tools/{tool}/", cwd=tmp).split() if re.fullmatch(r"[0-9a-f]{40}", tested) else None
+                if changed and f"tools/{tool}/README.md" in changed:
+                    try:
+                        before = git("show", f"{tested}:tools/{tool}/README.md", cwd=tmp)
+                    except subprocess.CalledProcessError:
+                        before = None
+                    if before is not None and link_only(before, readme):
+                        changed.remove(f"tools/{tool}/README.md")
             except subprocess.CalledProcessError as error:
                 unread.append(f"{repo} {tool}: git {error.cmd[1]} failed: {(error.stderr or '').strip()[:160]}")
                 continue
@@ -114,6 +134,8 @@ ARTIFACTS.md, GOAL.md, reports, publish-self.py) is NOT uploaded.
 python3 watch.py data/seed_row.json
 ~~~
 """
+README_547_TESTED = "# uniswap-v4-hollow-hook (opp-547-39)\n\n## What it does\n\nDraft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool,\n"
+README_547_LINKED = "# uniswap-v4-hollow-hook (opp-547-39)\n\nopportunity: opp-547-822\n\n## What it does\n\nDraft ProtoHook plugin stub for Hollow's Ethereum Uniswap v4 pool,\n"
 FILES_547 = ["README.md", "ARTIFACTS.md", "GOAL.md", "SELFTEST_OUTPUT.md", "data/seed_row.json", "hf_manifest.py", "publish-self.py", "self_test.py", "watch.py", "verify_upload.py"]
 
 
@@ -126,6 +148,10 @@ def self_test():
         ("the host's own record after a pass is not an untested change", untested(["SELFTEST_OUTPUT.md"], ["SELFTEST_OUTPUT.md", "POST_UPLOAD_CHECK.md"]) == []),
         ("an edit to watch.py after the run is", untested(["watch.py", "SELFTEST_OUTPUT.md"], ["SELFTEST_OUTPUT.md"]) == ["watch.py"]),
         ("a path out of the folder is never a named file", named("see ../other/x.py and /etc/passwd.txt") == []),
+        # 547 c39a4806, 12 Dec 2026: the host linked the tool to opp-547-822 after its self-test at 26ce544.
+        ("the host's opportunity link line alone is not an untested change", link_only(README_547_TESTED, README_547_LINKED)),
+        ("an agent's README edit beside the link line still is", not link_only(README_547_TESTED, README_547_LINKED.replace("Draft ProtoHook", "Final ProtoHook"))),
+        ("a README with no change at all is not link_only (nothing to drop)", not link_only(README_547_TESTED, README_547_TESTED)),
     ]
     failed = sum(1 for _, ok in cases if not ok)
     for name, ok in cases:
