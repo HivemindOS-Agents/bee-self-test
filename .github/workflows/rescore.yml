@@ -181,6 +181,18 @@ jobs:
           except ValueError:
               two_runs = {}
           record.update(lab_fields(two_runs if isinstance(two_runs, dict) else {}))
+          # Guard 280 holds for the record before it is written, not only after. From 10 Dec 2026 a test job that stopped
+          # before the re-run (a regression case, then this guard's own --check) left RESULT empty, and this job wrote
+          # "UNABLE, the run did not finish" with no seal: 510 records by 14 Dec, 338 of them over a finished record, each
+          # one failing the next rescore's --check, so every later rescore wrote another, and the agents service copied
+          # them into the builders' bundles (REPRODUCED 6/6 read UNABLE 3/6). A record guard 280 fails is a host failure,
+          # never a peer's result: nothing is written, the record before it stays, and the run fails where it is seen.
+          from eval_seal import problems as seal_problems
+          dated, wrong = seal_problems(record)
+          if dated and wrong:
+              print(f"::error::No rescore recorded for {record['repo']} {record['bundle']}: the re-run did not finish "
+                    f"({'; '.join(wrong)}), so the record before it stays")
+              sys.exit(1)
           with open(f"rescores/{record['repo']}/{record['bundle']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")

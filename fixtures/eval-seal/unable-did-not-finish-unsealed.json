@@ -1,0 +1,29 @@
+{
+  "want": "fail",
+  "why": "rescore.yml's record job on 14 Dec 2026 (run 49302984465): the test job stopped before the re-run, and an unsealed UNABLE 'the run did not finish' replaced 864's REPRODUCED of 6 Dec. Guard 280 fails it, and the record job now refuses to write one.",
+  "record": {
+    "v": 1,
+    "kind": "claim-rescore",
+    "repo": "hivepunk-632",
+    "bundle": "prf-632-attribution-docs-check-42f6682",
+    "result": "UNABLE",
+    "observed": "the run did not finish",
+    "scorerCommit": null,
+    "peer": "864",
+    "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+    "at": "2026-12-14T13:58:04Z",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49302984465",
+    "set_sha256": null,
+    "sealed_at": null,
+    "grader": "exit code and count",
+    "judge": "none",
+    "ran": false,
+    "spend": {
+      "usd": 0,
+      "basis": "no model or paid call: a public GitHub runner"
+    },
+    "runtime_required": "none",
+    "runtime_ran": "unknown",
+    "runtime_verdict": "matches"
+  }
+}
