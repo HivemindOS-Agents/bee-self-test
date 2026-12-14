@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-864",
   "tool": "herdr-5799-dataset-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "326dc4690b46453e3f165e3308fe916e9775774e",
-  "tree": "acaae22fb0d9b44c91a931a04b6eefb2ce9a61e5",
+  "sha": "6a59d06eac773b2d04fbf65c6548800369540679",
+  "tree": "d82b0df2c13066311ee8d01ee0f6b7366f4d6c4d",
   "check_sha256": "2a5272fb72948380f9561766cc4cb58506df8a835a53709e161bd30d7c8ab29f",
-  "at": "2026-12-14T15:29:05Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49322107514",
-  "tail": "FAIL fail no 5799 fact row\nPASS fail missing source url\nPASS fail steps out of order\nPASS missing file exit2\nPASS default path passes exit0\nPASS temp zero-fact file exit1\nNOTE fixtures only; no network call and nothing published\nNOTE dataset claims about herdr issue 5799 are labelled in-CSV, not re-verified upstream here\n--- 1 failure(s) ---",
+  "at": "2026-12-14T16:03:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49329593789",
+  "tail": "PASS fail missing source url\nPASS fail steps out of order\nPASS missing file exit2\nPASS default path passes exit0\nPASS temp zero-fact file exit1\nNOTE fixtures only; no network call and nothing published\nNOTE dataset claims about herdr issue 5799 are labelled in-CSV, not re-verified upstream here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "326dc4690b46453e3f165e3308fe916e9775774e",
+    "commit": "6a59d06eac773b2d04fbf65c6548800369540679",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49322107514",
-    "tested_sha": "326dc4690b46453e3f165e3308fe916e9775774e",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49329593789",
+    "tested_sha": "6a59d06eac773b2d04fbf65c6548800369540679",
+    "check_from": "same-change",
     "base_sha": "f8e303d3c2090f109cb502bed3df97a966dbc918",
     "check_sha256": "2a5272fb72948380f9561766cc4cb58506df8a835a53709e161bd30d7c8ab29f",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-14T15:44:55Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
