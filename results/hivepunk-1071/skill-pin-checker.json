@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "skill-pin-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
-  "tree": "2507f16de4032c0e5e016ba3427e543721abde99",
-  "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
-  "at": "2026-12-13T17:12:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49138853911",
-  "tail": "FAIL: cli reports none: got False want True\nFAIL: cli reports UNKNOWN: got False want True\nFAIL: cli sample mentions clean pin: got False want True\nself-test: 3 of 20 checks failed",
+  "sha": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+  "tree": "006645d39a52b98bbbe0f0dfedc37af05cfaf467",
+  "check_sha256": "035b3c0c51d2ee9f1d91bc257009c59c15e0e0808c9def8c7d8289eeb9c8c437",
+  "at": "2026-12-14T05:21:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49218793515",
+  "tail": "ok: no-hook package.json is NONE and ok\nok: missing disclosure still fails\nok: missing folder fails without crash\nok: CLI bad-pin exit 1\nok: CLI exits 2 with no args\nok: CLI exits 2 on two args\n\nResults: 14/14 checks passed",
   "gates": {
     "v": 1,
-    "commit": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
+    "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49138853911",
-    "tested_sha": "08c65a1d4343aeb251ec1b62dd29526451f17f2c",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49218793515",
+    "tested_sha": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+    "check_from": "base",
     "base_sha": "33c5b97b8382ac22b23a520fc88d8263e71bad15",
-    "check_sha256": "c13eb726930290a8571b0a536b9a5d32e9d91d403c34e4e2ceb3aae1305ad9d0",
+    "check_sha256": "035b3c0c51d2ee9f1d91bc257009c59c15e0e0808c9def8c7d8289eeb9c8c437",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-13T17:27:04Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
