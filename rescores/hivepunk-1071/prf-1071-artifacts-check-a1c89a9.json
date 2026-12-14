@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 14/14",
   "scorerCommit": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
-  "peer": "21",
-  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
-  "at": "2026-12-06T23:01:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47713583288",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-14T20:34:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49386373249",
   "set_sha256": "39b9e50989a5ca7cfb6769d61adecaf310bddd2f3e890a3e5d557605fa00f878",
   "sealed_at": "2026-12-06T22:29:24Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a1c89a9b68b1: tools/artifacts-check/self_test.py (sha256 39b9e50989a5) comes to passed, 14/14 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T20:34:24.596Z",
+  "commit": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
+      "sandbox": "github-actions:49386373249:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:34:25.348Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 14/14"
+    },
+    {
+      "n": 2,
+      "commit": "a1c89a9b68b1d5e056d239c9bc1ab02e8b03538a",
+      "sandbox": "github-actions:49386373249:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:34:25.372Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 14/14"
+    }
+  ]
 }
