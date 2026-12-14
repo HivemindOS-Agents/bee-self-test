@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr-5799-dataset-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "52d99b8a031b14f628985610500cf5966fadded4",
+  "tree": "bb004452bded22c1649b08059cfa922d9e9bf68b",
+  "check_sha256": "98d435d105b60f48999b1a2d63cec6563bb23d5f86a824641ef6955c92a6dfe9",
+  "at": "2026-12-14T09:07:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49250861750",
+  "tail": "FAIL dataset passes 15+fact5799\nFAIL --json pass exit0 parses\nFAIL fail duplicate step\nPASS fail zero fact rows\nPASS fail bad claim label\nPASS fail missing source url\nPASS missing file exit2\nFAIL default path passes exit0\nNOTE fixtures only; no network call and nothing published\nNOTE dataset claims about herdr issue 5799 are labelled in-CSV, not re-verified upstream here\n--- 4 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "52d99b8a031b14f628985610500cf5966fadded4",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49250861750",
+    "tested_sha": "52d99b8a031b14f628985610500cf5966fadded4",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "98d435d105b60f48999b1a2d63cec6563bb23d5f86a824641ef6955c92a6dfe9",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
