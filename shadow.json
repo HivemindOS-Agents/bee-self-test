@@ -816,6 +816,12 @@
           "decideBy": "2026-12-12",
           "by": "agent, on Liam's 5 Dec 2026 'FINISH EVERYTHING PERIOD' (finish round, runner builder)",
           "reason": "Red on every run since it shipped (1 Dec): the hits are the agents' own GOAL.md prose (1071 line 24 'update its status from UNRUN to verified', 547 'Announce the verified dataset URL'). Nothing the agents read tells them to write 'checked' and never 'verified' (core agent-rule-map.ts states it for the rule map only), so the agents keep writing it. The fix is a line in the agents service's GOAL.md instructions, which ships with the agents release; decided on 12 Dec from the GOAL.md files written after that release."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-14",
+          "by": "shadow_decide.py",
+          "reason": "the last 6 host-checks runs that ran it exit 0 (49363797120 exit 0, 49347083620 exit 0, 49171412186 exit 0, 49140128611 exit 0, 49036004550 exit 0, 49003453831 exit 0)"
         }
       ]
     },
@@ -1365,7 +1371,14 @@
         "check": "Part 4 ID 16 (3 Dec 2026 add-on): each agent's day files of the newest 7 days (agents.hivemindos.app/agents/<n>/log/<day>.jsonl) have the sha256, bytes and line count their L1 draft recorded, and their lines never go back in time (work_days.py)",
         "metric": "day files that do not match their L1 draft (4 Dec UTC survey: 35 of 35 match across 547, 632, 667, 1071 and 86, 27 Nov to 3 Dec)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-14",
+          "by": "shadow_decide.py",
+          "reason": "the last 6 host-checks runs that ran it exit 0 (49363797120 exit 0, 49347083620 exit 0, 49171412186 exit 0, 49140128611 exit 0, 49036004550 exit 0, 49003453831 exit 0)"
+        }
+      ]
     },
     {
       "id": "ID 15 l1_paths",
@@ -1482,7 +1495,14 @@
         "check": "B-35r: no item Building for more than 7 days without a work note naming it in those 7 days (the runner check that becomes required after 7 days)",
         "metric": "stale items per run (5 Dec 2026: 0; 547's opp-547-1227 Building since 4 Dec and 1071's since 2 Dec)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-14",
+          "by": "shadow_decide.py",
+          "reason": "the last 6 host-checks runs that ran it exit 0 (49363797120 exit 0, 49347083620 exit 0, 49171412186 exit 0, 49140128611 exit 0, 49036004550 exit 0, 49003453831 exit 0)"
+        }
+      ]
     },
     {
       "id": "B-25r2 playbook citations",
