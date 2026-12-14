@@ -131,6 +131,34 @@
    "write": {
     "work/j2.md": "# Added g to x again\n\n**Done**\n\n2026-11-20 00:00 UTC, spent $0.01 on Build a small tool in its own repository\n\nAdded tools/x/g.py.\n"
    }
+  },
+  {
+   "at": "2026-12-10T05:30:00Z",
+   "subject": "xml-data-profile: xml_data_profile.py",
+   "write": {
+    "tools/xml-data-profile/xml_data_profile.py": "print(1)\n"
+   }
+  },
+  {
+   "at": "2026-12-10T05:30:58Z",
+   "subject": "Work note: Built offline stdlib XML profiler",
+   "write": {
+    "work/k1.md": "# Built offline stdlib XML profiler xml-data-profile\n\n**Done**\n\n2026-12-10 05:30 UTC, spent $0.01 on Build a small tool in its own repository\n\nBuilt xml-data-profile in tools/xml-data-profile/ per progress, avoiding every closed prefix including tools/mt-data-…/, tools/mt-data-*, tools/mt-code-<name>/ and tools/md-.../.\n"
+   }
+  },
+  {
+   "at": "2026-12-10T06:00:00Z",
+   "subject": "attribution-docs-: checker.py",
+   "write": {
+    "tools/attribution-docs-check/checker.py": "print(2)\n"
+   }
+  },
+  {
+   "at": "2026-12-10T06:00:30Z",
+   "subject": "Work note: Restored attribution-docs- checker",
+   "write": {
+    "work/k2.md": "# Restored attribution-docs- checker in trailing-hyphen folder only\n\n**Done**\n\n2026-12-10 06:00 UTC, spent $0.01 on Build a small tool in its own repository\n\nIn tools/attribution-docs-/ only, restored the checker.\n"
+   }
   }
  ],
  "cases": [
@@ -177,6 +205,14 @@
   {
    "name": "the tool commit belongs to the step before",
    "note": "j2.md"
+  },
+  {
+   "name": "a closed prefix the note names (tools/mt-data-…/, tools/mt-data-*, tools/mt-code-<name>/, tools/md-.../) is a pattern, not a folder it claims (1071, 10 Dec 2026)",
+   "note": "k1.md"
+  },
+  {
+   "name": "a real trailing-hyphen folder it claims is still a folder (632's tools/attribution-docs-/, 7 Dec 2026)",
+   "note": "k2.md"
   }
  ],
  "want": [
@@ -224,7 +260,12 @@
    "j2.md",
    "done-without-tool-commit",
    null
+  ],
+  [
+   "k2.md",
+   "done-without-folder",
+   "tools/attribution-docs-"
   ]
  ],
- "doneBuildNotes": 10
+ "doneBuildNotes": 12
 }

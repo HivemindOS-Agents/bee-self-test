@@ -45,8 +45,24 @@ def is_done_build(text):
     return bool(DONE.search(text or "")) and bool(BUILD.search(text or ""))
 
 
+# A name followed by one of these, or ending in "...", is a pattern the note names (a closed prefix: "avoiding every
+# closed prefix including tools/mt-data-\u2026/", "tools/mt-data-*", "tools/mt-code-<name>/"), never a folder it claims.
+# 1071's notes of 9 to 10 Dec 2026 named 18 such prefixes, each read as a missing folder (20 of the 38 problems that
+# counted on 14 Dec). A real folder whose name ends in a hyphen (632's tools/attribution-docs-/) is still a folder.
+PATTERN_AFTER = ("\u2026", "*", "<", "{")
+
+
 def named_folders(text):
-    return sorted({n.rstrip(".") for n in NAMED.findall(text or "") if "." not in n.rstrip(".")})
+    text = text or ""
+    out = set()
+    for m in NAMED.finditer(text):
+        raw = m.group(1)
+        if raw.endswith("...") or text[m.end():m.end() + 1] in PATTERN_AFTER and text[m.end():m.end() + 1]:
+            continue
+        name = raw.rstrip(".")
+        if "." not in name:
+            out.add(name)
+    return sorted(out)
 
 
 def tool_change(commit):
