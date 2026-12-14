@@ -1,7 +1,7 @@
 {
   "schema": "hive.agents-trust-index.v1",
   "date": "2026-12-14",
-  "startedAt": "2026-12-14T06:01:50Z",
+  "startedAt": "2026-12-14T21:29:12Z",
   "fixture": {
     "path": "fixtures/bazaar-intents/bazaar-intents.json",
     "sha256": "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6",
@@ -13,7 +13,7 @@
   ],
   "paid": false,
   "complete": true,
-  "finishedAt": "2026-12-14T06:04:24Z",
+  "finishedAt": "2026-12-14T21:31:52Z",
   "inspect": {
     "url": "https://api.agents-trust.com/inspect",
     "view": "compact",
@@ -31,8 +31,8 @@
     "status": "not-indexed",
     "httpStatus": 404,
     "quote": null,
-    "fetchedAt": "2026-12-14T06:04:23Z",
-    "requestId": "01a27326-fa4f-7d86-9eb6-d59c6502695c",
+    "fetchedAt": "2026-12-14T21:31:51Z",
+    "requestId": "01a27678-1755-72c3-bf2a-4a18ce9c6327",
     "ok": true
   },
   "flags": [],
@@ -44,12 +44,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "50000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:04Z",
-      "requestId": "01a27324-da02-779a-9b3c-e95c878e3803"
+      "fetchedAt": "2026-12-14T21:29:29Z",
+      "requestId": "01a27675-ee9e-7ddc-b2b4-1827a2c5f379"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/hive-research/analyses.create",
@@ -58,12 +58,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:05Z",
-      "requestId": "01a27324-de52-7820-b113-cd1e65ff1195"
+      "fetchedAt": "2026-12-14T21:29:31Z",
+      "requestId": "01a27675-f3c3-74b0-8745-5b9a4f36846e"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.discover",
@@ -72,12 +72,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:06Z",
-      "requestId": "01a27324-e2e2-71cb-8130-faa4d0f2f123"
+      "fetchedAt": "2026-12-14T21:29:32Z",
+      "requestId": "01a27675-f8c1-7edb-8229-3fba193ae1c6"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.enrich",
@@ -86,12 +86,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:08Z",
-      "requestId": "01a27324-e765-736a-8608-e007e8d2b639"
+      "fetchedAt": "2026-12-14T21:29:33Z",
+      "requestId": "01a27675-fd9a-742b-85d0-c68409c5b083"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/leadgen-data/leads.nearby",
@@ -100,12 +100,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:09Z",
-      "requestId": "01a27324-eb87-7785-8d77-ce53e4e49e7f"
+      "fetchedAt": "2026-12-14T21:29:34Z",
+      "requestId": "01a27676-0227-715e-9448-1aeac72ed19e"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/media-studio/generations.create",
@@ -114,12 +114,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:10Z",
-      "requestId": "01a27324-f01e-7bfe-bbf5-c1c6e3101b82"
+      "fetchedAt": "2026-12-14T21:29:36Z",
+      "requestId": "01a27676-06ae-789c-92cb-dc09374ae70e"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/miroshark/runs.create",
@@ -128,12 +128,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "12000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:11Z",
-      "requestId": "01a27324-f438-77ee-90ce-618dc7157be3"
+      "fetchedAt": "2026-12-14T21:29:37Z",
+      "requestId": "01a27676-0b49-71b0-abab-e479d2f9b890"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/exchanges.flows",
@@ -142,12 +142,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "2000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:12Z",
-      "requestId": "01a27324-f824-7689-982b-c605518765e2"
+      "fetchedAt": "2026-12-14T21:29:38Z",
+      "requestId": "01a27676-0f92-7e01-8b81-4ed77df41fec"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/markets.scout",
@@ -156,12 +156,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:13Z",
-      "requestId": "01a27324-fc47-7d47-b221-2c31aab50e27"
+      "fetchedAt": "2026-12-14T21:29:39Z",
+      "requestId": "01a27676-13fa-74de-b9c7-0f74982811b7"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/perps.brief",
@@ -170,12 +170,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:14Z",
-      "requestId": "01a27325-0052-72d4-87bb-e1036be4f187"
+      "fetchedAt": "2026-12-14T21:29:40Z",
+      "requestId": "01a27676-19a3-70b8-a026-5bc58f619f7b"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/predictionMarkets.market",
@@ -184,12 +184,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:15Z",
-      "requestId": "01a27325-0468-7df5-bf01-49eb95d2e2e8"
+      "fetchedAt": "2026-12-14T21:29:42Z",
+      "requestId": "01a27676-1ea2-744e-8ccd-7cad6ad0b27e"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/predictionMarkets.search",
@@ -198,12 +198,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:16Z",
-      "requestId": "01a27325-08f5-7de1-a5d0-09196a643cff"
+      "fetchedAt": "2026-12-14T21:29:43Z",
+      "requestId": "01a27676-237b-7f7e-865e-44a35bc4b829"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/predictionMarkets.wallet",
@@ -212,12 +212,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:17Z",
-      "requestId": "01a27325-0d0d-7458-8a5d-6edb0380585f"
+      "fetchedAt": "2026-12-14T21:29:44Z",
+      "requestId": "01a27676-282f-7278-9ac5-e036a90d56a5"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief",
@@ -226,12 +226,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:18Z",
-      "requestId": "01a27325-10ff-7404-8249-22bd53f30bcf"
+      "fetchedAt": "2026-12-14T21:29:45Z",
+      "requestId": "01a27676-2cdc-7a72-9aea-386c14646dc2"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.discover",
@@ -240,12 +240,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:19Z",
-      "requestId": "01a27325-156a-7ca4-b1d4-44c25096c0ad"
+      "fetchedAt": "2026-12-14T21:29:46Z",
+      "requestId": "01a27676-3177-7ca4-b2a1-c8279318e83b"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.flows",
@@ -254,12 +254,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:20Z",
-      "requestId": "01a27325-19e7-7ddb-bd3c-7c2554f03499"
+      "fetchedAt": "2026-12-14T21:29:48Z",
+      "requestId": "01a27676-3616-783a-ac59-05ed63ca1383"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.transfers",
@@ -268,12 +268,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:21Z",
-      "requestId": "01a27325-1df8-797f-9942-9b479eb6ed15"
+      "fetchedAt": "2026-12-14T21:29:49Z",
+      "requestId": "01a27676-3a6c-7449-b4e2-4c346399c9f2"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/wallets.brief",
@@ -282,12 +282,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:23Z",
-      "requestId": "01a27325-2247-75b4-8926-9fff11250bb6"
+      "fetchedAt": "2026-12-14T21:29:50Z",
+      "requestId": "01a27676-3f19-7a02-a1a9-9a95a6972356"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/wallets.defiPositions",
@@ -296,12 +296,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:24Z",
-      "requestId": "01a27325-2663-70dd-815e-af2eca21e93f"
+      "fetchedAt": "2026-12-14T21:29:51Z",
+      "requestId": "01a27676-45ee-7226-96c4-5fbb53cb668a"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/wallets.related",
@@ -310,12 +310,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "2000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:02:25Z",
-      "requestId": "01a27325-2a84-7d77-8def-0e1bbf3aefba"
+      "fetchedAt": "2026-12-14T21:29:53Z",
+      "requestId": "01a27676-4b1d-75ac-a907-17374878f0d2"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/onchain-intelligence/wallets.tokenPnl",
@@ -324,12 +324,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:05Z",
-      "requestId": "01a27325-c63c-7af5-94ff-d1389b6c71a3"
+      "fetchedAt": "2026-12-14T21:30:30Z",
+      "requestId": "01a27676-da0d-7d26-ba46-515c679c99b1"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/photo-keyworder/photos.analyze",
@@ -338,12 +338,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:06Z",
-      "requestId": "01a27325-cb76-7fa6-ba9d-f40cd4e2301b"
+      "fetchedAt": "2026-12-14T21:30:31Z",
+      "requestId": "01a27676-df54-72d4-94b6-dad4df7e1086"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/reddit-voc/runs.create",
@@ -352,12 +352,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:07Z",
-      "requestId": "01a27325-cfea-7744-9953-f1b9da1aca04"
+      "fetchedAt": "2026-12-14T21:30:32Z",
+      "requestId": "01a27676-e448-742b-9100-59089aee359e"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.animate",
@@ -366,12 +366,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "7800",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:08Z",
-      "requestId": "01a27325-d3dc-7b43-b1ab-e28831933d2d"
+      "fetchedAt": "2026-12-14T21:30:33Z",
+      "requestId": "01a27676-e8b6-785b-9f5f-ca6a6227308b"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.edit",
@@ -380,12 +380,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "7800",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:09Z",
-      "requestId": "01a27325-d787-7b05-a96d-7c42c1385015"
+      "fetchedAt": "2026-12-14T21:30:35Z",
+      "requestId": "01a27676-ed53-74b1-b358-927bd6389d96"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.generate",
@@ -394,12 +394,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "3000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:10Z",
-      "requestId": "01a27325-db63-7fcc-b8fd-d801f2ce159b"
+      "fetchedAt": "2026-12-14T21:30:36Z",
+      "requestId": "01a27676-f1c7-73f4-8842-2a5ef7458eab"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/svg-studio/svgs.vectorize",
@@ -408,12 +408,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "2500",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:11Z",
-      "requestId": "01a27325-df0c-7eca-9cfa-df351dee356a"
+      "fetchedAt": "2026-12-14T21:30:37Z",
+      "requestId": "01a27676-f669-7d34-a760-d6cfa56c0120"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/swarm/runs.create",
@@ -422,12 +422,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "15000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:12Z",
-      "requestId": "01a27325-e362-7093-b330-7c0000625b39"
+      "fetchedAt": "2026-12-14T21:30:38Z",
+      "requestId": "01a27676-fae1-7a68-b45e-c4a16910e78c"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/testnet-faucet/claims.create",
@@ -436,12 +436,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:13Z",
-      "requestId": "01a27325-e741-7b38-a6df-4293376475bd"
+      "fetchedAt": "2026-12-14T21:30:39Z",
+      "requestId": "01a27676-ff44-7b38-9ce9-88819ddcc2b2"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/token-autopsy/reports.create",
@@ -450,12 +450,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:14Z",
-      "requestId": "01a27325-eb9a-72f1-8cb9-83a3fcf203b7"
+      "fetchedAt": "2026-12-14T21:30:40Z",
+      "requestId": "01a27677-03ea-7336-9766-4b8c6e30bebd"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/wallet-risk/snapshots.create",
@@ -464,12 +464,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:15Z",
-      "requestId": "01a27325-ef9a-7b67-8098-163b382461fb"
+      "fetchedAt": "2026-12-14T21:30:42Z",
+      "requestId": "01a27677-0ae9-704c-abb7-b3d088a90ba1"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/web-data/news.recent",
@@ -478,12 +478,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:16Z",
-      "requestId": "01a27325-f3d3-74cb-8b2c-820a600c77e8"
+      "fetchedAt": "2026-12-14T21:30:43Z",
+      "requestId": "01a27677-0f42-7f28-be65-b3459ab22aba"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/web-data/research.papers",
@@ -492,12 +492,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:17Z",
-      "requestId": "01a27325-f7b2-76f6-ae4b-054ed5032ff7"
+      "fetchedAt": "2026-12-14T21:30:44Z",
+      "requestId": "01a27677-14f3-70f6-9170-293e04abf053"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/web-data/search.results",
@@ -506,12 +506,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:18Z",
-      "requestId": "01a27325-fbc7-71a4-bb6d-abbcad7e2b50"
+      "fetchedAt": "2026-12-14T21:30:46Z",
+      "requestId": "01a27677-198a-7222-881c-92fb4ebd0f16"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/web-data/web.news",
@@ -520,12 +520,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:20Z",
-      "requestId": "01a27326-01dc-71ce-a941-14f637071b12"
+      "fetchedAt": "2026-12-14T21:30:47Z",
+      "requestId": "01a27677-1e0f-766d-a703-66a86be9c1dd"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/web-data/web.search",
@@ -534,12 +534,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:21Z",
-      "requestId": "01a27326-0606-7696-9cea-8950a114e1cd"
+      "fetchedAt": "2026-12-14T21:30:48Z",
+      "requestId": "01a27677-2268-794d-8bfa-a8fb6f37e998"
     },
     {
       "url": "https://api.hivemindos.app/v1/x402/x-studio/runs.create",
@@ -548,12 +548,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:22Z",
-      "requestId": "01a27326-09f9-7434-a51b-ad227fbcd0f4"
+      "fetchedAt": "2026-12-14T21:30:49Z",
+      "requestId": "01a27677-2784-758a-845b-6c926db745ed"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/miroshark/x402/run",
@@ -562,12 +562,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "12000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:23Z",
-      "requestId": "01a27326-0e3d-7998-830d-c39e1d579266"
+      "fetchedAt": "2026-12-14T21:30:51Z",
+      "requestId": "01a27677-2c4f-7819-b466-617744ea9115"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/paid-agents/default/chat/completions",
@@ -576,12 +576,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1242",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:24Z",
-      "requestId": "01a27326-11d5-7ab4-bae4-98c772e8c490"
+      "fetchedAt": "2026-12-14T21:30:52Z",
+      "requestId": "01a27677-30f2-7611-9ac6-525d83235435"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/paid-agents/default/credits/top-up",
@@ -590,12 +590,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "50000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:03:25Z",
-      "requestId": "01a27326-1602-7b5a-9e69-3544b9899300"
+      "fetchedAt": "2026-12-14T21:30:53Z",
+      "requestId": "01a27677-35a8-748e-a773-637d2cd599d7"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/catalog",
@@ -604,12 +604,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:05Z",
-      "requestId": "01a27326-b272-7895-b8d2-e26550e2fe04"
+      "fetchedAt": "2026-12-14T21:31:30Z",
+      "requestId": "01a27677-c671-758f-9eac-6c9c575c6499"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/distill/runs",
@@ -617,8 +617,8 @@
       "status": "not-indexed",
       "httpStatus": 404,
       "quote": null,
-      "fetchedAt": "2026-12-14T06:04:06Z",
-      "requestId": "01a27326-b6af-77bd-b111-60de0c1eb91f"
+      "fetchedAt": "2026-12-14T21:31:31Z",
+      "requestId": "01a27677-cb74-7038-b137-4a3e4121325f"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/engagement-audit/runs",
@@ -627,12 +627,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:07Z",
-      "requestId": "01a27326-baac-7488-ad1b-9b920295bd6c"
+      "fetchedAt": "2026-12-14T21:31:33Z",
+      "requestId": "01a27677-d001-7d64-9446-6c53f54e6d27"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/hive-research/runs",
@@ -641,12 +641,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:08Z",
-      "requestId": "01a27326-becb-72c6-bae7-a03175d2c9ab"
+      "fetchedAt": "2026-12-14T21:31:34Z",
+      "requestId": "01a27677-d4a8-7104-bd91-bae4a1576cfd"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/image-generator/generations",
@@ -654,8 +654,8 @@
       "status": "not-indexed",
       "httpStatus": 404,
       "quote": null,
-      "fetchedAt": "2026-12-14T06:04:09Z",
-      "requestId": "01a27326-c2b4-79d5-b560-e50a97d36620"
+      "fetchedAt": "2026-12-14T21:31:35Z",
+      "requestId": "01a27677-d8fb-75d1-baf2-6cb127a9bc2b"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/photo-keyworder/analyses",
@@ -664,12 +664,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "1000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:10Z",
-      "requestId": "01a27326-c67f-781a-b938-eacdd2ed30c2"
+      "fetchedAt": "2026-12-14T21:31:36Z",
+      "requestId": "01a27677-de20-7e3a-b19d-bdf043012bac"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/private-send/reservations",
@@ -678,12 +678,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "2500",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:11Z",
-      "requestId": "01a27326-caa5-77fa-9104-39287d61df44"
+      "fetchedAt": "2026-12-14T21:31:37Z",
+      "requestId": "01a27677-e255-72ea-96f7-5e008e027990"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/reddit-voc/runs",
@@ -692,12 +692,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:12Z",
-      "requestId": "01a27326-cea0-7df0-bf4f-88455c026e04"
+      "fetchedAt": "2026-12-14T21:31:38Z",
+      "requestId": "01a27677-e679-7388-aad9-ccaacd33d435"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/style-skill-maker/runs",
@@ -706,12 +706,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "14900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:13Z",
-      "requestId": "01a27326-d2bb-7b23-b317-bc8484f953e2"
+      "fetchedAt": "2026-12-14T21:31:40Z",
+      "requestId": "01a27677-eb3e-76f8-9287-715d7f85adff"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/swarm-quick/runs",
@@ -720,12 +720,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "15000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:14Z",
-      "requestId": "01a27326-d6d5-7a77-86c9-94c520e1d916"
+      "fetchedAt": "2026-12-14T21:31:41Z",
+      "requestId": "01a27677-f094-712d-89eb-f49c9e22772f"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/swarm-theater/runs",
@@ -734,12 +734,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "50000",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:15Z",
-      "requestId": "01a27326-da7a-7661-b5e7-d9c44b38b325"
+      "fetchedAt": "2026-12-14T21:31:42Z",
+      "requestId": "01a27677-f58c-7580-bc74-b2610fdf1684"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/testnet-faucet/claims",
@@ -748,12 +748,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:16Z",
-      "requestId": "01a27326-de78-70c9-9ebb-3576a1c1141a"
+      "fetchedAt": "2026-12-14T21:31:44Z",
+      "requestId": "01a27677-fbac-7e31-bc6d-36611035a6b2"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/token-autopsy/runs",
@@ -762,12 +762,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:17Z",
-      "requestId": "01a27326-e28c-7dec-9eba-fb73e19ad097"
+      "fetchedAt": "2026-12-14T21:31:45Z",
+      "requestId": "01a27678-0040-7a10-a5ee-e4b8d48634e6"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/video-generator/generations",
@@ -775,8 +775,8 @@
       "status": "not-indexed",
       "httpStatus": 404,
       "quote": null,
-      "fetchedAt": "2026-12-14T06:04:18Z",
-      "requestId": "01a27326-e71d-7669-92b2-f159d52863d1"
+      "fetchedAt": "2026-12-14T21:31:46Z",
+      "requestId": "01a27678-04cf-729d-a6cd-e424526732a5"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/voice-bank/runs",
@@ -784,8 +784,8 @@
       "status": "not-indexed",
       "httpStatus": 404,
       "quote": null,
-      "fetchedAt": "2026-12-14T06:04:20Z",
-      "requestId": "01a27326-ee20-7337-ac90-5afbabf50228"
+      "fetchedAt": "2026-12-14T21:31:47Z",
+      "requestId": "01a27678-0939-783f-aa83-3371153faa64"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/wallet-risk/runs",
@@ -794,12 +794,12 @@
       "httpStatus": 402,
       "quote": {
         "network": "eip155:8453",
-        "amount": "0",
+        "amount": "9900",
         "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "payTo": "0x96368628b679a459FE69815bacCa5CB0232AC397"
       },
-      "fetchedAt": "2026-12-14T06:04:21Z",
-      "requestId": "01a27326-f24a-7941-8117-ace99ca9aa6a"
+      "fetchedAt": "2026-12-14T21:31:48Z",
+      "requestId": "01a27678-0d81-753e-b6e3-1ac9c34df21f"
     },
     {
       "url": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/x-transcript/runs",
@@ -807,8 +807,8 @@
       "status": "not-indexed",
       "httpStatus": 404,
       "quote": null,
-      "fetchedAt": "2026-12-14T06:04:22Z",
-      "requestId": "01a27326-f639-7db8-861a-71391c6d9519"
+      "fetchedAt": "2026-12-14T21:31:49Z",
+      "requestId": "01a27678-12d3-7390-8cba-a5a335913502"
     }
   ],
   "previous": "2026-12-07"

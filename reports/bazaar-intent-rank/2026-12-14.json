@@ -1,7 +1,7 @@
 {
   "schema": "hive.bazaar-intent-rank.v1",
   "date": "2026-12-14",
-  "startedAt": "2026-12-14T06:01:50Z",
+  "startedAt": "2026-12-14T21:29:12Z",
   "fixture": {
     "path": "fixtures/bazaar-intents/bazaar-intents.json",
     "sha256": "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6",
@@ -13,7 +13,7 @@
   ],
   "paid": false,
   "complete": true,
-  "finishedAt": "2026-12-14T06:02:04Z",
+  "finishedAt": "2026-12-14T21:29:29Z",
   "search": {
     "url": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/search",
     "network": "eip155:8453",
@@ -52,12 +52,12 @@
       "top": {
         "host": "api.agentsearchhq.com",
         "resource": "https://api.agentsearchhq.com/x402/v1/search",
-        "l30DaysUniquePayers": 11
+        "l30DaysUniquePayers": 13
       },
-      "resultCount": 15,
+      "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:50Z",
+      "fetchedAt": "2026-12-14T21:29:13Z",
       "attempts": 1,
       "flags": []
     },
@@ -77,10 +77,10 @@
         "resource": "https://coinsbridge.online/v1/search/headlines",
         "l30DaysUniquePayers": 1
       },
-      "resultCount": 14,
+      "resultCount": 15,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:51Z",
+      "fetchedAt": "2026-12-14T21:29:14Z",
       "attempts": 1,
       "flags": []
     },
@@ -96,14 +96,14 @@
       "l30DaysTotalCalls": null,
       "hiveHits": [],
       "top": {
-        "host": "x402-zak.zakx402.workers.dev",
-        "resource": "https://x402-zak.zakx402.workers.dev/v1/predict/odds",
-        "l30DaysUniquePayers": 1
+        "host": "agent-data-tools.revmesh2074.workers.dev",
+        "resource": "https://agent-data-tools.revmesh2074.workers.dev/polymarket/markets",
+        "l30DaysUniquePayers": 2
       },
-      "resultCount": 15,
+      "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:52Z",
+      "fetchedAt": "2026-12-14T21:29:15Z",
       "attempts": 1,
       "flags": []
     },
@@ -126,7 +126,7 @@
       "resultCount": 11,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:52Z",
+      "fetchedAt": "2026-12-14T21:29:15Z",
       "attempts": 1,
       "flags": []
     },
@@ -149,7 +149,7 @@
       "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:53Z",
+      "fetchedAt": "2026-12-14T21:29:16Z",
       "attempts": 1,
       "flags": []
     },
@@ -179,7 +179,7 @@
       "resultCount": 12,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:54Z",
+      "fetchedAt": "2026-12-14T21:29:17Z",
       "attempts": 1,
       "flags": []
     },
@@ -202,7 +202,7 @@
       "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:54Z",
+      "fetchedAt": "2026-12-14T21:29:18Z",
       "attempts": 1,
       "flags": []
     },
@@ -225,7 +225,7 @@
       "resultCount": 11,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:55Z",
+      "fetchedAt": "2026-12-14T21:29:19Z",
       "attempts": 1,
       "flags": []
     },
@@ -248,7 +248,7 @@
       "resultCount": 17,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:56Z",
+      "fetchedAt": "2026-12-14T21:29:19Z",
       "attempts": 1,
       "flags": []
     },
@@ -271,7 +271,7 @@
       "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:56Z",
+      "fetchedAt": "2026-12-14T21:29:20Z",
       "attempts": 1,
       "flags": []
     },
@@ -280,10 +280,9 @@
       "query": "stock photo keywords and description",
       "expect": "listed",
       "bestRank": 2,
-      "resource": "https://api.hivemindos.app/v1/x402/photo-keyworder/photos.analyze",
+      "resource": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/photo-keyworder/analyses",
       "resourceIsExpected": true,
       "expectedFound": [
-        "https://api.hivemindos.app/v1/x402/photo-keyworder/photos.analyze",
         "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/photo-keyworder/analyses"
       ],
       "l30DaysUniquePayers": 1,
@@ -291,10 +290,6 @@
       "hiveHits": [
         {
           "rank": 2,
-          "resource": "https://api.hivemindos.app/v1/x402/photo-keyworder/photos.analyze"
-        },
-        {
-          "rank": 3,
           "resource": "https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/x402/photo-keyworder/analyses"
         }
       ],
@@ -303,10 +298,10 @@
         "resource": "https://x402-agent-tools.nerolabs.workers.dev/stock-keywords",
         "l30DaysUniquePayers": 2
       },
-      "resultCount": 8,
+      "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:57Z",
+      "fetchedAt": "2026-12-14T21:29:21Z",
       "attempts": 1,
       "flags": []
     },
@@ -329,7 +324,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:58Z",
+      "fetchedAt": "2026-12-14T21:29:22Z",
       "attempts": 1,
       "flags": []
     },
@@ -352,7 +347,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:59Z",
+      "fetchedAt": "2026-12-14T21:29:23Z",
       "attempts": 1,
       "flags": []
     },
@@ -360,7 +355,7 @@
       "id": "testnet-faucet",
       "query": "base sepolia testnet faucet",
       "expect": "listed",
-      "bestRank": 1,
+      "bestRank": 2,
       "resource": "https://api.hivemindos.app/v1/x402/testnet-faucet/claims.create",
       "resourceIsExpected": true,
       "expectedFound": [
@@ -370,19 +365,19 @@
       "l30DaysTotalCalls": 4,
       "hiveHits": [
         {
-          "rank": 1,
+          "rank": 2,
           "resource": "https://api.hivemindos.app/v1/x402/testnet-faucet/claims.create"
         }
       ],
       "top": {
-        "host": "api.hivemindos.app",
-        "resource": "https://api.hivemindos.app/v1/x402/testnet-faucet/claims.create",
+        "host": "dns.halowerk.com",
+        "resource": "https://dns.halowerk.com/testnet/gas",
         "l30DaysUniquePayers": 1
       },
       "resultCount": 8,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:01:59Z",
+      "fetchedAt": "2026-12-14T21:29:24Z",
       "attempts": 1,
       "flags": []
     },
@@ -399,13 +394,13 @@
       "hiveHits": [],
       "top": {
         "host": "api.twitterapi.io",
-        "resource": "https://api.twitterapi.io/x402/twitter/user_about",
+        "resource": "https://api.twitterapi.io/x402/twitter/user/mentions",
         "l30DaysUniquePayers": 1
       },
       "resultCount": 3,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:00Z",
+      "fetchedAt": "2026-12-14T21:29:24Z",
       "attempts": 1,
       "flags": []
     },
@@ -428,7 +423,7 @@
       "resultCount": 7,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:01Z",
+      "fetchedAt": "2026-12-14T21:29:25Z",
       "attempts": 1,
       "flags": []
     },
@@ -451,7 +446,7 @@
       "resultCount": 14,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:01Z",
+      "fetchedAt": "2026-12-14T21:29:26Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -475,7 +470,7 @@
       "resultCount": 16,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:02Z",
+      "fetchedAt": "2026-12-14T21:29:27Z",
       "attempts": 1,
       "flags": [],
       "note": "2026-11-16: memory is sold by key, not over x402; decision pending"
@@ -496,10 +491,10 @@
         "resource": "https://chat.madebydevx.com/v1/chat/completions",
         "l30DaysUniquePayers": 5
       },
-      "resultCount": 10,
+      "resultCount": 9,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:03Z",
+      "fetchedAt": "2026-12-14T21:29:28Z",
       "attempts": 1,
       "flags": []
     },
@@ -522,7 +517,7 @@
       "resultCount": 13,
       "partialResults": false,
       "searchMethod": "hybrid",
-      "fetchedAt": "2026-12-14T06:02:03Z",
+      "fetchedAt": "2026-12-14T21:29:28Z",
       "attempts": 1,
       "flags": []
     }
