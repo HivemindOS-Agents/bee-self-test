@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "harness-config-draft",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "03216d543c86347eec5f223ca0905265a74394fb",
+  "tree": "20b7704aa0d2bdd58ace30cecb29010688f244c5",
+  "check_sha256": "e3325d887414c0397d5cfd6f85e84b3b72d7fda8f6f4ed4e245fbd1068883d1a",
+  "at": "2026-12-14T08:49:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49247831029",
+  "tail": "PASS reject empty install exit2\nPASS reject chained install exit2\nPASS reject pipe exit2\nPASS --out writes new file\nPASS --out refuses overwrite exit2\nPASS sample_input.json present+valid\nNOTE fixtures only; no install/run/smoke command was executed\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "03216d543c86347eec5f223ca0905265a74394fb",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49247831029",
+    "tested_sha": "03216d543c86347eec5f223ca0905265a74394fb",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "e3325d887414c0397d5cfd6f85e84b3b72d7fda8f6f4ed4e245fbd1068883d1a",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
