@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "0c7eb798e351612cf0ce8b57c5df4070ef7d61da",
-  "peer": "21",
-  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
-  "at": "2026-12-07T17:53:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47884173704",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-14T20:29:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49385256324",
   "set_sha256": "fc4f18a1de8996dbdbada4352d571f0fa438c74537e65d15446bf74655fd6743",
   "sealed_at": "2026-11-22T19:28:25Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0c7eb798e351: tools/aerodrome-fee-watch-2026-11-22/self_test.py (sha256 fc4f18a1de89) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-14T20:28:55.764Z",
+  "commit": "0c7eb798e351612cf0ce8b57c5df4070ef7d61da",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0c7eb798e351612cf0ce8b57c5df4070ef7d61da",
+      "sandbox": "github-actions:49385256324:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:28:56.556Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0c7eb798e351612cf0ce8b57c5df4070ef7d61da",
+      "sandbox": "github-actions:49385256324:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-14T20:28:56.568Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
