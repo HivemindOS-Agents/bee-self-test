@@ -3,15 +3,15 @@
   "tool": "oak-release-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "5ca3db8023ca784b2556a10d467ac17c2c5eab06",
-  "tree": "c668287c7f24cb0a3123a8bf5f7e23db8e05987a",
+  "sha": "68ed0a0bd197a11b1ae99f685e6c7b8f59fc883b",
+  "tree": "883f7ed2d1fbe6539eed6267a3efbfcdbcce4e61",
   "check_sha256": "9857c25c89eaaca3c96f052216819c66e7a3bb5065c1bf0f105722d9a42fc00f",
-  "at": "2026-12-15T04:30:07Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49463479389",
+  "at": "2026-12-15T05:04:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49467993343",
   "tail": "disclosure: fail (the top of the README lacks the exact disclosure for Oak)",
   "gates": {
     "v": 1,
-    "commit": "5ca3db8023ca784b2556a10d467ac17c2c5eab06",
+    "commit": "68ed0a0bd197a11b1ae99f685e6c7b8f59fc883b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,8 +28,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49463479389",
-    "tested_sha": "5ca3db8023ca784b2556a10d467ac17c2c5eab06",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49467993343",
+    "tested_sha": "68ed0a0bd197a11b1ae99f685e6c7b8f59fc883b",
     "check_from": "none",
     "base_sha": "53467a7b6aa8a6002cf3cb6a3e8660ff4084f2ca",
     "check_sha256": "9857c25c89eaaca3c96f052216819c66e7a3bb5065c1bf0f105722d9a42fc00f",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T04:46:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
