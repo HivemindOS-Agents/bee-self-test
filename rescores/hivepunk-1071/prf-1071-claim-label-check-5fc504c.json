@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 18/19",
   "scorerCommit": "5fc504ceae481bac71de7de01425106a6c7eb115",
-  "peer": "864",
+  "peer": "310",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T03:51:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47030866099",
+  "at": "2026-12-15T00:25:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49428861868",
   "set_sha256": "992b2543ef9ebb3cd065466960b1e151fd273358fbe84322570bf5759bc55440",
   "sealed_at": "2026-12-03T03:13:12Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "992b2543ef9ebb3cd065466960b1e151fd273358fbe84322570bf5759bc55440",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5fc504ceae48: tools/claim-label-check/self_test.py (sha256 992b2543ef9e) comes to failed, 18/19 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T00:25:21.210Z",
+  "commit": "5fc504ceae481bac71de7de01425106a6c7eb115",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5fc504ceae481bac71de7de01425106a6c7eb115",
+      "sandbox": "github-actions:49428861868:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:25:21.728Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 18/19"
+    },
+    {
+      "n": 2,
+      "commit": "5fc504ceae481bac71de7de01425106a6c7eb115",
+      "sandbox": "github-actions:49428861868:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:25:21.765Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 18/19"
+    }
+  ]
 }
