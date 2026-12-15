@@ -8,8 +8,8 @@
   "scorerCommit": "92f6e1ba2c0c020d407669f4cdc187f87f982cc0",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-07T06:47:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47766475434",
+  "at": "2026-12-15T05:04:55Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49468058473",
   "set_sha256": "f25abeadd68305c782ec1ddaad1863ebc74ba5effa340c2d4c2253406e0244c6",
   "sealed_at": "2026-12-07T06:21:02Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 92f6e1ba2c0c: tools/dataset-card-check/self_test.py (sha256 f25abeadd683) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T05:04:47.422Z",
+  "commit": "92f6e1ba2c0c020d407669f4cdc187f87f982cc0",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "92f6e1ba2c0c020d407669f4cdc187f87f982cc0",
+      "sandbox": "github-actions:49468058473:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:04:47.807Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "92f6e1ba2c0c020d407669f4cdc187f87f982cc0",
+      "sandbox": "github-actions:49468058473:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:04:48.098Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
