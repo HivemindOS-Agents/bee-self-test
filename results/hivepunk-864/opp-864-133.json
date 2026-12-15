@@ -3,15 +3,15 @@
   "tool": "opp-864-133",
   "result": "success",
   "file": "self_test.py",
-  "sha": "5c35d8568df29496bd18e46acc66247157e6fb01",
-  "tree": "10db183358cfbde2089c348891458f487a2b9c50",
-  "check_sha256": "5741bb2ece32018c69fcd5e03f73f84538c99f7226e268cada07bbb7c1371eba",
-  "at": "2026-12-15T18:45:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49618744772",
-  "tail": "PASS readme marks untested\nPASS readme names both drafts\nPASS readme documents AttemptCaller\nPASS readme documents AttemptDeployer try/catch\nPASS readme no stale expectRevert caveat\nPASS readme lists new tests\nNOTE fixtures only; no solc/forge run, no network call\n--- 0 failure(s) ---",
+  "sha": "3828886fa45487d7462c9417f54939479efad260",
+  "tree": "5e9fbe5c1e5f50c1d64ed1e2a284f0ba03924556",
+  "check_sha256": "3915e6f26163e7a0fe93ed46ce4c558ac17ee1274a560b5bc65966d7995c80b8",
+  "at": "2026-12-15T19:03:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49622324842",
+  "tail": "PASS readme documents AttemptCaller\nPASS readme documents AttemptDeployer try/catch\nPASS readme no stale expectRevert caveat\nPASS readme lists new tests\nPASS readme lists identity-removal and mixed-batch tests\nPASS readme documents immediate registry effect\nNOTE fixtures only; no solc/forge run, no network call\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "5c35d8568df29496bd18e46acc66247157e6fb01",
+    "commit": "3828886fa45487d7462c9417f54939479efad260",
     "refused": false,
     "d1": [
       {
@@ -35,25 +35,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49618744772",
-    "tested_sha": "5c35d8568df29496bd18e46acc66247157e6fb01",
-    "check_from": "same-change",
-    "base_sha": "5a4ab0830b9b214683583e66bb2245c7e4b1d958",
-    "check_sha256": "5741bb2ece32018c69fcd5e03f73f84538c99f7226e268cada07bbb7c1371eba",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49622324842",
+    "tested_sha": "3828886fa45487d7462c9417f54939479efad260",
+    "check_from": "base",
+    "base_sha": "5c35d8568df29496bd18e46acc66247157e6fb01",
+    "check_sha256": "3915e6f26163e7a0fe93ed46ce4c558ac17ee1274a560b5bc65966d7995c80b8",
     "check_edited": true,
-    "base_check": "failed",
-    "new_check_on_base": "failed",
-    "signal": "behavior-changed",
-    "would_block": true,
+    "base_check": "passed",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
     "reasons": [
-      "the base check fails on the new code, and the edited check fails the base code"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-15T19:01:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
