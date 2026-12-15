@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "drop-conflict-scan",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "f135df623ce9ee574f8a4d472c8b393f5aeb4aa7",
+  "tree": "805d2bc3114b2be15ab52887afbc0d73ba207215",
+  "check_sha256": "c1369444ce8cfa18da011fdd80f27c93e761401dfc1b4fa8bc02f3924bd91f0d",
+  "at": "2026-12-15T16:16:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49586960630",
+  "tail": "PASS no_script_src_img\nPASS app_scan_file_logic\nPASS app_drag_drop_logic\nPASS drop_reuses_handleFiles\nPASS dropzone_css\nPASS goal_checks\nPASS readme_checks\nself_test: 0 failure(s)",
+  "gates": {
+    "v": 1,
+    "commit": "f135df623ce9ee574f8a4d472c8b393f5aeb4aa7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49586960630",
+    "tested_sha": "f135df623ce9ee574f8a4d472c8b393f5aeb4aa7",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "c1369444ce8cfa18da011fdd80f27c93e761401dfc1b4fa8bc02f3924bd91f0d",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
