@@ -8,8 +8,8 @@
   "scorerCommit": "cc90ab46306442b5402d7046a6417ea5f082564b",
   "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-06T21:56:40Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47706956603",
+  "at": "2026-12-15T22:41:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49665765427",
   "set_sha256": "9de3c9a0c2974346740d5eb3932654461e64662aa7121514b6e6b539707aefb1",
   "sealed_at": "2026-12-06T21:25:38Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at cc90ab463064: tools/receipt-lint/self_test.py (sha256 9de3c9a0c297) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T22:41:18.153Z",
+  "commit": "cc90ab46306442b5402d7046a6417ea5f082564b",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "cc90ab46306442b5402d7046a6417ea5f082564b",
+      "sandbox": "github-actions:49665765427:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T22:41:18.426Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "cc90ab46306442b5402d7046a6417ea5f082564b",
+      "sandbox": "github-actions:49665765427:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T22:41:18.828Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
