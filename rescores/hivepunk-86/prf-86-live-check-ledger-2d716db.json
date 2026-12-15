@@ -8,8 +8,8 @@
   "scorerCommit": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-07T04:05:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47746709539",
+  "at": "2026-12-15T05:13:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49469220559",
   "set_sha256": "e5ad1c7dd5ff338cf0aaa1f67f3b1e9decb75e7cce6b37b104e8c98edf2a581f",
   "sealed_at": "2026-12-07T03:32:15Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2d716dba38e6: tools/live-check-ledger/self_test.py (sha256 e5ad1c7dd5ff) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T05:13:23.416Z",
+  "commit": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
+      "sandbox": "github-actions:49469220559:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:13:23.770Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "2d716dba38e6858a3ea52db38613d3b62f3594a0",
+      "sandbox": "github-actions:49469220559:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:13:24.512Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
