@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "ff1b28d20acdeb6b776115917ae1f47c76b5418d",
-  "peer": "547",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T15:11:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47361986488",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T14:22:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49561983275",
   "set_sha256": "d4bb5a23af4caaeeff05700176fcc5379e835d378c16da7935606b327a2fe997",
   "sealed_at": "2026-12-04T14:39:38Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "d4bb5a23af4caaeeff05700176fcc5379e835d378c16da7935606b327a2fe997",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ff1b28d20acd: tools/harness-submission-entry/self_test.py (sha256 d4bb5a23af4c) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T14:22:32.882Z",
+  "commit": "ff1b28d20acdeb6b776115917ae1f47c76b5418d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ff1b28d20acdeb6b776115917ae1f47c76b5418d",
+      "sandbox": "github-actions:49561983275:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:22:33.188Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ff1b28d20acdeb6b776115917ae1f47c76b5418d",
+      "sandbox": "github-actions:49561983275:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:22:33.883Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
