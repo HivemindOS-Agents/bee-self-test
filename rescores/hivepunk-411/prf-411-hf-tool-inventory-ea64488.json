@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-hf-tool-inventory-ea64488",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T04:17:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49461738764",
+  "set_sha256": "e815dfa8b6c8ee765c93772a2c74d14e2ef3074daccefb0b381f256842b46d5b",
+  "sealed_at": "2026-12-11T21:34:17Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "e815dfa8b6c8ee765c93772a2c74d14e2ef3074daccefb0b381f256842b46d5b",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ea64488b6836: tools/hf-tool-inventory/self_test.py (sha256 e815dfa8b6c8) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T04:16:51.024Z",
+  "commit": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+      "sandbox": "github-actions:49461738764:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T04:16:51.617Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ea64488b6836522efb40f1e529b5a876ee1cf9ea",
+      "sandbox": "github-actions:49461738764:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T04:16:51.958Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
