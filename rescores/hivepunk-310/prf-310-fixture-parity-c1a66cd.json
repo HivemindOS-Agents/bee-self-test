@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-fixture-parity-c1a66cd",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "c1a66cdfe15df8ae9c14ba1b5315809922f9d9b6",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-15T01:00:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434226870",
+  "set_sha256": "5d2ae578b22ae55951ff4bd1616e2f450f6a302639419f87a504ea2354016c07",
+  "sealed_at": "2026-12-13T19:20:50Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5d2ae578b22ae55951ff4bd1616e2f450f6a302639419f87a504ea2354016c07",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at c1a66cdfe15d: tools/fixture-parity/self_test.py (sha256 5d2ae578b22a) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T01:00:03.267Z",
+  "commit": "c1a66cdfe15df8ae9c14ba1b5315809922f9d9b6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "c1a66cdfe15df8ae9c14ba1b5315809922f9d9b6",
+      "sandbox": "github-actions:49434226870:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:00:03.873Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "c1a66cdfe15df8ae9c14ba1b5315809922f9d9b6",
+      "sandbox": "github-actions:49434226870:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:00:03.929Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
