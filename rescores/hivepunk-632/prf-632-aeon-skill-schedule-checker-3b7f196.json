@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "3b7f19610ede0df8a9c68023e136756e2f2a91a1",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-03T05:57:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47046341107",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-15T21:08:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49647729116",
   "set_sha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
   "sealed_at": "2026-12-03T05:32:14Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "faf0db24e6d7f5025e65821a3de9ef045ffaff60d8dc72a898a9097a3dde46d2",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 3b7f19610ede: tools/aeon-skill-schedule-checker/self_test.py (sha256 faf0db24e6d7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T21:08:08.589Z",
+  "commit": "3b7f19610ede0df8a9c68023e136756e2f2a91a1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "3b7f19610ede0df8a9c68023e136756e2f2a91a1",
+      "sandbox": "github-actions:49647729116:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T21:08:08.980Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "3b7f19610ede0df8a9c68023e136756e2f2a91a1",
+      "sandbox": "github-actions:49647729116:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T21:08:09.027Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
