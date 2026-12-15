@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "47bdb322b8eb8d34dcc5773af6a8eab70d7b98b3",
-  "peer": "547",
+  "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-05T06:21:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47488506822",
+  "at": "2026-12-15T22:29:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49663560984",
   "set_sha256": "9fbf34288be58e214b93efa5b5eba757045a4c197f99fd1e1acc8bc09caa3296",
   "sealed_at": "2026-12-05T06:02:11Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 47bdb322b8eb: tools/qwen-backlog-check/self_test.py (sha256 9fbf34288be5) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T22:29:14.169Z",
+  "commit": "47bdb322b8eb8d34dcc5773af6a8eab70d7b98b3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "47bdb322b8eb8d34dcc5773af6a8eab70d7b98b3",
+      "sandbox": "github-actions:49663560984:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T22:29:14.749Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "47bdb322b8eb8d34dcc5773af6a8eab70d7b98b3",
+      "sandbox": "github-actions:49663560984:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T22:29:14.831Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
