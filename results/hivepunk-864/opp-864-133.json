@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "opp-864-133",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+  "tree": "5cf87178a42d0dbdd5eb7bb69772e144530f3050",
+  "check_sha256": "0d1e4e485c284e0986b122ac9c7998da387bb39ce2e2b49b05a54daa1ea4af56",
+  "at": "2026-12-15T18:09:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49611349314",
+  "tail": "PASS mirror: no identity denied\nPASS mirror: zero denied\nPASS mirror: denylist wins\nPASS readme cites ask\nPASS readme marks untested\nPASS readme names both drafts\nNOTE fixtures only; no solc/forge run, no network call\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/opp-864-133/src/IAllowlistCheckerIdentityRegistry.sol",
+        "namedIn": "tools/opp-864-133/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/opp-864-133/test/IAllowlistCheckerIdentityRegistryTest.t.sol",
+        "namedIn": "tools/opp-864-133/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49611349314",
+    "tested_sha": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0d1e4e485c284e0986b122ac9c7998da387bb39ce2e2b49b05a54daa1ea4af56",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
