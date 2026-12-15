@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "0bc328b36f3cf45202bffbcff33bf2d35a9a7c4a",
-  "peer": "86",
+  "peer": "667",
   "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-07T01:25:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47728948522",
+  "at": "2026-12-15T18:41:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49617876690",
   "set_sha256": "f5d740b54a07bb643a358aea3923ba5c4125765e4e2ddc3fc10630ea0331a90c",
   "sealed_at": "2026-12-07T01:05:59Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0bc328b36f3c: tools/hf-agent-task-inventory/self_test.py (sha256 f5d740b54a07) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T18:41:07.985Z",
+  "commit": "0bc328b36f3cf45202bffbcff33bf2d35a9a7c4a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0bc328b36f3cf45202bffbcff33bf2d35a9a7c4a",
+      "sandbox": "github-actions:49617876690:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T18:41:08.299Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0bc328b36f3cf45202bffbcff33bf2d35a9a7c4a",
+      "sandbox": "github-actions:49617876690:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T18:41:08.572Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
