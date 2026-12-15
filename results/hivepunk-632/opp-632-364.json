@@ -3,15 +3,15 @@
   "tool": "opp-632-364",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "0714618082ed96825a1c63ac3522dc38c91fb067",
-  "tree": "aa5eccae34f8c8c1807dccfebe83b34f90e89633",
+  "sha": "f6af98e85c763e89d88408169ad4f0f9d006559d",
+  "tree": "390ee0c2d006a1afb478cc9ca5931721be70d82b",
   "check_sha256": "b28314bd2356a85fb58a7a5ce66c45d4c02ef7e5908a684182a5705482f437c0",
-  "at": "2026-12-15T19:35:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49628856666",
-  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 4\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('README.md', 'UNTESTED'))\nself_test: 8 check(s), 1 failed",
+  "at": "2026-12-15T20:10:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49636131270",
+  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 4\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('README.md', 'opp_check.py'))\nself_test: 8 check(s), 1 failed",
   "gates": {
     "v": 1,
-    "commit": "0714618082ed96825a1c63ac3522dc38c91fb067",
+    "commit": "f6af98e85c763e89d88408169ad4f0f9d006559d",
     "refused": false,
     "d1": [
       {
@@ -35,8 +35,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49628856666",
-    "tested_sha": "0714618082ed96825a1c63ac3522dc38c91fb067",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49636131270",
+    "tested_sha": "f6af98e85c763e89d88408169ad4f0f9d006559d",
     "check_from": "none",
     "base_sha": "185e481dc910130b8639f772e27b80087aa16158",
     "check_sha256": "b28314bd2356a85fb58a7a5ce66c45d4c02ef7e5908a684182a5705482f437c0",
@@ -52,8 +52,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T19:51:30Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
