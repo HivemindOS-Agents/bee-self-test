@@ -1,0 +1,50 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "opp-632-501",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
+  "tree": "a733a2547d57fceb7f8f3091239e7588174df069",
+  "check_sha256": "e569ac0c4540dcbd36040e62b04a830d3f553880ffaefd95a68fb5478777391b",
+  "at": "2026-12-15T01:02:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434540598",
+  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-632-501/self_test.py\", line 58, in main\n    r = scan_text(bad, source=\"bad\")\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-632-501/opp_632_501_scan.py\", line 94, in scan_text\n    if PLACEHOLDER_RE.search(value) or len(set(value)) <= 2:\n       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^\nTypeError: expected string or bytes-like object, got 'NoneType'",
+  "gates": {
+    "v": 1,
+    "commit": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": [
+      {
+        "path": "tools/opp-632-501/scanner.py",
+        "claimedIn": "work/2026-12-15-0044-stopped-on-host-committed-key-material-tools-opp-632-501-sel.md"
+      }
+    ]
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434540598",
+    "tested_sha": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e569ac0c4540dcbd36040e62b04a830d3f553880ffaefd95a68fb5478777391b",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
