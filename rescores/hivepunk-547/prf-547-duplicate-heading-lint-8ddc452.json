@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-duplicate-heading-lint-8ddc452",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T13:38:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49552992792",
+  "set_sha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb",
+  "sealed_at": "2026-12-14T01:30:38Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "e0529b22cf16a7a5c102d8a8474510ef3cf72656f7e16f0bd3d1c33ab8e84ebb",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 8ddc45278cf6: tools/duplicate-heading-lint/self_test.py (sha256 e0529b22cf16) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T13:37:52.448Z",
+  "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+      "sandbox": "github-actions:49552992792:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T13:37:52.945Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "8ddc45278cf699ad467e98a128860ffdbab192d6",
+      "sandbox": "github-actions:49552992792:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T13:37:53.200Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
