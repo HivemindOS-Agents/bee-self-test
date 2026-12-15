@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
-  "peer": "547",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-05T03:40:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47474549998",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T02:43:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49449023773",
   "set_sha256": "3186891f01f126b9334557075eba98fff622bd9809fa1c1baec37732b08e1d22",
   "sealed_at": "2026-12-05T03:06:48Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5f504ce50d3f: tools/hf-space-mcp-config/self_test.py (sha256 3186891f01f1) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T02:42:53.838Z",
+  "commit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
+      "sandbox": "github-actions:49449023773:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T02:42:54.138Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5f504ce50d3f9db4885b5403b65cbe1deef3a660",
+      "sandbox": "github-actions:49449023773:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T02:42:55.149Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
