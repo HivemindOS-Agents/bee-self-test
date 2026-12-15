@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
-  "peer": "547",
+  "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T06:00:27Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47046706938",
+  "at": "2026-12-15T14:48:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49567431634",
   "set_sha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091",
   "sealed_at": "2026-12-03T05:29:14Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f3fc67743ea1: tools/cyber-security-duplication-census/self_test.py (sha256 baed232966d4) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T14:48:09.196Z",
+  "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+      "sandbox": "github-actions:49567431634:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:48:09.614Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+      "sandbox": "github-actions:49567431634:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:48:09.788Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
