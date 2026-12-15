@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-qwen-backlog-check-0d144ca",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T14:33:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49564181611",
+  "set_sha256": "5b82bbaaaf8d480858bb14ae6bfbc8dc5e94f1e28321e84d108e7d2da47d288c",
+  "sealed_at": "2026-12-11T01:11:17Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5b82bbaaaf8d480858bb14ae6bfbc8dc5e94f1e28321e84d108e7d2da47d288c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0d144ca957d6: tools/qwen-backlog-check/self_test.py (sha256 5b82bbaaaf8d) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T14:32:55.796Z",
+  "commit": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+      "sandbox": "github-actions:49564181611:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:32:56.417Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0d144ca957d6291a2f1e23391177be9aee4190b3",
+      "sandbox": "github-actions:49564181611:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:32:56.779Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
