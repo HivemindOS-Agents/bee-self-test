@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-checkbox-space-lint-9183c72",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "9183c72008356c63e91b5c06f09f05548e95e4a6",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T01:17:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49436887715",
+  "set_sha256": "bb7d00b9e359fb43f90e9ac5914254f18a401c0436624fec0109f6409205de65",
+  "sealed_at": "2026-12-12T15:48:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "bb7d00b9e359fb43f90e9ac5914254f18a401c0436624fec0109f6409205de65",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9183c7200835: tools/checkbox-space-lint/self_test.py (sha256 bb7d00b9e359) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T01:17:31.644Z",
+  "commit": "9183c72008356c63e91b5c06f09f05548e95e4a6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9183c72008356c63e91b5c06f09f05548e95e4a6",
+      "sandbox": "github-actions:49436887715:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:17:32.616Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9183c72008356c63e91b5c06f09f05548e95e4a6",
+      "sandbox": "github-actions:49436887715:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:17:32.886Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
