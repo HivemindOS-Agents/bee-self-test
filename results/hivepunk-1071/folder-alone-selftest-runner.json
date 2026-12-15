@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "folder-alone-selftest-runner",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07",
-  "tree": "baabe850088879e4683897f0cca58cd77687c0ea",
-  "check_sha256": "24aa00d411f3c888fdc467d294896975c6bdaf905520dbad7f3ec0e1b7e773ab",
-  "at": "2026-12-13T06:20:49Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49076123279",
-  "tail": "self-test: all checks passed (34 checks)",
+  "sha": "fa204974a5a912e1c6e83c9bd1ac677438492544",
+  "tree": "f2fb4a990a46e13eba6da4ea8fb855168ee04930",
+  "check_sha256": "eb36266f9f91e4a7fd351e13871016d8391a6dd071f8bae5d298321ad35c6444",
+  "at": "2026-12-15T10:15:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49516383600",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/folder-alone-selftest-runner/self_test.py\", line 16, in <module>\n    from folder_alone_runner import run_folder, tail_lines, discover_tools  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nImportError: cannot import name 'run_folder' from 'folder_alone_runner' (/home/runner/work/bee-self-test/bee-self-test/work/tools/folder-alone-selftest-runner/folder_alone_runner.py)",
   "gates": {
     "v": 1,
-    "commit": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07",
+    "commit": "fa204974a5a912e1c6e83c9bd1ac677438492544",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49076123279",
-    "tested_sha": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07",
-    "check_from": "base",
-    "base_sha": "e7e9e63f19fecadb53abb714b0f185ddcc209956",
-    "check_sha256": "24aa00d411f3c888fdc467d294896975c6bdaf905520dbad7f3ec0e1b7e773ab",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49516383600",
+    "tested_sha": "fa204974a5a912e1c6e83c9bd1ac677438492544",
+    "check_from": "none",
+    "base_sha": "11c9485c88466d4c7fa0aed24e5d1c16557e8a07",
+    "check_sha256": "eb36266f9f91e4a7fd351e13871016d8391a6dd071f8bae5d298321ad35c6444",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-13T06:35:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
