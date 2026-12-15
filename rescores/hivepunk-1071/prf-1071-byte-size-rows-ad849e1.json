@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-byte-size-rows-ad849e1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "ad849e170b7b94c1081bc8ee2c725f26a7121f7d",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T11:57:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49534503365",
+  "set_sha256": "f230dd51807bc25fe9d19c5a4b5d9032e424ea08bda3c122d603e100ca11abed",
+  "sealed_at": "2026-12-15T11:25:50Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f230dd51807bc25fe9d19c5a4b5d9032e424ea08bda3c122d603e100ca11abed",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ad849e170b7b: tools/byte-size-rows/self_test.py (sha256 f230dd51807b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T11:57:24.896Z",
+  "commit": "ad849e170b7b94c1081bc8ee2c725f26a7121f7d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ad849e170b7b94c1081bc8ee2c725f26a7121f7d",
+      "sandbox": "github-actions:49534503365:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:57:25.511Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ad849e170b7b94c1081bc8ee2c725f26a7121f7d",
+      "sandbox": "github-actions:49534503365:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:57:25.817Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
