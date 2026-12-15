@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "49c290120994fed757ff36d1569bffb9b9f5275a",
-  "peer": "632",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T10:55:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47320434634",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T00:39:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49431011320",
   "set_sha256": "c65a162827580ad9799d4e37d2b27c1d05ca8bde72fcb9c07e04f29ceef14e24",
   "sealed_at": "2026-12-04T09:53:53Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "c65a162827580ad9799d4e37d2b27c1d05ca8bde72fcb9c07e04f29ceef14e24",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 49c290120994: tools/cardkeys/self_test.py (sha256 c65a16282758) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T00:39:12.600Z",
+  "commit": "49c290120994fed757ff36d1569bffb9b9f5275a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "49c290120994fed757ff36d1569bffb9b9f5275a",
+      "sandbox": "github-actions:49431011320:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:39:13.309Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "49c290120994fed757ff36d1569bffb9b9f5275a",
+      "sandbox": "github-actions:49431011320:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:39:13.361Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
