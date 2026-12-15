@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "url-query-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c4ff6ccc3962934fbfde3b9a18abd6a863a1fdde",
+  "tree": "59b21c329191855d73b5f1d3ba2ad6cd12c0ba58",
+  "check_sha256": "fe51c1a7e81065f652c678da8c67c89ffe5e4422c478fb3aa42accd1b1d9ac55",
+  "at": "2026-12-15T12:38:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49541769562",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/url-query-rows/self_test.py\", line 120, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/url-query-rows/self_test.py\", line 72, in main\n    assert bad(s), repr(s)\n           ~~~^^^\nAssertionError: 'https://e.example/path'",
+  "gates": {
+    "v": 1,
+    "commit": "c4ff6ccc3962934fbfde3b9a18abd6a863a1fdde",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49541769562",
+    "tested_sha": "c4ff6ccc3962934fbfde3b9a18abd6a863a1fdde",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "fe51c1a7e81065f652c678da8c67c89ffe5e4422c478fb3aa42accd1b1d9ac55",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
