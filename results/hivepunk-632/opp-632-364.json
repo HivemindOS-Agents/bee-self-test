@@ -3,15 +3,15 @@
   "tool": "opp-632-364",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "f6af98e85c763e89d88408169ad4f0f9d006559d",
-  "tree": "390ee0c2d006a1afb478cc9ca5931721be70d82b",
+  "sha": "eaaee49f560b7acbd77091954f2047684e8d3a86",
+  "tree": "a3b6512be5dde8571cd989dc665e42011564ee43",
   "check_sha256": "b28314bd2356a85fb58a7a5ce66c45d4c02ef7e5908a684182a5705482f437c0",
-  "at": "2026-12-15T20:10:35Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49636131270",
-  "tail": "    \"files_with_problems\": 1,\n    \"problems\": 4\n  }\n}\nPASS cli_and_exits\nPASS json_shape_stable\nFAIL t_readme_goal_and_no_network: AssertionError(('README.md', 'opp_check.py'))\nself_test: 8 check(s), 1 failed",
+  "at": "2026-12-15T20:46:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49643285243",
+  "tail": "FAIL t_good_snapshot_clean: AttributeError(\"module 'opp_check' has no attribute 'check_text'\")\nFAIL t_cron_values: AttributeError(\"module 'opp_check' has no attribute 'cron_problem'\")\nFAIL t_problems_reported: AttributeError(\"module 'opp_check' has no attribute 'check_text'\")\nFAIL t_explain_opt_in: AttributeError(\"module 'opp_check' has no attribute 'explain_problem'\")\nFAIL t_only_errors: AssertionError('ok\\n')\nok\nFAIL t_cli_and_exits: AssertionError()\nFAIL t_json_shape_stable: AttributeError(\"module 'opp_check' has no attribute 'scan_dir'\")\nFAIL t_readme_goal_and_no_network: AssertionError(('README.md', '--explain'))\nself_test: 8 check(s), 8 failed",
   "gates": {
     "v": 1,
-    "commit": "f6af98e85c763e89d88408169ad4f0f9d006559d",
+    "commit": "eaaee49f560b7acbd77091954f2047684e8d3a86",
     "refused": false,
     "d1": [
       {
@@ -35,8 +35,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49636131270",
-    "tested_sha": "f6af98e85c763e89d88408169ad4f0f9d006559d",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49643285243",
+    "tested_sha": "eaaee49f560b7acbd77091954f2047684e8d3a86",
     "check_from": "none",
     "base_sha": "185e481dc910130b8639f772e27b80087aa16158",
     "check_sha256": "b28314bd2356a85fb58a7a5ce66c45d4c02ef7e5908a684182a5705482f437c0",
@@ -52,8 +52,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T20:26:36Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
