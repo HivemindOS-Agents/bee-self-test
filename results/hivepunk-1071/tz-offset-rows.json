@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "tz-offset-rows",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "7f6addff7ceda05f6b72f3b45e352bf1c1c9e862",
-  "tree": "2375f44489bf3d750e182877367f7e9236c019d7",
-  "check_sha256": "b69ccc56712cb0e5060d5aec1f83a139e81b10fbd1f2d3ba687596da493a0d13",
-  "at": "2026-12-15T04:12:49Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49461154635",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tz-offset-rows/self_test.py\", line 119, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tz-offset-rows/self_test.py\", line 99, in main\n    assert int(r[\"offset_seconds_compare_at\"]) - int(r[\"offset_seconds_at\"]) == delta\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "sha": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09",
+  "tree": "6e6adc163b7e5afe0c82cfa75518a23687d0fa2a",
+  "check_sha256": "6a03738f00b205838f3b8d175b4b97b21a99fdc61e9c9e4745af739f2cc8251e",
+  "at": "2026-12-15T04:47:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49465804361",
+  "tail": "PASS",
   "gates": {
     "v": 1,
-    "commit": "7f6addff7ceda05f6b72f3b45e352bf1c1c9e862",
+    "commit": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49461154635",
-    "tested_sha": "7f6addff7ceda05f6b72f3b45e352bf1c1c9e862",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49465804361",
+    "tested_sha": "7060256da349e7b4f6ca1e6f2db2bc80a5004e09",
+    "check_from": "base",
     "base_sha": "860cbc9348e6e76421fa5315138d0d48af57ae41",
-    "check_sha256": "b69ccc56712cb0e5060d5aec1f83a139e81b10fbd1f2d3ba687596da493a0d13",
+    "check_sha256": "6a03738f00b205838f3b8d175b4b97b21a99fdc61e9c9e4745af739f2cc8251e",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T04:28:36Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
