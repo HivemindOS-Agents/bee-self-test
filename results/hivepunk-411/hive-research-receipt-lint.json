@@ -3,15 +3,15 @@
   "tool": "hive-research-receipt-lint",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "25a362e13b1bf840e516945c8813c7f5b9645132",
-  "tree": "7bcc570b1e49a69bb8768a20b92dce75fc32fe0c",
+  "sha": "d1a7b89d12c4217a5ce486cb7e49fdd382576d11",
+  "tree": "0e9c1c6b39db38c7b7a47f656a3c620b112064e0",
   "check_sha256": "3937fcb1ee7ec9110a72734c3a400aecbfd373493cb35eed9436f5fa27dd1981",
-  "at": "2026-12-15T15:35:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49577811448",
-  "tail": "ok   cli bad-label exit2 FAIL\nFAIL cli duplicates bad json exit2\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   GOAL sections\nok   GOAL mentions export-rows\nok   GOAL mentions export-jsonl\nok   GOAL mentions duplicates\nSELF-TEST FAILED (1)",
+  "at": "2026-12-15T16:09:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49585363598",
+  "tail": "ok   cli bad-label exit2 FAIL\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   GOAL sections\nok   GOAL mentions export-rows\nok   GOAL mentions export-jsonl\nFAIL GOAL mentions duplicates\nSELF-TEST FAILED (1)",
   "gates": {
     "v": 1,
-    "commit": "25a362e13b1bf840e516945c8813c7f5b9645132",
+    "commit": "d1a7b89d12c4217a5ce486cb7e49fdd382576d11",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49577811448",
-    "tested_sha": "25a362e13b1bf840e516945c8813c7f5b9645132",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49585363598",
+    "tested_sha": "d1a7b89d12c4217a5ce486cb7e49fdd382576d11",
     "check_from": "none",
     "base_sha": "8ad2bedcc982d79973fab7de0ab85f6fd62d9fb8",
     "check_sha256": "3937fcb1ee7ec9110a72734c3a400aecbfd373493cb35eed9436f5fa27dd1981",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T15:50:41Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
