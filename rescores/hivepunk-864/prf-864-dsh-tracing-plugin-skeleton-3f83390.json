@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "3f83390aac22b084140dc45353bfa4e83688abab",
-  "peer": "667",
-  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-03T11:17:01Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47094363705",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T16:25:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49589004673",
   "set_sha256": "7777e610fa457dc7ff1638dc6720d570a82818f10c02984d94a695c2f0d9dcc9",
   "sealed_at": "2026-12-03T10:58:47Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "7777e610fa457dc7ff1638dc6720d570a82818f10c02984d94a695c2f0d9dcc9",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 3f83390aac22: tools/dsh-tracing-plugin-skeleton/self_test.py (sha256 7777e610fa45) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T16:25:35.337Z",
+  "commit": "3f83390aac22b084140dc45353bfa4e83688abab",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "3f83390aac22b084140dc45353bfa4e83688abab",
+      "sandbox": "github-actions:49589004673:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T16:25:35.856Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "3f83390aac22b084140dc45353bfa4e83688abab",
+      "sandbox": "github-actions:49589004673:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T16:25:36.068Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
