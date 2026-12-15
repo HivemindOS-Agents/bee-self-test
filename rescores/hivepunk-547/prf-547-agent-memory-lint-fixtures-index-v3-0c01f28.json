@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "0c01f28ff6c4415a780738b4e133d20dd63270b3",
-  "peer": "310",
+  "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-08T01:51:48Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47966060146",
+  "at": "2026-12-15T03:50:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49458209857",
   "set_sha256": "5c311b32f77ddd866231d4e3c3383d708452e5e8abc01cf829a964282d0f3e88",
   "sealed_at": "2026-11-12T08:51:44Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0c01f28ff6c4: tools/agent-memory-lint-fixtures-index-v3/self_test.py (sha256 5c311b32f77d) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T03:50:33.421Z",
+  "commit": "0c01f28ff6c4415a780738b4e133d20dd63270b3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0c01f28ff6c4415a780738b4e133d20dd63270b3",
+      "sandbox": "github-actions:49458209857:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T03:50:33.955Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0c01f28ff6c4415a780738b4e133d20dd63270b3",
+      "sandbox": "github-actions:49458209857:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T03:50:33.973Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
