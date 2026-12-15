@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "hive-research-receipt-lint",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "8ad2bedcc982d79973fab7de0ab85f6fd62d9fb8",
-  "tree": "ac5c04cd3f76e8fab8ed7202d4d526fd997fa4e2",
-  "check_sha256": "63ca0b88e72997ee291f65a454a7c7aa2890d479bdc61e1f65197d072a8f8ec8",
-  "at": "2026-12-15T08:58:39Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49502668234",
-  "tail": "ok   cli bad-label exit2 FAIL\nok   real flags found\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   GOAL sections\nok   GOAL mentions export-rows\nok   GOAL mentions export-jsonl\nSELF-TEST PASSED",
+  "sha": "25a362e13b1bf840e516945c8813c7f5b9645132",
+  "tree": "7bcc570b1e49a69bb8768a20b92dce75fc32fe0c",
+  "check_sha256": "3937fcb1ee7ec9110a72734c3a400aecbfd373493cb35eed9436f5fa27dd1981",
+  "at": "2026-12-15T15:35:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49577811448",
+  "tail": "ok   cli bad-label exit2 FAIL\nFAIL cli duplicates bad json exit2\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   GOAL sections\nok   GOAL mentions export-rows\nok   GOAL mentions export-jsonl\nok   GOAL mentions duplicates\nSELF-TEST FAILED (1)",
   "gates": {
     "v": 1,
-    "commit": "8ad2bedcc982d79973fab7de0ab85f6fd62d9fb8",
+    "commit": "25a362e13b1bf840e516945c8813c7f5b9645132",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49502668234",
-    "tested_sha": "8ad2bedcc982d79973fab7de0ab85f6fd62d9fb8",
-    "check_from": "base",
-    "base_sha": "e50aa9bccbdafd7e0af4c7349a91c0e957f70895",
-    "check_sha256": "63ca0b88e72997ee291f65a454a7c7aa2890d479bdc61e1f65197d072a8f8ec8",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49577811448",
+    "tested_sha": "25a362e13b1bf840e516945c8813c7f5b9645132",
+    "check_from": "none",
+    "base_sha": "8ad2bedcc982d79973fab7de0ab85f6fd62d9fb8",
+    "check_sha256": "3937fcb1ee7ec9110a72734c3a400aecbfd373493cb35eed9436f5fa27dd1981",
     "check_edited": true,
-    "base_check": "passed",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the run did not pass"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-15T09:13:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
