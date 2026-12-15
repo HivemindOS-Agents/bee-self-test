@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-hf-jsonl-normalize-9ad1c2a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "9ad1c2a545cbb93e9a268d9639ad7f80ee7e0651",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T05:55:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49474901548",
+  "set_sha256": "7a633d3c56865a3b40d7e3c79db23257bc2e1f3d1ddc0982d71b9a404058cdc3",
+  "sealed_at": "2026-12-11T15:55:02Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "7a633d3c56865a3b40d7e3c79db23257bc2e1f3d1ddc0982d71b9a404058cdc3",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9ad1c2a545cb: tools/hf-jsonl-normalize/self_test.py (sha256 7a633d3c5686) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T05:55:22.889Z",
+  "commit": "9ad1c2a545cbb93e9a268d9639ad7f80ee7e0651",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9ad1c2a545cbb93e9a268d9639ad7f80ee7e0651",
+      "sandbox": "github-actions:49474901548:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:55:23.390Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9ad1c2a545cbb93e9a268d9639ad7f80ee7e0651",
+      "sandbox": "github-actions:49474901548:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T05:55:24.712Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
