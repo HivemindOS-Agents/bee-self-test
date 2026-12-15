@@ -8,8 +8,8 @@
   "scorerCommit": "d8627aaf53c90ddc2bafbd6074eb38b3fd9b809f",
   "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T12:44:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47108514622",
+  "at": "2026-12-15T18:59:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49621521082",
   "set_sha256": "85f3dd20619fa76dac470c98439c1fc80f2895a5a39bb326d86dd822ff93a6a6",
   "sealed_at": "2026-12-03T12:03:17Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "85f3dd20619fa76dac470c98439c1fc80f2895a5a39bb326d86dd822ff93a6a6",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d8627aaf53c9: tools/dsh-tracing-plugin-skeleton/self_test.py (sha256 85f3dd20619f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T18:59:07.728Z",
+  "commit": "d8627aaf53c90ddc2bafbd6074eb38b3fd9b809f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d8627aaf53c90ddc2bafbd6074eb38b3fd9b809f",
+      "sandbox": "github-actions:49621521082:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T18:59:08.271Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "d8627aaf53c90ddc2bafbd6074eb38b3fd9b809f",
+      "sandbox": "github-actions:49621521082:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T18:59:08.845Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
