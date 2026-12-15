@@ -8,8 +8,8 @@
   "scorerCommit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7",
   "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-06T05:26:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47613049999",
+  "at": "2026-12-15T11:24:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49528878812",
   "set_sha256": "2d81e0c7cfcc0ebf645b7e3551068090935ff86028ac1f9d691530c6c2d4ddf0",
   "sealed_at": "2026-12-06T04:40:37Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ddacfb2ae733: tools/space-urls-to-manifest/self_test.py (sha256 2d81e0c7cfcc) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T11:24:34.388Z",
+  "commit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7",
+      "sandbox": "github-actions:49528878812:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:24:34.671Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ddacfb2ae733d7592710d93e9e593061b7a7f7d7",
+      "sandbox": "github-actions:49528878812:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:24:34.974Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
