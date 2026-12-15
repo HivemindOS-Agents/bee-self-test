@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-failure-diff-81c70cc",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T01:19:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49437070231",
+  "set_sha256": "52cdfcea3332b48ff50a70ae0812edff424deac288aa8bebc2c4847e291770bb",
+  "sealed_at": "2026-12-12T00:22:29Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "52cdfcea3332b48ff50a70ae0812edff424deac288aa8bebc2c4847e291770bb",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 81c70cc9aa9f: tools/failure-diff/self_test.py (sha256 52cdfcea3332) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T01:18:50.019Z",
+  "commit": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+      "sandbox": "github-actions:49437070231:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:18:50.314Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "81c70cc9aa9f7a001af0e8a3c31346598f94f9a9",
+      "sandbox": "github-actions:49437070231:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:18:58.329Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
