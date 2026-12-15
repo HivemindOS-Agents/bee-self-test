@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7",
-  "peer": "632",
+  "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-06T16:41:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47674502024",
+  "at": "2026-12-15T01:28:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49438463188",
   "set_sha256": "a97f7df52de6bcedfe2e85a93ccab5b161603e30dff86e554800e6bb33239425",
   "sealed_at": "2026-12-06T16:07:09Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6cae9ef7e5d2: tools/ledger-diff/self_test.py (sha256 a97f7df52de6) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T01:28:08.814Z",
+  "commit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7",
+      "sandbox": "github-actions:49438463188:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:28:09.580Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6cae9ef7e5d2504ea1ae1a323557a02d9b5adba7",
+      "sandbox": "github-actions:49438463188:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:28:09.816Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
