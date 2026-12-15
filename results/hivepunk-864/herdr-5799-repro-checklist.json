@@ -3,22 +3,22 @@
   "tool": "herdr-5799-repro-checklist",
   "result": "success",
   "file": "self_test.py",
-  "sha": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
-  "tree": "9481446ef7437b76b3014c83f4941992b850da3b",
-  "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
-  "at": "2026-12-08T07:43:56Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48013103977",
-  "tail": "PASS export bad not open\nPASS cli diff exit 0\nPASS cli diff missing exit 2\nPASS cli next exit 0\nPASS cli next missing exit 2\nPASS cli export tsv exit 0\nNOTE Hugging Face publish and live browser rendering untested; no live URL claimed\n--- 0 failure(s) ---",
+  "sha": "86b3f57ad905feedff2104ff900b9604b964a490",
+  "tree": "797a58d9541a430d9056669da403056ad688bd4b",
+  "check_sha256": "643c8589ec747ff0f2d5414e40a0dec3a609a58b7d60d4333c5a2e8686edfb1e",
+  "at": "2026-12-15T07:53:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49492016023",
+  "tail": "PASS manifest sha256 csv\nPASS manifest sha256 card\nPASS manifest target\nPASS refuses non-empty staging exit2\nPASS bad csv exit1 no staging\nNOTE fixtures only; no network call, upload, token use, and nothing published\nNOTE upstream herdr claims not re-verified here (untested)\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
+    "commit": "86b3f57ad905feedff2104ff900b9604b964a490",
     "refused": false,
     "d1": [],
     "d5": [],
     "d22": [
       {
         "path": "tools/herdr-5799-repro-checklist/app_check.py",
-        "claimedIn": "work/2026-12-08-0743-added-app-index-html-tickable-offline-checklist-page-csv-emb.md"
+        "claimedIn": "work/2026-12-13-2034-stopped-on-host-folder-step-cap-tools-herdr-5799-repro-check.md"
       }
     ]
   },
@@ -29,23 +29,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48013103977",
-    "tested_sha": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49492016023",
+    "tested_sha": "86b3f57ad905feedff2104ff900b9604b964a490",
     "check_from": "base",
-    "base_sha": "a6d20193be3d18b834d37d909503cf3d35f57710",
-    "check_sha256": "74567a6b82ed5ff06fd042fc86fac2147c634d26abea0726002323b90e63d396",
-    "check_edited": false,
-    "base_check": "unchanged",
+    "base_sha": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65",
+    "check_sha256": "643c8589ec747ff0f2d5414e40a0dec3a609a58b7d60d4333c5a2e8686edfb1e",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-08T07:58:40Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
