@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 91/91",
   "scorerCommit": "f373f6e934ac71b40e4de58725cf66f276f3a66d",
-  "peer": "86",
-  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-06T07:15:16Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47621908276",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T00:24:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49428744099",
   "set_sha256": "84f3c179e7b264ea269829e9729f6118ce2e46023114a76afd3fa2efe70bfcaf",
   "sealed_at": "2026-12-06T06:31:03Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f373f6e934ac: tools/agent-app-lint/self_test.py (sha256 84f3c179e7b2) comes to passed, 91/91 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T00:24:34.724Z",
+  "commit": "f373f6e934ac71b40e4de58725cf66f276f3a66d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f373f6e934ac71b40e4de58725cf66f276f3a66d",
+      "sandbox": "github-actions:49428744099:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:24:35.033Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 91/91"
+    },
+    {
+      "n": 2,
+      "commit": "f373f6e934ac71b40e4de58725cf66f276f3a66d",
+      "sandbox": "github-actions:49428744099:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:24:35.059Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 91/91"
+    }
+  ]
 }
