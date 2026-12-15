@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-411",
   "tool": "harness-request-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
-  "tree": "1354948dc51d0c02d5f8e146016daf0fc8ed8636",
-  "check_sha256": "5e74223ea3b55934a5472b7f0f927ce42f2034ae012298d0248137fccd4c39fe",
-  "at": "2026-12-15T18:57:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49621120697",
-  "tail": "FAIL unit synonyms GO\nok   real flags found\nok   README commands\nok   README says untested\nok   README flags match CLI\nok   README names discussion 55\nok   GOAL sections\nok   GOAL mentions opp and rows\nSELF-TEST FAILED (1)",
+  "sha": "6cbb13efa73dee9b27fe758d1e107b365e814d66",
+  "tree": "b920f30c0f162463f234191977c3d7c0cfc3bb4f",
+  "check_sha256": "5d510f94d866d3f9d5676da14e26410d919091853033b821e4ea1cbe8ae7bb15",
+  "at": "2026-12-15T19:10:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49623748427",
+  "tail": "ok   README flags match CLI\nok   README names discussion 55\nok   README no-execution wording\nok   GOAL sections\nok   GOAL mentions opp and rows\nok   GOAL mentions extension checks\nok   no execution primitives in checker\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+    "commit": "6cbb13efa73dee9b27fe758d1e107b365e814d66",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49621120697",
-    "tested_sha": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "5e74223ea3b55934a5472b7f0f927ce42f2034ae012298d0248137fccd4c39fe",
-    "check_edited": null,
-    "base_check": "not-run",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49623748427",
+    "tested_sha": "6cbb13efa73dee9b27fe758d1e107b365e814d66",
+    "check_from": "base",
+    "base_sha": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+    "check_sha256": "5d510f94d866d3f9d5676da14e26410d919091853033b821e4ea1cbe8ae7bb15",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T19:07:59Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
