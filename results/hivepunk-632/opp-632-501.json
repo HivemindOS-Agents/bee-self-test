@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "opp-632-501",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
-  "tree": "a733a2547d57fceb7f8f3091239e7588174df069",
+  "sha": "40ed2e865b3593125f8ad3c645db60282aa23cb6",
+  "tree": "4dd18ecbd2e8e637b6c2b48e78b739b8c699fcb9",
   "check_sha256": "e569ac0c4540dcbd36040e62b04a830d3f553880ffaefd95a68fb5478777391b",
-  "at": "2026-12-15T01:02:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434540598",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-632-501/self_test.py\", line 58, in main\n    r = scan_text(bad, source=\"bad\")\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-632-501/opp_632_501_scan.py\", line 94, in scan_text\n    if PLACEHOLDER_RE.search(value) or len(set(value)) <= 2:\n       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^\nTypeError: expected string or bytes-like object, got 'NoneType'",
+  "at": "2026-12-15T01:20:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49437212635",
+  "tail": "PASS scan_paths\nPASS cli_clean_exit0\nPASS cli_bad_exit1\nPASS cli_json_bad\nPASS cli_stdin_clean\nPASS cli_missing_exit1\nPASS cli_no_args_exit2\nself_test: 0 failure(s)",
   "gates": {
     "v": 1,
-    "commit": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
+    "commit": "40ed2e865b3593125f8ad3c645db60282aa23cb6",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -28,26 +28,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49434540598",
-    "tested_sha": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49437212635",
+    "tested_sha": "40ed2e865b3593125f8ad3c645db60282aa23cb6",
+    "check_from": "base",
+    "base_sha": "5c426dcc1f5016fbfc1afd901bcbfe96aeff5301",
     "check_sha256": "e569ac0c4540dcbd36040e62b04a830d3f553880ffaefd95a68fb5478777391b",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T01:18:21Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
