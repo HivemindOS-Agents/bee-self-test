@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, 38/40",
   "scorerCommit": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
-  "peer": "411",
+  "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-08T08:44:31Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48022430916",
+  "at": "2026-12-15T11:26:55Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49529234513",
   "set_sha256": "4343d787a036ea7b5d3a830b137995b63e492ca90a019e59af2ec3b9d1dc7fcf",
   "sealed_at": "2026-12-01T00:08:54Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4f77cd524b35: tools/avalanche-v4-hook-source-fetch/self_test.py (sha256 4343d787a036) comes to failed, 38/40 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T11:26:40.120Z",
+  "commit": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
+      "sandbox": "github-actions:49529234513:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:26:40.784Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 38/40"
+    },
+    {
+      "n": 2,
+      "commit": "4f77cd524b35f9dd0fe48ae259d932560cb4e520",
+      "sandbox": "github-actions:49529234513:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T11:26:40.861Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, 38/40"
+    }
+  ]
 }
