@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a",
-  "peer": "632",
+  "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T21:39:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47208972170",
+  "at": "2026-12-15T14:10:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49559382814",
   "set_sha256": "3582d24fb2ccff4d17a0a3d1b173a984b4618211ebe16b0b681efbba0ee7fa43",
   "sealed_at": "2026-12-03T21:15:22Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "3582d24fb2ccff4d17a0a3d1b173a984b4618211ebe16b0b681efbba0ee7fa43",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at c864d0e896da: tools/claude-messages-adapter/self_test.py (sha256 3582d24fb2cc) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T14:10:05.076Z",
+  "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a",
+      "sandbox": "github-actions:49559382814:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:10:05.700Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a",
+      "sandbox": "github-actions:49559382814:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:10:05.720Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
