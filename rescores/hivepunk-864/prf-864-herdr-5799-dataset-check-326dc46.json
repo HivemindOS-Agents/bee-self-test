@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-864",
+  "bundle": "prf-864-herdr-5799-dataset-check-326dc46",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "326dc4690b46453e3f165e3308fe916e9775774e",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T00:14:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49427137329",
+  "set_sha256": "2a5272fb72948380f9561766cc4cb58506df8a835a53709e161bd30d7c8ab29f",
+  "sealed_at": "2026-12-14T15:29:05Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "2a5272fb72948380f9561766cc4cb58506df8a835a53709e161bd30d7c8ab29f",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 326dc4690b46: tools/herdr-5799-dataset-check/self_test.py (sha256 2a5272fb7294) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T00:14:15.726Z",
+  "commit": "326dc4690b46453e3f165e3308fe916e9775774e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "326dc4690b46453e3f165e3308fe916e9775774e",
+      "sandbox": "github-actions:49427137329:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:14:16.240Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "326dc4690b46453e3f165e3308fe916e9775774e",
+      "sandbox": "github-actions:49427137329:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T00:14:16.273Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
