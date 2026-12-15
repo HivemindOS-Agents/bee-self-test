@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "mt-yaml-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "18d43c79c610fb463cc9d3d5924ebd42b1d33e37",
-  "tree": "a193b785ef2792b905e80165785d2d1aebcea7dc",
-  "check_sha256": "fe52fefc2d50bc2f8440c072ce727f2b8f9652f513689e4f25d57ecfdf6e0b06",
-  "at": "2026-12-15T17:10:29Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49598758639",
-  "tail": "Traceback (most recent call last):\n                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-yaml-lint/mt_yaml_lint.py\", line 210, in parse_yaml\n    def parse_yaml(text): return Parser(text).parse()\n                                 ~~~~~~~~~~~~~~~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-yaml-lint/mt_yaml_lint.py\", line 96, in parse\n    l = self.lines[self.i]; raise YamlError('unexpected content', l['line'], l['indent']+1)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nmt_yaml_lint.YamlError: unexpected content at 2:1",
+  "sha": "d0590beae55578c9eddfce1ceb5c4704b94751f8",
+  "tree": "747e9bd3045076acc7504428123d2026651b9017",
+  "check_sha256": "3e8b0d0fcdfd808e0d1ae918d4600519960f103c8ee810eef414828e93eebe4b",
+  "at": "2026-12-15T17:27:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49602518932",
+  "tail": "PASS json_stdin\nPASS json_bad_format_exit2\nPASS json_no_inputs_exit2\nPASS json_missing_file_exit2\nPASS plain_mixed_stdin_file_ok\nPASS goal_checks\nPASS readme_checks\nself_test: 0 failure(s)",
   "gates": {
     "v": 1,
-    "commit": "18d43c79c610fb463cc9d3d5924ebd42b1d33e37",
+    "commit": "d0590beae55578c9eddfce1ceb5c4704b94751f8",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49598758639",
-    "tested_sha": "18d43c79c610fb463cc9d3d5924ebd42b1d33e37",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49602518932",
+    "tested_sha": "d0590beae55578c9eddfce1ceb5c4704b94751f8",
+    "check_from": "same-change",
     "base_sha": "55bc85e4b3f8890610e85c3f8e32aba0430a2679",
-    "check_sha256": "fe52fefc2d50bc2f8440c072ce727f2b8f9652f513689e4f25d57ecfdf6e0b06",
+    "check_sha256": "3e8b0d0fcdfd808e0d1ae918d4600519960f103c8ee810eef414828e93eebe4b",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-15T17:26:05Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
