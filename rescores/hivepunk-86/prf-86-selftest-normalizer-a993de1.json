@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-selftest-normalizer-a993de1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "a993de1fa5dc823caf7de0f5fd48d1628c10b45c",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T06:15:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49477673856",
+  "set_sha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
+  "sealed_at": "2026-12-12T14:29:27Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "3d8a4de0c3b3801f5c77785da90043d63975f8f67d782ed7a251b198fa452e33",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a993de1fa5dc: tools/selftest-normalizer/self_test.py (sha256 3d8a4de0c3b3) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T06:15:18.779Z",
+  "commit": "a993de1fa5dc823caf7de0f5fd48d1628c10b45c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a993de1fa5dc823caf7de0f5fd48d1628c10b45c",
+      "sandbox": "github-actions:49477673856:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T06:15:19.073Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a993de1fa5dc823caf7de0f5fd48d1628c10b45c",
+      "sandbox": "github-actions:49477673856:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T06:15:20.409Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
