@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "ef407bb2969ea1981e1cdf87863653dc6a24f13f",
-  "peer": "632",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T01:20:22Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47242561766",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-15T08:58:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49502689074",
   "set_sha256": "e7dd6348e964445bf8899f5a83c52c6c2c07a398e2cf93cc7f880404553a8d21",
   "sealed_at": "2026-12-04T00:41:02Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "e7dd6348e964445bf8899f5a83c52c6c2c07a398e2cf93cc7f880404553a8d21",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ef407bb2969e: tools/caption-motion-check/self_test.py (sha256 e7dd6348e964) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T08:58:28.161Z",
+  "commit": "ef407bb2969ea1981e1cdf87863653dc6a24f13f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ef407bb2969ea1981e1cdf87863653dc6a24f13f",
+      "sandbox": "github-actions:49502689074:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T08:58:28.819Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ef407bb2969ea1981e1cdf87863653dc6a24f13f",
+      "sandbox": "github-actions:49502689074:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T08:58:28.961Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
