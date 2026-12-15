@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "fe041675cf9acc2e483ec7e32e5b5c493efc1046",
-  "peer": "1071",
+  "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-08T01:49:50Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47965787303",
+  "at": "2026-12-15T07:06:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49484975484",
   "set_sha256": "9ca37ea4380ea8f1b2ca658d808d3ee5ce58bd27819be0c3d24d710724d68285",
   "sealed_at": "2026-12-08T01:17:46Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fe041675cf9a: tools/space-probe/self_test.py (sha256 9ca37ea4380e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T07:06:16.804Z",
+  "commit": "fe041675cf9acc2e483ec7e32e5b5c493efc1046",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fe041675cf9acc2e483ec7e32e5b5c493efc1046",
+      "sandbox": "github-actions:49484975484:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T07:06:17.366Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fe041675cf9acc2e483ec7e32e5b5c493efc1046",
+      "sandbox": "github-actions:49484975484:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T07:06:17.526Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
