@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
-  "peer": "547",
+  "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-08T01:12:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47960468928",
+  "at": "2026-12-15T09:55:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49512897099",
   "set_sha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488",
   "sealed_at": "2026-11-30T19:35:29Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b9727e73ae94: tools/card-claim-check/self_test.py (sha256 003e7e43c969) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T09:55:39.210Z",
+  "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+      "sandbox": "github-actions:49512897099:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T09:55:39.546Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+      "sandbox": "github-actions:49512897099:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T09:55:39.659Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
