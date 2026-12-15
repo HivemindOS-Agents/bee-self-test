@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "256fd0db2301297def85cbac8c4a1431b4527c83",
-  "peer": "1071",
+  "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-07T20:41:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47914240201",
+  "at": "2026-12-15T07:56:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49492562289",
   "set_sha256": "baeaee0058a0c8de1bb2c109d5f493772716dcb62ef47b70fd327b32d78d55a2",
   "sealed_at": "2026-11-16T09:28:01Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 256fd0db2301: tools/run-and-record/self_test.py (sha256 baeaee0058a0) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T07:56:41.622Z",
+  "commit": "256fd0db2301297def85cbac8c4a1431b4527c83",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "256fd0db2301297def85cbac8c4a1431b4527c83",
+      "sandbox": "github-actions:49492562289:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T07:56:41.914Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "256fd0db2301297def85cbac8c4a1431b4527c83",
+      "sandbox": "github-actions:49492562289:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T07:56:42.008Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
