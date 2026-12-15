@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-harness-request-checker-8c3925b",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T20:09:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49636022559",
+  "set_sha256": "5e74223ea3b55934a5472b7f0f927ce42f2034ae012298d0248137fccd4c39fe",
+  "sealed_at": "2026-12-15T18:57:10Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5e74223ea3b55934a5472b7f0f927ce42f2034ae012298d0248137fccd4c39fe",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 8c3925bd15d5: tools/harness-request-checker/self_test.py (sha256 5e74223ea3b5) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T20:09:42.573Z",
+  "commit": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+      "sandbox": "github-actions:49636022559:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T20:09:43.074Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "8c3925bd15d56eece13f6edfb9450e6eb0e246ac",
+      "sandbox": "github-actions:49636022559:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T20:09:43.601Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
