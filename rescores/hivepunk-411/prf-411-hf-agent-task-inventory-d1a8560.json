@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-hf-agent-task-inventory-d1a8560",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-15T14:27:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49563072176",
+  "set_sha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
+  "sealed_at": "2026-12-12T09:47:19Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8937dffcc46781159f7b39239e35c6397568d6dae45215e11fb580a0234c668c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d1a85601b8fb: tools/hf-agent-task-inventory/self_test.py (sha256 8937dffcc467) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T14:27:44.360Z",
+  "commit": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+      "sandbox": "github-actions:49563072176:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:27:45.027Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "d1a85601b8fb497dce3feb26b8c7abf3144d8548",
+      "sandbox": "github-actions:49563072176:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T14:27:45.334Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
