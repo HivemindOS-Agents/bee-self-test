@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
-  "peer": "864",
+  "peer": "310",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-04T12:26:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47334278797",
+  "at": "2026-12-15T01:35:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49439465177",
   "set_sha256": "00acad0a1ba03e80e28ee8892ffcc0e1d79b7dc46b2531124fc4cfe5265884e1",
   "sealed_at": "2026-12-04T10:56:32Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "00acad0a1ba03e80e28ee8892ffcc0e1d79b7dc46b2531124fc4cfe5265884e1",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fad1b43a55ed: tools/aeon-skill-schedule-checker/self_test.py (sha256 00acad0a1ba0) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T01:34:52.862Z",
+  "commit": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
+      "sandbox": "github-actions:49439465177:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:34:53.233Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fad1b43a55ed0a27fb8973d87a3c04c9d22d2e0c",
+      "sandbox": "github-actions:49439465177:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T01:34:53.283Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
