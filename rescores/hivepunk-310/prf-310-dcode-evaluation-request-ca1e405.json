@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "failed, no count line",
   "scorerCommit": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
-  "peer": "547",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T03:30:19Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47259638053",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-15T13:12:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49548003242",
   "set_sha256": "e762f653098b5fa0b519e325638f07ad515593a67a04d78ce10ced9a2eff3293",
   "sealed_at": "2026-12-04T03:11:02Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "e762f653098b5fa0b519e325638f07ad515593a67a04d78ce10ced9a2eff3293",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ca1e4055c3c2: tools/dcode-evaluation-request/self_test.py (sha256 e762f653098b) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-15T13:11:58.084Z",
+  "commit": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
+      "sandbox": "github-actions:49548003242:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T13:11:58.465Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ca1e4055c3c2837a9d10324417a009f22e676b6d",
+      "sandbox": "github-actions:49548003242:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-15T13:11:58.566Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
 }
