@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "duration-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c510630c2a547287f0a3df5ae625c2c39252e176",
+  "tree": "6770e85df39653da5f840895509d9fc5b746f21f",
+  "check_sha256": "933eba90ca36bf85f7854c004a47acfc314ce432074d6c5107b41dd391845f79",
+  "at": "2026-12-15T13:53:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49556029242",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/duration-rows/self_test.py\", line 155, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/duration-rows/self_test.py\", line 121, in main\n    assert p.returncode == 1, (p.returncode, p.stdout, p.stderr)\n           ^^^^^^^^^^^^^^^^^\nAssertionError: (2, '', 'usage: duration_rows.py [-h] [--text TEXT] [--json] [path]\\nduration_rows.py: error: argument --text: expected one argument\\n')",
+  "gates": {
+    "v": 1,
+    "commit": "c510630c2a547287f0a3df5ae625c2c39252e176",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49556029242",
+    "tested_sha": "c510630c2a547287f0a3df5ae625c2c39252e176",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "933eba90ca36bf85f7854c004a47acfc314ce432074d6c5107b41dd391845f79",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
