@@ -3,15 +3,15 @@
   "tool": "regex-grep-632",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
-  "tree": "49dc3486bc409ae8e6eeb617146ebbd2da253356",
+  "sha": "147099a4093cb73813013587d8ee1e83a60c3372",
+  "tree": "6573be274f49a5f28f7246396d57c8b9f048807c",
   "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
-  "at": "2026-12-16T10:38:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49777067817",
-  "tail": "FAIL t_found: KeyError('file_count')\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: KeyError('path')\nFAIL t_json_shape: AssertionError({'pattern': '/tmp/rg-tmp-8koijz0d', 'match_count': 0, 'count': 0, 'found': False, 'ok': False, 'matches': [], 'lines': []})\nPASS readme_and_no_network\nself_test: 5 check(s), 4 failed",
+  "at": "2026-12-16T10:56:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49780245907",
+  "tail": "FAIL t_found: AssertionError(['def check_'])\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: KeyError('counts')\nFAIL t_json_shape: AssertionError({'pattern': 'TODO|FIXME', 'match_count': 1, 'count': 1, 'total': 1, 'found': True, 'ok': True, 'file_count': 1, 'files': ['/tmp/rg-tmp-u7pgdh04/b.md'], 'paths': ['/tm\nFAIL t_readme_and_no_network: AssertionError('regex_grep.py')\nself_test: 5 check(s), 5 failed",
   "gates": {
     "v": 1,
-    "commit": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
+    "commit": "147099a4093cb73813013587d8ee1e83a60c3372",
     "refused": false,
     "d1": [
       {
@@ -30,8 +30,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49777067817",
-    "tested_sha": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49780245907",
+    "tested_sha": "147099a4093cb73813013587d8ee1e83a60c3372",
     "check_from": "none",
     "base_sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
     "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-16T10:55:05Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
