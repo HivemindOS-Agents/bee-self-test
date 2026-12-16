@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "vAPI-Network/vapi-network",
+  "name": "vapi-network",
+  "commit": "edaedd13861c7349ae14de2da55f55c30c3fe354",
+  "dir": ".",
+  "command": "pnpm test",
+  "lockfile_sha256": "1d2894d92f2639fa33adc905684afc2669a242245b2afc4f6919afd75e61a0ac",
+  "ran_at": "2026-12-16T06:07:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49731811570",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-12-16",
+  "runner_image": "ubuntu26 20261129.15.1",
+  "parser": "c4926f484fa8 outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its test step reached for the network (rebind.example:443)",
+  "runtime_required": "none",
+  "runtime_ran": "node-22",
+  "runtime_verdict": "matches"
+}
