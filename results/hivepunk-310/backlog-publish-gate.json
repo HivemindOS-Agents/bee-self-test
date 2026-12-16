@@ -1,0 +1,56 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "backlog-publish-gate",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+  "tree": "a105642f8aa86e6089c312d8e558f99733f57619",
+  "check_sha256": "185990cad0058290360f3877d9a53656dbfc93952a1f2ab07b9502bf6edd9327",
+  "at": "2026-12-16T20:15:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49894496550",
+  "tail": "offline=true\nself-test: 10 checks, all passed\nSELFTEST PASS",
+  "gates": {
+    "v": 1,
+    "commit": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/backlog-publish-gate/bundle/selftest_evidence.txt",
+        "namedIn": "tools/backlog-publish-gate/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/backlog-publish-gate/bundle/ARTIFACTS.md",
+        "namedIn": "tools/backlog-publish-gate/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49894496550",
+    "tested_sha": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "185990cad0058290360f3877d9a53656dbfc93952a1f2ab07b9502bf6edd9327",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
