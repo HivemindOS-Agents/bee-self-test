@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "centralcity-ai-hq/central-city-code",
+  "name": "central-city-code",
+  "commit": "2415d8926bcb04f915625ecbd038096ff10b5aa9",
+  "dir": ".",
+  "command": "pnpm test",
+  "lockfile_sha256": "69eff97056f79f5f660741e18084fed2def1e31597b55923e70b12d16c0e7723",
+  "ran_at": "2026-12-16T06:16:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49731802904",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-12-16",
+  "runner_image": "ubuntu26 20261129.15.1",
+  "parser": "c4926f484fa8 outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its build step reached for the network (registry.npmjs.org:443) ran, refused: its build step did not finish in 10 minutes (the time cap)",
+  "runtime_required": "none",
+  "runtime_ran": "node-22",
+  "runtime_verdict": "matches"
+}
