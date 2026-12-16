@@ -334,6 +334,125 @@
       "source": "github-topics screen, 2026-12-09",
       "added": "2026-12-09",
       "batch": 2
+    },
+    {
+      "repo": "seancrecord/scvd-general-store-repo",
+      "name": "scvd-general-store-repo",
+      "commit": "57aafe4fb902696a8045e6651705a6b5b56dd871",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "centralcity-ai-hq/central-city-code",
+      "name": "central-city-code",
+      "commit": "2415d8926bcb04f915625ecbd038096ff10b5aa9",
+      "dir": ".",
+      "install": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+      "build": "pnpm install --frozen-lockfile --offline",
+      "test": "pnpm test",
+      "source": "awesome-lists screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "vAPI-Network/vapi-network",
+      "name": "vapi-network",
+      "commit": "edaedd13861c7349ae14de2da55f55c30c3fe354",
+      "dir": ".",
+      "install": "pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile",
+      "build": "pnpm install --frozen-lockfile --offline",
+      "test": "pnpm test",
+      "source": "github-topics screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "satohubai/sato-agent",
+      "name": "sato-agent",
+      "commit": "d0aa7fcd95763bbda4c5078766303d698a0a87b6",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "github-topics screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "bondprobe/bondprobe",
+      "name": "bondprobe",
+      "commit": "4a4495357595e94ec0a6c05e2b7e91adbec9a29f",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "github-topics screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "romudille-bit/agentpay",
+      "name": "agentpay",
+      "commit": "c016d5627c691ecae2665829e95cd4da495b4453",
+      "dir": ".",
+      "install": "pip install --only-binary=:all: pytest==9.2.0 -r requirements.txt",
+      "test": "python -m pytest -q",
+      "source": "awesome-lists screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "nohosa001-pixel/security-gate-x402",
+      "name": "security-gate-x402",
+      "commit": "96a027f8702193657028e4985ba6ee1e4bdfa3e3",
+      "dir": ".",
+      "install": "pip install --only-binary=:all: uv==0.13.10 && uv sync --frozen --no-build --no-install-project --no-install-workspace --no-install-local",
+      "build": "uv sync --frozen --offline --no-editable",
+      "test": "uv run --frozen --offline --no-sync python -m pytest -q",
+      "source": "github-topics screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "RBKunnela/paybot-sdk",
+      "name": "paybot-sdk",
+      "commit": "6c40e01d03e2af5223839a0fc5f35a5ac7cd766d",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "acarchidi/agentforge",
+      "name": "agentforge",
+      "commit": "90cdb3f06c3847394aeb01a8a9dc7c66f4ce8f2c",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "awesome-lists screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
+    },
+    {
+      "repo": "0xmonas/Khora",
+      "name": "Khora",
+      "commit": "369bfd621123eb3d19317291bd30aea337364e06",
+      "dir": ".",
+      "install": "npm ci --ignore-scripts",
+      "build": "npm ci --offline",
+      "test": "npm test",
+      "source": "github-topics screen, 2026-12-16",
+      "added": "2026-12-16",
+      "batch": 3
     }
   ]
 }
