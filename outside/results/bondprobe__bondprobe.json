@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "bondprobe/bondprobe",
+  "name": "bondprobe",
+  "commit": "4a4495357595e94ec0a6c05e2b7e91adbec9a29f",
+  "dir": ".",
+  "command": "npm test",
+  "lockfile_sha256": "4651a516aee98eb2000087237945d6a38a615fc65376aa50a18a5de3f411de7e",
+  "ran_at": "2026-12-16T06:06:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49731828754",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-12-16",
+  "runner_image": "ubuntu26 20261129.15.1",
+  "parser": "c4926f484fa8 outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its build step reached for the network (nodejs.org:443)",
+  "runtime_required": "none",
+  "runtime_ran": "node-22",
+  "runtime_verdict": "matches"
+}
