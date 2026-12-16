@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-aither-fusion-check-fe9729a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-16T02:12:55Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49699446118",
+  "set_sha256": "7f8016d008ace759f23774e582000edaf43ac5e4273f1e688f3211e10f6ef44c",
+  "sealed_at": "2026-12-16T01:26:51Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "7f8016d008ace759f23774e582000edaf43ac5e4273f1e688f3211e10f6ef44c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fe9729aded4f: tools/aither-fusion-check/self_test.py (sha256 7f8016d008ac) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T02:12:44.893Z",
+  "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+      "sandbox": "github-actions:49699446118:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T02:12:45.467Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+      "sandbox": "github-actions:49699446118:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T02:12:45.505Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
