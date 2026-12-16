@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-angle-rows-458b71a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "458b71a21768381c006771ee735f4a9a6a4c6fb6",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-16T23:00:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49926880514",
+  "set_sha256": "23f1678b6c54dddc60faa7df92112a990e7bbc59407ba88f44da6b80fb338076",
+  "sealed_at": "2026-12-16T22:40:22Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "23f1678b6c54dddc60faa7df92112a990e7bbc59407ba88f44da6b80fb338076",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 458b71a21768: tools/angle-rows/self_test.py (sha256 23f1678b6c54) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T23:00:46.110Z",
+  "commit": "458b71a21768381c006771ee735f4a9a6a4c6fb6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "458b71a21768381c006771ee735f4a9a6a4c6fb6",
+      "sandbox": "github-actions:49926880514:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T23:00:46.887Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "458b71a21768381c006771ee735f4a9a6a4c6fb6",
+      "sandbox": "github-actions:49926880514:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T23:00:47.305Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
