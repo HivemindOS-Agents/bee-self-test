@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "regex-grep-632",
-  "result": "success",
+  "result": "failure",
   "file": "self_test.py",
-  "sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
-  "tree": "0558d8337121055ae36b34e535789b086fb17c75",
+  "sha": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
+  "tree": "913b37efd8b7bd1192c9ad1e6c52219a6d1330f4",
   "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
-  "at": "2026-12-09T08:49:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264445199",
-  "tail": "PASS found\nPASS none_and_exits\nPASS ext_max_count\nPASS json_shape\nPASS readme_and_no_network\nself_test: 5 check(s), 0 failed",
+  "at": "2026-12-16T10:20:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49773759672",
+  "tail": "./regex_grep.py:5: SyntaxWarning: \"\\s\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\s\"? A raw string is also an option.\n  escaped sequences such as r\"def\\s+check_\" work as regex escapes.\nFAIL t_found: AssertionError([])\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: TypeError(\"grep() got an unexpected keyword argument 'exts'\")\nFAIL t_json_shape: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nFAIL t_readme_and_no_network: AssertionError('Exit codes')\nself_test: 5 check(s), 5 failed",
   "gates": {
     "v": 1,
-    "commit": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
+    "commit": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
     "refused": false,
     "d1": [
       {
@@ -29,24 +29,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48264445199",
-    "tested_sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
-    "check_from": "base",
-    "base_sha": "dfe7a9e4fcfeb811d020a98bb2958730f10b16f2",
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49773759672",
+    "tested_sha": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
+    "check_from": "none",
+    "base_sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
     "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
     "check_edited": false,
-    "base_check": "unchanged",
+    "base_check": "not-run",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [],
+    "reasons": [
+      "the run did not pass"
+    ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T09:04:50Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
