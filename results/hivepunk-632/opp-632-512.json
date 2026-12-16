@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "opp-632-512",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "90a35257fd274512e8e99fcc7af470b9c97d1018",
+  "tree": "0a558c7f5e3fdc50a69bcae7ba2fdd0bea34de4e",
+  "check_sha256": "ca1a01134dbe7807a3d54582db534ec32ac6cfc6a144bea4857b56e565d3464c",
+  "at": "2026-12-16T01:06:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49689591808",
+  "tail": "FAIL v4_clean {'source': 'swap4.sol', 'ok': False, 'count': 1, 'findings': [{'source': 'swap4.sol', 'line': 2, 'category': 'v3_calls', 'match': 'tickSpacing', 'detail': 'PoolKey key = PoolKey(currency\nFAIL cli_clean_exit0 (1, '/tmp/tmpad9xpw12/Swap4.sol:2: v3_calls (tickSpacing) -> Re-express fee-tier/pool calls as a PoolKey (currencies, fee, tickSpacing, hooks) plus PoolManager.swap.\\n')\nFAIL cli_demo v2-sample: 6 finding(s) {'v2_router': 1, 'v2_router_address': 1, 'v2_calls': 2, 'v2_factory': 1, 'v2_factory_address': 1}\nPASS no_network_requests\nPASS no_network_socket\nPASS no_network_http.client\nPASS README.md_disclosure\nPASS README.md_untested\nPASS GOAL.md_disclosure\nPASS GOAL.md_untested\nself_test: 3 check(s) failed",
+  "gates": {
+    "v": 1,
+    "commit": "90a35257fd274512e8e99fcc7af470b9c97d1018",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49689591808",
+    "tested_sha": "90a35257fd274512e8e99fcc7af470b9c97d1018",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ca1a01134dbe7807a3d54582db534ec32ac6cfc6a144bea4857b56e565d3464c",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
