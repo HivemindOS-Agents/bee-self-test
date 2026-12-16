@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mass-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "0b7e9490dafe445e0902fbf69ac5341e08e2d865",
+  "tree": "3e2e907fd0127e27c35678ba484ab8fac194c3f2",
+  "check_sha256": "fb74b1b3e691ca2d224fcff263815f454ede7aac653266dfd2c118503f6ecdf6",
+  "at": "2026-12-16T23:31:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49932335257",
+  "tail": "  File \"./self_test.py\", line 22\n    assert parse_mass('1 pounds')['kg']==0.45359237 and parse_mass('3ounces')['g']==855044? if False else True\n                                                                                          ^\nSyntaxError: invalid syntax",
+  "gates": {
+    "v": 1,
+    "commit": "0b7e9490dafe445e0902fbf69ac5341e08e2d865",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49932335257",
+    "tested_sha": "0b7e9490dafe445e0902fbf69ac5341e08e2d865",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "fb74b1b3e691ca2d224fcff263815f454ede7aac653266dfd2c118503f6ecdf6",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
