@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "bracket-balance-632",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "d05df3c734714e0713a89a295222c236711cb525",
-  "tree": "aa029f17849dd0af49c7847c5e112290548a61c3",
+  "sha": "157e9e1972994d5874f010397f00ec0260836f26",
+  "tree": "663f4fe1e4702b3210ad1c4ffd2ac2c0b05af854",
   "check_sha256": "a36b911d3eee992df15da53d45a40e35cb71c0d2fd4dbd076580944fbd4b3434",
-  "at": "2026-12-16T14:51:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49824800976",
-  "tail": "FAIL escaped_quote \nPASS no_network_requests\nPASS no_network_socket\nPASS no_network_http_client\nPASS no_network_subprocess\nPASS readme_disclosure\nPASS readme_untested\nPASS readme_embedded\nself_test: 1 check(s) failed",
+  "at": "2026-12-16T15:27:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49832749892",
+  "tail": "PASS no_network_requests\nPASS no_network_socket\nPASS no_network_http_client\nPASS no_network_subprocess\nPASS readme_disclosure\nPASS readme_untested\nPASS readme_embedded\nself_test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "d05df3c734714e0713a89a295222c236711cb525",
+    "commit": "157e9e1972994d5874f010397f00ec0260836f26",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49824800976",
-    "tested_sha": "d05df3c734714e0713a89a295222c236711cb525",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49832749892",
+    "tested_sha": "157e9e1972994d5874f010397f00ec0260836f26",
+    "check_from": "base",
+    "base_sha": "d05df3c734714e0713a89a295222c236711cb525",
     "check_sha256": "a36b911d3eee992df15da53d45a40e35cb71c0d2fd4dbd076580944fbd4b3434",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-16T15:07:50Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
