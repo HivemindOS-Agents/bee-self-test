@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-blockquote-space-lint-f7eb73c",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-16T02:14:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49699721931",
+  "set_sha256": "2232379e392824c1ad26b98c517954c8e4590306977e58884231f84359971538",
+  "sealed_at": "2026-12-12T06:17:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "2232379e392824c1ad26b98c517954c8e4590306977e58884231f84359971538",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f7eb73c12f82: tools/blockquote-space-lint/self_test.py (sha256 2232379e3928) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T02:14:33.234Z",
+  "commit": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
+      "sandbox": "github-actions:49699721931:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T02:14:34.149Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "f7eb73c12f82a6d1c755b6ef297c5a9b654f2a2d",
+      "sandbox": "github-actions:49699721931:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T02:14:34.535Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
