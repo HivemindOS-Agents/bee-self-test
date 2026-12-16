@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "terminal-bench-adapter",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "6db23d22b188340f5fd8a9e4c9dacd338db4ffa1",
+  "tree": "93bc4b69b62cc3d78b40ae5ec9ea800011ce742d",
+  "check_sha256": "bbc4bf7c138da5b5232f4673c57f512fcbad0a382cff540f5d0573ebb3f1b236",
+  "at": "2026-12-16T06:10:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49732440138",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/terminal-bench-adapter/terminal_bench_adapter.py\", line 131, in main\n    report = run(a)\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/terminal-bench-adapter/terminal_bench_adapter.py\", line 60, in run\n    errs = validate(a)\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/terminal-bench-adapter/terminal_bench_adapter.py\", line 29, in validate\n    if not (a.template or \"\").strip():\n            ^^^^^^^^^^\nAttributeError: 'Namespace' object has no attribute 'template'",
+  "gates": {
+    "v": 1,
+    "commit": "6db23d22b188340f5fd8a9e4c9dacd338db4ffa1",
+    "refused": false,
+    "d1": [],
+    "d5": [
+      {
+        "path": "tools/terminal-bench-adapter/self_test.py",
+        "line": 57,
+        "name": "_help"
+      }
+    ],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49732440138",
+    "tested_sha": "6db23d22b188340f5fd8a9e4c9dacd338db4ffa1",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "bbc4bf7c138da5b5232f4673c57f512fcbad0a382cff540f5d0573ebb3f1b236",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
