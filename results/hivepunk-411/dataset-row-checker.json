@@ -3,24 +3,19 @@
   "tool": "dataset-row-checker",
   "result": "success",
   "file": "self_test.py",
-  "sha": "4dfe006459db4f2706f4cc5ee80018aa124f1693",
-  "tree": "6f381ee12e07a5dcd0ffe4675b5b282320b33f95",
-  "check_sha256": "50533a93057b4effdc90591ef9eea38ed6ccedc37b6b93a46d8a1622ed914bb9",
-  "at": "2026-12-09T05:16:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48234667662",
-  "tail": "ok   not json line exits 2\nok   empty file exits 2\nok   missing file exits 2\nok   missing --input exits 2\nok   README mentions flags\nok   every README flag is in --help\nok   README says untested\nSELF-TEST PASSED",
+  "sha": "a9c3760298962822bc46d6b2b9318944d0570700",
+  "tree": "cbdd696a80d6b0cf6167cc8c2080e2da1bf76c53",
+  "check_sha256": "aa24673ac66af4fecb7605967b51d1d6d07677c1ff27faf7d4950fbcdc2c59a1",
+  "at": "2026-12-16T13:56:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49813249717",
+  "tail": "  \"rows\": 2,\n  \"verdict\": \"ISSUES\"\n}\nok   file dup exit2\nISSUES rows=0 issues=1\n- line 0 unreadable: [Errno 2] No such file or directory: '/nonexistent/x.jsonl'\nok   missing file exit2\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "4dfe006459db4f2706f4cc5ee80018aa124f1693",
+    "commit": "a9c3760298962822bc46d6b2b9318944d0570700",
     "refused": false,
     "d1": [],
     "d5": [],
-    "d22": [
-      {
-        "path": "tools/dataset-row-checker/dataset-row-checker/checker.py",
-        "claimedIn": "work/2026-12-09-0442-added-real-from-dir-and-out-options-to-dataset-row-checker-c.md"
-      }
-    ]
+    "d22": []
   },
   "disclosure": {
     "result": "n/a",
@@ -29,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48234667662",
-    "tested_sha": "4dfe006459db4f2706f4cc5ee80018aa124f1693",
-    "check_from": "base",
-    "base_sha": "6872b5196f7c0fa65006e93f4b1b6becebcde558",
-    "check_sha256": "50533a93057b4effdc90591ef9eea38ed6ccedc37b6b93a46d8a1622ed914bb9",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49813249717",
+    "tested_sha": "a9c3760298962822bc46d6b2b9318944d0570700",
+    "check_from": "same-change",
+    "base_sha": "4dfe006459db4f2706f4cc5ee80018aa124f1693",
+    "check_sha256": "aa24673ac66af4fecb7605967b51d1d6d07677c1ff27faf7d4950fbcdc2c59a1",
     "check_edited": true,
-    "base_check": "passed",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "a check file changed, and the base check passes on the new code"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-09T05:31:44Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
