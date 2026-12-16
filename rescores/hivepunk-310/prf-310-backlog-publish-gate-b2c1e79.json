@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-backlog-publish-gate-b2c1e79",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-16T20:40:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49899676202",
+  "set_sha256": "185990cad0058290360f3877d9a53656dbfc93952a1f2ab07b9502bf6edd9327",
+  "sealed_at": "2026-12-16T20:15:30Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "185990cad0058290360f3877d9a53656dbfc93952a1f2ab07b9502bf6edd9327",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b2c1e79d9eda: tools/backlog-publish-gate/self_test.py (sha256 185990cad005) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T20:40:26.069Z",
+  "commit": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+      "sandbox": "github-actions:49899676202:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T20:40:26.370Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b2c1e79d9eda4232202ee4630dd61bc9cfb7adb9",
+      "sandbox": "github-actions:49899676202:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T20:40:26.535Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
