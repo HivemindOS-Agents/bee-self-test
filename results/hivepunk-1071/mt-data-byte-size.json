@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "mt-data-byte-size",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "44a57ba15756523bdcc35443e83baacd7291d056",
+  "tree": "f3a80d9e9ca232db4a9519e142fcdc1f1b6d40f2",
+  "check_sha256": "75cba7ad2a2f9ba383c80954834a6b262df17b7fcdc0b6763123def3fe296349",
+  "at": "2026-12-16T09:15:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49761639638",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-byte-size/self_test.py\", line 46, in <module>\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-byte-size/self_test.py\", line 33, in main\n    assert parsed[1]==[\"1.5 KB\",\"1.5 KB\",\"1500\",\"KB\",\"ok\",\"\"] and parsed[2][4]==\"bad\" and parsed[2][2]==\"\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "44a57ba15756523bdcc35443e83baacd7291d056",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49761639638",
+    "tested_sha": "44a57ba15756523bdcc35443e83baacd7291d056",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "75cba7ad2a2f9ba383c80954834a6b262df17b7fcdc0b6763123def3fe296349",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
