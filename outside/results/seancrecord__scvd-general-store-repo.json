@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "kind": "outside-seed",
+  "repo": "seancrecord/scvd-general-store-repo",
+  "name": "scvd-general-store-repo",
+  "commit": "57aafe4fb902696a8045e6651705a6b5b56dd871",
+  "dir": ".",
+  "command": "npm test",
+  "lockfile_sha256": "4fbfa2bb0feb3d5240fb40130ce1b23010435f68b7e94831c5d36edc019089f3",
+  "ran_at": "2026-12-16T06:14:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49731793937",
+  "listing_source": "listed_by_hiveos",
+  "network": "off while the tests ran",
+  "keys": "none",
+  "listed_at": "2026-12-16",
+  "runner_image": "ubuntu26 20261129.15.1",
+  "parser": "c4926f484fa8 outside_counts.py sha256:4eae5e8e1e7d1c23",
+  "state": "ran, refused",
+  "reason": "ran, refused: its test step reached for the network (the kernel refused a connection (Temporary failure in name resolution)) ran, refused: its test output passed the 5 MB size cap",
+  "runtime_required": "none",
+  "runtime_ran": "node-22",
+  "runtime_verdict": "matches"
+}
