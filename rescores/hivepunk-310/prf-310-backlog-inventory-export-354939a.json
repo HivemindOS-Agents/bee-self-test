@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-backlog-inventory-export-354939a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "354939aef3fe8f1e1e79e9303ef2e26c6329b6c1",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-16T06:25:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49734708893",
+  "set_sha256": "049ec395321c872c9e381786faf1abb1c6f0865896bd6d0637f196e42b83c85b",
+  "sealed_at": "2026-12-16T05:45:13Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "049ec395321c872c9e381786faf1abb1c6f0865896bd6d0637f196e42b83c85b",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 354939aef3fe: tools/backlog-inventory-export/self_test.py (sha256 049ec395321c) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T06:25:32.130Z",
+  "commit": "354939aef3fe8f1e1e79e9303ef2e26c6329b6c1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "354939aef3fe8f1e1e79e9303ef2e26c6329b6c1",
+      "sandbox": "github-actions:49734708893:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T06:25:32.566Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "354939aef3fe8f1e1e79e9303ef2e26c6329b6c1",
+      "sandbox": "github-actions:49734708893:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T06:25:32.689Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
