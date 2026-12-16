@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "trailing-ws-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "07c64ef8e40670e1e13c0978b261de4afc5eec68",
+  "tree": "1895e47fe852a87ec2ff32cf84e0f0ed639a66fe",
+  "check_sha256": "c3e1c9a52d7183da3387a603a33d17e25e6efb86fb28c635cb0bb02e72df0759",
+  "at": "2026-12-16T20:18:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49895243902",
+  "tail": "FAIL tab_one {'ok': True, 'found': True, 'count': 2, 'findings': [{'file': '', 'path': '', 'line': 1, 'lineno': 1, 'kind': 'tab', 'trailing': '\\t', 'text': 'a\\t'}, {'file': '', 'path': '', 'line': 2, \nPASS no_network_requests\nPASS no_network_socket\nPASS no_network_http_client\nPASS no_network_subprocess\nPASS readme_disclosure\nPASS readme_untested\nPASS readme_embedded\nself_test: 1 check(s) failed",
+  "gates": {
+    "v": 1,
+    "commit": "07c64ef8e40670e1e13c0978b261de4afc5eec68",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49895243902",
+    "tested_sha": "07c64ef8e40670e1e13c0978b261de4afc5eec68",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "c3e1c9a52d7183da3387a603a33d17e25e6efb86fb28c635cb0bb02e72df0759",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
