@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr5799-publish-bundle",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "6efbb1fcd347b2d22d7ee959b3a63897406dfa9e",
+  "tree": "77a4a1000e5bc13f220042ec7c8a03993c9288a8",
+  "check_sha256": "8fe8a002cc00108e4bf8e9c809234b1c2b63486b23fb2032d836a658855df200",
+  "at": "2026-12-16T02:43:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49703993601",
+  "tail": "FAIL validation: checklist rows must be exactly steps 1-15 in order, got ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']\nFAIL validation: no fact row referencing herdr issue 5799\nPASS no 5799 fact exit1\nFAIL validation: zero fact rows; no fact row referencing herdr issue 5799\nPASS zero fact exit1\nFAIL missing: missing csv: /tmp/tmpr78id4p9/nope.csv\nPASS missing csv exit2\n--- 0 failure(s) ---\nNOTE fixtures only; no network call, upload, token use, and nothing published\nNOTE live HF URL not confirmed here",
+  "gates": {
+    "v": 1,
+    "commit": "6efbb1fcd347b2d22d7ee959b3a63897406dfa9e",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49703993601",
+    "tested_sha": "6efbb1fcd347b2d22d7ee959b3a63897406dfa9e",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "8fe8a002cc00108e4bf8e9c809234b1c2b63486b23fb2032d836a658855df200",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
