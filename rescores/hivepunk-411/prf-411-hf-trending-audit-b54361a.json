@@ -8,8 +8,8 @@
   "scorerCommit": "b54361afa17182998350b617cdbf5f014ad8cb04",
   "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-05T20:59:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47568569146",
+  "at": "2026-12-16T17:52:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49864512658",
   "set_sha256": "dc20e82cc7a3ad907223d3483f0d9cd9c1a26f796379a28c6e6ea458525ded49",
   "sealed_at": "2026-12-05T20:17:15Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b54361afa171: tools/hf-trending-audit/self_test.py (sha256 dc20e82cc7a3) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T17:52:12.656Z",
+  "commit": "b54361afa17182998350b617cdbf5f014ad8cb04",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b54361afa17182998350b617cdbf5f014ad8cb04",
+      "sandbox": "github-actions:49864512658:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T17:52:13.554Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b54361afa17182998350b617cdbf5f014ad8cb04",
+      "sandbox": "github-actions:49864512658:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T17:52:13.606Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
