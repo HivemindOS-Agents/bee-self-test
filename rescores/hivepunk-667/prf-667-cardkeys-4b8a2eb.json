@@ -8,8 +8,8 @@
   "scorerCommit": "4b8a2ebcb09a3c1b2db958a50d1a1e84d1a65523",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-08T20:10:41Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48150644568",
+  "at": "2026-12-16T05:32:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49727195937",
   "set_sha256": "c65a162827580ad9799d4e37d2b27c1d05ca8bde72fcb9c07e04f29ceef14e24",
   "sealed_at": "2026-12-01T18:02:37Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 4b8a2ebcb09a: tools/cardkeys/self_test.py (sha256 c65a16282758) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-08T20:10:30.631Z",
+  "condition_at": "2026-12-16T05:32:01.821Z",
   "commit": "4b8a2ebcb09a3c1b2db958a50d1a1e84d1a65523",
   "runs": [
     {
       "n": 1,
       "commit": "4b8a2ebcb09a3c1b2db958a50d1a1e84d1a65523",
-      "sandbox": "github-actions:48150644568:1:test",
+      "sandbox": "github-actions:49727195937:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-08T20:10:31.234Z",
+      "started_at": "2026-12-16T05:32:02.352Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "4b8a2ebcb09a3c1b2db958a50d1a1e84d1a65523",
-      "sandbox": "github-actions:48150644568:1:test",
+      "sandbox": "github-actions:49727195937:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-08T20:10:31.284Z",
+      "started_at": "2026-12-16T05:32:02.391Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
