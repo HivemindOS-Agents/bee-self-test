@@ -3,15 +3,15 @@
   "tool": "terminal-bench-adapter",
   "result": "success",
   "file": "self_test.py",
-  "sha": "761bb5072bbec39cb7fbbff437375dadc991b5aa",
-  "tree": "bfc625dd284265e58464f4f7d27cfff9a45835bd",
+  "sha": "174c1c6386d5ffdcfa28dc52ba3d3a3499c1adc3",
+  "tree": "addd05e9e5f515b19d2f03dc3b75dd4be89b4e05",
   "check_sha256": "bbc4bf7c138da5b5232f4673c57f512fcbad0a382cff540f5d0573ebb3f1b236",
-  "at": "2026-12-16T06:34:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49735981043",
+  "at": "2026-12-16T09:17:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49762045712",
   "tail": "  \"stdout_tail\": \"\",\n  \"task\": \"sample-task\",\n  \"tool\": \"terminal-bench-adapter\",\n  \"work_dir\": \".\"\n}\nok   cli dry-run json exit0\nok   cli help exits0\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "761bb5072bbec39cb7fbbff437375dadc991b5aa",
+    "commit": "174c1c6386d5ffdcfa28dc52ba3d3a3499c1adc3",
     "refused": false,
     "d1": [],
     "d5": [
@@ -30,10 +30,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49735981043",
-    "tested_sha": "761bb5072bbec39cb7fbbff437375dadc991b5aa",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49762045712",
+    "tested_sha": "174c1c6386d5ffdcfa28dc52ba3d3a3499c1adc3",
     "check_from": "base",
-    "base_sha": "33fcc7c0f78263baa63b70e8033b07e82014a264",
+    "base_sha": "761bb5072bbec39cb7fbbff437375dadc991b5aa",
     "check_sha256": "bbc4bf7c138da5b5232f4673c57f512fcbad0a382cff540f5d0573ebb3f1b236",
     "check_edited": false,
     "base_check": "unchanged",
@@ -45,8 +45,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-16T06:45:15Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
