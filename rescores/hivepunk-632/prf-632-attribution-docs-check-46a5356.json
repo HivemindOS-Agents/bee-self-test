@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "46a5356adca9c3331afb31a48029f2ffe89dce8e",
-  "peer": "86",
-  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-06T19:12:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47690024050",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-16T17:49:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49863992741",
   "set_sha256": "5f603407a67028c0ec533f0cb4b85d0b161260b446eb0e0c8f6708bd64c774cd",
   "sealed_at": "2026-12-06T18:36:08Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 46a5356adca9: tools/attribution-docs-check/self_test.py (sha256 5f603407a670) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-16T17:49:43.041Z",
+  "commit": "46a5356adca9c3331afb31a48029f2ffe89dce8e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "46a5356adca9c3331afb31a48029f2ffe89dce8e",
+      "sandbox": "github-actions:49863992741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T17:49:43.669Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "46a5356adca9c3331afb31a48029f2ffe89dce8e",
+      "sandbox": "github-actions:49863992741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-16T17:49:43.694Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
