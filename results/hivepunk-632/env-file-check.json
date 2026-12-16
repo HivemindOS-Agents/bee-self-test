@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-632",
   "tool": "env-file-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "1af69964d20718ac5d829f78e0dad21694bbbaab",
-  "tree": "d0fd6aadc4efd615bf0fee7bf235422de4f2370e",
-  "check_sha256": "877a37729ec1dc0185e6642de73cacc28cd9f4c4c7b75df1a32972f2b00c9cb3",
-  "at": "2026-12-16T09:10:54Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49760845482",
-  "tail": "Traceback (most recent call last):\n    text = Path(path).read_text(encoding=\"utf-8\")\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 788, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/bee-self-test/bee-self-test/work/tools/env-file-check/sample.env.example'",
+  "sha": "cd69150794995a2589ab7ec8619a2a0c7a7465c4",
+  "tree": "d29137c61d8153b2031167f89bd5276136c1eb36",
+  "check_sha256": "f887e900d1850ef190fec31b70989986e5633844f836a64bb86566b8f7bb6275",
+  "at": "2026-12-16T09:45:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49767213826",
+  "tail": "PASS no_network_requests\nPASS no_network_socket\nPASS no_network_http_client\nPASS no_network_subprocess\nPASS readme_disclosure\nPASS readme_untested\nPASS readme_embedded_sample\nself_test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "1af69964d20718ac5d829f78e0dad21694bbbaab",
+    "commit": "cd69150794995a2589ab7ec8619a2a0c7a7465c4",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49760845482",
-    "tested_sha": "1af69964d20718ac5d829f78e0dad21694bbbaab",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49767213826",
+    "tested_sha": "cd69150794995a2589ab7ec8619a2a0c7a7465c4",
+    "check_from": "same-change",
     "base_sha": "864cbfb7912feaa24a17b13f273883c6154350de",
-    "check_sha256": "877a37729ec1dc0185e6642de73cacc28cd9f4c4c7b75df1a32972f2b00c9cb3",
+    "check_sha256": "f887e900d1850ef190fec31b70989986e5633844f836a64bb86566b8f7bb6275",
     "check_edited": true,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-16T09:26:52Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
