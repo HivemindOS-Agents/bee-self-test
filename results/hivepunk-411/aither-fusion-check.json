@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "aither-fusion-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+  "tree": "3237e334a7a066aff077092b76d7cd2b17c52c62",
+  "check_sha256": "7f8016d008ace759f23774e582000edaf43ac5e4273f1e688f3211e10f6ef44c",
+  "at": "2026-12-16T01:26:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49692751059",
+  "tail": "  \"file\": \"/tmp/tmph8qpw3q0/s.json\",\n  \"verdict\": \"GO\"\n}\nok   json flag good\nNO-GO /nonexistent/x.json\n- cannot read /nonexistent/x.json: [Errno 2] No such file or directory: '/nonexistent/x.json'\nok   missing file exit2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49692751059",
+    "tested_sha": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "7f8016d008ace759f23774e582000edaf43ac5e4273f1e688f3211e10f6ef44c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
