@@ -3,15 +3,15 @@
   "tool": "regex-grep-632",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
-  "tree": "913b37efd8b7bd1192c9ad1e6c52219a6d1330f4",
+  "sha": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
+  "tree": "49dc3486bc409ae8e6eeb617146ebbd2da253356",
   "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
-  "at": "2026-12-16T10:20:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49773759672",
-  "tail": "./regex_grep.py:5: SyntaxWarning: \"\\s\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\s\"? A raw string is also an option.\n  escaped sequences such as r\"def\\s+check_\" work as regex escapes.\nFAIL t_found: AssertionError([])\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: TypeError(\"grep() got an unexpected keyword argument 'exts'\")\nFAIL t_json_shape: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\nFAIL t_readme_and_no_network: AssertionError('Exit codes')\nself_test: 5 check(s), 5 failed",
+  "at": "2026-12-16T10:38:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49777067817",
+  "tail": "FAIL t_found: KeyError('file_count')\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: KeyError('path')\nFAIL t_json_shape: AssertionError({'pattern': '/tmp/rg-tmp-8koijz0d', 'match_count': 0, 'count': 0, 'found': False, 'ok': False, 'matches': [], 'lines': []})\nPASS readme_and_no_network\nself_test: 5 check(s), 4 failed",
   "gates": {
     "v": 1,
-    "commit": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
+    "commit": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
     "refused": false,
     "d1": [
       {
@@ -30,8 +30,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49773759672",
-    "tested_sha": "6985c2b6ca6e1c46673ef5652efa139515f18b25",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49777067817",
+    "tested_sha": "0952218c58badbca8622f9e01c8c3ee597bd33c3",
     "check_from": "none",
     "base_sha": "c1b6a99a62a2fe1becd9223b0079941f4bd84410",
     "check_sha256": "547b4e9f296c83b71bfe417cbecd5dc81bf96bd2916cbb7e08bf4cf009e733a6",
@@ -47,8 +47,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-16T10:37:11Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
