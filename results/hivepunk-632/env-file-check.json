@@ -3,15 +3,15 @@
   "tool": "env-file-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "d7d2804113c9698c6164ee266521d3d58ceb5f80",
-  "tree": "f1be090b31a9b76a1a0db457fcb7b86dbd6d1273",
+  "sha": "d2f086cba76d5d7319257c2066f2953e53563062",
+  "tree": "eaf21a192d8fd5e541ab2411389879ea7dcc2ac3",
   "check_sha256": "f887e900d1850ef190fec31b70989986e5633844f836a64bb86566b8f7bb6275",
-  "at": "2026-12-16T13:57:27Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49813464910",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/env-file-check/self_test.py\", line 101, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/env-file-check/self_test.py\", line 33, in main\n    check(\"sample_ok\", rep[\"ok\"] and rep[\"problems\"] == [] and rep[\"warnings\"] == [], rep)\n                                                               ~~~^^^^^^^^^^^^\nKeyError: 'warnings'",
+  "at": "2026-12-16T14:33:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49820946753",
+  "tail": "FAIL bad_key_empty {'ok': False, 'problems': ['line 1: empty key'], 'warnings': [], 'entries': {}, 'order': [], 'keys': [], 'count': 0, 'file': ''}\nFAIL empty_value {'ok': True, 'problems': [], 'warnings': [], 'entries': {'A': ''}, 'order': ['A'], 'keys': ['A'], 'count': 1, 'file': ''}\nFAIL whitespace_value {'ok': True, 'problems': [], 'warnings': [], 'entries': {'A': ''}, 'order': ['A'], 'keys': ['A'], 'count': 1, 'file': ''}\nFAIL unquoted_spaces {'ok': True, 'problems': [], 'warnings': [], 'entries': {'A': 'hello world'}, 'order': ['A'], 'keys': ['A'], 'count': 1, 'file': ''}\nFAIL quote_stray {'ok': True, 'problems': [], 'warnings': [], 'entries': {'A': 'he\"llo'}, 'order': ['A'], 'keys': ['A'], 'count': 1, 'file': ''}\nTraceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/env-file-check/self_test.py\", line 101, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/env-file-check/self_test.py\", line 56, in main\n    r = tool.check_env(\"A=1\\n\", required=[\"A\", \"B\"])\nTypeError: check_text() got an unexpected keyword argument 'required'",
   "gates": {
     "v": 1,
-    "commit": "d7d2804113c9698c6164ee266521d3d58ceb5f80",
+    "commit": "d2f086cba76d5d7319257c2066f2953e53563062",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49813464910",
-    "tested_sha": "d7d2804113c9698c6164ee266521d3d58ceb5f80",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49820946753",
+    "tested_sha": "d2f086cba76d5d7319257c2066f2953e53563062",
     "check_from": "none",
     "base_sha": "cd69150794995a2589ab7ec8619a2a0c7a7465c4",
     "check_sha256": "f887e900d1850ef190fec31b70989986e5633844f836a64bb86566b8f7bb6275",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-16T14:13:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
