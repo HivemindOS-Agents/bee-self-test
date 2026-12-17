@@ -78,8 +78,9 @@ def rpc_caller(url):
             except urllib.error.HTTPError as error:
                 if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
                     raise
-            except (TimeoutError, urllib.error.URLError):
-                if attempt == 2:
+            except (TimeoutError, urllib.error.URLError) as error:
+                # urlopen wraps both timeouts and certificate failures. Only timeouts can retry.
+                if attempt == 2 or not isinstance(getattr(error, "reason", error), TimeoutError):
                     raise
             time.sleep(2 ** attempt)
         if "error" in out or not isinstance(out.get("result"), str):
@@ -208,6 +209,9 @@ def self_test():
             bad.append(what)
     import io
     from unittest.mock import patch
+    with patch("time.sleep"), patch("urllib.request.urlopen", side_effect=[
+            TimeoutError(), urllib.error.URLError(TimeoutError()), io.BytesIO(b'{"result":"0x01"}')]) as read:
+        ok(rpc_caller("https://rpc.invalid")("a", "b") == "0x01" and read.call_count == 3, "direct and wrapped timeouts")
     transient = urllib.error.HTTPError("https://rpc.invalid", 429, "busy", {}, None)
     with patch("time.sleep"), patch("urllib.request.urlopen", side_effect=[
             transient, io.BytesIO(b'{"result":"0x01"}'), transient, transient, transient]) as read:
