@@ -34,6 +34,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from fail_closed import retry_public_read
+
 UA = "HivemindOS-launch-fix-guards/0.1 (read-only; https://hivemindos.app)"
 SITE, API, AGENTS = "https://hivemindos.app", "https://api.hivemindos.app", "https://agents.hivemindos.app"
 HEALTH = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/health/{}.json"
@@ -130,12 +132,16 @@ def parse(stamp):
 
 def get(url, as_json=True):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "accept": "application/json" if as_json else "text/plain"})
-    try:
+    def read():
         with urllib.request.urlopen(req, timeout=30) as r:
-            data = r.read(8 * 1024 * 1024).decode("utf-8", "replace")
+            return r.read(8 * 1024 * 1024).decode("utf-8", "replace")
+    try:
+        data = retry_public_read(read)
     except urllib.error.HTTPError as error:
         return error.code, None
-    except (OSError, ValueError):
+    except (OSError, ValueError) as error:
+        # Preserve the failure class for the operator without logging response data.
+        print(f"launch guard read failed: {type(getattr(error, 'reason', error)).__name__}", file=sys.stderr)
         return None, None
     if not as_json:
         return 200, data
@@ -188,10 +194,6 @@ def live():
     for sid in services:
         url = f"{API}/v1/pricing?service={urllib.parse.quote(sid)}"
         code, body = get(url)
-        if code != 200 and code not in (400, 404):
-            # A 429, a 5xx or no answer says nothing about the price (26 Nov 2026: media-studio once, in CI): ask again once.
-            time.sleep(3)
-            code, body = get(url)
         prices[sid] = body if code in (200, 400, 404) else {"unread": code}
         time.sleep(0.3)
     statuses = {s.get("id"): s.get("status") for s in (catalog or {}).get("services") or [] if isinstance(s, dict) and s.get("id")}
@@ -230,6 +232,23 @@ def self_test():
         ("HB-076 bad: 104 and 65 hold coins, 65 has no health file", len(hb076_health(["104", "65"], {"104"})), 1),
         ("HB-076 good", len(hb076_health(["104", "65"], {"104", "65"})), 0),
     ]
+    import io
+    from unittest.mock import patch
+    url = f"{API}/v1/catalog"
+    busy = urllib.error.HTTPError(url, 503, "busy", {}, None)
+    with patch("time.sleep"), patch("urllib.request.urlopen", side_effect=[
+            urllib.error.URLError(TimeoutError()), busy, io.BytesIO(b'{"services":[{"id":"x"}]}')]) as read:
+        cases.append(("catalog recovers on the last bounded read",
+                      (get(url), read.call_count), ((200, {"services": [{"id": "x"}]}), 3)))
+    for label, error, expected in [
+        ("persistent catalog timeout", TimeoutError(), ((None, None), 3)),
+        ("temporary HTTP status persists", busy, ((503, None), 3)),
+        ("permanent refusal", urllib.error.HTTPError(url, 403, "refused", {}, None), ((403, None), 1)),
+    ]:
+        with patch("time.sleep"), patch("urllib.request.urlopen", side_effect=error) as read:
+            cases.append((label, (get(url), read.call_count), expected))
+    with patch("urllib.request.urlopen", return_value=io.BytesIO(b'invalid')) as read:
+        cases.append(("invalid JSON stays unread", (get(url), read.call_count), ((200, None), 1)))
     for name, got, want in cases:
         if got != want:
             bad.append(f"{name}: {got} problems, want {want}")

@@ -26,12 +26,12 @@ import functools
 import json
 import os
 import sys
-import time
 import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chains  # noqa: E402
+from fail_closed import retry_public_read  # noqa: E402
 
 FACTORY = "0xa4b03e8dd636902d588c7875d5743421159df34d"
 LIST_URL = "https://hivemindos.app/launchpad/quotes.json"
@@ -70,19 +70,10 @@ def rpc_caller(url):
     def call(to, data):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": to, "data": data}, "latest"]}).encode()
         req = urllib.request.Request(url, data=body, headers={"content-type": "application/json", "user-agent": "bee-self-test-launch-quotes"})
-        for attempt in range(3):
-            try:
-                with urllib.request.urlopen(req, timeout=20) as answer:
-                    out = json.load(answer)
-                break
-            except urllib.error.HTTPError as error:
-                if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
-                    raise
-            except (TimeoutError, urllib.error.URLError) as error:
-                # urlopen wraps both timeouts and certificate failures. Only timeouts can retry.
-                if attempt == 2 or not isinstance(getattr(error, "reason", error), TimeoutError):
-                    raise
-            time.sleep(2 ** attempt)
+        def read():
+            with urllib.request.urlopen(req, timeout=20) as answer:
+                return json.load(answer)
+        out = retry_public_read(read)
         if "error" in out or not isinstance(out.get("result"), str):
             raise ValueError(str(out.get("error"))[:120])
         return out["result"]

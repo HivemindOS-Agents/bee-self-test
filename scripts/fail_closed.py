@@ -32,6 +32,7 @@ import re
 import ssl
 import sys
 import tarfile
+import time
 import urllib.error
 import urllib.request
 
@@ -66,6 +67,20 @@ def cert_failed(error):
     no second request, and never one with verification off (row 135, guard 320)."""
     reason = getattr(error, "reason", None)
     return isinstance(error, ssl.SSLCertVerificationError) or isinstance(reason, ssl.SSLCertVerificationError)
+
+
+def retry_public_read(read):
+    """Idempotent launch checks only. A certificate failure or invalid response is final."""
+    for attempt in range(3):
+        try:
+            return read()
+        except urllib.error.HTTPError as error:
+            if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
+                raise
+        except (TimeoutError, urllib.error.URLError) as error:
+            if attempt == 2 or not isinstance(getattr(error, "reason", error), TimeoutError):
+                raise
+        time.sleep(2 ** attempt)
 
 
 def is_fixture(path):
