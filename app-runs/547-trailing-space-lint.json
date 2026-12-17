@@ -1,0 +1,32 @@
+{
+ "app": "547-trailing-space-lint",
+ "app_hash": "a6a011ae99d94f6fa147425007e14d4448986d88566218401545a2324407326d",
+ "at": "2026-12-17T21:50:24Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "446c98b917b045ebc603c65d01cab5e9f12330de",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "FOUND: input.txt (5 lines, 1 findings)\ninput.txt:4:6 trailing_space x3 (trailing whitespace (3 char(s)))\n",
+   "out_sha256": "fe8dd7cad3b3863bb1d0b04abcb88c6395ef30c82ed59b66301e635dfef6b8ac",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://editorconfig.org/"
+  },
+  {
+   "status": null,
+   "url": "https://www.gnu.org/software/grep/manual/grep.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 425,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50165831752",
+ "v": 1
+}
