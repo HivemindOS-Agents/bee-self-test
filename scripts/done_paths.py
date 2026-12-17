@@ -59,6 +59,11 @@ def named_folders(text):
         raw = m.group(1)
         if raw.endswith("...") or text[m.end():m.end() + 1] in PATTERN_AFTER and text[m.end():m.end() + 1]:
             continue
+        # In prose, “the listed tools/folders I can use” describes a collection. Still check
+        # literal references, including the real folder tools/folders/ and its descendants.
+        if (raw == "folders" and re.search(r"\b(?:listed|available|existing) +$", text[:m.start()], re.I)
+                and re.match(r" +(?:I|we|you|they)\b", text[m.end():], re.I)):
+            continue
         name = raw.rstrip(".")
         if "." not in name:
             out.add(name)
@@ -162,7 +167,13 @@ def self_test():
     inside, before = git_history.judged(rows, 7, now=git_history.ts("2026-11-29T06:40:00Z"))
     if [r["note"] for r in inside] != ["b"] or [r["note"] for r in before] != ["a"] or git_history.judged(rows, None) != (rows, []):
         bad.append(f"the judging window: got {inside}, {before}")
-    total = len(history["cases"]) + 2
+    phrase = "not among the listed tools/folders I can carry on from"
+    if named_folders(phrase + " in tools/gleam-version-guard/") != ["gleam-version-guard"]:
+        bad.append("1071's prose was mistaken for a folder")
+    for path in ["tools/folders", "tools/folders/a.py", "the listed tools/folders/", "tools/folders I changed"]:
+        if named_folders(path) != ["folders"]:
+            bad.append(f"missed a real folder: {path}")
+    total = len(history["cases"]) + 7
     for line in bad:
         print("FAIL", line)
     print(f"done paths self-test: {total - len(bad)} of {total} passed")

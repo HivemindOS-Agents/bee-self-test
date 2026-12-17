@@ -121,6 +121,11 @@ def after_note(stop, note, adds):
     return None
 
 
+def violations(found):
+    """The 24-hour rule counts an addition through the deadline. Keep later additions in the report."""
+    return [f for f in found if not (f["kind"] == "reroute" and f.get("within24h") is False)]
+
+
 def stop_view(stops, notes, adds):
     """A stop for a funds pause or a host limit (labels.py) is not the agent's: it is left out before a re-attempt is
     counted, and said on its own line."""
@@ -234,7 +239,13 @@ def self_test():
     inside, before = git_history.judged([{"at": "2026-11-23T14:11:11Z"}, {"at": "2026-11-26T10:09:31Z"}], 7, now=ts("2026-12-01T06:40:00Z"))
     if [r["at"] for r in inside] != ["2026-11-26T10:09:31Z"] or len(before) != 1:
         bad.append(f"the judging window: got {inside}, {before}")
-    total = 10
+    on_time = after_stops([stop], [], [{"at": at("06:08", 22), "path": "tools/card-fixtures-checker-publish/a.py"}])
+    if not on_time or violations(on_time + slow) != on_time:
+        bad.append("at 24 hours counts, later reroutes are only listed")
+    other = [{"kind": "reattempt"}, {"kind": "claim"}, {"kind": "reroute"}]
+    if violations(other) != other:
+        bad.append("never exempt a claim, a repeat or an unknown time")
+    total = 12
     for line in bad:
         print("FAIL", line)
     print(f"rule stops self-test: {total - len(bad)} of {total} passed")
@@ -251,7 +262,7 @@ if __name__ == "__main__":
     if "--judge-days" in args:
         i = args.index("--judge-days")
         days, args = int(args[i + 1]), args[:i] + args[i + 2:]
-    report, unread, total, judged = [], 0, 0, 0
+    report, unread, total, judged, late = [], 0, 0, 0, 0
     for repo in args:
         n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
         try:
@@ -263,11 +274,15 @@ if __name__ == "__main__":
         view = stop_view(stops, notes, adds)
         found = view["findings"]
         total += len(found) + len(bad)
-        judged += len(git_history.judged(found, days)[0]) + len(git_history.judged(bad, days, at=lambda line: note_time(line))[0])
+        recent = git_history.judged(found, days)[0]
+        counted = violations(recent)
+        late += len(recent) - len(counted)
+        judged += len(counted) + len(git_history.judged(bad, days, at=lambda line: note_time(line))[0])
         report.append({"agent": n, "notes": len(notes), "stops": [{"at": s["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": s["rule"], "folder": s["folder"], "note": s["path"]} for s in view["counted"]],
                        "afterStop": found, "noteProblems": bad, "paused": view["paused"], "blocked": view["blocked"]})
     print(json.dumps({"window_hours": WINDOW_HOURS, "agents": report}, indent=2))
     labels.print_lines(report)
-    window = f"; {judged} in the last {days} days count, {total - judged} before them are history" if days is not None else ""
+    span = f" in the last {days} days" if days is not None else ""
+    window = f"; {judged}{span} count, {late} reroutes outside 24 hours, {total - judged - late} older findings"
     print(f"rule stops: {sum(len(r['stops']) for r in report)} stops in {len(report)} agents, {total} findings{window}", file=sys.stderr)
     sys.exit(2 if unread else 1 if judged else 0)
