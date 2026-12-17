@@ -1,16 +1,16 @@
 {
  "app": "1071-json-data-profile",
  "app_hash": "9d0f9a40509feaa299de0d3685e4cb785df273132634eb42b2236d790663cb6c",
- "at": "2026-12-17T13:50:39Z",
- "browser": "",
+ "at": "2026-12-17T13:54:58Z",
+ "browser": "Chrome/159.0.8154.58",
  "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
  "commit": "60f0bea61cd1e45d47e5597d6da419b37d55f4e4",
  "fixtures": [
   {
    "fixture": "fixtures/sample",
-   "out": null,
-   "out_sha256": null,
-   "why": "not-run"
+   "out": "{\n  \"codes\": [],\n  \"findings\": [],\n  \"kind\": \"object\",\n  \"max_depth\": 1,\n  \"ok\": true,\n  \"top_level_keys\": [\n    \"count\",\n    \"name\",\n    \"note\"\n  ],\n  \"total_entries\": 3\n}\n",
+   "out_sha256": "a360d626d28256b1dace1e3491be463691bf1bca2a81985f56708370bf203f01",
+   "why": null
   }
  ],
  "kind": "hive.app-run.v1",
@@ -20,10 +20,9 @@
    "url": "https://jqlang.github.io/jq/"
   }
  ],
- "result": "failed",
+ "result": "ran",
  "reviewer": 91,
  "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
- "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50068065712",
- "v": 1,
- "why": "the browser could not run: Browser.getVersion"
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50068943614",
+ "v": 1
 }
