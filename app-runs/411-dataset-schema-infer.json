@@ -1,0 +1,28 @@
+{
+ "app": "411-dataset-schema-infer",
+ "app_hash": "c03c46ba07598f246535481411d09bc40c48fea9bcf3cff7d753f3b124b913b0",
+ "at": "2026-12-17T18:51:22Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "48696a6ed1b05eb72c329a9b585cdf87f2509fe4",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\n  \"fields\": [\n    {\n      \"name\": \"id\",\n      \"required\": true,\n      \"type\": \"integer\"\n    },\n    {\n      \"name\": \"name\",\n      \"required\": false,\n      \"type\": \"string\"\n    },\n    {\n      \"name\": \"score\",\n      \"required\": true,\n      \"type\": \"number\"\n    }\n  ],\n  \"row_count\": 2\n}\n",
+   "out_sha256": "60dc55a40be04256aca19b353f39dfd03baac8c572410d3da024813c26239039",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/json-schema-org/json-schema-spec"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 21,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50130763549",
+ "v": 1
+}
