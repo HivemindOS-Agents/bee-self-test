@@ -957,6 +957,12 @@
           "decideBy": "2026-12-18",
           "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
           "reason": "Guard 197 ran enforced with no entry here and failed on all four runs read from 9 Dec 16:05 to 10 Dec 23:33 UTC (48344671574, 48412453661, 48603535180, 48673447123; it passed on 7 and 8 Dec), on one finding, the #547 stall: hivepunk-547's progress/agent-memory-lint-fixtures.md is open, its newest line (2026-12-08 22:06 UTC, building) had no change to tools/agent-memory-lint-fixtures/ by its due time 2026-12-09 00:16 UTC, the agent went on working (81 receipts to 2026-12-10 15:26 UTC), and no Flagged receipt was written. Still open at 12:30 UTC 11 Dec. The flag is the host's to write, so the fault is the host's, not the agent's. Parked report-only once, to 18 Dec; this line is its one extend: on 18 Dec enforce or retired."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 197 progress stalls and siblings. The extension has been used. Keep unresolved stalls and sibling changes blocking. Run 50020890891 returned 1."
         }
       ]
     },
@@ -1299,7 +1305,15 @@
         "check": "guard 453 (2 Dec 2026 update row 219, 3 Dec add-on): every test-edit repair row (cause_code test-edit-green) written after the guard's ship time carries originalAssertion {sha256, ranAt, passed}; its sha256 is the runner's hash of the failing check at the tool's first failing runner record (scripts/original_assertion.py's rule), and passed is true only when that assertion is unchanged at the newest passing record",
         "metric": "test-edit rows after the ship time with a missing, wrong or overstated originalAssertion (4 Dec 2026: 0 rows yet; the agents service writes no originalAssertion today)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 453 original_assertion. Run 50020890891 returned 1. Release the original assertion receipt writer and check new repair records.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "guard 454 repair_heal closes",
@@ -1312,7 +1326,15 @@
         "check": "guard 454 (2 Dec 2026 update row 220, 3 Dec add-on, Q196): every repair row closed after the guard's ship time closed on a later same-play passing judge, a recorded policy skip with a non-empty compared list, or the runner's base-commit check, and its id or sha resolves in public history; a test-edit row closes only with originalAssertion.passed true (repair_heal.py --only closes)",
         "metric": "closes after the ship time that fail (4 Dec 2026, a survey of every close since 1 Nov on the five agents: 19; 7 test-edit rows with no originalAssertion.passed, 5 'other' (Lab re-runs, a research close), 3 'publication', 3 build-tool closes whose ref is a step uuid, 1071's research close whose judge id names 84 files)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 454 repair_heal closes. Run 50020890891 returned 1. Check later passing judgements and settle the scope of other, publication and release closes.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "guard 455 workflow_age streak",
@@ -1325,7 +1347,14 @@
         "check": "guard 455 (2 Dec 2026 update row 221, 3 Dec add-on): skill-install's streak line stays a repair until the newest 3 completed clock-started runs of skill-install.yml (schedule or the agents service's repository_dispatch) all concluded success; an annotation never closes it (workflow_age.py --streak)",
         "metric": "scheduled successes in a row among the newest 3 (4 Dec 2026 18:5x UTC: 3 of 3, closed: 4 Dec 06:14 schedule, 4 Dec 05:35 and 3 Dec 05:35 dispatch)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 455 workflow_age streak. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "guard 456 lesson_lines retry",
@@ -1338,7 +1367,14 @@
         "check": "guard 456 (2 Dec 2026 update row 222, 3 Dec add-on): among each agent's LESSONS.md lines dated after the guard's ship time, at most one unreadable-answer line per play per UTC day; the line carries its retry's outcome ('· retry: ...') and the answer it asked for ('· answer <format>@<cap>'); a retry unreadable too says 'held play', and the play is not offered again until its answer format or output cap changes (lesson_lines.py --retry)",
         "metric": "problems in lines after the ship time (4 Dec 2026: 0 such lines yet; no LESSONS.md line of the five agents has said an answer was unreadable since 1 Dec)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 456 lesson_lines retry. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "Q198 lesson_lines hold words",
@@ -1351,7 +1387,15 @@
         "check": "Q198 (2 Dec 2026 update, the 3 Dec add-on's default): every LESSONS.md list line and bee-scouts health log line dated after the Q198 ship time that says hold or held (whole words) also says 'held play' or 'parked repair' (row 214's 'Skipped (rule held)' and 'rules that held' count as terms) (lesson_lines.py --hold-words)",
         "metric": "lines after the ship time that say hold or held alone (a survey of 3 to 4 Dec: 145 LESSONS.md lines of the five agents, every one only through the lesson stats '· state held · applied N · held N'; 0 health log lines. 5 Dec: the host's stats say 'state settled · worked N' and its funds line 'Held play:' from the agents service's next release; lines already written stay)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "Q198 lesson_lines hold words. Run 50020890891 returned 1. Change the lesson statistics writer to distinguish held plays and parked repairs.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "Q199 host_sig judgements",
@@ -1364,7 +1408,14 @@
         "check": "Q199 (3 Dec 2026 add-on): every SKIPPED_POLICY judgement written after its ship time that says it compared services (a compared list, or a no-fit sentence naming them) carries the host judge's compared, judgeRunId and hostSig, verifying against the README's Evidence Lab key for the agent and step its file sits at; an empty list, a missing field, another agent's or step's record, or an edited list reads agent-written (host_sig.py judgements)",
         "metric": "comparison claims after the ship time that do not verify (4 Dec 2026 UTC: the host's signing ships with the agents service release after commit 6c1ae30519; on 1071's history since 28 Nov, 4 of 4 outside no-fits carry no record, as expected before it)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "Q199 host_sig judgements. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "guard 449 host_sig checked list",
@@ -1377,7 +1428,14 @@
         "check": "row 215 correction (guard 449, 3 Dec 2026 add-on): when bee-scouts services/checked.json was last written after guard 449's ship time, every entry's capability source is host, its transfer an exact push, its quote at most $0.99, its writer the host list job, its commit on main inside its run's window, and its hostSig verifies against the README's key (host_sig.py checked)",
         "metric": "entries that are not host-written (4 Dec 2026 UTC: 40 of 40 in the old unsigned shape, written 4 Dec 18:30 UTC; the signed shape ships with the agents service release after commit 6ba48b54da)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "guard 449 host_sig checked list. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "ID 17 AU-10 anchor_senders",
@@ -1390,7 +1448,14 @@
         "check": "ID 17 and AU-10 (3 Dec 2026 add-on, Part 4): the last 7 Evidence Lab anchors and the newest 7 HiveBeeReceipts receipts were not paid by any audited agent's account wallet (HivePunkzAgentsV2 accountOf), and no two agents share an account; read from Base's public RPCs (anchor_senders.py)",
         "metric": "problems, and runs that could not read 7 transactions (4 Dec 2026 UTC: 14 read, all paid by the autonomy executor 0xbf78...d23a; 7 agents, 7 distinct accounts; 0 problems). Report-only while the public RPCs' log reads prove steady"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "ID 17 AU-10 anchor_senders. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "ID 16 work_days append-only",
@@ -1423,7 +1488,14 @@
         "check": "Part 4 ID 15 (3 Dec 2026 add-on): every file under bee-scouts/watch/audit/ is <agent>/<YYYY-MM-DD>.json and is that agent's L1 for that day, and no L1 file (agent, day, work_log) sits anywhere else in bee-scouts or the five agents' trees (l1_paths.py)",
         "metric": "misplaced or misnamed L1 files (4 Dec UTC: 45, every one the host's evidence-lab/l1/<day>.json in the agents' own repositories, the path 25 Nov question 88 chose and the add-on reverses. 5 Dec: the agents service's writer moved to bee-scouts/watch/audit/ (released with the agents service); the old drafts are not moved and are allowed for a day before both MOVE_BY 2026-12-08 and the agent's first audit file: 0 on 5 Dec)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "ID 15 l1_paths. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-unfunded-records records",
@@ -1436,7 +1508,14 @@
         "check": "B-unfunded-records (4 Dec leftovers, merging B-25r1, B-29r2, B-30r2, B-37r1 and the 86/667 slice of B-24r1): each agent whose health file reads funding ok carries a judge record, a value review, the outcome backfill, a Gotchas section, the README line naming its publishing account and a Claim line on each Picked or Building item; a visibility receipt over 8 days old with no outcome, or an overdue backfill entry, fails; two agents publishing on one account fail; agents not funded are skipped by name",
         "metric": "findings per run (5 Dec 2026, before the agents release that writes the README account line: 6, five README lines and 86 and 667 sharing drifterpixel, which needs a Hugging Face account and token each from their holder)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-unfunded-records records. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-73r readers inventory",
@@ -1449,7 +1528,15 @@
         "check": "B-73r: every file in the five agent trees matches a row of bee-scouts READERS.md; a file no row covers is an UNKNOWN host read",
         "metric": "UNKNOWN host read kinds (5 Dec 2026: 13 before the agents release that adds their rows to core agent-repo-readers.ts)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-73r readers inventory. Run 50020890891 returned 1. Release the readers inventory writer and verify the next inventory.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "B-17r finished titles",
@@ -1462,7 +1549,14 @@
         "check": "B-17r: a post after its ship time titled finished names a tool with a passed runner verdict; a tool under ARTIFACTS.md Finished whose newest verdict is not passed is named",
         "metric": "findings per run (5 Dec 2026: 0)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-17r finished titles. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-15r lesson sources",
@@ -1475,7 +1569,14 @@
         "check": "B-15r: every LESSONS.md failure line after its ship time carries 'source: record-v1'",
         "metric": "lines without it per run (0 at ship; the host writes it from the agents release after core bee-lessons.ts's change, so lines between the ship time and that release are findings)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-15r lesson sources. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-04r1 monitor scan",
@@ -1488,7 +1589,14 @@
         "check": "B-04r1: MONITOR.md's Latest flags has a 'Scan <date> UTC' line at most 24 hours old and no template line",
         "metric": "findings per run (5 Dec 2026: 2, the template line and no dated scan line, until the agents release whose daily sweep writes its block as the scan)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-04r1 monitor scan. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-02r step records",
@@ -1501,7 +1609,15 @@
         "check": "B-02r: every work note after its ship time carries its 'Step record:' line (finish_reason, continuations, repair calls, cost or 'not read')",
         "metric": "notes without it per run (until the agents release that writes the line)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-02r step records. Run 50020890891 returned 1. Release the host step record writer and inspect new work notes.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "B-02r B-28r B-51r weekly costs",
@@ -1514,7 +1630,14 @@
         "check": "B-02r, B-28r and B-51r: bee-scouts costs/weekly/<date>.md, the newest at most 8 days old, with a cost line and no-op steps per agent and the outside-fetch line",
         "metric": "findings per run (5 Dec 2026: no file yet; the agents service writes the first on the Monday after its release)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-02r B-28r B-51r weekly costs. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-35r stale building",
@@ -1547,7 +1670,14 @@
         "check": "B-25r2: every PLAYBOOK.md Lean on line cites '(outcome <id>, <date>)'",
         "metric": "uncited Lean on lines (5 Dec 2026: 23 of 23 in the five agents)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-25r2 playbook citations. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-03r format rules",
@@ -1560,7 +1690,14 @@
         "check": "B-03r: the LESSONS.md format rules (title length, source, section order), each on its own fixture; a rule with no fixture fails the self-test",
         "metric": "format findings in the five LESSONS.md files (5 Dec 2026: 0)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-03r format rules. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-09r verdict titles",
@@ -1573,7 +1710,14 @@
         "check": "B-09r: a runner record keeps its own verdict title (passed, no_test, runner_error, assert_fail) and only passed counts; a record that reads passed on a run that did not succeed is named",
         "metric": "findings per run (5 Dec 2026: 0 in 181 records: passed 170, runner_error 10, assert_fail 1)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-09r verdict titles. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-18r tool licences",
@@ -1586,7 +1730,14 @@
         "check": "B-18r: every tools/<tool>/ is covered by its own LICENSE or the root LICENSE with README's coverage line, and the root tools index names each tool's canonical artifact",
         "metric": "uncovered tools and index lines without a canonical artifact (5 Dec 2026: 164 tools, 1 with its own LICENSE; the host's README line ships with the next agents release)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-18r tool licences. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-22r minimum skills",
@@ -1599,7 +1750,15 @@
         "check": "B-22r: bee-scouts skills/registry.json declares minimumSkills and each agent's skills/ holds every one (an empty minimum passes; a run with no skill is still allowed)",
         "metric": "agents missing a minimum skill (5 Dec 2026: the registry declares none yet)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-22r minimum skills. Run 50020890891 returned 1. Release the registry writer with minimumSkills and verify the next published registry.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "B-24r2 judge test",
@@ -1612,7 +1771,15 @@
         "check": "B-24r2: the newest judge-test/*.json lists its model and five results, and that model is the judge's current one (a change of judge model makes the test due again)",
         "metric": "findings per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-24r2 judge test. Run 50020890891 returned 1. The Evidence Lab judge evaluation must write five outcomes for the active judge into judge-test before enforcement.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "B-36r goal lint",
@@ -1638,7 +1805,14 @@
         "check": "B-65r: bee-scouts builder-index/DAILY.md has the Hive Builder Index's line for yesterday or the day before, and no day twice",
         "metric": "findings per run (5 Dec 2026: no file yet; the agents service writes the first line at the first Index tick after its release)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-65r builder index daily line. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-65r builder index review owners",
@@ -1651,7 +1825,14 @@
         "check": "B-65r, a different owner reviews: each bee-scouts builder-index/<id>.json was reviewed by an agent other than its researcher whose recorded holder differs from the researcher's",
         "metric": "findings per run, and the NOTE's count of records reviewed before owners were recorded (5 Dec 2026: none carry owners yet; on chain 547, 632 and 1071 share one holder, and every published review was within those three)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-65r builder index review owners. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "HB-096 lesson_sweep self-changes",
@@ -1664,7 +1845,14 @@
         "check": "HB-096 (4 Dec 2026 leftover rows): every change an agent makes to its lessons (PLAYBOOK.md with a 'Self-change:' trailer, also inside a B-72 step commit) or to a pinned skill card (skills/<slug>/SKILL.md, 'Its pinned copy of'), since 6 Dec, carries 'Self-change-tests: before p/t, after p/t'; the report gives how many of each agent's last five do",
         "metric": "self-changes with no test result per run (1 to 5 Dec 2026, before the line existed: 17 of 17 on 547 and 632, 13 of them 632's; from 6 Dec a change written before the agents Worker's HB-096 release, which writes the line, is a finding)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "HB-096 lesson_sweep self-changes. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "HB-100 play_sync",
@@ -1677,7 +1865,15 @@
         "check": "HB-100 (25 Nov 2026 rows 56, 57, 64, 65; 4 Dec leftover rows): in each agent's bee-scouts health file, no play rests while a newer package of another stem is ready, no open step repair waits on a play that is not offered, and no play is offered while the agent is paused for funding",
         "metric": "findings per run (4 Dec 2026: 1, 632's rp-632-s-publish-dataset ESCALATED on its parked publish-dataset play, holding its health at repairing)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "extend",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "HB-100 play_sync. Run 50020890891 returned 1. Resolve open step repairs on parked plays and check the next play sync.",
+          "decideBy": "2026-12-30"
+        }
+      ]
     },
     {
       "id": "HB-082 claim_watch schema",
@@ -1690,7 +1886,14 @@
         "check": "HB-082 (4 Dec 2026 leftover rows): every row of the newest Claim Watch day file has a known family (record, listing, skill, advisory, endpoint, dependency, security-work, infra, harm, usage), an outcome its family writes, a target of its family's shape and fields of their types; the copy of core agent-claim-watch-page.ts agentClaimSchemaProblems",
         "metric": "schema problems per day file (5 Dec 2026: 0 in 1,489 rows across all 14 published day files)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "HB-082 claim_watch schema. The separate schema check passed all 158 rows of the 17 Dec watch file, matching its published digest."
+        }
+      ]
     },
     {
       "id": "B-64a identity_file",
@@ -1703,7 +1906,14 @@
         "check": "B-64a (8 Dec 2026 dev update, section 2): each agent's IDENTITY.md on main is the host's: its seven lines in the host's layout, persona and lane at most 80 characters with no link or line break, roleWords only table words in table order, personaSource one of its three inputs; IDENTITY.md.sig verifies under the README's current or a listed previous Lab key over the agent and the file's sha256; and after its coin's identity record locked, no version but the frozen one",
         "metric": "agents whose IDENTITY.md fails per run (8 Dec 2026: 5 of 5, none written yet; the agents service release that writes them is pending)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-64a identity_file. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-64b locked_core",
@@ -1716,7 +1926,14 @@
         "check": "B-64b (8 Dec 2026 dev update, section 2): every entry of an agent's locked core on its card (/log core.locked) has a file in its repository or a url that answers 200; SPEND_CAP.md's url is the agent's own spend-readout.json carrying the figures the card shows; no SPEND_CAP.md, lift/ or evals/ at an agent repository's root",
         "metric": "agents with a failing locked core per run (8 Dec 2026: 5 of 5, the host-kept entries carry no url until the agents service release)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-64b locked_core. Run 50020890891 passed this check on 17 Dec. Keep subsequent failures blocking."
+        }
+      ]
     },
     {
       "id": "B-64b host_commit_sig",
