@@ -1,0 +1,28 @@
+{
+ "app": "632-opp-632-471",
+ "app_hash": "dc47af36b752969e0d16d702ae4c9b23fcc97dd574f06f2af846c1d83e7e1550",
+ "at": "2026-12-17T23:50:17Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "c99f2549a785ad01a1c3a814af6861f345e55efd",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "retry_span: assistant(attempt1): hi there\nretry_turns: 1\nretry_distinct_span: assistant(attempt2): hello final\nfinal_after_retry: hello final\nattempt_order: attempt1 -> attempt2\n",
+   "out_sha256": "e4fba7b07e1c628331b1e55b597bfb2acda1d61bbca1d70a568117f419ab85b0",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-471"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 544,
+ "reviewer_owner": "0x489e1e7dae2bd5030f98669c380f45ae2586e8fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50186585344",
+ "v": 1
+}
