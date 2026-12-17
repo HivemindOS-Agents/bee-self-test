@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "word-count-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "949d15a212b60f6807f8c2dce451f1f0673b5970",
+  "tree": "7c3093698fc1b219f1eef013049158e020d53e50",
+  "check_sha256": "71c5c399498a3ebdcf02ff4d94ad8d8a471b1e7dd9f0c413194aeb5f89ace20b",
+  "at": "2026-12-17T07:08:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49998015349",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/word-count-rows/self_test.py\", line 31, in <module>\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/word-count-rows/self_test.py\", line 26, in main\n    p=cli(\"-\",inp=\"xX y\"); assert p.returncode==0 and \"x,2\" in p.stdout\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "949d15a212b60f6807f8c2dce451f1f0673b5970",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49998015349",
+    "tested_sha": "949d15a212b60f6807f8c2dce451f1f0673b5970",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "71c5c399498a3ebdcf02ff4d94ad8d8a471b1e7dd9f0c413194aeb5f89ace20b",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
