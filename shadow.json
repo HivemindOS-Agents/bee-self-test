@@ -588,6 +588,12 @@
           "decideBy": "2026-12-18",
           "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
           "reason": "HB-071 fails on D alone, the same six lines on the four runs read, 9 and 10 Dec (48344671574 to 48673447123): 'localhost:3000' in 547's tools/opp-547-2002-artifact-link-lint (app/index.html:37, app/self_test.py:27, 30 and 33, data/sample_problems.csv:3) and 'localhost:8080' in 632's tools/opendesign-models-dev-632/self_test.py:60. Each is a test input of a link or config checker (the link lint's placeholder-URL example; a provider config's api field in a validator test), not an internal host the agent leaked; D's pattern counts localhost:<port> anywhere in a tree. B (headers and security.txt) and C (main's rules on bee-self-test and bee-scouts) printed no problem on those runs. Extended once to 18 Dec: enforce then if D reads 0 after it tells a tool's test inputs (self_test.py, tests/, data/, fixtures/) from the rest for localhost:<port> only, keeping .internal hosts and home paths everywhere; otherwise enforce with the six lines changed in the agents' trees, or retire D's localhost part with its reason."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "HB-071 security_hygiene. Continue blocking private paths and hosts. Loopback test examples are covered by fixtures."
         }
       ]
     },
@@ -609,6 +615,12 @@
           "decideBy": "2026-12-18",
           "by": "agent, on HC-1 (an outside reviewer's row, relayed 11 Dec 2026)",
           "reason": "B-08r1 failed on all six runs read, 7 to 10 Dec: 18 to 20 findings a run. At 23:33 UTC 10 Dec (48673447123) 19, in 36 tool folders: 4 D1, 15 D22, no D5. The 4 D1 are the metric's false refusals: '100.00/100.00' and '57.00/75.00' in 632's tools/opp-632-462/self_test.py are expected output, not files (its self-test passed at 17:02 and 17:20 UTC 10 Dec), and 'sub/c.md' (547 artifact-link-lint) and 'sub/d.pyi' (632 py-outline-632) are files those self-tests write into a temp folder. Of the 15 D22, 8 are in notes the host wrote for a step it stopped or did not commit (titles 'stopped-on-host-folder-step-cap', 'not-committed-by-the-host'), 6 are 1071 notes naming a folder cut short, 'tools/mt-data-/' for tools/mt-data-csv-profile/, and 1 (1071's oak-release-check/ini_profile.py, from a Built note) reads as a real miss. Enforcing now would block on false refusals. Extended once to 18 Dec: enforce then if D1 no longer reads a self-test's strings or temp files as committed paths, D22 skips the host's notes of a stopped step, and the runs after that read 0; otherwise enforce or retire it on the numbers then."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-08r1 commit_gates sweep. Distinguish generated paths from missing inputs. Keep missing inputs and undefined names blocking."
         }
       ]
     },
@@ -1792,7 +1804,14 @@
         "check": "B-36r: GOAL.md lint, rule for rule with core agentOppGoalLint, and no active goal past 72 hours with no update",
         "metric": "findings per run (5 Dec 2026: 0)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-36r goal lint. Keep goal lint and stale active goals blocking. Pause the activity clock only for a documented pause or funding stop."
+        }
+      ]
     },
     {
       "id": "B-65r builder index daily line",
@@ -1946,7 +1965,14 @@
         "check": "B-64b (8 Dec 2026 dev update, section 2): every commit on main after its ship time that changes .github/, scripts/ or a lift task's tasks.json, held-out.json or held-out/ carries a Lab-Host-Sig trailer that verifies under the Evidence Lab key over the paths and blobs it changes (scripts/host_commit_sign.mjs makes it)",
         "metric": "unsigned or unverified harness commits since the ship time per run (6 to 8 Dec 2026, before the guard: 8 commits by the dev identity, none by an agent or Actions)"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, 16 Dec review proposal",
+          "reason": "B-64b host_commit_sig. Require Lab signatures. Only the 13 original commits bound to the separately signed historical review can use that review."
+        }
+      ]
     },
     {
       "id": "guard 307 readme_files",

@@ -579,7 +579,14 @@ def goal_lint(markdown):
     return errors
 
 
-def goal_stuck(markdown, now):
+def goal_stuck(markdown, now, health=None):
+    # Only the activity clock stops. Keep linting the file and never infer a
+    # pause from a missing health record or an unknown state.
+    if isinstance(health, dict):
+        funding = health.get("funding")
+        if (health.get("needsFunding") is True or health.get("status") in ("paused", "needs_funding")
+                or isinstance(funding, dict) and funding.get("state") in ("paused", "needs_funding")):
+            return []
     status = re.search(r"(?m)^status:\s*(\S+)", markdown or "")
     first = re.search(r"(?m)^first set:\s*(\S+)", markdown or "")
     updated = re.search(r"(?m)^updated:\s*(\S+)", markdown or "")
@@ -776,6 +783,10 @@ def self_test():
     expect("goal: an unknown source", goal_lint(goal.replace("opp-547-1227", "whim")), True)
     expect("goal: Done when only a dataset exists", goal_lint(goal.replace("Its self-test passes in the runner and the link answers.", "The dataset exists on the hub.")), True)
     expect("goal: active 4 days with no update", goal_stuck(goal.replace("2026-12-04T15", "2026-12-01T15"), now), True)
+    old = goal.replace("2026-12-04T15", "2026-12-01T15")
+    expect("goal: no progress expected while paused", goal_stuck(old, now, {"funding": {"state": "needs_funding"}}), False)
+    expect("goal: funded and stale", goal_stuck(old, now, {"funding": {"state": "ok"}}), True)
+    expect("goal: unknown funding is not paused", goal_stuck(old, now, {}), True)
     expect("goal: set aside is not stuck", goal_stuck(goal.replace("2026-12-04T15", "2026-12-01T15").replace("active", "dropped"), now), False)
 
     for line in bad:
@@ -903,7 +914,8 @@ def main(argv):
                 text = read(os.path.join(t, "GOAL.md"))
                 if text is None:
                     continue
-                problems += [f"#{agent_of(t)}: {p}" for p in goal_lint(text) + goal_stuck(text, now)]
+                health = read_json(os.path.join(scouts, "health", f"{agent_of(t)}.json"))
+                problems += [f"#{agent_of(t)}: {p}" for p in goal_lint(text) + goal_stuck(text, now, health)]
         else:
             print(__doc__)
             return 2

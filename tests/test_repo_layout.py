@@ -10,6 +10,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stderr, redirect_stdout
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,6 +24,19 @@ ORG = "HivemindOS-Agents"
 HEALTH = {"code_files": 80, "code_test_files": 32, "code_bytes": 407776, "docs_files": 931, "logs_data_files": 480, "media_bytes": 6384208,
           "code_file_share": 0.0517, "code_nonmedia_byte_share": 0.0831}
 README = "# HivePunk #632\n\n## Tools\n\n- [`card-lint`](./tools/card-lint/): Lints a card (has a self-test)\n\n## Links\n\n- card\n"
+
+
+class TreeReadTest(unittest.TestCase):
+    def test_tree_above_one_mib_and_explicit_overflow(self):
+        tree = "https://api.github.com/repos/org/demo/git/trees/main?recursive=1"
+        large = json.dumps({"tree": ["a" * 1048576], "truncated": False})
+        for url, data, success in [(tree, large, True), (tree, large * 8, False),
+                                   ("https://example.org/", large, False)]:
+            reply = io.BytesIO(data.encode())
+            reply.status, reply.headers = 200, {}
+            with patch("urllib.request.urlopen", return_value=reply):
+                status, _, text = rl.security_hygiene.fetch(url)
+            self.assertEqual((status, text), (200, data) if success else (None, ""))
 
 
 class Api:

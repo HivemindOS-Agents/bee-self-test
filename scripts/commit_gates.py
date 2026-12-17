@@ -55,6 +55,8 @@ import subprocess
 import sys
 import tempfile
 
+import rule_stops
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "fixtures", "commit-gates")
 WINDOW = datetime.timedelta(hours=48)
@@ -127,21 +129,60 @@ class Tree:
 
 
 # ---------------------------------------------------------------------------------------------------------------- D1
+def relative_writer(fn):
+    """A write(base, relative, data) helper that constructs and writes that path."""
+    if not isinstance(fn, ast.FunctionDef) or fn.name != "write" or len(fn.args.args) < 3:
+        return False
+    base, rel = [a.arg for a in fn.args.args[:2]]
+    paths = set()
+    for stmt in fn.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            expr = stmt.value
+            if isinstance(expr, ast.Call) and isinstance(expr.func, ast.Name) and expr.func.id == "Path":
+                parts = expr.args
+            elif isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Div):
+                parts = [expr.left, expr.right]
+            else:
+                parts = []
+            if len(parts) == 2 and all(isinstance(x, ast.Name) for x in parts) and [x.id for x in parts] == [base, rel]:
+                paths.add(stmt.targets[0].id)
+            else:
+                paths.discard(stmt.targets[0].id)
+        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+            method = stmt.value.func
+            if (isinstance(method, ast.Attribute) and method.attr in ("write_text", "write_bytes")
+                    and isinstance(method.value, ast.Name) and method.value.id in paths):
+                return True
+    return False
+
+
 def written_by(tree):
     """String constants a self-test writes or makes itself: open(x, 'w'), x.write_text(), os.makedirs(x)."""
+    helper = any(relative_writer(fn) for fn in tree.body)
     out = set()
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         name = node.func.attr if isinstance(node.func, ast.Attribute) else node.func.id if isinstance(node.func, ast.Name) else ""
         args = list(node.args)
-        if name == "open" and len(args) >= 2 and isinstance(args[1], ast.Constant) and isinstance(args[1].value, str) and set(args[1].value) & set("wax"):
+        if helper and name == "write" and isinstance(node.func, ast.Name) and len(args) >= 3:
+            targets = [args[1]]
+        elif name == "open" and len(args) >= 2 and isinstance(args[1], ast.Constant) and isinstance(args[1].value, str) and set(args[1].value) & set("wax"):
             targets = [args[0]]
         elif name in WRITE_CALLS:
             targets = args[:1] + ([node.func.value] if isinstance(node.func, ast.Attribute) else [])
         else:
             continue
         for t in targets:
+            # A generated pathlib path (base / "sub" / "e.py") may be compared
+            # against its joined relative spelling in the expected output.
+            parts = []
+            expr = t
+            while isinstance(expr, ast.BinOp) and isinstance(expr.op, ast.Div) and isinstance(expr.right, ast.Constant) and isinstance(expr.right.value, str):
+                parts.insert(0, expr.right.value)
+                expr = expr.left
+            if parts:
+                out.add("/".join(parts))
             for sub in ast.walk(t):
                 if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
                     out.add(sub.value)
@@ -294,6 +335,22 @@ def host_written(path):
     return path.rsplit("/", 1)[-1].lower() in {name.lower() for name in HOST_WRITTEN_LEAVES}
 
 
+def note_claims(text):
+    """Host status is the paragraph below the title. Quoted drafts are not publication claims."""
+    title, _, rest = text.partition("\n\n")
+    status = rest.partition("\n\n")[0]
+    if title.startswith("# ") and not rule_stops.DONE.search(text):
+        if status == "**Draft: nothing was committed under tools/**":
+            return []
+        if status == f"**{rule_stops.STATUS}**" and rule_stops.TITLE.match(title):
+            return []
+        if status == "**Blocked: host limit, a file it named was not committed**":
+            blocked = re.match(r"^# Not committed by the host: (\S+) \(", title)
+            if blocked:
+                return [p for p in claims(text) if p != blocked[1] and p.rsplit("/", 1)[-1] != blocked[1]]
+    return claims(text)
+
+
 def d22(tree, tool=None):
     """[(path, where)] claimed in the 48 hours up to the commit, not at the commit and never in history."""
     since = tree.at - WINDOW
@@ -314,7 +371,7 @@ def d22(tree, tool=None):
             sources.append((f"commit {sha[:7]}", body))
     out, seen = [], set()
     for where, text in sources:
-        for path in claims(text):
+        for path in (note_claims(text) if NOTE_NAME.match(where) else claims(text)):
             if tool and not path.startswith(f"tools/{tool}/"):
                 continue
             if path in seen or host_written(path) or tree.has(path) or tree.ever(path):
@@ -466,6 +523,25 @@ def self_test():
         if not ok:
             bad.append(f"{label}: got {got}")
 
+    example = """def write(tmp, rel, contents):
+    p = tmp / rel
+    p.write_text(contents)
+write(tmp, "sub/snap.md", data)
+(base / "sub" / "e.py").write_text("pass")
+assert found == ["sub/snap.md", "sub/e.py"]
+open("fixtures/required.txt")
+"""
+    got = self_test_names(example)
+    want("generated expected paths are not missing inputs", got == ["fixtures/required.txt"], got)
+    got = self_test_names(example.replace("tmp / rel", "tmp / 'other'"))
+    want("an unrelated write cannot hide a missing fixture", "sub/snap.md" in got, got)
+    draft = "# Report\n\n**Draft: nothing was committed under tools/**\n\nBuilt tools/t/a.py"
+    stopped = f"# Stopped on host:limit: refused\n\n**{rule_stops.STATUS}**\n\nBuilt tools/t/a.py"
+    blocked = ("# Not committed by the host: a.py (limit)\n\n**Blocked: host limit, a file it named was not committed**"
+               "\n\nBuilt tools/t/a.py and tools/t/b.py")
+    want("a stopped step or draft is not a claim", not note_claims(stopped) and not note_claims(draft), (note_claims(stopped), note_claims(draft)))
+    want("a Done note still counts", note_claims(draft + "\n**Done**") == ["tools/t/a.py"], note_claims(draft + "\n**Done**"))
+    want("a blocked file cannot excuse a second claim", note_claims(blocked) == ["tools/t/b.py"], note_claims(blocked))
     # Replay 1: hivepunk-632 at f22b7fd (15 Nov 2026), tools/run-record-lint-fixtures as it was.
     t632 = "tools/run-record-lint-fixtures"
     files = {f"{t632}/{n}": fixture("632-f22b7fd", n) for n in ("self_test.py", "rules.csv", "README.md", "run_record_lint.py")}

@@ -13,14 +13,18 @@ previous Lab key and the signature verifies over HivemindOS core agent-host-sig.
 commit changes against its first parent, sorted. A rebase that keeps the blobs keeps the signature. Make it after
 staging with
 
-    passbook run --reason "sign a bee-self-test commit" --only AUDIT_SIGNING_KEY -- node scripts/host_commit_sign.mjs
+    node scripts/host_commit_sign.mjs    # through an authorized Evidence Lab signer
+
+For the 13 unsigned changes reviewed in December 2026 only, a separate signed commit of the pinned review
+records approval after publication. It cannot cover another commit, even one with identical file contents.
 
     python3 scripts/host_commit_sig.py --self-test    # the fixtures (made with core's own code), no network
     python3 scripts/host_commit_sig.py [REV]          # main's commits since the ship time (default HEAD)
 
-Exit 0 when every such commit is signed, 1 when one is not, 2 when something could not be read.
+Exit 0 when every such commit is signed or retrospectively approved, 1 for unresolved findings, 2 when something could not be read.
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -86,29 +90,65 @@ def commit_problem(message, chs, keys):
     return None
 
 
-def check(repo, since, keys, rev="HEAD"):
-    out = []
-    log = git(repo, "log", "--first-parent", "--no-merges", f"--since={since.strftime('%Y-%m-%dT%H:%M:%SZ')}", "--format=%H%x00%cI%x00%B%x01", rev)
-    for record in log.split("\x01"):
-        record = record.strip("\n")
-        if not record:
-            continue
-        commit, when, message = record.split("\0", 2)
+REVIEW = "scripts/host_commit_reviews.json"
+REVIEW_SHA256 = "086e71a2a46ce06eb356bc22bee2988988a8f8ba51acb3e619436ae67051f112"
+
+
+def approved_history(repo, commit, chs):
+    """Called only after normal Lab trailer verification. The dedicated review can only be added once."""
+    parents = git(repo, "rev-list", "--parents", "-n", "1", commit).split()[1:]
+    if len(parents) != 1 or len(chs) != 1 or not chs[0][1]:
+        raise host_sig.Unread("expected a standalone review addition")
+    diff = git(repo, "diff-tree", "-r", "--no-commit-id", "--no-renames", "--name-status", parents[0], commit)
+    if diff != f"A\t{REVIEW}\n":
+        raise host_sig.Unread("the historical review must be the only change and cannot be replaced")
+    raw = git(repo, "cat-file", "blob", chs[0][1])
+    if hashlib.sha256(raw.encode()).hexdigest() != REVIEW_SHA256:
+        raise host_sig.Unread("unexpected historical review digest")
+    rows = json.loads(raw)["reviews"]
+    approved = {r["commit"]: r["guardedChanges"] for r in rows}
+    if len(rows) != 13 or len(approved) != 13:
+        raise host_sig.Unread("expected exactly 13 distinct historical commits")
+    return approved
+
+
+def check(repo, since, keys, rev="HEAD", reviewed=None):
+    out, approved = [], {}
+    # Newest first. Only ancestors of the signed review can use it. Include first-parent merge changes.
+    log = git(repo, "log", "--first-parent", f"--since-as-filter={since.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+              "-z", "--format=%H%x00%cI%x00%B", rev, "--", "scripts/", ".github/", "lift/")
+    fields = iter(log.split("\0")[:-1])
+    for commit, when, message in zip(fields, fields, fields, strict=True):
         if datetime.datetime.fromisoformat(when).astimezone(datetime.timezone.utc) <= since:
             continue
-        problem = commit_problem(message, changes(repo, commit), keys)
+        chs = changes(repo, commit)
+        problem = commit_problem(message, chs, keys)
+        if any(p == REVIEW for p, _ in chs):
+            if problem:
+                raise host_sig.Unread(f"unverified historical review {commit}: {problem}")
+            approved = approved_history(repo, commit, chs)
+        elif commit in approved and "Lab-Host-Sig:" not in message and dict(chs) == approved[commit]:
+            del approved[commit]
+            if reviewed is not None:
+                reviewed.append(commit)
+            continue
         if problem:
             out.append((commit, message.split("\n", 1)[0], problem))
+    if approved:
+        raise host_sig.Unread("review does not match the original 13 unsigned commits in this history")
     return out
 
 
 def live(rev):
     since = guard_ship.ship_time(GUARD)
     keys = identity_file.readme_keys()
-    found = check(ROOT, since, keys, rev)
+    reviewed = []
+    found = check(ROOT, since, keys, rev, reviewed)
+    for commit in reviewed:
+        print(f"{commit} originally unsigned, retrospectively reviewed by the Lab")
     for commit, subject, problem in found:
         print(f"{commit[:12]} {subject[:80]}: {problem}")
-    print(f"{len(found)} harness commit(s) since {since:%Y-%m-%d %H:%M}Z without a Lab signature")
+    print(f"{len(found)} harness commit(s) since {since:%Y-%m-%d %H:%M}Z without a Lab signature or verified review")
     return 1 if found else 0
 
 

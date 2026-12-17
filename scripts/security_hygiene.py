@@ -131,7 +131,11 @@ def internal_problems(name, files):
     out = []
     for path, text in sorted(files.items()):
         for n, line in enumerate(text.splitlines(), 1):
-            m = INTERNAL.search(line)
+            # A loopback example in a tool test is expected. Still scan the rest of the
+            # same line for a private host or home directory.
+            test_input = re.fullmatch(r"tools/[^/]+/(?:.*/)?(?:self_test\.py|(?:tests|fixtures|data)/.+)", path)
+            m = next((hit for hit in INTERNAL.finditer(line)
+                      if not (test_input and hit.group().startswith("localhost:"))), None)
             if m:
                 out.append(f"D: {name}/{path}:{n} carries {m.group(0)!r}")
     return out
@@ -161,7 +165,13 @@ def fetch(url, token=None, method="GET"):
         headers["Authorization"] = f"Bearer {token}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=30) as r:
-            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(1024 * 1024).decode("utf-8", "replace")
+            # Recursive Git trees can exceed 1 MiB. Never parse a prefix as a complete response.
+            tree = url.startswith("https://api.github.com/repos/") and "/git/trees/" in url
+            limit = (8 if tree else 1) * 1024 * 1024
+            data = r.read(limit + 1)
+            if len(data) > limit:
+                return None, {}, ""
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, data.decode("utf-8", "replace")
     except urllib.error.HTTPError as error:
         return error.code, {k.lower(): v for k, v in error.headers.items()}, ""
     except (OSError, ValueError):
@@ -234,6 +244,12 @@ def self_test():
         ("D bad: 632's 17 Nov work note", len(internal_problems("hivepunk-632", {"work/2026-11-17-0944.md":
             '  "https://hivemindos-media-studio-gateway.internal/v1/outputs/mgen_849bcdc9-d67b-472f-be58-1341cb9f7714/0"\n'})), 1),
         ("D bad: a home path and a localhost port", len(internal_problems("x", {"a.md": "see /Users/someone/proj\n", "b.md": "http://localhost:8787/x\n"})), 2),
+        ("D good: loopback examples in tool tests", len(internal_problems("x", {
+            "tools/t/" + f: "localhost:3000" for f in ["app/self_test.py", "data/example.csv", "tests/x.py", "fixtures/x.md"]})), 0),
+        ("D bad: ordinary app and non-tool examples", len(internal_problems("x", {
+            "tools/t/app/index.html": "localhost:3000", "data/x": "localhost:8080"})), 2),
+        ("D bad: example followed by a private path or host", len(internal_problems("x", {
+            "tools/t/self_test.py": "localhost:3000 private.internal/a", "tools/t/tests/x": "localhost:80 /home/person/a"})), 2),
         ("D good: the public result link", len(internal_problems("x", {"a.md": "https://hivemindos.app/agents/hivepunkz/632\nan internal note\n"})), 0),
     ]
     bad = [f"{name}: {got} problems, want {want}" for name, got, want in cases if got != want]

@@ -22,9 +22,11 @@ own CI. This reads the other side, keyless and read-only, on Base:
 The published list is served from the website's next publish after 30 Nov 2026 (row 177); until then it reads as
 "not read" (exit 1), which shadow.json keeps report-only until its decide-by date. Sends nothing, signs nothing.
 Python 3.9+ standard library only."""
+import functools
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -64,11 +66,22 @@ def word(value):
 
 def rpc_caller(url):
     """eth_call on `url` at the latest block: (to, data) -> hex result, or raises."""
+    @functools.lru_cache(maxsize=256)  # one scan only, successful reads only
     def call(to, data):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": to, "data": data}, "latest"]}).encode()
         req = urllib.request.Request(url, data=body, headers={"content-type": "application/json", "user-agent": "bee-self-test-launch-quotes"})
-        with urllib.request.urlopen(req, timeout=20) as answer:
-            out = json.load(answer)
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=20) as answer:
+                    out = json.load(answer)
+                break
+            except urllib.error.HTTPError as error:
+                if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+            except (TimeoutError, urllib.error.URLError):
+                if attempt == 2:
+                    raise
+            time.sleep(2 ** attempt)
         if "error" in out or not isinstance(out.get("result"), str):
             raise ValueError(str(out.get("error"))[:120])
         return out["result"]
@@ -193,6 +206,19 @@ def self_test():
         n[0] += 1
         if not cond:
             bad.append(what)
+    import io
+    from unittest.mock import patch
+    transient = urllib.error.HTTPError("https://rpc.invalid", 429, "busy", {}, None)
+    with patch("time.sleep"), patch("urllib.request.urlopen", side_effect=[
+            transient, io.BytesIO(b'{"result":"0x01"}'), transient, transient, transient]) as read:
+        call = rpc_caller("https://rpc.invalid")
+        ok(call("a", "b") == call("a", "b") == "0x01" and read.call_count == 2, "retry and reuse within scan")
+        try:
+            call("a", "c")
+        except urllib.error.HTTPError:
+            ok(read.call_count == 5, "bounded retries on repeated 429")
+        else:
+            ok(False, "persistent read error must fail")
     weth, hive, stock = "0x4200000000000000000000000000000000000006", "0xa382c83e2a3b79368f372c2eb9b6925ffaf45ba3", "0xb20000000000000000000078ee7ce2fe4908108c"
     all_ok = set(ACCOUNTS.values())
     published = lambda *qs: {"kind": LIST_KIND, "factory": FACTORY, "quotes": [{"address": a, "symbol": s, "kind": k} for a, s, k in qs], "stockPairs": {"eligibility": ELIGIBILITY}}
