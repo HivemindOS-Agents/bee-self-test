@@ -1,0 +1,28 @@
+{
+ "app": "1071-duration-rows",
+ "app_hash": "d81bb81c6dc59196e458d145a398fc7de7d8da23a52877ccc6a71d4b8031660a",
+ "at": "2026-12-17T13:50:14Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "60f0bea61cd1e45d47e5597d6da419b37d55f4e4",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "input,total_seconds,days,hours,minutes,seconds,status,error\nPT1H30M,5400,0,1,30,0,ok,\nP1DT2H,93600,1,2,0,0,ok,\nPT45S,45,0,0,0,45,ok,\nP2W,1209600,14,0,0,0,ok,\nPT1.5S,1.5,0,0,0,1.5,ok,\nbogus,,,,,,bad,invalid duration: bogus\n",
+   "out_sha256": "337b057c3b86fc7c02db6f3b6a54cc9d9fe5670dcab02464840ed6252ed58643",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 403,
+   "url": "https://www.npmjs.com/package/iso8601-duration"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 106,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50068064093",
+ "v": 1
+}
