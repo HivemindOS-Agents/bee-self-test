@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "whitespace-count-rows",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "3fb2d8be0916925834fa09d79807830163080a80",
+  "tree": "08a8aea39f48bd5ba0bbbe54011cda54b01e3cf3",
+  "check_sha256": "0a7c4d8578e3c83ccbf551af6772b8a782e2cb7295b392e254d93287227ef7a7",
+  "at": "2026-12-17T12:08:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50049305346",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/whitespace-count-rows/self_test.py\", line 30, in <module>\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/whitespace-count-rows/self_test.py\", line 15, in main\n    assert whitespace_counts(\"abc123 !?\\u00a0\")[\"summary\"][\"total_whitespace\"]==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "3fb2d8be0916925834fa09d79807830163080a80",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50049305346",
+    "tested_sha": "3fb2d8be0916925834fa09d79807830163080a80",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "0a7c4d8578e3c83ccbf551af6772b8a782e2cb7295b392e254d93287227ef7a7",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
