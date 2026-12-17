@@ -11,7 +11,7 @@ rescores of 547's fixprotocol-modifyliquidities-nonreentrant (bundles 73c79e7 an
 check fails.
 
     python3 scripts/rescore_writeback.py --self-test                   # the fixtures only, no network
-    python3 scripts/rescore_writeback.py RESCORES_DIR CLONE...         # CLONE: a clone of hivepunk-<n> with proofs/
+    python3 scripts/rescore_writeback.py [--refresh-main] RESCORES_DIR CLONE...         # CLONE: a clone of hivepunk-<n> with proofs/
 
 Live, every rescore record older than the grace (2 hours: the write-back runs after the record, about an hour behind
 it on 18 Nov, HB-016) must be in its bundle: `peer.run` is the record's run, `peer.agent` its peer and `repro` and
@@ -24,6 +24,7 @@ import datetime
 import glob
 import json
 import os
+import subprocess
 import sys
 
 GRACE = datetime.timedelta(hours=2)
@@ -48,7 +49,31 @@ def write_back(bundles, records):
     return out
 
 
-def problems(records, bundles, now=None, grace=GRACE):
+def main_snapshot():
+    """Fetch one descendant of the workflow checkout on demand. Read only data blobs from it."""
+    tip = None
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=HERE, timeout=60, text=True).strip()
+
+    def read(record):
+        nonlocal tip
+        if tip is None:
+            git("fetch", "--no-tags", "origin", "refs/heads/main")
+            tip = git("rev-parse", "FETCH_HEAD")
+            git("merge-base", "--is-ancestor", "HEAD", tip)
+            print(f"checking newer proof runs against rescores at {tip}", file=sys.stderr)
+        repo, bundle = record["repo"], record["bundle"]
+        return json.loads(git("show", f"{tip}:rescores/{repo}/{bundle}.json"))
+    return read
+
+
+def matches(record, peer, bundle):
+    return (peer.get("run") == record["run"] and str(peer.get("agent")) == str(record["peer"])
+            and peer.get("result") == bundle.get("repro") == record["result"])
+
+
+def problems(records, bundles, now=None, grace=GRACE, refresh=None):
     """What is not written back. records: rescore records; bundles: {bundle id: bundle}."""
     out = []
     for r in sorted(records, key=lambda r: r["bundle"]):
@@ -60,9 +85,17 @@ def problems(records, bundles, now=None, grace=GRACE):
             continue
         peer = b.get("peer") if isinstance(b.get("peer"), dict) else {}
         if peer.get("run") != r["run"]:
+            # A new peer run may have replaced the checkout's record while the
+            # workflow collected proofs. Never restart grace for a due mismatch.
+            if refresh and peer.get("run") and peer.get("at") and when(peer["at"]) > when(r["at"]):
+                latest = refresh(r)
+                if (latest["repo"] == r["repo"] and latest["bundle"] == r["bundle"]
+                        and latest["at"] == peer["at"] and matches(latest, peer, b)):
+                    print(f"{r['repo']} {r['bundle']}: verified newer write-back at {latest['at']}", file=sys.stderr)
+                    continue
             said = f"names run {peer.get('run')}" if peer else "has no peer"
             out.append(f"{r['repo']} {r['bundle']}: rescored by #{r['peer']} at {r['at']} ({r['result']}), and its bundle {said}")
-        elif str(peer.get("agent")) != str(r["peer"]) or peer.get("result") != r["result"] or b.get("repro") != r["result"]:
+        elif not matches(r, peer, b):
             out.append(f"{r['repo']} {r['bundle']}: its bundle's peer or repro differs from the rescore record")
     return out
 
@@ -119,7 +152,24 @@ def self_test():
         bad.append("a write-back keyed on the tool fails the check")
     if problems(records, {}, now=when("2026-11-22T06:50:00Z")) != [f"hivepunk-547 {records[0]['bundle']}: its bundle is not in the repository"]:
         bad.append("inside the grace a rescore is not yet due; past it a missing bundle is named")
-    total = 6
+    # The proof clone can postdate the workflow checkout. A due mismatch needs
+    # exact corroboration, even when its replacement would normally have grace.
+    old = records[0]
+    new = dict(old, peer="789", at="2026-11-23T04:44:23Z", run=old["run"] + "1")
+    updated = write_back(good, [new])
+    for label, replacement, expect in [
+        ("new peer and matching main record", new, True),
+        ("stale main", old, False),
+        ("other bundle", dict(new, bundle=new["bundle"] + "-other"), False),
+        ("other repo", dict(new, repo="hivepunk-123"), False),
+        ("other peer", dict(new, peer="777"), False),
+        ("other timestamp", dict(new, at="2026-11-23T04:45:23Z"), False),
+        ("other run", dict(new, run=old["run"]), False),
+        ("other result", dict(new, result="FAILED"), False),
+    ]:
+        if (not problems([old], updated, now=when(new["at"]), refresh=lambda _: replacement)) != expect:
+            bad.append(label)
+    total = 14
     for line in bad:
         print("FAIL:", line)
     print(f"rescore write-back self-test: {total - len(bad)} of {total} passed")
@@ -129,6 +179,10 @@ def self_test():
 def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
+    refresh = None
+    if argv[:1] == ["--refresh-main"]:
+        refresh = main_snapshot()
+        argv = argv[1:]
     if len(argv) < 2:
         print(__doc__)
         return 2
@@ -145,7 +199,11 @@ def main(argv):
     if not records:
         print(f"STOP empty_security_setting: {folder}: no rescore record for {', '.join(repos)}", file=sys.stderr)
         return 2
-    found = problems(records, bundles, now=datetime.datetime.now(UTC))
+    try:
+        found = problems(records, bundles, now=datetime.datetime.now(UTC), refresh=refresh)
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError) as error:
+        print(f"STOP unreadable rescore comparison: {error}", file=sys.stderr)
+        return 2
     print(json.dumps({"rescores": len(records), "bundles": len(bundles), "notWrittenBack": found}, indent=2))
     print(f"rescore write-back: {len(found)} of {len(records)} rescores not in their bundle", file=sys.stderr)
     return 1 if found else 0

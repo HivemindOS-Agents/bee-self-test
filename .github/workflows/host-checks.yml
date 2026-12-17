@@ -384,7 +384,7 @@ jobs:
           python3 scripts/live_gate.py run "HB-058 first_pass_replay" -- python3 scripts/first_pass_replay.py "$RUNNER_TEMP"/repos/hivepunk-*
       - name: Live, B-13r every rescore recorded here is written back into its bundle, keyed on the bundle id (report-only until its decide-by date)
         run: |
-          python3 scripts/live_gate.py run "B-13r rescore write-back" -- python3 scripts/rescore_writeback.py rescores "$RUNNER_TEMP"/repos/hivepunk-*
+          python3 scripts/live_gate.py run "B-13r rescore write-back" -- python3 scripts/rescore_writeback.py --refresh-main rescores "$RUNNER_TEMP"/repos/hivepunk-*
       - name: Live, HB-065 repair receipts, escalation receivers and where failures went (a STOP fails the run; receipt problems judged over 7 days; report-only until its extended decide-by date in shadow.json)
         run: |
           mkdir -p "$RUNNER_TEMP/receipts"
