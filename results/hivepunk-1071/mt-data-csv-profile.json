@@ -3,15 +3,15 @@
   "tool": "mt-data-csv-profile",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "fa10d068b7e68753b9504644fbd48570baa87ca3",
-  "tree": "378928daba5c397538b22e8b241b0c02c02ee493",
+  "sha": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
+  "tree": "f7fb283054f0e8295cbc4b6b550e97b349bc2322",
   "check_sha256": "8f82467ed51b939edf38dc8a52a3d690c0ce099d6ab8bd500190b2564c0a1099",
-  "at": "2026-12-17T00:21:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49940523829",
-  "tail": "Traceback (most recent call last):\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 29, in main\n    expect_bad(bad)\n    ~~~~~~~~~~^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 14, in expect_bad\n    raise AssertionError(\"expected bad for %r\"%(v,))\nAssertionError: expected bad for ',\\n1,2\\n'",
+  "at": "2026-12-17T00:55:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49945829592",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 45, in <module>\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 38, in main\n    p=cli(\"-\",inp=SAMPLE); assert p.returncode==0 and \"rows\" not in p.stdout.splitlines()[0]\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
   "gates": {
     "v": 1,
-    "commit": "fa10d068b7e68753b9504644fbd48570baa87ca3",
+    "commit": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49940523829",
-    "tested_sha": "fa10d068b7e68753b9504644fbd48570baa87ca3",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49945829592",
+    "tested_sha": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
     "check_from": "none",
     "base_sha": "6852d5a7700cab3a88bcb0e02f705c052ba00520",
     "check_sha256": "8f82467ed51b939edf38dc8a52a3d690c0ce099d6ab8bd500190b2564c0a1099",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-17T00:37:24Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
