@@ -8,8 +8,8 @@
   "scorerCommit": "3528483af4fd62536f9077bf7a8a89a4e226309f",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-09T23:19:32Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48429301592",
+  "at": "2026-12-17T09:11:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50017701719",
   "set_sha256": "73e1d1e385a17ad5cbc2d52b1aea7aad1ef9d57ac17b3415f136c271e60bade0",
   "sealed_at": "2026-11-21T10:48:37Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 3528483af4fd: tools/fixprotocol-modifyliquidities-nonreentrant/self_test.py (sha256 73e1d1e385a1) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-09T23:19:23.595Z",
+  "condition_at": "2026-12-17T09:11:09.954Z",
   "commit": "3528483af4fd62536f9077bf7a8a89a4e226309f",
   "runs": [
     {
       "n": 1,
       "commit": "3528483af4fd62536f9077bf7a8a89a4e226309f",
-      "sandbox": "github-actions:48429301592:1:test",
+      "sandbox": "github-actions:50017701719:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-09T23:19:24.435Z",
+      "started_at": "2026-12-17T09:11:10.327Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "failed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "3528483af4fd62536f9077bf7a8a89a4e226309f",
-      "sandbox": "github-actions:48429301592:1:test",
+      "sandbox": "github-actions:50017701719:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-09T23:19:24.450Z",
+      "started_at": "2026-12-17T09:11:10.341Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "failed, no count line"
