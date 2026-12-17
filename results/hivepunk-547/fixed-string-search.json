@@ -3,15 +3,15 @@
   "tool": "fixed-string-search",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "78e7e28dce95f8081dd1e699cc70d53c79a8a2a0",
-  "tree": "6550ca7ef8c92a2984bff7fea836589a2cda1fc0",
+  "sha": "651a29a6bc476042be876ae73878b9341571990a",
+  "tree": "f99a7dcc26bab3e78795d03fd90f8448d80f92aa",
   "check_sha256": "fe7b9dbf58fae8f50b4d4ccf0398627bebeae70a65af898a3f51f64d0545bf15",
-  "at": "2026-12-17T17:35:37Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50115492273",
-  "tail": "FAIL: exception AttributeError(\"module 'fixed_string_search' has no attribute 'build_index'\")\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
+  "at": "2026-12-17T18:11:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50122750086",
+  "tail": "FAIL: exception AttributeError(\"module 'fixed_string_search' has no attribute 'search_text'\")\nnetwork: blocked (socket.connect raises)\nself-test: FAILED",
   "gates": {
     "v": 1,
-    "commit": "78e7e28dce95f8081dd1e699cc70d53c79a8a2a0",
+    "commit": "651a29a6bc476042be876ae73878b9341571990a",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50115492273",
-    "tested_sha": "78e7e28dce95f8081dd1e699cc70d53c79a8a2a0",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50122750086",
+    "tested_sha": "651a29a6bc476042be876ae73878b9341571990a",
     "check_from": "none",
     "base_sha": "874b6803dee16f32161376a5ecef92cfd591b978",
     "check_sha256": "fe7b9dbf58fae8f50b4d4ccf0398627bebeae70a65af898a3f51f64d0545bf15",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-17T17:52:10Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
