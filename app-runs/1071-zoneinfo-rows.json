@@ -1,0 +1,28 @@
+{
+ "app": "1071-zoneinfo-rows",
+ "app_hash": "4bc792d586a1e386ab808e24bf441af053334df63615d1a6c31eb92041891810",
+ "at": "2026-12-17T16:49:48Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "df74d12474d90d7fea1ee646c374b4d8a1572d77",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\n  \"count\": 1,\n  \"zones\": [\n    {\n      \"components\": 1,\n      \"is_utc\": true,\n      \"region\": \"\",\n      \"zone\": \"UTC\"\n    }\n  ]\n}\n",
+   "out_sha256": "402433e46deb6b6595b41940555abdd6ac0e14b04ea265d98652a904d6c5cd4f",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://docs.python.org/3/library/zoneinfo.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 544,
+ "reviewer_owner": "0x489e1e7dae2bd5030f98669c380f45ae2586e8fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50105757576",
+ "v": 1
+}
