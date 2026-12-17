@@ -1,0 +1,28 @@
+{
+ "app": "547-bom-lint",
+ "app_hash": "e900ae7bf4091557d9eb98e812c475f2be9107031fa0feff7fcba7554ce0507a",
+ "at": "2026-12-17T19:52:00Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "84489c9cc80a5fe37f59f2365a21823ad70a0179",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "OK: sample_data.txt (0 findings)\n",
+   "out_sha256": "9f5bcd35e2bc0fd4f9f7422c18935ba78fd765bf4df9d974ee5fa1b9eb4b3a8a",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/tools/blank-run-lint/blank_run.py"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 21,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50142920064",
+ "v": 1
+}
