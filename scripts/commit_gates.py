@@ -382,18 +382,15 @@ def d22(tree, tool=None):
 
 
 # ------------------------------------------------------------------------------- rule 3: "fixed" before the runner passed
-FIXED = re.compile(r"\bfixed\b", re.I)
-NOT_FIXED = re.compile(r"\b(?:not|never|n't|isn't|wasn't|nothing)\s+(?:been\s+|yet\s+|really\s+)?fixed\b", re.I)
+# The host's beeRepoNoteTried uses the same token boundaries. Match denials individually,
+# so "not fixed" never masks a separate assertion. A slash or an identifier joined by
+# a dot or hyphen makes this part of a name, including #547's fixed-string-search.
+FIXED = re.compile(r"\b(?:not|never|n't|isn't|wasn't|nothing)[^\S\n]+(?:(?:been|yet|really)[^\S\n]+)?fixed\b|(?<![\w/])(?<!\w[.-])(fixed)(?![\w/]|[.-]\w)", re.I)
 
 
 def says_fixed(text):
-    """Whether a message or note claims a fix: "fixed" in a sentence that does not say it was not fixed."""
-    for m in FIXED.finditer(text or ""):
-        start = max(text.rfind(". ", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
-        end = text.find(". ", m.end())
-        if not NOT_FIXED.search(text[start:end if end > 0 else None]):
-            return True
-    return False
+    """A standalone claim, excluding literal names and the specific fix being denied."""
+    return any(m.group(1) for m in FIXED.finditer(text or ""))
 
 
 def fixed_claims(tree, hours=48):
@@ -651,6 +648,15 @@ open("fixtures/required.txt")
     want("rule 3: 'tried' is no claim", not says_fixed("Tried the two fetcher failures (URL address extraction); the runner decides."), "a claim")
     want("rule 3: 'not fixed' is no claim", not says_fixed("The address parse is not fixed yet. It tries again next."), "a claim")
     want("rule 3: 'fixed' in a later sentence after a 'not fixed' one is a claim", says_fixed("The parse is not fixed. Fixed the URL check."), "no claim")
+    # #547, 17 Dec: the literal name and the Step folder/file trailers are evidence of a destination.
+    path = "tools/fixed-string-search/fixed_string_search.py"
+    subject = "fixed-string-search: fixed_string_search.py\n\nStep folder: tools/fixed-string-search/\nStep file: " + path
+    want("rule 3: literal tool and file names are not assertions", not says_fixed(subject), subject)
+    for literal in ("fixed.py", "tools/x/a.fixed.md", "progress/fixed-string-search.md", "https://example.org/" + path):
+        want("rule 3: literal " + literal, not says_fixed(literal), literal)
+    for statement in ("Fixed.", "FIXED!", "It is fixed, finally", "fixed: tests", "Fixed - rerun needed",
+                      "Fixed " + path, "Fixed one but not fixed elsewhere", "Not fixed here, fixed there", "Fixed one\nNot fixed two"):
+        want("rule 3: an actual claim still counts", says_fixed(statement + "\n" + subject), statement)
     for line in bad:
         print("FAIL:", line)
     print(f"commit gates self-test: {cases - len(bad)} of {cases} passed")
