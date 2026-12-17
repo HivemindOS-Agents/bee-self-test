@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "manifest-audit-864",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "127a3c52649178e7f329f8c189ab166e4c70c3b3",
+  "tree": "669e19d14b460a6985ccbced7a1c1a0f16bbad4e",
+  "check_sha256": "16b4b154d6249c3db2c693ba694be7107e6b3d4cc6af530c78f43e9ef4bc2119",
+  "at": "2026-12-17T03:39:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49969335823",
+  "tail": "FAIL drift: readme sha256 drift: manifest=9ae43f2c522e8fa2e651fb4772d753882d9a8babe05961e405e7fe1fc5273cb9 actual=8ff88919a6004572b4249e0f72b28ed9945e61bdd0e2e7d79ddb9c5b1248674f\nFAIL validation: target_repo mismatch: 'example/other'\nFAIL validation: count mismatch checklist_rows: manifest=14 actual=15\nFAIL missing: missing csv: /tmp/tmpbe5hj_v5/nope.csv\nPASS missing manifest exit2\nFAIL missing: unreadable manifest: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\nPASS unreadable manifest exit2\nFAIL validation: no FACT row referencing 5799\nPASS no 5799 FACT exit1\n--- 0 failure(s) ---\nNOTE fixtures only; no network call, upload, token use, and nothing published\nNOTE live HF URL and upstream herdr 5799 contents not confirmed here (untested/unverified)",
+  "gates": {
+    "v": 1,
+    "commit": "127a3c52649178e7f329f8c189ab166e4c70c3b3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49969335823",
+    "tested_sha": "127a3c52649178e7f329f8c189ab166e4c70c3b3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "16b4b154d6249c3db2c693ba694be7107e6b3d4cc6af530c78f43e9ef4bc2119",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
