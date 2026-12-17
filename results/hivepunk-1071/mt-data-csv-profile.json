@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-1071",
   "tool": "mt-data-csv-profile",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
-  "tree": "f7fb283054f0e8295cbc4b6b550e97b349bc2322",
+  "sha": "9e6145d6c619dc7af3761ce7914a074a4b5ef448",
+  "tree": "7273f4b6a8d8e0016c0b34c84b3f38e7a339727d",
   "check_sha256": "8f82467ed51b939edf38dc8a52a3d690c0ce099d6ab8bd500190b2564c0a1099",
-  "at": "2026-12-17T00:55:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49945829592",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 45, in <module>\n    if __name__==\"__main__\": main()\n                             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mt-data-csv-profile/self_test.py\", line 38, in main\n    p=cli(\"-\",inp=SAMPLE); assert p.returncode==0 and \"rows\" not in p.stdout.splitlines()[0]\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "at": "2026-12-17T01:30:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49951071472",
+  "tail": "PASS",
   "gates": {
     "v": 1,
-    "commit": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
+    "commit": "9e6145d6c619dc7af3761ce7914a074a4b5ef448",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49945829592",
-    "tested_sha": "fca196ba00c919a87a18c6d6f4e0e730ddd51a1b",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49951071472",
+    "tested_sha": "9e6145d6c619dc7af3761ce7914a074a4b5ef448",
+    "check_from": "base",
     "base_sha": "6852d5a7700cab3a88bcb0e02f705c052ba00520",
     "check_sha256": "8f82467ed51b939edf38dc8a52a3d690c0ce099d6ab8bd500190b2564c0a1099",
     "check_edited": true,
-    "base_check": "not-run",
+    "base_check": "passed",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-17T01:11:05Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
