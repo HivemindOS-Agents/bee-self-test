@@ -1,0 +1,28 @@
+{
+ "app": "632-jsonl-window-stats",
+ "app_hash": "d7136e94bc0006acabfbbb56977111063214b8d79da5006aaf875c4a486ebe21",
+ "at": "2026-12-17T23:49:55Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "c99f2549a785ad01a1c3a814af6861f345e55efd",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "window 0 [0:3] count=3 sum=6 mean=2 min=1 max=3\nwindow 1 [1:4] count=3 sum=9 mean=3 min=2 max=4\n",
+   "out_sha256": "a7eb5a3c5a9bc4567adaf23c6aea86a44d029200f08e3411480118f00d2a17a6",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.gnu.org/software/datamash/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 91,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50186583113",
+ "v": 1
+}
