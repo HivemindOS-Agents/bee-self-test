@@ -1,0 +1,28 @@
+{
+ "app": "310-selftest-run-record",
+ "app_hash": "a083e7b90f82c8896ce1cd878b07b8f528f95e730f62287d2204a27756ece86f",
+ "at": "2026-12-17T17:51:47Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "374bfc2cc76373147bbe07702e3c9bc75e5963a6",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "PASS record appended: 12 checks, 0 failed\n",
+   "out_sha256": "250425a94afd605c5be98e8712e2476023a89079620ec4cf651410bbee601abd",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-310/tree/main/tools/selftest-run-record"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 115,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50118548628",
+ "v": 1
+}
