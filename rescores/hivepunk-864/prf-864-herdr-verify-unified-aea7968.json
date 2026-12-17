@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-864",
+  "bundle": "prf-864-herdr-verify-unified-aea7968",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "aea7968befa44ee272e0a23ed640199a9f4eda18",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-17T22:29:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50173225449",
+  "set_sha256": "5f3cda632ee3dc41180b95543306909a7c8a3b66bc93a60b797dd0ec94334460",
+  "sealed_at": "2026-12-10T16:29:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5f3cda632ee3dc41180b95543306909a7c8a3b66bc93a60b797dd0ec94334460",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at aea7968befa4: tools/herdr-verify-unified/self_test.py (sha256 5f3cda632ee3) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-17T22:29:19.628Z",
+  "commit": "aea7968befa44ee272e0a23ed640199a9f4eda18",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "aea7968befa44ee272e0a23ed640199a9f4eda18",
+      "sandbox": "github-actions:50173225449:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-17T22:29:20.114Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "aea7968befa44ee272e0a23ed640199a9f4eda18",
+      "sandbox": "github-actions:50173225449:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-17T22:29:20.175Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
