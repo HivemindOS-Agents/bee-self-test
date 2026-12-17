@@ -345,7 +345,7 @@ def note_claims(text):
         if status == f"**{rule_stops.STATUS}**" and rule_stops.TITLE.match(title):
             return []
         if status == "**Blocked: host limit, a file it named was not committed**":
-            blocked = re.match(r"^# Not committed by the host: (\S+) \(", title)
+            blocked = re.match(r"^# (?:Draft in its note only, no file changed or run: )?Not committed by the host: (\S+) \(", title)
             if blocked:
                 return [p for p in claims(text) if p != blocked[1] and p.rsplit("/", 1)[-1] != blocked[1]]
     return claims(text)
@@ -542,6 +542,11 @@ open("fixtures/required.txt")
     want("a stopped step or draft is not a claim", not note_claims(stopped) and not note_claims(draft), (note_claims(stopped), note_claims(draft)))
     want("a Done note still counts", note_claims(draft + "\n**Done**") == ["tools/t/a.py"], note_claims(draft + "\n**Done**"))
     want("a blocked file cannot excuse a second claim", note_claims(blocked) == ["tools/t/b.py"], note_claims(blocked))
+    prefixed = blocked.replace("# ", "# Draft in its note only, no file changed or run: ", 1)
+    want("632 note-only heading still excludes only the named blocked file",
+         note_claims(prefixed) == ["tools/t/b.py"], note_claims(prefixed))
+    want("a Done record still counts both files", note_claims(prefixed + "\n**Done**") == claims(prefixed),
+         note_claims(prefixed + "\n**Done**"))
     # Replay 1: hivepunk-632 at f22b7fd (15 Nov 2026), tools/run-record-lint-fixtures as it was.
     t632 = "tools/run-record-lint-fixtures"
     files = {f"{t632}/{n}": fixture("632-f22b7fd", n) for n in ("self_test.py", "rules.csv", "README.md", "run_record_lint.py")}
