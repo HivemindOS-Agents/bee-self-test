@@ -1,0 +1,28 @@
+{
+ "app": "547-artifact-link-lint",
+ "app_hash": "5fbc88f32c225556c28ebc53cc073021d9bf97170fb78231c3059d43a3e49a52",
+ "at": "2026-12-17T19:51:58Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "84489c9cc80a5fe37f59f2365a21823ad70a0179",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "a.md:1 ok b.txt ok\na.md:1 missing no.md miss\na.md:1 external https://example.com/x ext\na.md:1 anchor #top anch\na.md:1 external mailto:a@b.c mail\na.md:2 ok pic.png img\na.md:2 ok sub dir\na.md:2 ok b.txt#s frag\na.md:2 ok b.txt?v=1 q\na.md:2 missing ../too-far.md up\nsub/c.md:1 ok ../b.txt back\nsub/c.md:1 ok c.md self\n",
+   "out_sha256": "12e6136b9a3a2dd5c5e55d08fa840523b1f5c3a2913063add0370b97c4936d08",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/tcort/markdown-link-check"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 115,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50142917067",
+ "v": 1
+}
