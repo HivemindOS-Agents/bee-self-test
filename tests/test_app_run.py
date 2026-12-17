@@ -17,6 +17,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -46,6 +47,23 @@ MANIFEST = json.dumps({"v": 1, "kind": "hive.agent-app.v1", "slug": "card-check"
 
 
 class RunOut(unittest.TestCase):
+    def test_cold_start_can_take_longer_than_a_page_but_a_stall_still_fails(self):
+        folder = app_folder({"agent-app.json": MANIFEST, "index.html": "<!doctype html>"})
+        self.addCleanup(shutil.rmtree, folder)
+
+        def slow(method, params=None, session=None, timeout=app_run.LOAD_SECONDS):
+            if timeout < 25:
+                raise TimeoutError(method)
+            return {"product": "Chrome/test"}
+
+        with mock.patch.object(app_run, "Chrome") as chrome:
+            chrome.return_value.send.side_effect = slow
+            record = app_run.run(folder, "chrome", read_prior_art=False)
+            self.assertEqual(record["browser"], "Chrome/test")
+            self.assertEqual(record["result"], "failed")
+            self.assertIn("Target.createTarget", record["why"])
+            chrome.return_value.close.assert_called_once()
+
     def test_the_shared_cases(self):
         for text, out in RUN_OUT_CASES:
             self.assertEqual(app_run.run_out(text), out, repr(text))

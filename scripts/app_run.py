@@ -54,6 +54,7 @@ MANIFEST_LEGACY = "app.json"
 OUT_MAX = 200_000          # core AGENT_APP_RUN_OUT_MAX: one fixture's output at most, in characters
 FIXTURES_MAX = 20          # core AGENT_APP_LIMITS.fixturesMax
 PRIOR_ART_MAX = 3          # core AGENT_APP_LIMITS.priorArtMax
+STARTUP_SECONDS = 45  # Allow a cold browser to open its pipe before any page runs.
 LOAD_SECONDS = 15
 RUN_SECONDS = 10
 FIXTURE = re.compile(r"fixtures/[a-z0-9][a-z0-9._-]{0,59}")
@@ -347,7 +348,7 @@ def run(folder, chrome_binary, read_prior_art=True):
     chrome = None
     try:
         chrome = Chrome(chrome_binary, page_files(files))
-        record["browser"] = str(chrome.send("Browser.getVersion").get("product", ""))[:120]
+        record["browser"] = str(chrome.send("Browser.getVersion", timeout=STARTUP_SECONDS).get("product", ""))[:120]
         target = chrome.send("Target.createTarget", {"url": "about:blank"})["targetId"]
         session = chrome.send("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
         chrome.send("Page.enable", {}, session)
