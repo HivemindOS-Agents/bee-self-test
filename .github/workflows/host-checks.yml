@@ -15,7 +15,7 @@
 #                                  exists to fake device attestation (547's TEESimulator#329 is its fixture)
 #   scripts/health_hb062.py        HB-062: a topic-filter refusal is a policy skip and does not hold health
 #   scripts/health_lessons.py      B-05r1: a health log line never reads ok beside 3+ LESSONS.md failures in 24 h
-#   scripts/opportunities_two_authors.py  B-38r1: each funded agent has a pickable item 2+ outside authors asked for;
+#   scripts/opportunities_two_authors.py  B-38r1 fixtures only. The live demand report was retired on 17 Dec.
 #                                  B-38r: an author whose ask came after the item's Status date, or a Hive account, never counts
 #   scripts/shadow_decide.py       the decide-by verdict for a shadow check from its last N runs (ENFORCE only when all
 #                                  exit 0; EXTEND once by at most 14 days; then DECIDE BY HAND); --record writes shadow.json
@@ -52,9 +52,9 @@
 #                                  "held" recheck with a later episode or reopen in its window (guard 342), a RELEASED
 #                                  repair with no receipt after one health write (H3, guard 346); relabels, reopens and
 #                                  recheck corrections are read as their own kinds
-#   scripts/repair_heal.py         Guards 415, 416, 418 to 422 (1 Dec 2026 update, section 103, rows 189 to 196): the launch
+#   scripts/repair_heal.py         Guards 415, 416, 418 to 420 and 422 (1 Dec 2026 update, section 103, rows 189 to 196): the launch
 #                                  health gate on the host's real-risk rule, named tools/ folders as build repairs, the cause
-#                                  table, test-edit re-queues, repair-first, and the age line and weekly note; guard 454
+#                                  table, test-edit re-queues, and the age line and weekly note; guard 454
 #                                  (row 220): a close after its ship time is a later same-play passing judge, a policy
 #                                  skip with a compared list, or the base-commit check, and its id or sha resolves
 #   scripts/repair_rules.py        Guards 329, 334, 340, 341, 342, 344 and 345 (30 Nov 2026 update, sections 84.1 and 84.4,
@@ -169,8 +169,7 @@
 #                                  progress/<tool>.md (195), a commit holding only a progress file (196, --judge-days 7),
 #                                  an open file stalled past the host's flag time with no Flagged receipt, an open file
 #                                  the reader cannot parse, or a sibling folder made while a file was open (197,
-#                                  enforced). 195 and 196 are report-only until 2026-12-07: on 30 Nov both were red for
-#                                  host-side reasons (tests/test_progress_log.py)
+#                                  --guard 197). Guard 196 is enforced, including host-written commits.
 #   scripts/paused_commits.py      Guard 127 (24 Nov update, row 38; 1 Dec 2026): while an agent's health file says
 #                                  "paused: needs funding", no commit to its repository since the pause began touches a
 #                                  path outside the health class (watchdog/, repairs/, launch/LAUNCH-READINESS.json,
@@ -184,8 +183,7 @@
 #                                  with a tools index naming every tools/<name>/, has the ratio fields in bee-scouts'
 #                                  health/<n>.json, and gives a tool first committed after 27 Nov a self_test.py or a
 #                                  SELF_TEST_WAIVER.md. repo_layout.json is the second copy of the host's core
-#                                  agent-repo-layout.ts. Funded agents report-only until 2026-12-07; paused agents,
-#                                  agent-* repositories and older tools report-level until 2026-12-14
+#                                  agent-repo-layout.ts. Only the funded-agent scope blocks.
 #                                  (tests/test_repo_layout.py)
 #   scripts/records.py             The 4 Dec 2026 leftover rows, "Records, self-healing and checks": B-unfunded-records (each
 #                                  funded agent's record set, receipts with outcomes, one publishing account an agent),
@@ -376,9 +374,6 @@ jobs:
       - name: Live, B-05r1 a health log line never reads ok beside 3 or more LESSONS.md failures in the 24 hours before it (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "B-05r1 health_lessons" -- python3 scripts/health_lessons.py
-      - name: Live, B-38r1 each funded agent has a pickable item 2 or more outside authors asked for (report-only until its decide-by date)
-        run: |
-          python3 scripts/live_gate.py run "B-38r1 opportunities_two_authors" -- python3 scripts/opportunities_two_authors.py
       - name: Live, HB-058 first-pass replay on the five agents' proof bundles (report-only until its decide-by date)
         run: |
           mkdir -p "$RUNNER_TEMP/repos"
@@ -404,7 +399,7 @@ jobs:
           python3 scripts/live_gate.py run "guards 334 341 repair_rules reasons" -- python3 scripts/repair_rules.py detect --judge-days 7 --only reasons "$RUNNER_TEMP"/receipts/hivepunk-*
           python3 scripts/live_gate.py run "guard 344 repair_rules rests" -- python3 scripts/repair_rules.py detect --judge-days 7 --only rests "$RUNNER_TEMP"/receipts/hivepunk-*
           python3 scripts/live_gate.py run "guard 345 repair_rules parks" -- python3 scripts/repair_rules.py detect --judge-days 7 --only parks "$RUNNER_TEMP"/receipts/hivepunk-*
-      - name: Live, guards 415, 416, 418, 419, 420, 421 and 422 self-healing repairs (1 Dec 2026 update, rows 189 to 196; report-only until their decide-by dates, guard 421 a report)
+      - name: Live, guards 415, 416, 418, 419, 420 and 422 self-healing repairs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -412,7 +407,6 @@ jobs:
           python3 scripts/live_gate.py run "guard 416 repair_heal folders" -- python3 scripts/repair_heal.py --only folders
           python3 scripts/live_gate.py run "guard 418 repair_heal causes" -- python3 scripts/repair_heal.py --only causes --receipts "$RUNNER_TEMP"/receipts/hivepunk-*
           python3 scripts/live_gate.py run "guard 420 repair_heal requeue" -- python3 scripts/repair_heal.py --only requeue
-          python3 scripts/live_gate.py run "guard 421 repair_heal queue" -- python3 scripts/repair_heal.py --only queue --history "$RUNNER_TEMP"/history/hivepunk-*
           python3 scripts/live_gate.py run "guard 422 repair_heal ages" -- python3 scripts/repair_heal.py --only ages
       - name: Live, HB-061 kept rules against the judgement files they cite, and honest-failure rows (report-only until its decide-by date)
         run: |
@@ -487,7 +481,7 @@ jobs:
         run: |
           every=""; [ "$(date -u +%u)" = "1" ] && every="--all"
           python3 scripts/live_gate.py run "B-08r1 commit_gates sweep" -- python3 scripts/commit_gates.py --sweep $every "$RUNNER_TEMP"/history/hivepunk-*
-      - name: Live, rule 3 a note says "fixed" only once the tool's runner record passed, from each agent repository's last 48 h (report-only until its decide-by date)
+      - name: Live, rule 3 a note says "fixed" only once the tool's runner record passed, from each agent repository's last 48 h (enforced)
         run: |
           python3 scripts/live_gate.py run "rule 3 commit_gates fixed claims" -- python3 scripts/commit_gates.py --fixed-claims "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, guard 280 (row 116) every re-run and lift run from 2026-11-30 sealed before it ran, graded mechanically, with its spend (report-only until its decide-by date, 2026-12-25)
@@ -592,7 +586,7 @@ jobs:
       - name: Live, HB-084 each of the four outside safeguards has a passing check in bee-scouts' outside/safeguards.json (enforced; a Hive-wide pause lifts only on it)
         run: |
           python3 scripts/live_gate.py run "HB-084 outside_safeguards" -- python3 scripts/outside_safeguards.py --ledger "${LIVE_GATE:-$RUNNER_TEMP/live-gate.jsonl}"
-      - name: Live, guards 195 to 197 (row 63) progress files on every hivepunk-* and agent-* repository in the org's listing (each report-only until its decide-by date; 197 until 2026-12-18)
+      - name: Live, guards 195 to 197 (row 63) progress files on every hivepunk-* and agent-* repository in the org's listing (196 enforced, 197 due 2026-12-18)
         timeout-minutes: 8
         env:
           GH_TOKEN: ${{ github.token }}
@@ -600,13 +594,12 @@ jobs:
           python3 scripts/live_gate.py run "guard 197 progress stalls and siblings" -- python3 scripts/progress_log.py --guard 197 --org "${GITHUB_REPOSITORY_OWNER}" --into "$RUNNER_TEMP/progress"
           python3 scripts/live_gate.py run "guard 195 progress files" -- python3 scripts/progress_log.py --guard 195 "$RUNNER_TEMP"/progress/*
           python3 scripts/live_gate.py run "guard 196 progress-only commits" -- python3 scripts/progress_log.py --guard 196 --judge-days 7 "$RUNNER_TEMP"/progress/*
-      - name: Live, guard 281 (row 117) every hivepunk-* and agent-* repository in the org's listing presents as tools (funded agents report-only until 2026-12-07; paused, agent-* and older tools until 2026-12-14)
+      - name: Live, guard 281 funded agent repository layout (enforced)
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/live_gate.py run "guard 281 repo layout" -- python3 scripts/repo_layout.py --org "${GITHUB_REPOSITORY_OWNER}" --scope enforced --save "$RUNNER_TEMP/repo-layout.json"
-          python3 scripts/live_gate.py run "guard 281 repo layout, report-level" -- python3 scripts/repo_layout.py --from "$RUNNER_TEMP/repo-layout.json" --scope report
+          python3 scripts/live_gate.py run "guard 281 repo layout" -- python3 scripts/repo_layout.py --org "${GITHUB_REPOSITORY_OWNER}" --scope enforced
       - name: Restore each feed's last freshness state
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:

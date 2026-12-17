@@ -883,6 +883,12 @@
           "decideBy": "2026-12-14",
           "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
           "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 5 notes in 48 h say fixed before the runner passed (547 a62cedd, d991b75, 4700625, d315dd4 on 5 and 6 Dec; 1071 c319263 at 16:04 UTC 7 Dec), every one the agent's own summary that the host writes into the work note before the runner answers. The fix is the host's (write \"tried\" until the tool's runner record passed), reported with P-12 to the agents service; decide on 14 Dec from the week after it ships: enforce at 0, else a host bug, not another extend."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "rule 3 commit_gates fixed claims. Exit 1 in run 49861134466. A claim before passing evidence is a real failure. Keep the 48-hour check blocking while the host fix awaits release."
         }
       ]
     },
@@ -924,6 +930,12 @@
           "decideBy": "2026-12-14",
           "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
           "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 321 progress-only commits in the last 7 days (547 143, 632 108, 1071 31, 411 20, 864 12, 310 3, 667 2, 86 2). Each is the host's \"Bookkeeping: ARTIFACTS.md, progress/<tool>.md\" commit in which ARTIFACTS.md did not change (547 82117e9b, a8c3bd69 on 6-7 Dec): the agents service's bookkeeping batch (bee-repo.ts, the held-files batch) names a file it did not change and so commits progress/ alone. Reported with P-12; decide on 14 Dec, enforce at 0 for the days after it ships (row 63's done-when)."
+        },
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "guard 196 progress-only commits. Exit 1 in run 49861134466, including 15465cd76d57. The host must write progress with the tool change. A separate progress commit is a real failure."
         }
       ]
     },
@@ -979,7 +991,14 @@
         "check": "the same rules on paused agents (no host commit while paused, guard 127), agent-* repositories (no health file or row 117 writer yet) and tools first committed before 27 Nov (no self-test, grandfathered)",
         "metric": "report-level findings per run. 30 Nov: 62 (86 and 667 15 each, the five agent-* repositories 23, 547 6 and 632 3 older tools without a self-test); decide whether agent-* repositories get the row 117 writer"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "guard 281 repo layout, report-level. This scope covers paused and legacy repositories and older tools by design. Keep guard 281 enforced for funded agents. Exit 2 in run 49861134466 was not a passing layout result."
+        }
+      ]
     },
     {
       "id": "guard 280 eval_seal",
@@ -1153,7 +1172,14 @@
         "check": "a tools/ folder first committed while an older agent-fixable repair was open and unparked (a report on the queue, never a stop on the agent)",
         "metric": "folders opened ahead of an older fixable repair per run"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "retired",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "guard 421 repair_heal queue. Exit 1 in run 49861134466. Queue order is advisory. Keep the repair, requeue and age guards blocking according to their own decisions."
+        }
+      ]
     },
     {
       "id": "guard 422 repair_heal ages",
@@ -1213,6 +1239,12 @@
           "decideBy": "2026-12-15",
           "by": "agent, on Liam's 7 Dec 2026 'do it all completely end to end' (P-12, builder lane L8)",
           "reason": "Extended once. host-checks run 47878186893 (7 Dec 17:23 UTC): 0 of 3 funded agents (547, 632, 1071) have a pickable item 2 or more outside authors asked for; the most asked items each have 1 (opp-547-1256, opp-632-420, opp-1071-355), as D11 admits one author since 25 Nov. Nothing here is broken: it measures whether the opportunities loop finds asks shared by two people. Decide on 15 Dec, the end of its 14-day window: enforce if one agent has such an item, else retire it to OPPORTUNITIES guidance with that number."
+        },
+        {
+          "decision": "retired",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "B-38r1 opportunities_two_authors. Exit 1 in run 49861134466. Two independent requests measure demand, and a lack of demand is not a broken tool."
         }
       ]
     },
@@ -1698,6 +1730,26 @@
         "metric": "unsigned or unverified harness commits since the ship time per run (6 to 8 Dec 2026, before the guard: 8 commits by the dev identity, none by an agent or Actions)"
       },
       "decisions": []
+    },
+    {
+      "id": "guard 307 readme_files",
+      "script": "scripts/readme_files.py --live --guard readme_guard.json --results results",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "observe",
+        "since": "2026-12-17",
+        "decideBy": "2026-12-17",
+        "check": "Guarded tools keep every file named by their README and pass on the current files.",
+        "metric": "Missing files or failed current self-tests"
+      },
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "guard 307 readme_files. Record the existing enforcement explicitly. The current files passed in run 49861134466."
+        }
+      ]
     }
   ],
   "rules": [
@@ -1972,7 +2024,14 @@
         "check": "scripts/check_skill_files.py (R24)",
         "metric": "skill folders that ship a binary or name no pinned source, and SKILL.md files with no SHA-256"
       },
-      "decisions": []
+      "decisions": [
+        {
+          "decision": "enforce",
+          "at": "2026-12-17",
+          "by": "Host, approved 16 Dec review proposal",
+          "reason": "R24. Keep the skill source, binary and checksum requirements blocking through check_skill_files.py. The review period ended on 14 Dec."
+        }
+      ]
     }
   ]
 }
