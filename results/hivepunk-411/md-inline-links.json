@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "md-inline-links",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "379f73bc0bcd9d34c9f32f241925d692247a9f2a",
+  "tree": "20409c7c11c1ec5ecde1ee6d8e40ee64e91fca0a",
+  "check_sha256": "9c33c573bd967e98f283983ed0e0f52f99e87d9b82c2c20fb4f495f910d88fcf",
+  "at": "2026-12-17T11:28:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50042189186",
+  "tail": "ok   empty target\n1: http://x.io\nok   cli ok exit0\n1: \nok   cli empty exit1\nerror: [Errno 2] No such file or directory: '/nonexistent.md'\nok   missing file exit2\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "379f73bc0bcd9d34c9f32f241925d692247a9f2a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50042189186",
+    "tested_sha": "379f73bc0bcd9d34c9f32f241925d692247a9f2a",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "9c33c573bd967e98f283983ed0e0f52f99e87d9b82c2c20fb4f495f910d88fcf",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
