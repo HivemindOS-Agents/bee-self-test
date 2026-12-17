@@ -278,8 +278,9 @@ def self_test():
     r, bad = rules(), []
     with open(os.path.join(FIXTURES, "cases.json"), encoding="utf-8") as f:
         data = json.load(f)
-    # The host's text as its core writes it since 8 Dec 2026 (P-08 added artifacts/); 632's capture at 7f935b7 is the list before it.
-    host = open(os.path.join(FIXTURES, "gitattributes-core-2026-12-08.txt"), encoding="utf-8").read()
+    # The host added social/log on 17 Dec 2026. Captured from hivepunk-547 at f6e501f4.
+    with open(os.path.join(FIXTURES, "gitattributes-core-2026-12-17.txt"), encoding="utf-8") as f:
+        host = f.read()
     for case in data["cases"]:
         attributes = host if case.get("attributes") == "@host" else case.get("attributes")
         old = set(case["oldTools"]) if case.get("oldTools") is not None else None
@@ -289,7 +290,7 @@ def self_test():
         if got != want:
             bad.append(f"{case['name']}: got {got}, want {want}")
     if attributes_text(r) != host:
-        bad.append("repo_layout.json no longer renders the .gitattributes the host wrote to hivepunk-632 at 7f935b7")
+        bad.append("repo_layout.json no longer renders the .gitattributes the host generated for hivepunk-547 at f6e501f4")
     total = len(data["cases"]) + 1
     for line in bad:
         print("FAIL", line)

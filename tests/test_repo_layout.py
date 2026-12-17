@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import repo_layout as rl  # noqa: E402
 
 RULES = rl.rules()
-# The host's text as its core writes it since 8 Dec 2026 (P-08 added artifacts/); 632's capture at 7f935b7 is the list before it.
-HOST = (ROOT / "fixtures" / "repo-layout" / "gitattributes-core-2026-12-08.txt").read_text()
+# The host added social/log on 17 Dec 2026. Captured from hivepunk-547 at f6e501f4.
+HOST = (ROOT / "fixtures" / "repo-layout" / "gitattributes-core-2026-12-17.txt").read_text()
 ORG = "HivemindOS-Agents"
 HEALTH = {"code_files": 80, "code_test_files": 32, "code_bytes": 407776, "docs_files": 931, "logs_data_files": 480, "media_bytes": 6384208,
           "code_file_share": 0.0517, "code_nonmedia_byte_share": 0.0831}
@@ -27,6 +27,14 @@ README = "# HivePunk #632\n\n## Tools\n\n- [`card-lint`](./tools/card-lint/): Li
 
 
 class TreeReadTest(unittest.TestCase):
+    def test_social_log_requires_the_host_journal_mark(self):
+        paths = ["social/log/2026-12-17.jsonl", "tools/card-lint/self_test.py"]
+        self.assertEqual(rl.problems(paths, README, HOST, HEALTH, set(), RULES), [])
+        old = (ROOT / "fixtures" / "repo-layout" / "gitattributes-core-2026-12-08.txt").read_text()
+        findings = rl.problems(paths, README, old, HEALTH, set(), RULES)
+        self.assertEqual({f["kind"] for f in findings}, {"journal-unmarked", "rules-drift"})
+
+
     def test_tree_above_one_mib_and_explicit_overflow(self):
         tree = "https://api.github.com/repos/org/demo/git/trees/main?recursive=1"
         large = json.dumps({"tree": ["a" * 1048576], "truncated": False})
