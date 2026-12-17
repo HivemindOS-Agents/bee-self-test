@@ -1,0 +1,28 @@
+{
+ "app": "1071-ndjson-csv-profile",
+ "app_hash": "c66ad4f8d7641c4db461ef561dc44018128fcf4825e63c2c24b55bc2dec613c1",
+ "at": "2026-12-17T14:51:45Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "ff3b5bcf50e9b7ea501f8f30f2883ebf0cca8fd3",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "ok: input.txt lines=2 records=1 max_depth=2 findings=1\nFINDING input.txt: blank line: 2\n",
+   "out_sha256": "d114a6f85d2713713c3371f1a6078269cc6c559ad94283400ee25e080fd19505",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://jqlang.github.io/jq/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 576,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50080650071",
+ "v": 1
+}
