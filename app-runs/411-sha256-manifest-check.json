@@ -1,0 +1,28 @@
+{
+ "app": "411-sha256-manifest-check",
+ "app_hash": "13c10f4624720209ca7b8d4217faf2765854281c27cdff4d83d415a324e876b8",
+ "at": "2026-12-17T18:50:55Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "48696a6ed1b05eb72c329a9b585cdf87f2509fe4",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": null,
+   "out_sha256": null,
+   "why": "no-input: put the fixture's input in fixtures/sample/input.txt"
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 404,
+   "url": "https://www.gnu.org/software/coreutils/manual/html_node/sha256sum-invocation.html"
+  }
+ ],
+ "result": "failed",
+ "reviewer": 65,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50130763641",
+ "v": 1
+}
