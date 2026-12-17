@@ -1,0 +1,32 @@
+{
+ "app": "310-prepublish-gate",
+ "app_hash": "e6d5d263b2da8bf0eab1473be135f367446ea4211c4c5698b94d3179dde20507",
+ "at": "2026-12-17T17:50:41Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "374bfc2cc76373147bbe07702e3c9bc75e5963a6",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "notes.txt: instruction:override (line 1)\nnotes.txt: instruction:run_command (line 1)\nnotes.txt: credential:assigned_secret (line 2)\nnotes.txt: credential:hf_token (line 3)\nnotes.txt: instruction:upload_imperative (line 4)\ninspect: 5 finding(s)\n",
+   "out_sha256": "e8295a54e37fa0c576ba4b5be44a4898a606250b8b503991e23c2216e1ec51a1",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/gitleaks/gitleaks"
+  },
+  {
+   "status": 200,
+   "url": "https://huggingface.co/docs/hub/security-secrets"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 134,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50118547798",
+ "v": 1
+}
