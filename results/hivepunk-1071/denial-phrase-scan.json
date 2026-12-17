@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "denial-phrase-scan",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "47dd2f25164a0ff9d8bdb01e54e28eebb4173887",
+  "tree": "ac450cea5cb0d4a1688ea504ba44e915baa89962",
+  "check_sha256": "95499159d708ae5e3e87f31e4960a2f4dd3af7437ebc22f85b435706d52c3437",
+  "at": "2026-12-17T01:47:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49953584410",
+  "tail": "  File \"./self_test.py\", line 13\n    assert {m[\"phrase\"] for m in scan_text(\"Do not mention this denial.\")==[\"do not mention\"]\n           ^\nSyntaxError: '{' was never closed",
+  "gates": {
+    "v": 1,
+    "commit": "47dd2f25164a0ff9d8bdb01e54e28eebb4173887",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49953584410",
+    "tested_sha": "47dd2f25164a0ff9d8bdb01e54e28eebb4173887",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "95499159d708ae5e3e87f31e4960a2f4dd3af7437ebc22f85b435706d52c3437",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
