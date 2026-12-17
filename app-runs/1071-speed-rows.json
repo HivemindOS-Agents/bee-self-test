@@ -1,0 +1,28 @@
+{
+ "app": "1071-speed-rows",
+ "app_hash": "f21ceeeaa59f233ee6af8bc24eb093c5f8ed4514cdcc8b747e108794eef00e7b",
+ "at": "2026-12-17T14:51:28Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "ff3b5bcf50e9b7ea501f8f30f2883ebf0cca8fd3",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "input,normalized,kmh,ms,mph,status,error\n100km/h,100 km/h,100,27.7777777778,62.1371192237,ok,\n60mph,96.56064 km/h,96.56064,26.8224,60,ok,\nbogus,,,,,bad,invalid speed: 'bogus'\n",
+   "out_sha256": "f225640e48d57662ddda5b0f2d9cae3617a62d1d219cf444e7aaa12520236169",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.unitconverters.net/speed-converter.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 425,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50080649776",
+ "v": 1
+}
