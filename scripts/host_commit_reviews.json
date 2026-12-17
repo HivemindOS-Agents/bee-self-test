@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "repository": "HivemindOS-Agents/bee-self-test",
+  "statement": "The Lab signer has retrospectively reviewed and approved only the guarded changes in these 13 commits. The original commits remain unsigned. This review grants no exception for future commits.",
+  "reviews": [
+    {
+      "commit": "e0521a04e5a602d9b74972b3524f31b685a8a1ab",
+      "subject": "Decide six overdue host checks and record README enforcement",
+      "guardedChanges": {
+        ".github/workflows/host-checks.yml": "7ef62e7e57b069e5d47ad6a599feb0e8e36489b2"
+      }
+    },
+    {
+      "commit": "dac2d45692e5f18163aee8f802de33b08079ff5c",
+      "subject": "repair_heal guard 422: count a repair's 50 hours from when it last became open, not its first failure",
+      "guardedChanges": {
+        "scripts/repair_heal.py": "ab9e17bc444cea3efa9ab0eba598438eb9565721"
+      }
+    },
+    {
+      "commit": "dd626f71d6a456d17f258c1c5360ce797b401152",
+      "subject": "lesson_sweep: read the lesson id off its LESSONS.md line, so a sweep that names it by id counts",
+      "guardedChanges": {
+        "scripts/lesson_sweep.py": "8290b66d23b1924ab321360b6e569ce12ae33d48"
+      }
+    },
+    {
+      "commit": "d00b9566a83859179db74a384026c19a8cbf7880",
+      "subject": "Guard 324: a lesson is a finding only once its sweep and failing-first windows have passed",
+      "guardedChanges": {
+        "scripts/lesson_sweep.py": "0dd722e13ff4302e3a88a75087a690f4bf446298"
+      }
+    },
+    {
+      "commit": "0b5bbb9fb28d7d45efbb5fbb193ee8ea3089f823",
+      "subject": "HB-067 G: a closed prefix a note names is a pattern, not a folder it claims",
+      "guardedChanges": {
+        "scripts/done_paths.py": "5a11de7400bd9b3ade8cc43e6487dba993eb8d43"
+      }
+    },
+    {
+      "commit": "4e859226d26c25fe7fa7c86ddcd84bf01fa15694",
+      "subject": "HB-074: label workflow-suites manual-only",
+      "guardedChanges": {
+        ".github/workflows/workflow-suites.yml": "bbe9dede1c28fd2cd726d6ba26bf3064328228a7"
+      }
+    },
+    {
+      "commit": "d370b2247df20d4d4171369fa672a695d1b840b8",
+      "subject": "Guard 307: the host's own opportunity link line is not an untested README change",
+      "guardedChanges": {
+        "scripts/readme_files.py": "194b82e8d1e435633e413e7bab02534b8f641166"
+      }
+    },
+    {
+      "commit": "bf2ff0946f73951c5e677626b5c435ef5e3e6120",
+      "subject": "rescore: never write an unsealed record; restore the 511 written since 10 Dec",
+      "guardedChanges": {
+        ".github/workflows/rescore.yml": "2ab2b4be9f61f196469545e7e1f3bac96e4e7288"
+      }
+    },
+    {
+      "commit": "4323b7dbba0ba88d79a843ec779725356776f5ed",
+      "subject": "Guard 405: a substitution's replacement that is exactly the mark is the agent's own",
+      "guardedChanges": {
+        "scripts/committed_code.py": "aeafc68d4b163753009c0f20ee79f255979da10f"
+      }
+    },
+    {
+      "commit": "d6c8cce45c77fcfa47c8484871c8234389fd1038",
+      "subject": "outside-repro: one leg of an outside candidate's reproduction, run in the outside check's sandbox",
+      "guardedChanges": {
+        ".github/workflows/outside-seed.yml": "6b76259c094fcd8349f35cebab76d90896399fe2",
+        "scripts/outside_record.py": "f946ef58af976dec4157c6e754ff58522150fa56"
+      }
+    },
+    {
+      "commit": "a55b3e576f7f260be0dfae3b960e5641ed22b74e",
+      "subject": "HB-065: R3 reads the runner record as guard 340 does (HC-1)",
+      "guardedChanges": {
+        "scripts/repair_receipts.py": "8b29973b2b84d1eccd7579cd3778cc69f0738c53"
+      }
+    },
+    {
+      "commit": "c082ddf024ffbdf2a825a56b9c6b9a984db676b5",
+      "subject": "Live gate (HC-1): every failing check in the step summary; a recorded enforce is never dropped; a new entry names its check",
+      "guardedChanges": {
+        ".github/workflows/host-checks.yml": "0346f899389c56a7cc0762e904d28afd7cfc5e04",
+        "scripts/live_gate.py": "9ae1686496102221cc00e4e84281acdbe46afbfd"
+      }
+    },
+    {
+      "commit": "9a46b41ed63561016f1cd121ed63113fab3b6777",
+      "subject": "Guard 356: a lesson's age is its own time, not a time its Reason quotes",
+      "guardedChanges": {
+        "scripts/build_first.py": "c88275c54074c3d810421aaa000b7fb37874761b"
+      }
+    }
+  ]
+}
