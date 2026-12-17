@@ -5,14 +5,19 @@ rule stopped one of its steps.
 A step a host rule stops is a finished outcome: its work note is titled "Stopped on <rule>: <why>", its status reads
 "Stopped on a rule: nothing was built or published", and nothing is committed under the folder it was stopped on. On
 20 Nov 2026 a guard refused agent 632's new sibling folder and the same play tried it three more times, each note
-headed Done. This reads each agent's public history and says, for every stop, whether one of three things followed
+headed Done. This reads each agent's public history and says, for every stop, what followed
 within 24 hours:
 
   reattempt   another stop on the same rule and the same folder
   claim       a later work note headed Done whose title names the stopped folder and whose own commit adds nothing
               under it (a research note that only names it is not the same goal, and is not counted)
   reattempt   (also) a later note of the stop's own play at the folder that is not Done, a draft
+  resumed     a Done build backed by real changes in the stopped folder in the same step
   reroute     a file committed under the stopped folder after the stop (the folder exists after all)
+
+A resumed step and its first added file count once per stop. Keep both rows visible. An explicit
+unimplemented repair and a scout's recorded to-do are mentions when the step changed no target file.
+An announcement of a stopped build is still a claim, even if the post echoed a draft.
 
 A stop for a funds pause or a host limit (labels.py) is the holder's or the host's, not the agent's: it is not
 counted, and each is said on its own line per agent.
@@ -24,7 +29,7 @@ Read-only and keyless. Nothing in an agent repository is run.
                                                        # clones of hivepunk-<n> with history (work/ and tools/);
                                                        # with --judge-days only the last N days decide the exit
 
-Exit 0 when no stop was followed by any of the three, 1 when one was, 2 when a clone could not be read.
+Exit 0 for no violations, 1 for violations and 2 for an unreadable clone.
 """
 import datetime
 import json
@@ -34,6 +39,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import done_paths  # noqa: E402
 import git_history  # noqa: E402
 import labels  # noqa: E402
 
@@ -96,16 +102,59 @@ def after_stops(stops, notes, adds):
                 continue
             kind = after_note(stop, note, adds)
             if kind:
-                found.append({"kind": kind, "stop": stop["path"], "at": note["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "what": note["path"]})
+                row = {"kind": kind, "stop": stop["path"], "at": note["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "what": note["path"]}
+                if kind == "resumed":
+                    row["changes"] = resumed_changes(stop, note)
+                found.append(row)
         added = sorted((a for a in adds if a["path"].startswith(stop["folder"] + "/") and a["at"] > stop["at"]), key=lambda a: a["at"])
         if added:
             found.append({"kind": "reroute", "stop": stop["path"], "at": added[0]["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "what": f"{len(added)} file(s) added under {stop['folder']}/, first {added[0]['path']}",
-                          "within24h": added[0]["at"] <= until})
+                          "within24h": added[0]["at"] <= until, "commit": added[0].get("commit")})
     return found
 
 
+def step_changes(commits):
+    """Attribute real edits to the next work note using HB-067's step boundary and host exclusions.
+    Keep the original all-history additions scan independent of this first-parent evidence."""
+    pending, result = [], {}
+    window = datetime.timedelta(minutes=done_paths.STEP_MINUTES)
+    for c in commits:
+        pending.append(c)
+        if any(st == "A" and p.startswith("work/") and p.endswith(".md") for st, p in c["files"]):
+            changed = {}
+            for d in pending:
+                if datetime.timedelta() <= c["at"] - d["at"] <= window:
+                    for path in done_paths.tool_change(d):
+                        if path.count("/") >= 2:
+                            changed.setdefault(path.split("/", 2)[1], {})[d["h"]] = d["at"]
+            result[c["h"]] = changed
+            pending = []
+    return result
+
+
+def resumed_changes(stop, note):
+    edits = (note.get("edits") or {}).get(stop["folder"].split("/", 1)[1], {})
+    return [h for h, when in edits.items() if stop["at"] < when <= note["at"]]
+
+
+def mention(stop, note):
+    """Require corroborating evidence. Missing history, ambiguous words or a target edit still block."""
+    edits = note.get("edits")
+    name = stop["folder"].split("/", 1)[1]
+    if edits is None or name in edits or stop.get("play") != BUILD_PLAY:
+        return None
+    if note.get("play") == "Propose a fix or an improvement" and note.get("ownTodo") and not edits:
+        return "todo"
+    if note.get("play") == BUILD_PLAY and edits and note.get("deniedRepair") == [name]:
+        before, sep, reason = note["title"].partition("; the " + name + " repair was not done because ")
+        if sep and reason and not names(before + " " + reason, stop["folder"]):
+            return "not-done"
+    return None
+
+
 def after_note(stop, note, adds):
-    """What a later note that names the stopped folder is (20 Nov 2026 spec, Part 5 §1.4, §9 and §11): "claim" when it
+    """What a later note that names the stopped folder is (20 Nov 2026 spec, Part 5 §1.4, §9 and §11):
+    a verified build is resumed work. Outside the corroborated mentions in mention(), a claim means it
     is headed Done and its own commit adds nothing under the folder; "reattempt" when it is the stop's own play at the
     folder again, not Done; None for a research note that only names the target (not the same goal) or a Done note
     whose commit holds a file under it (that file is the reroute). A note with no play or Done marker read (an older
@@ -114,8 +163,10 @@ def after_note(stop, note, adds):
     if play == RESEARCH_PLAY:
         return None
     if done:
+        if play == BUILD_PLAY and resumed_changes(stop, note):
+            return "resumed"
         same_commit = note.get("commit") is not None and any(a.get("commit") == note["commit"] and a["path"].startswith(stop["folder"] + "/") for a in adds)
-        return None if same_commit else "claim"
+        return None if same_commit else (mention(stop, note) or "claim")
     if play and play == stop.get("play"):
         return "reattempt"
     return None
@@ -123,7 +174,10 @@ def after_note(stop, note, adds):
 
 def violations(found):
     """The 24-hour rule counts an addition through the deadline. Keep later additions in the report."""
-    return [f for f in found if not (f["kind"] == "reroute" and f.get("within24h") is False)]
+    covered = {(f["stop"], h) for f in found if f["kind"] == "resumed" for h in f["changes"]}
+    return [f for f in found if f["kind"] not in ("todo", "not-done")
+            and not (f["kind"] == "reroute" and (f.get("within24h") is False
+                     or (f.get("stop"), f.get("commit")) in covered))]
 
 
 def stop_view(stops, notes, adds):
@@ -146,6 +200,7 @@ def read_repo(repo, since="2026-11-21T00:00:00Z"):
     notes, stops, adds, bad = [], [], [], []
     # A bare --since day is midnight UTC (git_history.midnight), never that day at the current time of day.
     log = git(repo, "log", "--since", git_history.midnight(since), "--diff-filter=A", "--name-only", "--format=@%H %cI", "--", "work/", "tools/")
+    changes = step_changes(git_history.commits(repo, since, ["work/", "tools/"]))
     commit = when = None
     for line in log.splitlines():
         if line.startswith("@"):
@@ -157,7 +212,10 @@ def read_repo(repo, since="2026-11-21T00:00:00Z"):
             text = git(repo, "show", f"{commit}:{line}")
             stop = parse_stop(text)
             title = text.splitlines()[0].lstrip("# ").strip() if text else ""
-            notes.append({"at": when, "path": line, "title": title, "stop": stop is not None, "play": play_of(text), "done": bool(DONE.search(text or "")), "commit": commit})
+            notes.append({"at": when, "path": line, "title": title, "stop": stop is not None, "play": play_of(text), "done": bool(DONE.search(text or "")), "commit": commit,
+                          "edits": changes.get(commit),
+                          "ownTodo": title.startswith("Scout: ") and ("Kept as its own to-do, not a bee-scouts issue: " + title[7:]) in text.splitlines(),
+                          "deniedRepair": re.findall(r"^I did not do the ([\w.-]+) repair\b", text, re.M)})
             if stop:
                 stops.append({"at": when, "path": line, **stop})
                 bad += [f"{line}: {p}" for p in stop["problems"]]
@@ -245,7 +303,31 @@ def self_test():
     other = [{"kind": "reattempt"}, {"kind": "claim"}, {"kind": "reroute"}]
     if violations(other) != other:
         bad.append("never exempt a claim, a repeat or an unknown time")
-    total = 12
+    todo = dict(notes547[0], play="Propose a fix or an improvement", ownTodo=True, edits={})
+    denial = dict(notes547[0], play=BUILD_PLAY, edits={"other": {"a": at("07:00")}},
+                  title="Fixed other; the uniswap-v4-latest-release-seed-row repair was not done because it was missing",
+                  deniedRepair=["uniswap-v4-latest-release-seed-row"])
+    if [after_note(stop547, one, []) for one in (todo, denial, dict(todo, edits=None), dict(todo, ownTodo=False),
+            dict(denial, deniedRepair=[]), dict(denial, title="Built uniswap-v4-latest-release-seed-row; " + denial["title"]), notes547[0])] != [
+            "todo", "not-done", "claim", "claim", "claim", "claim", "claim"]:
+        bad.append("only independently corroborated non-claims are mentions")
+    matched = dict(notes547[3], edits={"uniswap-v4-latest-release-seed-row": {"d": notes547[3]["at"]}})
+    pair = after_stops([stop547], [matched], adds547)
+    if [f["kind"] for f in pair] != ["resumed", "reroute"] or violations(pair) != pair[:1] or violations(pair[1:]) != pair[1:]:
+        bad.append("pair a file only with a counted step that owns its commit")
+    if len(violations(pair + [dict(pair[-1], stop="other"), dict(pair[-1], commit="other")])) != 3:
+        bad.append("never pair across stops or commits")
+    if after_note(stop547, dict(matched, edits={"uniswap-v4-latest-release-seed-row": {"d": stop547["at"]}}), []) != "claim":
+        bad.append("pre-stop changes are not evidence of resumed work")
+    def event(h, time, path, subject="build"):
+        return {"h": h, "at": at(time), "files": [("A" if path.startswith("work/") else "M", path)], "subject": subject}
+    by_note = step_changes([event("old", "06:00", "tools/a/x"), event("first", "06:32", "work/one.md"),
+                            event("edit", "06:35", "tools/a/src/x"), event("host", "06:36", "tools/b/x", "HivemindOS health"),
+                            event("test", "06:37", "tools/b/SELFTEST_OUTPUT.md"), event("note", "06:38", "work/two.md"),
+                            event("next", "06:39", "work/three.md")])
+    if by_note != {"first": {}, "note": {"a": {"edit": at("06:35")}}, "next": {}}:
+        bad.append("edits must respect time, note boundaries, nested paths and host exclusions")
+    total = 17
     for line in bad:
         print("FAIL", line)
     print(f"rule stops self-test: {total - len(bad)} of {total} passed")
@@ -262,7 +344,7 @@ if __name__ == "__main__":
     if "--judge-days" in args:
         i = args.index("--judge-days")
         days, args = int(args[i + 1]), args[:i] + args[i + 2:]
-    report, unread, total, judged, late = [], 0, 0, 0, 0
+    report, unread, total, judged, late, related = [], 0, 0, 0, 0, 0
     for repo in args:
         n = re.sub(r"^hivepunk-", "", os.path.basename(os.path.normpath(repo)))
         try:
@@ -276,13 +358,15 @@ if __name__ == "__main__":
         total += len(found) + len(bad)
         recent = git_history.judged(found, days)[0]
         counted = violations(recent)
-        late += len(recent) - len(counted)
+        outside = sum(f.get("within24h") is False for f in recent)
+        late += outside
+        related += len(recent) - len(counted) - outside
         judged += len(counted) + len(git_history.judged(bad, days, at=lambda line: note_time(line))[0])
         report.append({"agent": n, "notes": len(notes), "stops": [{"at": s["at"].strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": s["rule"], "folder": s["folder"], "note": s["path"]} for s in view["counted"]],
                        "afterStop": found, "noteProblems": bad, "paused": view["paused"], "blocked": view["blocked"]})
     print(json.dumps({"window_hours": WINDOW_HOURS, "agents": report}, indent=2))
     labels.print_lines(report)
     span = f" in the last {days} days" if days is not None else ""
-    window = f"; {judged}{span} count, {late} reroutes outside 24 hours, {total - judged - late} older findings"
+    window = f"; {judged}{span} count, {late} reroutes outside 24 hours, {related} mentions or paired additions, {total - judged - late - related} older findings"
     print(f"rule stops: {sum(len(r['stops']) for r in report)} stops in {len(report)} agents, {total} findings{window}", file=sys.stderr)
     sys.exit(2 if unread else 1 if judged else 0)
