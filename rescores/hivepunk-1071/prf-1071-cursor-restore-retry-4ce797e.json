@@ -8,8 +8,8 @@
   "scorerCommit": "4ce797e7a6e2674fec38146ff9da0f1e7a1bce72",
   "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-10T03:13:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48462576654",
+  "at": "2026-12-17T15:50:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50093453069",
   "set_sha256": "1e7af600cd8e00faa11ead95bde9c2064c8dfd9507f5a8a34c327fe28d2d0ca5",
   "sealed_at": "2026-12-02T23:40:51Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 4ce797e7a6e2: tools/cursor-restore-retry/self_test.py (sha256 1e7af600cd8e) comes to passed, 27/27 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-10T03:12:46.655Z",
+  "condition_at": "2026-12-17T15:50:29.329Z",
   "commit": "4ce797e7a6e2674fec38146ff9da0f1e7a1bce72",
   "runs": [
     {
       "n": 1,
       "commit": "4ce797e7a6e2674fec38146ff9da0f1e7a1bce72",
-      "sandbox": "github-actions:48462576654:1:test",
+      "sandbox": "github-actions:50093453069:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-10T03:12:47.097Z",
+      "started_at": "2026-12-17T15:50:30.004Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, 27/27"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "4ce797e7a6e2674fec38146ff9da0f1e7a1bce72",
-      "sandbox": "github-actions:48462576654:1:test",
+      "sandbox": "github-actions:50093453069:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-10T03:12:47.630Z",
+      "started_at": "2026-12-17T15:50:30.543Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, 27/27"
