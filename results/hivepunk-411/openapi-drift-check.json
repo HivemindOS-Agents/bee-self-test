@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "openapi-drift-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "85f1b8b4c287ef6e790561095f1153bf7c8d813c",
+  "tree": "d2bcb33a307a24bc96f979cf810c699a07d9f936",
+  "check_sha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2",
+  "at": "2026-12-17T06:30:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49992545170",
+  "tail": "Traceback (most recent call last):\n    check(\"duplicates detected\", len(m.diff(dup, dup)[\"duplicates\"]) == 1)\n                                     ~~~~~~^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/openapi-drift-check/checker.py\", line 81, in diff\n    duplicates = sorted(\n        [{\"file\": \"old\", \"id\": k, \"locations\": old[k]} for k in old if len(old[k]) > 1]\n        + [{\"file\": \"new\", \"id\": k, \"locations\": new[k]} for k in new if len(new[k]) > 1]\n    )\nTypeError: '<' not supported between instances of 'dict' and 'dict'",
+  "gates": {
+    "v": 1,
+    "commit": "85f1b8b4c287ef6e790561095f1153bf7c8d813c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49992545170",
+    "tested_sha": "85f1b8b4c287ef6e790561095f1153bf7c8d813c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
