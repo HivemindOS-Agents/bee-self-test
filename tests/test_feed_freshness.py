@@ -65,7 +65,8 @@ class CatchUp(unittest.TestCase):
         {"title": "An incident from August", "date": "2026-08-01", "source": "x"},
     ]
 
-    def caught_up_feed(self):
+    @staticmethod
+    def caught_up_feed():
         return {"generatedAt": "2026-11-26T09:00:00Z", "updatedAt": "2026-11-26T08:00:00Z",
                 "incidents": [{"slug": "swarm-desktop-bee-js-npm-compromise", "title": "bee-js and Swarm Desktop npm compromise",
                                "cveIds": ["GHSA-hh7j-5m3j-23pf"], "updatedAt": "2026-11-26T08:00:00Z"}]}
@@ -107,6 +108,52 @@ class Cli(unittest.TestCase):
             self.assertEqual(code, 1, said)
             self.assertIn("caught up", said)
             self.assertIn("not diffed", said)
+
+    def test_recovery_needs_a_successful_backfill_even_after_repeated_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, feed, data = (pathlib.Path(tmp) / x for x in ("state.json", "feed.json", "backfill.json"))
+            args = [feed, "--now", "2026-11-26T10:00:00Z", "--state", state]
+            feed.write_text(json.dumps(PWN))
+            self.assertEqual(self.run_cli(*args)[0], 1)
+            feed.write_text(json.dumps(CatchUp.caught_up_feed()))
+            for _ in range(2):
+                code, said = self.run_cli(*args)
+                self.assertEqual(code, 1, said)
+                self.assertIn("not diffed", said)
+            data.write_text(json.dumps(CatchUp.BACKFILL))
+            for _ in range(2):
+                code, said = self.run_cli(*args, "--backfill", data)
+                self.assertEqual(code, 1, said)
+                self.assertIn("Office Party", said)
+            # The feed now includes the missing incident. Only a completed comparison clears the lapse.
+            fresh = CatchUp.caught_up_feed()
+            fresh["incidents"].append({"title": "Office Party"})
+            feed.write_text(json.dumps(fresh))
+            self.assertEqual(self.run_cli(*args, "--backfill", data)[0], 0)
+            self.assertEqual(self.run_cli(*args)[0], 0)
+
+    def test_unusable_backfill_cannot_clear_a_lapse(self):
+        for data in ([], [None], [{"title": "Undated"}], [{"date": "bad"}], [{"date": "2026-08-01", "title": "Too old"}],
+                     [{"date": "2026-12-01", "title": "Future"}], [{"date": "2026-11-25", "title": "Missing", "ids": [""]}]):
+            with self.subTest(data=data):
+                result = ff.catch_up({"state": "stale"}, CatchUp.caught_up_feed(), data, "2026-11-26T10:00:00Z")
+                self.assertFalse(result["diffed"])
+                self.assertTrue(result["problems"])
+
+    def test_backfills_are_independent_for_each_live_feed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, first, second, data = (pathlib.Path(tmp) / x for x in ("state.json", "a.json", "b.json", "backfill.json"))
+            args = [first, second, "--now", "2026-11-26T10:00:00Z", "--state", state]
+            for feed in (first, second):
+                feed.write_text(json.dumps(PWN))
+            self.assertEqual(self.run_cli(*args)[0], 1)
+            for feed in (first, second):
+                feed.write_text(json.dumps(CatchUp.caught_up_feed()))
+            for name, expected in [(first.name, 1), (second.name, 0)]:
+                data.write_text(json.dumps({name: CatchUp.BACKFILL[1:]}))
+                code, said = self.run_cli(*args, "--backfill", data)
+                self.assertEqual(code, expected, said)
+                self.assertEqual(json.loads(state.read_text())[name]["state"], "current")
 
     def test_an_empty_or_unparseable_feed_stops(self):
         with tempfile.TemporaryDirectory() as tmp:

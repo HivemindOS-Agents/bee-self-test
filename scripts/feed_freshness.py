@@ -16,8 +16,10 @@ against is itself a problem. Report-level: the live read never blocks an agent.
     python3 scripts/feed_freshness.py URL_OR_FILE... [--now ISO] [--state FILE] [--backfill FILE] [--name NAME]
     python3 scripts/feed_freshness.py --self-test
 
---state keeps each feed's last state between runs (a JSON object keyed by URL or file name, or --name); --backfill is
-a JSON list of {title, date, source, ids?, url?}. A feed that is supplied but empty or does not parse stops with
+--state keeps each lapse open until a successful comparison (a JSON object keyed by URL or file name, or --name); --backfill is
+a JSON list of {title, date, source, ids?, url?} for one source. For multiple sources, host checks use the signed
+scripts/feed_backfill.json when available, a JSON object keyed by exact feed URL with one such list per feed. A missing
+list leaves that feed's recovery outstanding. A feed that is supplied but empty or does not parse stops with
 empty_security_setting or unparseable_security_setting (exit 2, scripts/security_input.py). Exit 0 when every feed
 is current and nothing caught up undiffed or with gaps, 1 otherwise.
 """
@@ -121,13 +123,21 @@ def catch_up(previous, feed, backfill, now, window_days=BACKFILL_DAYS):
         out["problems"].append(f"caught up, not diffed against the {window_days}-day backfill: no backfill was given")
         return out
     since = now_at - datetime.timedelta(days=window_days)
+    recent = []
+    for n, entry in enumerate(backfill, 1):
+        at = parse_time(entry.get("date")) if isinstance(entry, dict) else None
+        if (at is None or at > now_at or not isinstance(entry.get("title"), str) or not entry["title"].strip()
+                or not isinstance(entry.get("ids", []), list)
+                or not all(isinstance(i, str) and i.strip() for i in entry.get("ids", []))):
+            out["problems"].append(f"caught up, invalid backfill entry {n}")
+            return out
+        if at >= since:
+            recent.append(entry)
+    if not recent:
+        out["problems"].append(f"caught up, no entries to compare in the {window_days}-day backfill")
+        return out
     items = items_of(feed)
-    for entry in backfill:
-        at = parse_time(entry.get("date"))
-        if at is None or at < since:
-            continue
-        if not any(matches(entry, item) for item in items):
-            out["gaps"].append(entry)
+    out["gaps"] = [entry for entry in recent if not any(matches(entry, item) for item in items)]
     out["diffed"] = True
     if out["gaps"]:
         out["problems"].append(f"caught up with {len(out['gaps'])} gap(s) in the {window_days}-day backfill: queue them")
@@ -167,7 +177,9 @@ def main(argv):
     now = parse_time(opts.get("--now")) if opts.get("--now") else datetime.datetime.now(datetime.timezone.utc)
     try:
         state = si.read_json(opts["--state"], default={}, why="no earlier run") if opts.get("--state") else {}
-        backfill = si.read_json(opts["--backfill"], want=list) if opts.get("--backfill") else None
+        backfill = si.read_json(opts["--backfill"], want=dict if len(sources) > 1 else list) if "--backfill" in opts else None
+        if isinstance(backfill, dict) and not all(isinstance(entries, list) for entries in backfill.values()):
+            raise si.Stop(si.UNPARSEABLE, opts["--backfill"], "expected a list per feed")
     except si.Stop as stop:
         print(stop.line(), file=sys.stderr)
         return si.EXIT_STOP
@@ -181,7 +193,8 @@ def main(argv):
             stopped += 1
             continue
         got = freshness(feed, now)
-        up = catch_up(state.get(name), feed, backfill, now)
+        entries = backfill.get(name) if isinstance(backfill, dict) else backfill
+        up = catch_up(state.get(name), feed, entries, now)
         print(f"{name}: {got['state']} (newest content {got['newest'] or 'none'}, {got['ageHours']} h old; generatedAt {got['generatedAt'] or 'none'}, not read)")
         if up["caughtUp"]:
             print(f"{name}: caught up since the last run" + (f"; {len(up['gaps'])} gap(s) in the backfill window" if up["diffed"] else ""))
@@ -190,7 +203,10 @@ def main(argv):
         for problem in up["problems"]:
             print(f"{name}: {problem}")
         bad += got["state"] != "current" or bool(up["problems"])
-        state[name] = {"state": got["state"], "newest": got["newest"], "at": iso(now)}
+        # Preserve the last lapse if recovery is unverified. Otherwise the next run sees a current
+        # predecessor, skips the required comparison and passes with exactly the same missing evidence.
+        if not up["problems"]:
+            state[name] = {"state": got["state"], "newest": got["newest"], "at": iso(now)}
     if opts.get("--state"):
         with open(opts["--state"], "w", encoding="utf-8") as handle:
             json.dump(state, handle, indent=1, sort_keys=True)
