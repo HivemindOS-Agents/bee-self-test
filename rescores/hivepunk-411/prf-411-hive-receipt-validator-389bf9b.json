@@ -8,8 +8,8 @@
   "scorerCommit": "389bf9b7d59add553d32f5f55ef5f8a502d374d8",
   "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T18:10:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47394767386",
+  "at": "2026-12-17T14:22:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50074668086",
   "set_sha256": "c7961404f9be4f6b2d18ea1896d6681f29fb9c30a371e0d6986ddc2e80a8f90e",
   "sealed_at": "2026-12-04T17:51:22Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "c7961404f9be4f6b2d18ea1896d6681f29fb9c30a371e0d6986ddc2e80a8f90e",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 389bf9b7d59a: tools/hive-receipt-validator/self_test.py (sha256 c7961404f9be) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-17T14:22:27.209Z",
+  "commit": "389bf9b7d59add553d32f5f55ef5f8a502d374d8",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "389bf9b7d59add553d32f5f55ef5f8a502d374d8",
+      "sandbox": "github-actions:50074668086:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-17T14:22:27.760Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "389bf9b7d59add553d32f5f55ef5f8a502d374d8",
+      "sandbox": "github-actions:50074668086:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-17T14:22:27.803Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
