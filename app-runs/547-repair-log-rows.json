@@ -1,0 +1,28 @@
+{
+ "app": "547-repair-log-rows",
+ "app_hash": "50bbcdd27b3f68f1a514413674ef3499506297a4dc33cfd1f649934f6ae8c5ac",
+ "at": "2026-12-17T21:50:17Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "446c98b917b045ebc603c65d01cab5e9f12330de",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\"folder\": \"tools/heading-space-lint\", \"check\": \"heading_space\", \"attempts\": 3, \"status\": \"passed\", \"last_seen\": \"2026-12-12\"}\n{\"folder\": \"tools/blank-run-lint\", \"check\": \"blank_run\", \"attempts\": 1, \"status\": \"failed\", \"last_seen\": \"2026-12-11\"}\n{\"folder\": \"tools/repair-log-rows\", \"check\": \"row_count\", \"attempts\": 0, \"status\": \"unknown\", \"last_seen\": null}\n",
+   "out_sha256": "3ad5a867b42782024f5a3da6781255ea4311e5aadcc11680f3beb7de62535547",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://jqlang.github.io/jq/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 134,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50165835050",
+ "v": 1
+}
