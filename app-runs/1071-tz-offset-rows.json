@@ -1,0 +1,28 @@
+{
+ "app": "1071-tz-offset-rows",
+ "app_hash": "7de4153cfe10e7642d8aed4557ab17e46dfda8d5447b07aa0b51fc9bce5fc949",
+ "at": "2026-12-17T16:50:04Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "df74d12474d90d7fea1ee646c374b4d8a1572d77",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "zone,region,utc_offset,offset_seconds\nEurope/London,Europe,+00:00,0\n",
+   "out_sha256": "6e79e7dd4daafcb53fbb70f4f67aa30bfe3dae4acde96c66008eb0fc646581ec",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 228,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50105753512",
+ "v": 1
+}
