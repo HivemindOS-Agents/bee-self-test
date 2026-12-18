@@ -1,0 +1,28 @@
+{
+ "app": "1071-whitespace-count-rows",
+ "app_hash": "c38d42243dda65429d904d9ec33e76b7410f7367cef5038475ed1141bc10c340",
+ "at": "2026-12-18T07:14:41Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "c4c17c6dc25c538a165a9e27e935719aac01dd72",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": null,
+   "out_sha256": null,
+   "why": "no-input: put the fixture's input in fixtures/sample/input.txt"
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html"
+  }
+ ],
+ "result": "failed",
+ "reviewer": 228,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50246343345",
+ "v": 1
+}
