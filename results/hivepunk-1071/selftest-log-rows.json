@@ -1,0 +1,96 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "selftest-log-rows",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
+  "tree": "6e4ef99ed67d1fbd29722444a38e4e17e61beb8e",
+  "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
+  "at": "2026-12-18T06:06:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276",
+  "tail": "PASS",
+  "gates": {
+    "v": 1,
+    "commit": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/selftest-log-rows/a/self_test.py",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/a/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/b/self_test.py",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/c/self_test.py",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/c/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/d/self_test.py",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/d/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/e/notes.txt",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/f/self_test.py",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      },
+      {
+        "path": "tools/selftest-log-rows/f/SELFTEST_OUTPUT.md",
+        "namedIn": "tools/selftest-log-rows/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276",
+    "tested_sha": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
