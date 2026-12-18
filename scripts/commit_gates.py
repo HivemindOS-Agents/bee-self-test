@@ -129,14 +129,22 @@ class Tree:
 
 
 # ---------------------------------------------------------------------------------------------------------------- D1
-def relative_writer(fn):
-    """A write(base, relative, data) helper that constructs and writes that path."""
-    if not isinstance(fn, ast.FunctionDef) or fn.name != "write" or len(fn.args.args) < 3:
+def relative_writer(fn, captured=()):
+    """Prove a helper writes base / rel, with base passed in or captured from its enclosing function."""
+    if not isinstance(fn, ast.FunctionDef) or fn.decorator_list:
         return False
-    base, rel = [a.arg for a in fn.args.args[:2]]
+    args = [a.arg for a in fn.args.posonlyargs + fn.args.args]
+    if captured and len(args) == 2:
+        bases, rel = set(captured) - set(args), args[0]
+    elif not captured and fn.name == "write" and len(args) >= 3:
+        bases, rel = {args[0]}, args[1]
+    else:
+        return False
     paths = set()
     for stmt in fn.body:
         if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
+            if stmt.targets[0].id == rel:
+                return False
             expr = stmt.value
             if isinstance(expr, ast.Call) and isinstance(expr.func, ast.Name) and expr.func.id == "Path":
                 parts = expr.args
@@ -144,16 +152,40 @@ def relative_writer(fn):
                 parts = [expr.left, expr.right]
             else:
                 parts = []
-            if len(parts) == 2 and all(isinstance(x, ast.Name) for x in parts) and [x.id for x in parts] == [base, rel]:
+            if len(parts) == 2 and all(isinstance(x, ast.Name) for x in parts) and parts[0].id in bases and parts[1].id == rel:
                 paths.add(stmt.targets[0].id)
             else:
                 paths.discard(stmt.targets[0].id)
-        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+        elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
             method = stmt.value.func
             if (isinstance(method, ast.Attribute) and method.attr in ("write_text", "write_bytes")
                     and isinstance(method.value, ast.Name) and method.value.id in paths):
                 return True
+        elif captured and not (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant)):
+            return False  # Do not infer a nested write across control flow or ambiguous bindings.
     return False
+
+
+def nested_write_targets(tree):
+    """Only exempt literal arguments at direct calls in the scope that defines the fixture writer."""
+    for outer in ast.walk(tree):
+        if not isinstance(outer, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        captured = [a.arg for a in outer.args.posonlyargs + outer.args.args]
+        if not captured:
+            continue
+        writers = set()
+        for stmt in outer.body:
+            if relative_writer(stmt, captured):
+                writers.add(stmt.name)
+            elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+                call = stmt.value
+                if (isinstance(call.func, ast.Name) and call.func.id in writers and len(call.args) == 2
+                        and isinstance(call.args[0], ast.Constant)):
+                    yield call.args[0]
+            else:
+                # Stop inferring across rebindings or control flow.
+                writers.clear()
 
 
 def written_by(tree):
@@ -214,7 +246,8 @@ def self_test_names(text):
     except (SyntaxError, ValueError):
         return []  # L52 / the compile step owns a file that does not parse
     written = written_by(tree)
-    return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+    generated = set(nested_write_targets(tree))
+    return [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and n not in generated and isinstance(n.value, str)
             and PATHLIKE.match(n.value) and "/" in n.value and n.value not in written]
 
 
@@ -532,6 +565,28 @@ open("fixtures/required.txt")
     want("generated expected paths are not missing inputs", got == ["fixtures/required.txt"], got)
     got = self_test_names(example.replace("tmp / rel", "tmp / 'other'"))
     want("an unrelated write cannot hide a missing fixture", "sub/snap.md" in got, got)
+    nested = """def make(root):
+    def put(rel, text):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    put("a/self_test.py", "")
+    put("a/SELFTEST_OUTPUT.md", log("passed"))
+    open("fixtures/required.txt")
+"""
+    got = self_test_names(nested)
+    want("1071 c050573: nested helper creates its fixtures", got == ["fixtures/required.txt"], got)
+    got = self_test_names(nested + 'def other(put):\n    put("a/self_test.py", "")\n')
+    want("a distinct call with the same name and path is still checked", sorted(got) == ["a/self_test.py", "fixtures/required.txt"], got)
+    for label, changed in (
+        ("read only", nested.replace("p.write_text(text,", "p.read_text(")),
+        ("other target", nested.replace("root / rel", "root / 'other'")),
+        ("argument replaced", nested.replace("p = root", "rel = 'other'\n        p = root")),
+        ("path reassigned", nested.replace("p.write_text", "p = other\n        p.write_text")),
+        ("helper reassigned", nested.replace('    put("a/self', '    put = reader\n    put("a/self')),
+    ):
+        got = self_test_names(changed)
+        want(f"nested helper ({label}) cannot hide a missing fixture", "a/self_test.py" in got, got)
     draft = "# Report\n\n**Draft: nothing was committed under tools/**\n\nBuilt tools/t/a.py"
     stopped = f"# Stopped on host:limit: refused\n\n**{rule_stops.STATUS}**\n\nBuilt tools/t/a.py"
     blocked = ("# Not committed by the host: a.py (limit)\n\n**Blocked: host limit, a file it named was not committed**"
