@@ -1,15 +1,15 @@
 {
  "app": "1071-ndjson-csv-profile",
- "app_hash": "c66ad4f8d7641c4db461ef561dc44018128fcf4825e63c2c24b55bc2dec613c1",
- "at": "2026-12-17T14:51:45Z",
- "browser": "Chrome/158.0.8127.88",
+ "app_hash": "ae5fc76ae16ec4455047173875543eda1790ebe0fb7ff6b342d0db92cbe53dce",
+ "at": "2026-12-18T07:14:54Z",
+ "browser": "Chrome/159.0.8154.58",
  "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
- "commit": "ff3b5bcf50e9b7ea501f8f30f2883ebf0cca8fd3",
+ "commit": "5233bcd669215de4f8354b425d123c2db2a16185",
  "fixtures": [
   {
    "fixture": "fixtures/sample",
-   "out": "ok: input.txt lines=2 records=1 max_depth=2 findings=1\nFINDING input.txt: blank line: 2\n",
-   "out_sha256": "d114a6f85d2713713c3371f1a6078269cc6c559ad94283400ee25e080fd19505",
+   "out": "ok: input.txt lines=1 records=1 max_depth=2 findings=0\nfield count: count=1 types=number=1\nfield name: count=1 types=string=1\nfield tags: count=1 types=array=1\n",
+   "out_sha256": "4e69b5251bda2473cf5397efb0b3d62c56c617d462a2fb839d6e461d49484ca8",
    "why": null
   }
  ],
@@ -21,8 +21,8 @@
   }
  ],
  "result": "ran",
- "reviewer": 576,
+ "reviewer": 425,
  "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
- "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50080650071",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50246342178",
  "v": 1
 }
