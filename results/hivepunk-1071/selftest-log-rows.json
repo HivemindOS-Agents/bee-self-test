@@ -3,68 +3,17 @@
   "tool": "selftest-log-rows",
   "result": "success",
   "file": "self_test.py",
-  "sha": "c2d6a42f71647065fab525ab319d9d8dfd0505f5",
-  "tree": "ce0242e347cdad083cdbc6efd747d23adadcf6b1",
+  "sha": "3fc8bfe9849d82936b8446b7e708d70db80cfc34",
+  "tree": "30320e2dcd4f43c34e6408d1911120733377abe9",
   "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
-  "at": "2026-12-18T07:14:21Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50246386912",
+  "at": "2026-12-18T07:30:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248665715",
   "tail": "PASS",
   "gates": {
     "v": 1,
-    "commit": "c2d6a42f71647065fab525ab319d9d8dfd0505f5",
+    "commit": "3fc8bfe9849d82936b8446b7e708d70db80cfc34",
     "refused": false,
-    "d1": [
-      {
-        "path": "tools/selftest-log-rows/a/self_test.py",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/a/SELFTEST_OUTPUT.md",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/b/self_test.py",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/c/self_test.py",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/c/SELFTEST_OUTPUT.md",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/d/self_test.py",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/d/SELFTEST_OUTPUT.md",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/e/notes.txt",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/f/self_test.py",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      },
-      {
-        "path": "tools/selftest-log-rows/f/SELFTEST_OUTPUT.md",
-        "namedIn": "tools/selftest-log-rows/self_test.py",
-        "refuses": false
-      }
-    ],
+    "d1": [],
     "d5": [],
     "d22": []
   },
@@ -75,10 +24,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50246386912",
-    "tested_sha": "c2d6a42f71647065fab525ab319d9d8dfd0505f5",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248665715",
+    "tested_sha": "3fc8bfe9849d82936b8446b7e708d70db80cfc34",
     "check_from": "base",
-    "base_sha": "dab74888f86e7f87750a48d09b87b5d458c2c39a",
+    "base_sha": "c2d6a42f71647065fab525ab319d9d8dfd0505f5",
     "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
     "check_edited": false,
     "base_check": "unchanged",
@@ -90,8 +39,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-18T07:29:46Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
