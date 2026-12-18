@@ -3,15 +3,15 @@
   "tool": "dataset-dedup-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "46390687ac8bca3a8ffd289004fb76951c93dc34",
-  "tree": "375a6237bb165cc0f494df206c65a3c93a7b41aa",
+  "sha": "bba02b683df137d16e8bc19a6c95d28c262fdb77",
+  "tree": "446177c03e8f2bede8823751e03da01f461e1212",
   "check_sha256": "683a2fbf068aba75dd37e7e4cb5f3b2eb45f1eb0908eb0a4e525830796de6b72",
-  "at": "2026-12-18T05:20:34Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50231358270",
+  "at": "2026-12-18T07:32:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248816362",
   "tail": "ok   repeated key exit2\nok   unknown flag exit2\nok   help exit0 lists flags\nok   real flags found\nok   README has commands\nok   README says untested\nok   README flags match real CLI\nSELF-TEST PASSED",
   "gates": {
     "v": 1,
-    "commit": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+    "commit": "bba02b683df137d16e8bc19a6c95d28c262fdb77",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50231358270",
-    "tested_sha": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248816362",
+    "tested_sha": "bba02b683df137d16e8bc19a6c95d28c262fdb77",
     "check_from": "same-change",
     "base_sha": "761515213083eccde1b2c6721a4a0e8e3f185bad",
     "check_sha256": "683a2fbf068aba75dd37e7e4cb5f3b2eb45f1eb0908eb0a4e525830796de6b72",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-18T05:30:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
