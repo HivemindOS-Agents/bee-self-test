@@ -166,5 +166,130 @@ class Cli(unittest.TestCase):
                 self.assertNotIn("Traceback", said)
 
 
+
+class LiveFeeds(unittest.TestCase):
+    def setUp(self):
+        import gzip
+        import io
+        from unittest import mock
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = pathlib.Path(self.tmp.name) / "state.json"
+        self.path.write_text(json.dumps({key: {"state": "stale"} for key in ff.LEGACY.values()}))
+        self.rows = [self.record(1000, "ordinary application"), self.record(2000, "model context protocol client")]
+        self.recovered = [self.record(3000, "LLM toolkit", "2026-09-01")]
+        self.kev = [self.entry(1000, "ordinary application"), self.entry(3000, "LLM toolkit"),
+                    self.entry(4000, "outside the window", "2026-09-01")]
+        self.requests = []
+        self.unavailable = None
+
+        def fetch(req, **kwargs):
+            url = req.full_url
+            self.requests.append(url)
+            if url == self.unavailable:
+                raise OSError("unavailable")
+            if url == ff.KEV:
+                return io.BytesIO(json.dumps({"count": len(self.kev), "vulnerabilities": self.kev}).encode())
+            if url == ff.BREACHES:
+                return io.BytesIO(b"<rss><channel><item><title>Hospital breach</title>"
+                                  b"<pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate></item></channel></rss>")
+            rows = self.rows if url == ff.RECENT else self.recovered
+            raw = json.dumps({"totalResults": len(rows), "startIndex": 0, "timestamp": NOW,
+                              "vulnerabilities": rows}).encode()
+            return io.BytesIO(gzip.compress(raw) if url == ff.RECENT else raw)
+
+        patch = mock.patch("urllib.request.urlopen", fetch)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    @staticmethod
+    def record(number, text, published="2026-11-25T02:00:00.000"):
+        return {"cve": {"id": f"CVE-2026-{number}", "published": published, "lastModified": NOW,
+                        "vulnStatus": "Analyzed", "descriptions": [{"lang": "en", "value": text}]}}
+
+    @staticmethod
+    def entry(number, title, date="2026-11-14"):
+        return {"cveID": f"CVE-2026-{number}", "dateAdded": date, "vulnerabilityName": title}
+
+    def check(self, *extra):
+        return ff.main(["--live", "--state", str(self.path), "--now", NOW, *extra])
+
+    def test_migration_reconciles_both_even_without_a_cache(self):
+        self.path.unlink()
+        self.assertEqual(self.check(), 0)
+        self.assertIn(ff.LOOKUP + "CVE-2026-3000", self.requests)
+        self.assertEqual(set(json.loads(self.path.read_text())), set(ff.LEGACY))
+        self.requests.clear()
+        self.assertEqual(self.check(), 0)
+        self.assertNotIn(ff.KEV, self.requests)
+
+    def test_legacy_lapse_survives_a_previous_source_switch(self):
+        state = json.loads(self.path.read_text())
+        state.update({key: {"state": "current"} for key in ff.LEGACY})
+        self.path.write_text(json.dumps(state))
+        self.recovered = []
+        self.assertEqual(self.check(), 1)
+        self.assertIn(ff.KEV, self.requests)
+
+    def test_gaps_fail_repeatedly_until_independently_recovered(self):
+        self.rows.append(self.record(30000, "LLM toolkit"))
+        self.recovered = []
+        for _ in range(2):
+            self.assertEqual(self.check(), 1)
+            self.assertTrue(all(json.loads(self.path.read_text())[key]["state"] == "stale"
+                                for key in ff.LEGACY.values()))
+        self.recovered = [self.record(3000, "LLM toolkit")]
+        self.assertEqual(self.check(), 0)
+        self.assertFalse(set(json.loads(self.path.read_text())) & set(ff.LEGACY.values()))
+
+    def test_fresh_general_content_and_metadata_cannot_refresh_ai(self):
+        self.rows[1]["cve"]["published"] = "2026-10-01"
+        self.assertEqual(self.check(), 1)
+        self.assertEqual(json.loads(self.path.read_text())["incidents-ai"]["state"], "stale")
+        self.rows[1]["cve"]["published"] = "2026-11-26"
+        self.assertNotEqual(self.check(), 0)
+
+    def test_empty_malformed_and_rejected_data_never_pass(self):
+        self.rows[1]["cve"]["vulnStatus"] = "Rejected"
+        self.assertNotEqual(self.check(), 0)
+        self.rows[1] = {}
+        self.assertEqual(self.check(), 2)
+        self.rows.clear()
+        self.assertEqual(self.check(), 2)
+
+    def test_empty_comparison_or_invalid_catalog_cannot_certify_recovery(self):
+        self.kev = self.kev[:1]
+        self.assertEqual(self.check(), 1)
+        self.kev[0]["cveID"] = "malformed"
+        self.assertEqual(self.check(), 2)
+
+    def test_outage_after_success_requires_another_comparison(self):
+        self.assertEqual(self.check(), 0)
+        self.unavailable = ff.RECENT
+        self.assertEqual(self.check(), 2)
+        self.unavailable = ff.KEV
+        self.assertEqual(self.check(), 2)
+        self.unavailable = ff.BREACHES
+        self.assertEqual(self.check(), 0)
+        self.assertEqual(self.requests.count(ff.KEV), 3)
+
+    def test_lookup_publication_cannot_refresh_a_stale_ai_channel(self):
+        self.recovered = [self.record(3000, "LLM toolkit")]
+        self.rows[1]["cve"]["published"] = "2026-11-01"
+        self.assertEqual(self.check(), 1)
+        self.assertEqual(json.loads(self.path.read_text())["incidents-ai"]["state"], "stale")
+
+    def test_truncated_cve_list_cannot_pass(self):
+        from unittest import mock
+        with mock.patch.object(ff, "read_feed", return_value={"totalResults": 3, "vulnerabilities": self.rows}):
+            self.assertEqual(self.check(), 2)
+
+    def test_extra_signed_backfill_cannot_be_ignored(self):
+        path = self.path.with_name("backfill.json")
+        path.write_text(json.dumps({ff.LEGACY["incidents-ai"]: [
+            {"date": NOW, "title": "Unrelated unresolved breach", "source": "Independent report"}]}))
+        self.assertEqual(self.check("--backfill", str(path)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

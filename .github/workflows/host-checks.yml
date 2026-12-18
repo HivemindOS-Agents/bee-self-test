@@ -110,7 +110,7 @@
 #   scripts/feed_freshness.py      25 Nov update row 102 (guard 263, replacing 24 Nov guard 26): a feed is current only
 #                                  while its newest content timestamp (updatedAt, or an item's updatedAt or startedAt) is
 #                                  at most 48 h old, never by generatedAt; a stale feed that catches up is diffed against
-#                                  the 30-day backfill (tests/test_feed_freshness.py; the live read is report-level, and
+#                                  the 30-day backfill (tests/test_feed_freshness.py; the live gate is enforced, and
 #                                  its last state per feed is kept in the Actions cache between runs)
 #   scripts/x402_encoded_paths.py  Guard 135 (24 Nov §45.7, 25 Nov row 41r3): unpaid requests with encoded path variants
 #                                  (%2F, %2f, %5C, %5c, %252F) on every keyless paid x402 operation in openapi.json never
@@ -609,13 +609,13 @@ jobs:
       - name: Live, guards 391 and 392, AgentPad's published pair list against the launch factory on Base (report-only until its decide-by date)
         run: |
           python3 scripts/live_gate.py run "guards 391 392 launch_quotes" -- python3 scripts/launch_quotes.py run
-      - name: Live, row 102 feed freshness by newest content time, and a caught-up feed's 30-day backfill diff (report-level until its decide-by date)
+      - name: Live, row 102 general and AI incident freshness with a 30-day CISA KEV recovery check
         run: |
           backfill=()
           if [[ -f scripts/feed_backfill.json ]]; then
             backfill=(--backfill scripts/feed_backfill.json)
           fi
-          python3 scripts/live_gate.py run "row 102 feed_freshness" -- python3 scripts/feed_freshness.py --state "$RUNNER_TEMP/feed-state.json" "${backfill[@]}" https://pwn.watch/incidents.json https://pwn.watch/t/ai.json
+          python3 scripts/live_gate.py run "row 102 feed_freshness" -- python3 scripts/feed_freshness.py --state "$RUNNER_TEMP/feed-state.json" "${backfill[@]}" --live
       - name: Keep each feed's freshness state for the next run
         if: ${{ !cancelled() }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0

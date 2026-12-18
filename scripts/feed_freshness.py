@@ -11,26 +11,39 @@ incidents were still 2026-11-10T01:13:32Z, about 15 days old. A feed with no con
 When a feed that was stale reads current again (it caught up), it is diffed against the 30-day backfill window: every
 backfill entry dated in the last 30 days that no item of the feed matches (a shared CVE or GHSA id, the same address,
 or every word of four or more letters of its title) is a gap, to be queued. A caught-up feed with no backfill to diff
-against is itself a problem. Report-level: the live read never blocks an agent.
+against is itself a problem. The live gate is enforced.
+
+    python3 scripts/feed_freshness.py --live --state FILE [--backfill FILE]
+
+Live uses NVD CVE 2.0 publications and supplementary SecurityWeek breach reports. AI is a separate subset by
+description or headline. On migration and recovery, match the last 30 days of CISA KEV by exact CVE ID, including
+independent NVD archive reads for older records. Optional signed lists add requirements keyed by channel or legacy URL.
 
     python3 scripts/feed_freshness.py URL_OR_FILE... [--now ISO] [--state FILE] [--backfill FILE] [--name NAME]
     python3 scripts/feed_freshness.py --self-test
 
 --state keeps each lapse open until a successful comparison (a JSON object keyed by URL or file name, or --name); --backfill is
 a JSON list of {title, date, source, ids?, url?} for one source. For multiple sources, host checks use the signed
-scripts/feed_backfill.json when available, a JSON object keyed by exact feed URL with one such list per feed. A missing
-list leaves that feed's recovery outstanding. A feed that is supplied but empty or does not parse stops with
+scripts/feed_backfill.json when available, a JSON object keyed by feed URL or channel with one such list per feed.
+A recovery without any eligible comparison entries remains open. A feed that is supplied but empty or does not parse stops with
 empty_security_setting or unparseable_security_setting (exit 2, scripts/security_input.py). Exit 0 when every feed
 is current and nothing caught up undiffed or with gaps, 1 otherwise.
 """
 import datetime
+import email.utils
+import gzip
+import http.client
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
+import xml.etree.ElementTree as ET
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fail_closed import retry_public_read  # noqa: E402
 import security_input as si  # noqa: E402
 
 MAX_AGE_HOURS = 48
@@ -79,7 +92,7 @@ def content_times(feed):
 def freshness(feed, now, max_age_hours=MAX_AGE_HOURS):
     """{state: current | stale | no_content_time, newest, ageHours, generatedAt}. generatedAt is said, never used."""
     now = parse_time(now) if isinstance(now, str) else now
-    times = content_times(feed)
+    times = [at for at in content_times(feed) if at <= now]
     generated = feed.get("generatedAt") if isinstance(feed, dict) else None
     if not times:
         return {"state": "no_content_time", "newest": None, "ageHours": None, "generatedAt": generated}
@@ -112,7 +125,7 @@ def items_of(feed):
     return [i for v in (feed.values() if isinstance(feed, dict) else []) if isinstance(v, list) for i in v if isinstance(i, dict)]
 
 
-def catch_up(previous, feed, backfill, now, window_days=BACKFILL_DAYS):
+def catch_up(previous, feed, backfill, now, window_days=BACKFILL_DAYS, *, archive=()):
     """previous: the feed's last state ({state}) or None. {caughtUp, diffed, gaps, problems}."""
     now_at = parse_time(now) if isinstance(now, str) else now
     caught = bool(previous) and previous.get("state") in ("stale", "no_content_time") and freshness(feed, now_at)["state"] == "current"
@@ -136,23 +149,157 @@ def catch_up(previous, feed, backfill, now, window_days=BACKFILL_DAYS):
     if not recent:
         out["problems"].append(f"caught up, no entries to compare in the {window_days}-day backfill")
         return out
-    items = items_of(feed)
-    out["gaps"] = [entry for entry in recent if not any(matches(entry, item) for item in items)]
+    # Archived records prove coverage but cannot make the current publication stream look fresh.
+    items = items_of(feed) + list(archive)
+    verified = {ident for item in items if isinstance(item.get("cveIds"), list)
+                for ident in item["cveIds"] if isinstance(ident, str)}
+    for entry in recent:
+        # An identifier mentioned in another description or sharing a prefix is not this CVE.
+        covered = (set(entry["ids"]) <= verified if entry.get("source") == "CISA KEV" and entry.get("ids")
+                   else any(matches(entry, item) for item in items))
+        if not covered:
+            out["gaps"].append(entry)
     out["diffed"] = True
     if out["gaps"]:
         out["problems"].append(f"caught up with {len(out['gaps'])} gap(s) in the {window_days}-day backfill: queue them")
     return out
 
 
+# Stable channel names. Switching sources, or losing the cache, must not skip recovery.
+LEGACY = {"incidents": "https://pwn.watch/incidents.json", "incidents-ai": "https://pwn.watch/t/ai.json"}
+RECENT = "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-recent.json.gz"
+LOOKUP = "https://services.nvd.nist.gov/rest/json/cves/2.0?cveIds="
+KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+BREACHES = "https://www.securityweek.com/category/data-breaches/feed/"
+CVE = re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
+AI = re.compile(r"\b(?:AI|artificial intelligence|machine learning|deep learning|neural networks?|LLMs?|"
+                r"large language models?|model context protocol|MCP|prompt injection|generative models?|"
+                r"LangChain|LangFlow|Ollama|LiteLLM|OpenAI|ChatGPT|Claude|Gemini|OpenClaw|PyTorch|TensorFlow|MONAI)\b", re.I)
+
+
 def read_feed(source):
-    if re.match(r"^https?://", source):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(source, headers={"User-Agent": UA}), timeout=30) as r:
-                text = r.read().decode("utf-8", "replace")
-        except OSError as error:
-            raise si.Stop(si.EMPTY, source, f"could not be read: {error}")
-        return si.parse_json(source, text, want=dict)
-    return si.read_json(source, want=dict)
+    if not re.match(r"^https?://", source):
+        return si.read_json(source, want=dict)
+    limit = 96 * 1024 * 1024 if source == RECENT else 12 * 1024 * 1024
+
+    def download():
+        with urllib.request.urlopen(urllib.request.Request(source, headers={"User-Agent": UA}), timeout=30) as r:
+            stream = gzip.GzipFile(fileobj=r) if source == RECENT else r
+            return stream.read(limit + 1)
+
+    try:
+        raw = retry_public_read(download)
+    except (OSError, EOFError, zlib.error, http.client.HTTPException) as error:
+        raise si.Stop(si.EMPTY, source, f"could not be read: {error}") from error
+    if len(raw) > limit:
+        raise si.Stop(si.UNPARSEABLE, source, "response too large")
+    if source == BREACHES:
+        return breach_reports(raw)
+    return si.parse_json(source, raw.decode("utf-8", "replace"), want=dict)
+
+
+def breach_reports(raw):
+    """The supplementary breach channel includes incidents that have no CVE."""
+    try:
+        root = ET.fromstring(raw)
+        items = []
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            at = email.utils.parsedate_to_datetime(item.findtext("pubDate") or "")
+            if title and at.tzinfo:
+                items.append({"title": title, "startedAt": iso(at.astimezone(datetime.timezone.utc))})
+        if items:
+            return items
+    except (ValueError, TypeError, OverflowError, ET.ParseError) as error:
+        raise si.Stop(si.UNPARSEABLE, BREACHES, "invalid breach report") from error
+    raise si.Stop(si.EMPTY, BREACHES, "no dated breach reports")
+
+
+def catalog(source, count):
+    data = read_feed(source)
+    rows = data.get("vulnerabilities")
+    if not isinstance(rows, list) or type(data.get(count)) is not int or len(rows) != data[count] or data.get("startIndex", 0) != 0:
+        raise si.Stop(si.UNPARSEABLE, source, "incomplete vulnerability list")
+    if not rows and not source.startswith(LOOKUP):
+        raise si.Stop(si.EMPTY, source, "no records")
+    for row in rows:
+        if not isinstance(row, dict):
+            raise si.Stop(si.UNPARSEABLE, source, "invalid record")
+    return rows
+
+
+def nvd_records(source, now):
+    records = {}
+    for row in catalog(source, "totalResults"):
+        cve = row.get("cve")
+        if not isinstance(cve, dict):
+            raise si.Stop(si.UNPARSEABLE, source, "missing CVE record")
+        if cve.get("vulnStatus") == "Rejected":
+            continue
+        ident, at = cve.get("id"), parse_time(cve.get("published"))
+        descriptions = cve.get("descriptions")
+        if not isinstance(descriptions, list):
+            raise si.Stop(si.UNPARSEABLE, source, "missing CVE descriptions")
+        text = next((d["value"] for d in descriptions if isinstance(d, dict) and d.get("lang") == "en"
+                     and isinstance(d.get("value"), str) and d["value"].strip()), "")
+        if not text or not isinstance(ident, str) or not CVE.fullmatch(ident) or not at or at > now:
+            raise si.Stop(si.UNPARSEABLE, source, "invalid CVE identity, description or publication time")
+        if ident in records:
+            raise si.Stop(si.UNPARSEABLE, source, "duplicate CVE record")
+        records[ident] = {"cveIds": [ident], "summary": text, "startedAt": iso(at)}
+    return records
+
+
+def kev_entries(now):
+    entries = []
+    for row in catalog(KEV, "count"):
+        ident, at, title = row.get("cveID"), parse_time(row.get("dateAdded")), row.get("vulnerabilityName")
+        if not isinstance(ident, str) or not CVE.fullmatch(ident) or not at or at > now or not isinstance(title, str) or not title.strip():
+            raise si.Stop(si.UNPARSEABLE, KEV, "invalid KEV identity, date or title")
+        if at >= now - datetime.timedelta(days=BACKFILL_DAYS):
+            entries.append({"ids": [ident], "title": title, "date": iso(at), "source": "CISA KEV"})
+    return entries
+
+
+def channels(items):
+    return {"incidents": items, "incidents-ai": [item for item in items if AI.search(item.get("summary") or item["title"])]}
+
+
+def live_inputs(now, state, extra):
+    """Use publication time only. A KEV listing is a requirement, never proof of its own coverage."""
+    records = nvd_records(RECENT, now)
+    if not records:
+        raise si.Stop(si.EMPTY, RECENT, "no published records")
+    try:
+        news = read_feed(BREACHES)
+    except si.Stop as stop:
+        print("Supplemental breach reporting unavailable:", stop.line(), file=sys.stderr)
+        news = []
+    current = channels(list(records.values()) + news)
+    print(f"NVD recent publications: {len(records)}, SecurityWeek breach reports: {len(news)}, AI matches: {len(current['incidents-ai'])}")
+    for name, previous in LEGACY.items():
+        # A first run, lost cache or unresolved legacy lapse all require independent verification.
+        if state.get(previous, {}).get("state") in ("stale", "no_content_time") or state.get(name, {}).get("state") != "current":
+            state[name] = {"state": "stale"}
+    feeds = {name: {"incidents": items} for name, items in current.items()}
+    if all(state[name].get("state") == "current" for name in feeds):
+        return feeds, {}, {}
+    requirements = channels(kev_entries(now))
+    missing = sorted({e["ids"][0] for e in requirements["incidents"]} - records.keys())
+    archive = {}
+    for start in range(0, len(missing), 100):
+        if start:
+            time.sleep(6)
+        batch = missing[start:start + 100]
+        found = nvd_records(LOOKUP + ",".join(batch), now)
+        if found.keys() - set(batch):
+            raise si.Stop(si.UNPARSEABLE, LOOKUP, "unexpected record in archive lookup")
+        archive.update(found)
+    print(f"CISA KEV last {BACKFILL_DAYS} days: {len(requirements['incidents'])}, AI: {len(requirements['incidents-ai'])}, "
+          f"independently retrieved from NVD archive: {len(archive)} of {len(missing)}")
+    for name, previous in LEGACY.items():
+        requirements[name] += extra.get(name, []) + extra.get(previous, [])
+    return feeds, requirements, channels(list(archive.values()))
 
 
 def main(argv):
@@ -171,12 +318,17 @@ def main(argv):
         else:
             sources.append(argv[i])
             i += 1
+    live = sources == ["--live"]
+    if live:
+        sources = list(LEGACY)
     if not sources:
         print(__doc__)
         return si.EXIT_STOP
     now = parse_time(opts.get("--now")) if opts.get("--now") else datetime.datetime.now(datetime.timezone.utc)
     try:
         state = si.read_json(opts["--state"], default={}, why="no earlier run") if opts.get("--state") else {}
+        if not now or not all(isinstance(value, dict) for value in state.values()):
+            raise si.Stop(si.UNPARSEABLE, "feed freshness", "invalid clock or state")
         backfill = si.read_json(opts["--backfill"], want=dict if len(sources) > 1 else list) if "--backfill" in opts else None
         if isinstance(backfill, dict) and not all(isinstance(entries, list) for entries in backfill.values()):
             raise si.Stop(si.UNPARSEABLE, opts["--backfill"], "expected a list per feed")
@@ -184,17 +336,28 @@ def main(argv):
         print(stop.line(), file=sys.stderr)
         return si.EXIT_STOP
     bad = stopped = 0
+    archive = {}
+    if live:
+        try:
+            feeds, backfill, archive = live_inputs(now, state, backfill or {})
+        except si.Stop as stop:
+            print(stop.line(), file=sys.stderr)
+            # On a failed read, require a fresh comparison even if the last successful run was current.
+            for name in sources:
+                state[name] = {"state": "no_content_time", "at": iso(now)}
+            stopped = 1
+            sources = []
     for source in sources:
         name = opts.get("--name") if len(sources) == 1 and opts.get("--name") else os.path.basename(source) if not source.startswith("http") else source
         try:
-            feed = read_feed(source)
+            feed = feeds[source] if live else read_feed(source)
         except si.Stop as stop:
             print(stop.line(), file=sys.stderr)
             stopped += 1
             continue
         got = freshness(feed, now)
         entries = backfill.get(name) if isinstance(backfill, dict) else backfill
-        up = catch_up(state.get(name), feed, entries, now)
+        up = catch_up(state.get(name), feed, entries, now, archive=archive.get(name, ()))
         print(f"{name}: {got['state']} (newest content {got['newest'] or 'none'}, {got['ageHours']} h old; generatedAt {got['generatedAt'] or 'none'}, not read)")
         if up["caughtUp"]:
             print(f"{name}: caught up since the last run" + (f"; {len(up['gaps'])} gap(s) in the backfill window" if up["diffed"] else ""))
@@ -207,6 +370,8 @@ def main(argv):
         # predecessor, skips the required comparison and passes with exactly the same missing evidence.
         if not up["problems"]:
             state[name] = {"state": got["state"], "newest": got["newest"], "at": iso(now)}
+            if live and got["state"] == "current":
+                state.pop(LEGACY[name], None)
     if opts.get("--state"):
         with open(opts["--state"], "w", encoding="utf-8") as handle:
             json.dump(state, handle, indent=1, sort_keys=True)
