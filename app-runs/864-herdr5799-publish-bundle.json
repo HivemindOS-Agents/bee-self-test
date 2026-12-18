@@ -1,0 +1,28 @@
+{
+ "app": "864-herdr5799-publish-bundle",
+ "app_hash": "8c2bd8bbb515e562c8e08ec52a20369a36be165cc137ff6745dfc7217a302b98",
+ "at": "2026-12-18T03:50:39Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "d7ecd5af01fc9c190dd4a646a3b430a329505084",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "PASS manifest -> manifest.json target=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset counts={'checklist_rows': 15, 'fact_rows': 1, 'fact_rows_5799': 1}\n",
+   "out_sha256": "5efe54e30fea0d1722659cbf908aa39b1eaac6baeae870f5c36b65ec47a064f1",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 401,
+   "url": "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 106,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50220100068",
+ "v": 1
+}
