@@ -8,8 +8,8 @@
   "scorerCommit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-10T11:23:33Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48534863784",
+  "at": "2026-12-18T01:43:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50203478515",
   "set_sha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e",
   "sealed_at": "2026-12-03T10:42:34Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 6099ac3a64d9: tools/dsh-tracing-plugin-skeleton/self_test.py (sha256 5de7bb5dcedc) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-10T11:23:24.146Z",
+  "condition_at": "2026-12-18T01:43:20.840Z",
   "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
   "runs": [
     {
       "n": 1,
       "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
-      "sandbox": "github-actions:48534863784:1:test",
+      "sandbox": "github-actions:50203478515:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-10T11:23:24.570Z",
+      "started_at": "2026-12-18T01:43:21.508Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
-      "sandbox": "github-actions:48534863784:1:test",
+      "sandbox": "github-actions:50203478515:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-10T11:23:24.680Z",
+      "started_at": "2026-12-18T01:43:21.637Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
