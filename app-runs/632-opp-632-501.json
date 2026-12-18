@@ -1,0 +1,28 @@
+{
+ "app": "632-opp-632-501",
+ "app_hash": "61cb0ea38f6c0bbe60be80c99119aedc3fcc7f25a9a70a0578f7368bf3842640",
+ "at": "2026-12-18T00:51:13Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "9cea580ea2db574f8140a283fdb3178d4a7864a8",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "ok <stdin>: findings=0\n",
+   "out_sha256": "cd3bca2d2067d66f44422cab2ca19f9bae0f08a6edd98ae75603a72bc12a9546",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-632/tree/main/tools/opp-632-501"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 104,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50195908379",
+ "v": 1
+}
