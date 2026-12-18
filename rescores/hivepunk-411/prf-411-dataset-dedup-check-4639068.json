@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-dataset-dedup-check-4639068",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-18T06:39:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50241651147",
+  "set_sha256": "683a2fbf068aba75dd37e7e4cb5f3b2eb45f1eb0908eb0a4e525830796de6b72",
+  "sealed_at": "2026-12-18T05:20:34Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "683a2fbf068aba75dd37e7e4cb5f3b2eb45f1eb0908eb0a4e525830796de6b72",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 46390687ac8b: tools/dataset-dedup-check/self_test.py (sha256 683a2fbf068a) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-18T06:39:03.474Z",
+  "commit": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+      "sandbox": "github-actions:50241651147:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-18T06:39:03.795Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "46390687ac8bca3a8ffd289004fb76951c93dc34",
+      "sandbox": "github-actions:50241651147:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-18T06:39:04.792Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
