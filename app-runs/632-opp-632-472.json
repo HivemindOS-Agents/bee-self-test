@@ -1,0 +1,28 @@
+{
+ "app": "632-opp-632-472",
+ "app_hash": "13b92325b4d6e44d150d95f3c99d97f5d79397d6d40cc755d2e9515e656188df",
+ "at": "2026-12-18T00:51:05Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "9cea580ea2db574f8140a283fdb3178d4a7864a8",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "Avalanche WETH.e/USDC pool parameters (UNVERIFIED)\nstatus: UNKNOWN/unverified\nchain: Avalanche (C-Chain) chainId=null rpcEndpoint=null blockExplorer=null\ntokenA: WETH.e address=null decimals=null\ntokenB: USDC address=null decimals=null\npool: PoolManager=null PoolId=null currency0=null currency1=null fee=null tickSpacing=null hooks=null hookAddress=null\nhook: whitelistedCaller=null signedQuoteSigner=null signedQuoteFormatAndExpiry=null fairMarketRateSource=null equilibriumGainsRecipient=null equilibriumGainsSplitBps=null\nmarket: sqrtPriceX96=null tick=null liquidity=null reserve0=null reserve1=null\nask: https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040\nnote: UNKNOWN/unverified - verify every null field on-chain before use\n",
+   "out_sha256": "82bad283db93eb5d25bbc3b724d632ce71095ff8a22c00f5ca9a728ca7cc1ee6",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 576,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50195908661",
+ "v": 1
+}
