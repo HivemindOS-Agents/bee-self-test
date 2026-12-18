@@ -3,15 +3,15 @@
   "tool": "selftest-log-rows",
   "result": "success",
   "file": "self_test.py",
-  "sha": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
-  "tree": "6e4ef99ed67d1fbd29722444a38e4e17e61beb8e",
+  "sha": "dab74888f86e7f87750a48d09b87b5d458c2c39a",
+  "tree": "646f7cd7441f783f12f1830bad47387fd1af3311",
   "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
-  "at": "2026-12-18T06:06:37Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276",
+  "at": "2026-12-18T06:57:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50244009694",
   "tail": "PASS",
   "gates": {
     "v": 1,
-    "commit": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
+    "commit": "dab74888f86e7f87750a48d09b87b5d458c2c39a",
     "refused": false,
     "d1": [
       {
@@ -75,25 +75,20 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50237272276",
-    "tested_sha": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
-    "check_from": "same-change",
-    "base_sha": null,
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50244009694",
+    "tested_sha": "dab74888f86e7f87750a48d09b87b5d458c2c39a",
+    "check_from": "base",
+    "base_sha": "b25c725bdec26ca2efee6e5069f83678de5bd53f",
     "check_sha256": "657b1d320feeb5edafe585128703c2a664be63ab93fd011eae5027d19aaa5833",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
-    "reasons": [
-      "no earlier passing run to take a check from"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-18T06:22:00Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
