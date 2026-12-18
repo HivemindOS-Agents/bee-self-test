@@ -1,0 +1,28 @@
+{
+ "app": "864-herdr-hf-uploader",
+ "app_hash": "15855973ace0cb63d0ba2f40209081dedd68f754eb3f60182a74ce689bbddf6c",
+ "at": "2026-12-18T03:50:54Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "d7ecd5af01fc9c190dd4a646a3b430a329505084",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "PASS folder verified as-is (README.md, CSV 15 rows)\nfile README.md bytes=12 sha256=1111111111111111111111111111111111111111111111111111111111111111\nfile data/herdr_5799_repro_checklist.csv bytes=1234 sha256=2222222222222222222222222222222222222222222222222222222222222222\nrepo_id=hivepunk-864-6951a40d/herdr-5799-dataset\nDRY RUN: no network, nothing fetched\nexpected_url=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset\npublish_status=NOT PUBLISHED (no 2xx fetched)\n",
+   "out_sha256": "b27ea50e73cb32c8fc98bf2581af1d80a9928344dc473b504c0923bd65ba513d",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://huggingface.co/docs/huggingface_hub/en/quick-start"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 228,
+ "reviewer_owner": "0x9e3feb3da27726b9862bca7621145a03e5dbc770",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50220100116",
+ "v": 1
+}
