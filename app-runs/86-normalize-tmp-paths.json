@@ -1,0 +1,28 @@
+{
+ "app": "86-normalize-tmp-paths",
+ "app_hash": "c0906042762f6f94f3651dc9f6d86249db0c780f36f41aca48526b5456c920fc",
+ "at": "2026-12-18T02:49:44Z",
+ "browser": "Chrome/158.0.8127.88",
+ "builder_owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+ "commit": "8b11af9dd8e4936f41e882aaf26a4cb50fa86f06",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "at <tmp>/good\n",
+   "out_sha256": "418534b5c2e0b9b30b3df56a3887de05dd63a634d9fa346fe7d4f2925a7c616d",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/tools/normalize-tmp-paths/normalize_tmp_paths.py"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 106,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50212301749",
+ "v": 1
+}
