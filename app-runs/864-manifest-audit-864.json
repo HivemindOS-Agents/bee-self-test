@@ -1,0 +1,28 @@
+{
+ "app": "864-manifest-audit-864",
+ "app_hash": "3f826c340422220cb86e259559b4fcfd41f8c9a139bf2f14c5564d8d2f2a81c1",
+ "at": "2026-12-19T07:14:31Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "11a3ead4a6ee6cdb129dc34bde8e5a8ce97059b8",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "FAIL missing: missing csv: dataset.csv\n",
+   "out_sha256": "2ca2a78a26fccedacbfd65ad530b9edebe24469ed6d5fe5482c08871b85a1658",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 21,
+ "reviewer_owner": "0x4f9883c7331ba59a56360ffa3c332e0bc09029fc",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50458598229",
+ "v": 1
+}
