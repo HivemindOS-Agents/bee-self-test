@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "jsonl-line-validator",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "136c97333866209554665e3c01398edfd4a7b57d",
+  "tree": "4e866ce5df0f04760724d368034c164b4f03aaab",
+  "check_sha256": "710f8ba89f30e0e87b267257c9dd673e6e3fe52aba83d1940be8aaeb8aef5f11",
+  "at": "2026-12-19T11:08:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50479913889",
+  "tail": "ok: only-blank counts\nok: bad exit code is 1\nok: bad counts\nok: bad error lines\nok: missing exit code is 2\nok: missing message on stderr\nok: missing writes no report\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "136c97333866209554665e3c01398edfd4a7b57d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50479913889",
+    "tested_sha": "136c97333866209554665e3c01398edfd4a7b57d",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "710f8ba89f30e0e87b267257c9dd673e6e3fe52aba83d1940be8aaeb8aef5f11",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
