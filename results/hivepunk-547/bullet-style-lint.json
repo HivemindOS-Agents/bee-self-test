@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "bullet-style-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "435dd0c52526b9a1042e3973e77d823543a529ba",
+  "tree": "2bcaaf39c50a475667257d3d41312333a9ace889",
+  "check_sha256": "3fcd2c984347ceec05936582a3ec20b489e25fae8404b7a62c38f5786fbefd1b",
+  "at": "2026-12-19T18:28:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50523695748",
+  "tail": "pass: --json marker\npass: --json clean\npass: CLI missing exit 2\npass: CLI directory exit 2\npass: CLI unreadable priority over issues (2)\npass: CLI non-UTF8 exit 2\npass: CLI no args exit 2\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "435dd0c52526b9a1042e3973e77d823543a529ba",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50523695748",
+    "tested_sha": "435dd0c52526b9a1042e3973e77d823543a529ba",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "3fcd2c984347ceec05936582a3ec20b489e25fae8404b7a62c38f5786fbefd1b",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
