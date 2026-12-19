@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "markdown-crlf-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "6d300e638775ef8b533b4dbdf990456be4bac070",
+  "tree": "955c9b6fef0dc61614242d035b54d1a3c2e9d13d",
+  "check_sha256": "98f5bef3880f093e9b2aa643c3a60914c129edd8345f9de1778754675fb9b1f7",
+  "at": "2026-12-19T11:51:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50483868794",
+  "tail": "/tmp/tmpnbi9psgr/crlf.md:1\n/tmp/tmpnbi9psgr/crlf.md:2\n/tmp/tmpnbi9psgr/crlf.md:3\n/tmp/tmpnbi9psgr/mixed.md:2\n/tmp/tmpnbi9psgr/mixed.md:4\nok dir exit\nok lone CR ignored\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50483868794",
+    "tested_sha": "6d300e638775ef8b533b4dbdf990456be4bac070",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "98f5bef3880f093e9b2aa643c3a60914c129edd8345f9de1778754675fb9b1f7",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
