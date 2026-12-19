@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "heading-level-skip-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "fdb1a634f3f641c4e404351d5ea43245441510fb",
+  "tree": "9ff7871d8fcc261c4d817a0e47692cd4dc34628b",
+  "check_sha256": "35ccdc98c02d227a2db9a05c077ecf3920107005ca53feb786f1096db2e394a3",
+  "at": "2026-12-19T13:18:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50492087084",
+  "tail": "ok hashtag not heading\nok cli clean exit 0\n/tmp/tmpi9mnq5zj/bad.md:2: heading skip h1 -> h4: D\nok cli skip exit 1\nok cli missing exit 2\nok cli --json exit 1\nok cli --json payload\nPASS",
+  "gates": {
+    "v": 1,
+    "commit": "fdb1a634f3f641c4e404351d5ea43245441510fb",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50492087084",
+    "tested_sha": "fdb1a634f3f641c4e404351d5ea43245441510fb",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "35ccdc98c02d227a2db9a05c077ecf3920107005ca53feb786f1096db2e394a3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
