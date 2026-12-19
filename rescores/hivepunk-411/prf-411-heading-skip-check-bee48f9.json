@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-heading-skip-check-bee48f9",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-19T10:47:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50478002174",
+  "set_sha256": "4e0b4f08ecdd8046e8ab77f7a2959dcdfce4bfc5e2bc9804b1767be8c10a8da0",
+  "sealed_at": "2026-12-19T10:29:34Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "4e0b4f08ecdd8046e8ab77f7a2959dcdfce4bfc5e2bc9804b1767be8c10a8da0",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at bee48f959bf8: tools/heading-skip-check/self_test.py (sha256 4e0b4f08ecdd) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-19T10:47:08.040Z",
+  "commit": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+      "sandbox": "github-actions:50478002174:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-19T10:47:08.433Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+      "sandbox": "github-actions:50478002174:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-19T10:47:08.579Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
