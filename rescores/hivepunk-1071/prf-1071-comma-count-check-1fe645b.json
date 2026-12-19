@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-comma-count-check-1fe645b",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1fe645be7b702727e84433eb82769027f3083690",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-19T22:10:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50546064979",
+  "set_sha256": "f6262bddbe481ea761ebcf55775f2f2feb1bbdb106d90b3d180bcb1158a27f0f",
+  "sealed_at": "2026-12-19T21:50:11Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f6262bddbe481ea761ebcf55775f2f2feb1bbdb106d90b3d180bcb1158a27f0f",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 1fe645be7b70: tools/comma-count-check/self_test.py (sha256 f6262bddbe48) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-19T22:10:07.224Z",
+  "commit": "1fe645be7b702727e84433eb82769027f3083690",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "1fe645be7b702727e84433eb82769027f3083690",
+      "sandbox": "github-actions:50546064979:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-19T22:10:07.906Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "1fe645be7b702727e84433eb82769027f3083690",
+      "sandbox": "github-actions:50546064979:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-19T22:10:08.123Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
