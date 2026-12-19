@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "heading-skip-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+  "tree": "ae17c1cf212b16dc90a5938849a9b856432a8ed0",
+  "check_sha256": "4e0b4f08ecdd8046e8ab77f7a2959dcdfce4bfc5e2bc9804b1767be8c10a8da0",
+  "at": "2026-12-19T10:29:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50476374049",
+  "tail": "ok: sequential headings pass\nok: skipped level fails\nok: skipped level reports file:line\nok: skipped level mentions h1 -> h3\nok: first heading h2 passes\nok: headings in code fences ignored\nok: real skip after fence still fails\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50476374049",
+    "tested_sha": "bee48f959bf875927f0cf0b01c970e9a8612dc47",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4e0b4f08ecdd8046e8ab77f7a2959dcdfce4bfc5e2bc9804b1767be8c10a8da0",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
