@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "line-count-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "dd78638339585421430f735e12aac4750637c00f",
+  "tree": "3d4a28053cf42a59900b1116a9ef80b7ed2bbcc5",
+  "check_sha256": "0d11421e7bf23a54351dec51d8fa7b88dfeeb882868d7bb69cb622adcfbbbbd8",
+  "at": "2026-12-19T08:41:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50466563144",
+  "tail": "ok: count_file empty\nok: missing raises FileNotFoundError\nok: cli exit\nok: cli output\nok: cli missing exit\nok: cli missing stderr\nok: cli no-arg exit\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "dd78638339585421430f735e12aac4750637c00f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50466563144",
+    "tested_sha": "dd78638339585421430f735e12aac4750637c00f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0d11421e7bf23a54351dec51d8fa7b88dfeeb882868d7bb69cb622adcfbbbbd8",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
