@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "frontmatter-unclosed-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+  "tree": "a8249f8bf50e46d2ddfce2041747e650514ae72b",
+  "check_sha256": "a64d84bcd18dcd12cff1f254a7df11095afe7098e25020744653ac7f8d784c72",
+  "at": "2026-12-19T10:05:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50474183957",
+  "tail": "PASS: unclosed fails (cli exit 1)\nPASS: unclosed reports file:line\nPASS: no frontmatter passes (cli exit 0)\nPASS: --- later in body not flagged (cli exit 0)\nPASS: mixed clean set exits 0\nPASS: mixed set with unclosed exits 1\nPASS: directory scan finds the one unclosed file\nSELF-TEST PASSED",
+  "gates": {
+    "v": 1,
+    "commit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50474183957",
+    "tested_sha": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "a64d84bcd18dcd12cff1f254a7df11095afe7098e25020744653ac7f8d784c72",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
