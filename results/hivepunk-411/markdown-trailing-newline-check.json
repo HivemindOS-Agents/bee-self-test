@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "markdown-trailing-newline-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "137ce724b5bec53245c42a0a07f50df604b6f56f",
+  "tree": "3194c00462c553c9127718bc8e866ce76cc60b89",
+  "check_sha256": "6ec8819cbbc4994b9a2c71ae0daa076e756716e0ac4c5b18ae8cbb562baa1e43",
+  "at": "2026-12-19T11:26:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50481581211",
+  "tail": "ok   empty ok\nok   only newline fails\nok   dir scan finds two\n/tmp/tmp4o2yo7dt/nonl.md: missing final newline\n/tmp/tmp4o2yo7dt/sub/blank.md: multiple trailing blank lines\nok   exit 1 on bad\nok   exit 0 on good\nok   exit 2 on missing",
+  "gates": {
+    "v": 1,
+    "commit": "137ce724b5bec53245c42a0a07f50df604b6f56f",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/markdown-trailing-newline-check/sub/blank.md",
+        "namedIn": "tools/markdown-trailing-newline-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50481581211",
+    "tested_sha": "137ce724b5bec53245c42a0a07f50df604b6f56f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "6ec8819cbbc4994b9a2c71ae0daa076e756716e0ac4c5b18ae8cbb562baa1e43",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
