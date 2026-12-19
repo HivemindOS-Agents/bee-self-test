@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "markdown-tab-indent-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+  "tree": "eb30de8d9411fd36d7e41ccb8f80ef3536cc2f30",
+  "check_sha256": "cf22b0fb6a24ab60e5313121a5e9c7c106068cc20d344aaf3bdc61534212eeec",
+  "at": "2026-12-19T12:14:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50485973578",
+  "tail": "missing path: /tmp/tmpedvsvek8/nope.md\n/tmp/tmpedvsvek8/bad.md:2: line starts with a tab\n/tmp/tmpedvsvek8/bad.md:4: line starts with a tab\n/tmp/tmpedvsvek8/bad.md:2: line starts with a tab\n/tmp/tmpedvsvek8/bad.md:4: line starts with a tab\n/tmp/tmpedvsvek8/tilde.md:4: line starts with a tab\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50485973578",
+    "tested_sha": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "cf22b0fb6a24ab60e5313121a5e9c7c106068cc20d344aaf3bdc61534212eeec",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
