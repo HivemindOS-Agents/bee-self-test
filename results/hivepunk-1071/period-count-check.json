@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "period-count-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+  "tree": "f4fb2a3bcb937bdf006ddcb99b9299c4c22d3ea0",
+  "check_sha256": "d88266eaa0f79543f6a9623087dd18658e47a5b38aebdb5a193a802680badddb",
+  "at": "2026-12-19T23:31:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50554050199",
+  "tail": "ok: only-periods exit\nok: only-periods count\nok: decimal exit\nok: decimal count\nok: missing exit\nok: missing stdout empty\nok: no-args exit\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50554050199",
+    "tested_sha": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "d88266eaa0f79543f6a9623087dd18658e47a5b38aebdb5a193a802680badddb",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
