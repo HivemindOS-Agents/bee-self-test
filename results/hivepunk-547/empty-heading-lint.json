@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "empty-heading-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "d90443f7f4f4165586e5c075d6f795e7a8b39a13",
+  "tree": "21a2bea7863c159d580b609e5a278c9a0eec6bb7",
+  "check_sha256": "e398cf2591c1f260b8ad157e11082904aa01d583c6d5e010683af8e7a3ecc75f",
+  "at": "2026-12-19T14:28:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50498958049",
+  "tail": "FAIL: whitespace-only detected\nPASS: cli unreadable exit 2\nPASS: cli mixed exit 1\nPASS: cli no args exit 2\nPASS: main clean 0\n/tmp/tmpurzozsho/bad.md:2: empty heading (level 2, empty)\nPASS: main bad 1\nPASS: main missing 2\n1 failure(s)",
+  "gates": {
+    "v": 1,
+    "commit": "d90443f7f4f4165586e5c075d6f795e7a8b39a13",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50498958049",
+    "tested_sha": "d90443f7f4f4165586e5c075d6f795e7a8b39a13",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "e398cf2591c1f260b8ad157e11082904aa01d583c6d5e010683af8e7a3ecc75f",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
