@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "mcp-two-source-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "2c8b4a7fda03be26c88e9b37242334a6f15ef080",
-  "tree": "35cfadfc467847d48b84b2c217c59f693ae18f0e",
-  "check_sha256": "c4dd3cbd97fbe703f66ab4d2217f1aa98e665b5e9e8ed8850a00b62da662d1d4",
-  "at": "2026-12-19T02:17:41Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50430196071",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mcp-two-source-check/self_test.py\", line 48, in main\n    check(\"| owner_beta | likes | 5 | 7 |\" in md, \"md mismatch row: %r\" % md)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/mcp-two-source-check/self_test.py\", line 17, in check\n    raise AssertionError(msg)\nAssertionError: md mismatch row: '# Two-source check report\\n\\n| metric | count |\\n|---|---|\\n| primary | 3 |\\n| secondary | 3 |\\n| matched | 2 |\\n| matched_clean | 1 |\\n| matched_with_mismatches | 1 ",
+  "sha": "73c3451b9d3c4df5116b884b3b621fb86dee1ffd",
+  "tree": "9153abbce51d24f2423e1f69166e01b9c6172a2e",
+  "check_sha256": "240f7fd284daa692a29e13517077c14bc432e3d44bcd3aece476c1a8b810d321",
+  "at": "2026-12-19T14:17:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50497774465",
+  "tail": "self_test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "2c8b4a7fda03be26c88e9b37242334a6f15ef080",
+    "commit": "73c3451b9d3c4df5116b884b3b621fb86dee1ffd",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50430196071",
-    "tested_sha": "2c8b4a7fda03be26c88e9b37242334a6f15ef080",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "c4dd3cbd97fbe703f66ab4d2217f1aa98e665b5e9e8ed8850a00b62da662d1d4",
-    "check_edited": null,
-    "base_check": "not-run",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50497774465",
+    "tested_sha": "73c3451b9d3c4df5116b884b3b621fb86dee1ffd",
+    "check_from": "base",
+    "base_sha": "b9634a72b97c3113ac1be0a43fff9fa66720dff4",
+    "check_sha256": "240f7fd284daa692a29e13517077c14bc432e3d44bcd3aece476c1a8b810d321",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-19T02:30:03Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
