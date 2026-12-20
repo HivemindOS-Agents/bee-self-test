@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-362",
+  "tool": "meme-lore",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4bcfdcbc0bc605bffd3afef0bf875b23ccd46519",
+  "tree": "fb8966d4fe1e413a12fa2fc0ecafaac2cb767b2e",
+  "check_sha256": "456b82ddc8290e2d8c16cebfb6fbf60bed28b804bc494e00dd3e3cdad84311c5",
+  "at": "2026-12-20T18:31:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50663525388",
+  "tail": "PASS: CLI --demo exits 0\nPASS: CLI --demo prints name\nPASS: CLI file card exits 0\nPASS: CLI file card matches library output\nPASS: CLI refuses forbidden card (nonzero exit)\nPASS: CLI prints nothing to stdout when refusing\n\n19/19 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "4bcfdcbc0bc605bffd3afef0bf875b23ccd46519",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50663525388",
+    "tested_sha": "4bcfdcbc0bc605bffd3afef0bf875b23ccd46519",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "456b82ddc8290e2d8c16cebfb6fbf60bed28b804bc494e00dd3e3cdad84311c5",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
