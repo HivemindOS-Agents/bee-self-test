@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-x402-robinhood-claims-register-66631a2",
+  "result": "REPRODUCED",
+  "observed": "passed, 25/25",
+  "scorerCommit": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:45:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582345751",
+  "set_sha256": "37f66e7a2a9fbf527ba6bcde80f4336845c62ff4cfc7a989cfc5de00de4ab62c",
+  "sealed_at": "2026-12-05T00:39:41Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "37f66e7a2a9fbf527ba6bcde80f4336845c62ff4cfc7a989cfc5de00de4ab62c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 66631a2b2efe: tools/x402-robinhood-claims-register/self_test.py (sha256 37f66e7a2a9f) comes to passed, 25/25 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:45:21.904Z",
+  "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+      "sandbox": "github-actions:50582345751:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:45:22.762Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 25/25"
+    },
+    {
+      "n": 2,
+      "commit": "66631a2b2efe48211cb3c42dcae840fa0861ca25",
+      "sandbox": "github-actions:50582345751:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:45:22.794Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 25/25"
+    }
+  ]
+}
