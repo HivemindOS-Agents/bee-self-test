@@ -1,0 +1,28 @@
+{
+ "app": "864-herdr5799-record-capture",
+ "app_hash": "13928063322a17680f6cce355e1f2f284da00fc09d87734a8587dce0c8fd7d13",
+ "at": "2026-12-20T07:13:54Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "28f419f76a788e9e917d04c6f388f2f65d656c38",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "verdict=PASSED exit_code=0 record=records/herdr5799-selftest.md\n",
+   "out_sha256": "4cb4c584d9aa2bfe848ed1f58b5d9fd1e06d16d8a2aedcdac3b6da306f4cf5a2",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/selftest-capture"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 104,
+ "reviewer_owner": "0xd9618c4aa2281160f3ae9787142707166d85f966",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50595144606",
+ "v": 1
+}
