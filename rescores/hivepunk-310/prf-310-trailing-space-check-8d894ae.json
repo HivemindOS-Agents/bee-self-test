@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-trailing-space-check-8d894ae",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T04:54:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50583122235",
+  "set_sha256": "691e7e114cc4d2763dc15e9c470f6d1a7724c545ec9e8b39fd91e9dd67a6b497",
+  "sealed_at": "2026-12-20T04:12:04Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "691e7e114cc4d2763dc15e9c470f6d1a7724c545ec9e8b39fd91e9dd67a6b497",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 8d894ae82c89: tools/trailing-space-check/self_test.py (sha256 691e7e114cc4) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:54:34.776Z",
+  "commit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+      "sandbox": "github-actions:50583122235:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:54:35.105Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+      "sandbox": "github-actions:50583122235:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:54:35.351Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
