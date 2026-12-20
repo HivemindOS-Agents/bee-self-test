@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-skill-pin-checker-f61bbf7",
+  "result": "REPRODUCED",
+  "observed": "passed, 14/14",
+  "scorerCommit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:42:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582127425",
+  "set_sha256": "035b3c0c51d2ee9f1d91bc257009c59c15e0e0808c9def8c7d8289eeb9c8c437",
+  "sealed_at": "2026-12-14T05:21:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "035b3c0c51d2ee9f1d91bc257009c59c15e0e0808c9def8c7d8289eeb9c8c437",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f61bbf77a728: tools/skill-pin-checker/self_test.py (sha256 035b3c0c51d2) comes to passed, 14/14 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:42:45.471Z",
+  "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+      "sandbox": "github-actions:50582127425:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:42:46.511Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 14/14"
+    },
+    {
+      "n": 2,
+      "commit": "f61bbf77a728000a5a8e8a67ba9a6977e108b75a",
+      "sandbox": "github-actions:50582127425:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:42:46.540Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 14/14"
+    }
+  ]
+}
