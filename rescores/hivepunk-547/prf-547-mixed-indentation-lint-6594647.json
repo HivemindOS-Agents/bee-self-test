@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-mixed-indentation-lint-6594647",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "65946470131dd77c2a467942d0e68a0aad7fc3da",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T08:14:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50600556054",
+  "set_sha256": "7c5952aef162c8bda6fc435eaab128f909d740c1b61be4d8f3a55eb479615302",
+  "sealed_at": "2026-12-11T16:23:11Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "7c5952aef162c8bda6fc435eaab128f909d740c1b61be4d8f3a55eb479615302",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 65946470131d: tools/mixed-indentation-lint/self_test.py (sha256 7c5952aef162) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T08:13:47.103Z",
+  "commit": "65946470131dd77c2a467942d0e68a0aad7fc3da",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "65946470131dd77c2a467942d0e68a0aad7fc3da",
+      "sandbox": "github-actions:50600556054:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T08:13:48.043Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "65946470131dd77c2a467942d0e68a0aad7fc3da",
+      "sandbox": "github-actions:50600556054:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T08:13:48.315Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
