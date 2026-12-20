@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-trailing-whitespace-lint-5e60831",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5e60831f8d25155789d0947fc8d1b35e535eb032",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T08:00:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50599215031",
+  "set_sha256": "75aaad0b57e7836949d35cad5427dc0b06011510fa9c740b44a434027e7817a8",
+  "sealed_at": "2026-12-11T17:29:30Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "75aaad0b57e7836949d35cad5427dc0b06011510fa9c740b44a434027e7817a8",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5e60831f8d25: tools/trailing-whitespace-lint/self_test.py (sha256 75aaad0b57e7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T07:59:30.858Z",
+  "commit": "5e60831f8d25155789d0947fc8d1b35e535eb032",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5e60831f8d25155789d0947fc8d1b35e535eb032",
+      "sandbox": "github-actions:50599215031:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:59:31.458Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5e60831f8d25155789d0947fc8d1b35e535eb032",
+      "sandbox": "github-actions:50599215031:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:59:31.828Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
