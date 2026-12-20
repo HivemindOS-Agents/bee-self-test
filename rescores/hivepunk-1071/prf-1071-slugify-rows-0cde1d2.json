@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-slugify-rows-0cde1d2",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "0cde1d2dc55c72cd31ed3d366a545472da32cc38",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T05:41:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50587143734",
+  "set_sha256": "150d4d18e29ca204639d6a327b686a9d38e93746f9183c57b3a02ee69a13afac",
+  "sealed_at": "2026-12-15T12:00:47Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "150d4d18e29ca204639d6a327b686a9d38e93746f9183c57b3a02ee69a13afac",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0cde1d2dc55c: tools/slugify-rows/self_test.py (sha256 150d4d18e29c) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:40:54.590Z",
+  "commit": "0cde1d2dc55c72cd31ed3d366a545472da32cc38",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0cde1d2dc55c72cd31ed3d366a545472da32cc38",
+      "sandbox": "github-actions:50587143734:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:40:54.930Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0cde1d2dc55c72cd31ed3d366a545472da32cc38",
+      "sandbox": "github-actions:50587143734:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:40:55.508Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
