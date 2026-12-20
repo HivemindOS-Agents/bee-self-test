@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-markdown-duplicate-heading-check-b8204b6",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T04:34:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581346782",
+  "set_sha256": "c82c1522f2393b16f4ffb75cc30939c7419873b6d6f72262d77b337bf7e79abb",
+  "sealed_at": "2026-12-19T11:03:45Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "c82c1522f2393b16f4ffb75cc30939c7419873b6d6f72262d77b337bf7e79abb",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b8204b6fcd6c: tools/markdown-duplicate-heading-check/self_test.py (sha256 c82c1522f239) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:33:50.291Z",
+  "commit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4",
+      "sandbox": "github-actions:50581346782:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:33:50.908Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4",
+      "sandbox": "github-actions:50581346782:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:33:51.002Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
