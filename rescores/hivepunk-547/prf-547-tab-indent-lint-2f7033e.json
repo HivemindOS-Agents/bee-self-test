@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-tab-indent-lint-2f7033e",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T08:00:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50599308234",
+  "set_sha256": "97a39a0bb87daa2ffc6916746c60f1b7d8acfea283f4256a040674233c4b5025",
+  "sealed_at": "2026-12-12T05:09:50Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "97a39a0bb87daa2ffc6916746c60f1b7d8acfea283f4256a040674233c4b5025",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2f7033e315a1: tools/tab-indent-lint/self_test.py (sha256 97a39a0bb87d) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T08:00:26.243Z",
+  "commit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a",
+      "sandbox": "github-actions:50599308234:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T08:00:27.059Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "2f7033e315a1495917bb76d03d2f7be2a3b2716a",
+      "sandbox": "github-actions:50599308234:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T08:00:27.447Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
