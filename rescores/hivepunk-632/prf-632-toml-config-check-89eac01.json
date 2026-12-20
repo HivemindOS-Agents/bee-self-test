@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-toml-config-check-89eac01",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "89eac01e8652f2beced65cec04540785320c69aa",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:27:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50613276560",
+  "set_sha256": "f87a6f3ea7ef2d934f0d89f340cf693c1845c1f9e2119fa6559cfb990710f3d3",
+  "sealed_at": "2026-12-16T05:51:46Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f87a6f3ea7ef2d934f0d89f340cf693c1845c1f9e2119fa6559cfb990710f3d3",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 89eac01e8652: tools/toml-config-check/self_test.py (sha256 f87a6f3ea7ef) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:26:53.459Z",
+  "commit": "89eac01e8652f2beced65cec04540785320c69aa",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "89eac01e8652f2beced65cec04540785320c69aa",
+      "sandbox": "github-actions:50613276560:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:26:53.937Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "89eac01e8652f2beced65cec04540785320c69aa",
+      "sandbox": "github-actions:50613276560:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:26:54.199Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
