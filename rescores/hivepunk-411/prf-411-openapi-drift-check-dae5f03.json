@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-openapi-drift-check-dae5f03",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "dae5f03c183f7d9c55f275f5e590a408326842ce",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T04:31:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581166355",
+  "set_sha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2",
+  "sealed_at": "2026-12-17T09:17:29Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at dae5f03c183f: tools/openapi-drift-check/self_test.py (sha256 90c737504107) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:31:33.975Z",
+  "commit": "dae5f03c183f7d9c55f275f5e590a408326842ce",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "dae5f03c183f7d9c55f275f5e590a408326842ce",
+      "sandbox": "github-actions:50581166355:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:31:34.552Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "dae5f03c183f7d9c55f275f5e590a408326842ce",
+      "sandbox": "github-actions:50581166355:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:31:34.603Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
