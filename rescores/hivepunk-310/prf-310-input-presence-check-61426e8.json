@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-input-presence-check-61426e8",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "61426e8b054ca93e39473c13b7726a989ccc5ed9",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T11:48:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50621086654",
+  "set_sha256": "7179d5322431318ab8e86330f870e9371f12927884febc31dbce90b10907510a",
+  "sealed_at": "2026-12-20T11:27:01Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "7179d5322431318ab8e86330f870e9371f12927884febc31dbce90b10907510a",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 61426e8b054c: tools/input-presence-check/self_test.py (sha256 7179d5322431) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T11:48:04.705Z",
+  "commit": "61426e8b054ca93e39473c13b7726a989ccc5ed9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "61426e8b054ca93e39473c13b7726a989ccc5ed9",
+      "sandbox": "github-actions:50621086654:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T11:48:05.260Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "61426e8b054ca93e39473c13b7726a989ccc5ed9",
+      "sandbox": "github-actions:50621086654:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T11:48:05.390Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
