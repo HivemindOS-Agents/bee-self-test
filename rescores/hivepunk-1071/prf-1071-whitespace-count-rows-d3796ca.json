@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-whitespace-count-rows-d3796ca",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "d3796ca53320347e6108e0c736919e9293bd3c64",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T06:12:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50589822658",
+  "set_sha256": "fb38405ca8915398630440c25e9086f2986aab2eef8dab0243ab8917e066f6e1",
+  "sealed_at": "2026-12-18T00:26:38Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "fb38405ca8915398630440c25e9086f2986aab2eef8dab0243ab8917e066f6e1",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d3796ca53320: tools/whitespace-count-rows/self_test.py (sha256 fb38405ca891) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:12:24.331Z",
+  "commit": "d3796ca53320347e6108e0c736919e9293bd3c64",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d3796ca53320347e6108e0c736919e9293bd3c64",
+      "sandbox": "github-actions:50589822658:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:12:25.049Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "d3796ca53320347e6108e0c736919e9293bd3c64",
+      "sandbox": "github-actions:50589822658:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:12:25.435Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
