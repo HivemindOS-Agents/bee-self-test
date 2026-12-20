@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-exclamation-count-check-1f76386",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1f7638620ec9b5c83e3ee48ba18544ff7146606e",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:21:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590611642",
+  "set_sha256": "dd3962cfd83a714c9bd9a0d1480075eaf90c72620059a16446ec438e2b740b6c",
+  "sealed_at": "2026-12-20T00:58:03Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "dd3962cfd83a714c9bd9a0d1480075eaf90c72620059a16446ec438e2b740b6c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 1f7638620ec9: tools/exclamation-count-check/self_test.py (sha256 dd3962cfd83a) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:21:14.388Z",
+  "commit": "1f7638620ec9b5c83e3ee48ba18544ff7146606e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "1f7638620ec9b5c83e3ee48ba18544ff7146606e",
+      "sandbox": "github-actions:50590611642:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:21:15.308Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "1f7638620ec9b5c83e3ee48ba18544ff7146606e",
+      "sandbox": "github-actions:50590611642:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:21:15.469Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
