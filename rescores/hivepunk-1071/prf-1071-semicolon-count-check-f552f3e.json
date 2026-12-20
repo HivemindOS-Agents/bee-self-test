@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-semicolon-count-check-f552f3e",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:17:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590232538",
+  "set_sha256": "35ed034e0e3db7ed0827b785fc27bf35fd62640249b5bd4a449bb93715df13a7",
+  "sealed_at": "2026-12-19T22:23:14Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "35ed034e0e3db7ed0827b785fc27bf35fd62640249b5bd4a449bb93715df13a7",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f552f3e9cd55: tools/semicolon-count-check/self_test.py (sha256 35ed034e0e3d) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:16:59.350Z",
+  "commit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad",
+      "sandbox": "github-actions:50590232538:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:16:59.825Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "f552f3e9cd55b1946296f0cb03f00ca5b3d34bad",
+      "sandbox": "github-actions:50590232538:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:17:00.056Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
