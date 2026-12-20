@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "percent-count-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "e367f0b673cdd84128f2b7553a9a5e74b25fd29a",
+  "tree": "a36e986a9be7a8d818225a93f2d31957438dd009",
+  "check_sha256": "ee2890c2c7e1c4dcfc7c04f46524725db571a56a9b5ce7cea48fb86a59e965f0",
+  "at": "2026-12-20T03:50:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50577606853",
+  "tail": "FAIL file count: expected 3, got 4\nPASS cli count exit\nFAIL cli count output: expected '3', got '4'\nPASS cli empty exit\nPASS cli empty output\nPASS cli missing exit\nPASS cli missing stdout empty\nPASS cli no-arg exit\n2 check(s) failed",
+  "gates": {
+    "v": 1,
+    "commit": "e367f0b673cdd84128f2b7553a9a5e74b25fd29a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50577606853",
+    "tested_sha": "e367f0b673cdd84128f2b7553a9a5e74b25fd29a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ee2890c2c7e1c4dcfc7c04f46524725db571a56a9b5ce7cea48fb86a59e965f0",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
