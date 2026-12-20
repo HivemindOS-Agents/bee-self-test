@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-opendesign-models-dev-632-5f12091",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5f1209105387c637be05e46160775a20c697cb62",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:01:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50610743820",
+  "set_sha256": "d334e663959c4381655a0ec25174b276144c07d579a2d7d267fa61b901a4ac86",
+  "sealed_at": "2026-12-09T11:39:13Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "d334e663959c4381655a0ec25174b276144c07d579a2d7d267fa61b901a4ac86",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5f1209105387: tools/opendesign-models-dev-632/self_test.py (sha256 d334e663959c) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:01:16.341Z",
+  "commit": "5f1209105387c637be05e46160775a20c697cb62",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5f1209105387c637be05e46160775a20c697cb62",
+      "sandbox": "github-actions:50610743820:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:01:17.003Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5f1209105387c637be05e46160775a20c697cb62",
+      "sandbox": "github-actions:50610743820:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:01:17.047Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
