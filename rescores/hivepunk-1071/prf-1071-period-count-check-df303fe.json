@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-period-count-check-df303fe",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:18:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590355474",
+  "set_sha256": "d88266eaa0f79543f6a9623087dd18658e47a5b38aebdb5a193a802680badddb",
+  "sealed_at": "2026-12-19T23:31:13Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "d88266eaa0f79543f6a9623087dd18658e47a5b38aebdb5a193a802680badddb",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at df303fe8bb0c: tools/period-count-check/self_test.py (sha256 d88266eaa0f7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:18:21.214Z",
+  "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+      "sandbox": "github-actions:50590355474:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:18:21.732Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "df303fe8bb0c9e685f45712d83a30986431f74ea",
+      "sandbox": "github-actions:50590355474:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:18:21.923Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
