@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "trailing-space-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+  "tree": "6c8b95910d7052b9437315073754989e2f734bcc",
+  "check_sha256": "691e7e114cc4d2763dc15e9c470f6d1a7724c545ec9e8b39fd91e9dd67a6b497",
+  "at": "2026-12-20T04:12:04Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50579455617",
+  "tail": "PASS trailing: exit=0 {'ok': False, 'trailing_lines': 2}\nPASS none: exit=0 {'ok': True, 'trailing_lines': 0}\nPASS empty: exit=0 {'ok': True, 'trailing_lines': 0}\nPASS partial: exit=0 {'ok': False, 'trailing_lines': 1}\nPASS missing: exit=2 {'ok': False, 'trailing_lines': 0}\nAll self-test checks passed.",
+  "gates": {
+    "v": 1,
+    "commit": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50579455617",
+    "tested_sha": "8d894ae82c8995e4dcaf2b4be04cc335d408581a",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "691e7e114cc4d2763dc15e9c470f6d1a7724c545ec9e8b39fd91e9dd67a6b497",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
