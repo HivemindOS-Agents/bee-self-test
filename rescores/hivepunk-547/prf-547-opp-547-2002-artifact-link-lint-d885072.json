@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-opp-547-2002-artifact-link-lint-d885072",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "d88507256f9f41e38976d50b8341e6f52c393e0f",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:25:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590989558",
+  "set_sha256": "a1cd21496ea0c5435c5ce4b379b8a54cc1c699c03725c5a68a63bf71a780fd9c",
+  "sealed_at": "2026-12-08T05:39:49Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "a1cd21496ea0c5435c5ce4b379b8a54cc1c699c03725c5a68a63bf71a780fd9c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d88507256f9f: tools/opp-547-2002-artifact-link-lint/self_test.py (sha256 a1cd21496ea0) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:25:26.868Z",
+  "commit": "d88507256f9f41e38976d50b8341e6f52c393e0f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d88507256f9f41e38976d50b8341e6f52c393e0f",
+      "sandbox": "github-actions:50590989558:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:25:27.475Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "d88507256f9f41e38976d50b8341e6f52c393e0f",
+      "sandbox": "github-actions:50590989558:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:25:27.509Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
