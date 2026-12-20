@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-mt-search-offline-fts-e7c9e67",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:27:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50591111799",
+  "set_sha256": "2e9683b3be6f49cb69e071088bc8ba1d6178793eee26cdf1cbdefa91b34f8e49",
+  "sealed_at": "2026-12-08T10:03:25Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "2e9683b3be6f49cb69e071088bc8ba1d6178793eee26cdf1cbdefa91b34f8e49",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e7c9e67ab238: tools/mt-search-offline-fts/self_test.py (sha256 2e9683b3be6f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:27:08.022Z",
+  "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374",
+      "sandbox": "github-actions:50591111799:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:27:08.684Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e7c9e67ab238e7717aeea74c4ef7c2dcd7086374",
+      "sandbox": "github-actions:50591111799:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:27:08.868Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
