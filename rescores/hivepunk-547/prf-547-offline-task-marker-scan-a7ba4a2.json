@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-offline-task-marker-scan-a7ba4a2",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "a7ba4a20b9a0d86b75c6ab5ce9d05b6c3db6fb37",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:31:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50591498163",
+  "set_sha256": "ba765f03c40d38b1cfe1d9de96ecd9397bb8e057385a6a60e5175bf9a4d21c9e",
+  "sealed_at": "2026-12-08T18:13:12Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "ba765f03c40d38b1cfe1d9de96ecd9397bb8e057385a6a60e5175bf9a4d21c9e",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a7ba4a20b9a0: tools/offline-task-marker-scan/self_test.py (sha256 ba765f03c40d) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:31:12.032Z",
+  "commit": "a7ba4a20b9a0d86b75c6ab5ce9d05b6c3db6fb37",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a7ba4a20b9a0d86b75c6ab5ce9d05b6c3db6fb37",
+      "sandbox": "github-actions:50591498163:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:31:12.549Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a7ba4a20b9a0d86b75c6ab5ce9d05b6c3db6fb37",
+      "sandbox": "github-actions:50591498163:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:31:12.721Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
