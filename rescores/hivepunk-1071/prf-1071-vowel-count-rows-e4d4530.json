@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-vowel-count-rows-e4d4530",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "e4d453046c2d3e2c4738322340c4655668ba0e73",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:05:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50589239856",
+  "set_sha256": "879ca42f09a8ce980e3b3882dd04fac08375ebefd4520bcd2a0eabffcc795d1a",
+  "sealed_at": "2026-12-17T11:35:41Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "879ca42f09a8ce980e3b3882dd04fac08375ebefd4520bcd2a0eabffcc795d1a",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e4d453046c2d: tools/vowel-count-rows/self_test.py (sha256 879ca42f09a8) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:05:45.699Z",
+  "commit": "e4d453046c2d3e2c4738322340c4655668ba0e73",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e4d453046c2d3e2c4738322340c4655668ba0e73",
+      "sandbox": "github-actions:50589239856:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:05:46.059Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e4d453046c2d3e2c4738322340c4655668ba0e73",
+      "sandbox": "github-actions:50589239856:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:05:46.446Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
