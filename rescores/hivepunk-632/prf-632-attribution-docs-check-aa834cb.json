@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-attribution-docs-check-aa834cb",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T09:38:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50608589227",
+  "set_sha256": "503013ed696305f1fe368006706a6293229bc340266bf9c8094bc4a26ffd54c1",
+  "sealed_at": "2026-12-15T21:44:02Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "503013ed696305f1fe368006706a6293229bc340266bf9c8094bc4a26ffd54c1",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at aa834cbe5dba: tools/attribution-docs-check/self_test.py (sha256 503013ed6963) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T09:38:31.921Z",
+  "commit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e",
+      "sandbox": "github-actions:50608589227:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T09:38:32.192Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "aa834cbe5dbaf6953125e4a6b7ab552ff159f13e",
+      "sandbox": "github-actions:50608589227:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T09:38:32.219Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
