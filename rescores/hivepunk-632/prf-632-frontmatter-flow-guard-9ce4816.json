@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-frontmatter-flow-guard-9ce4816",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "9ce481602559bc783a0c618081b36ab669eabf97",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:39:36Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50614471826",
+  "set_sha256": "70783cd966a00e77edca316e094d29bff5bd21cbcf96169ec5d159df6007ab5e",
+  "sealed_at": "2026-12-20T09:30:50Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "70783cd966a00e77edca316e094d29bff5bd21cbcf96169ec5d159df6007ab5e",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9ce481602559: tools/frontmatter-flow-guard/self_test.py (sha256 70783cd966a0) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:39:25.392Z",
+  "commit": "9ce481602559bc783a0c618081b36ab669eabf97",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9ce481602559bc783a0c618081b36ab669eabf97",
+      "sandbox": "github-actions:50614471826:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:39:25.712Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9ce481602559bc783a0c618081b36ab669eabf97",
+      "sandbox": "github-actions:50614471826:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:39:25.853Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
