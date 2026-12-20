@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-texel-skills-check-02f3826",
+  "result": "REPRODUCED",
+  "observed": "passed, 33/33",
+  "scorerCommit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:45:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582372634",
+  "set_sha256": "22d8550018c503c3cd1db11113b59777d4aa485fbf6b7721d615ed19be8146d0",
+  "sealed_at": "2026-12-14T22:28:37Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "22d8550018c503c3cd1db11113b59777d4aa485fbf6b7721d615ed19be8146d0",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 02f3826aa66e: tools/texel-skills-check/self_test.py (sha256 22d8550018c5) comes to passed, 33/33 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:45:39.661Z",
+  "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+      "sandbox": "github-actions:50582372634:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:45:40.193Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 33/33"
+    },
+    {
+      "n": 2,
+      "commit": "02f3826aa66e8bda81ff98e6c98c644906a91f3b",
+      "sandbox": "github-actions:50582372634:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:45:40.226Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 33/33"
+    }
+  ]
+}
