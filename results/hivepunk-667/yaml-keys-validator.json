@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-667",
+  "tool": "yaml-keys-validator",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+  "tree": "33d29a74248a35d5e79c577673f180fa68d1ef72",
+  "check_sha256": "38377c5225f49a645ff90979c473714df39fac21f941a4b01689b7cb493f1d9d",
+  "at": "2026-12-20T07:43:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50597824053",
+  "tail": "ok: missing key names license and line 2\nok: bad JSON invalid\nok: non-object line invalid\nok: empty file invalid\nok: missing file invalid\nok: no argument is a usage error\nok: temp dir cleaned up\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50597824053",
+    "tested_sha": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "38377c5225f49a645ff90979c473714df39fac21f941a4b01689b7cb493f1d9d",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
