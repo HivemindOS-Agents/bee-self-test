@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-drop-conflict-scan-1f43686",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "1f43686603d1b485758e7597099e76bdde3b5588",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:19:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50612538970",
+  "set_sha256": "903ac7b5952e70835055ed212c8700bcfe51c140df6cb01abaa251ac7eec4f78",
+  "sealed_at": "2026-12-15T16:52:48Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "903ac7b5952e70835055ed212c8700bcfe51c140df6cb01abaa251ac7eec4f78",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 1f43686603d1: tools/drop-conflict-scan/self_test.py (sha256 903ac7b5952e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:19:23.826Z",
+  "commit": "1f43686603d1b485758e7597099e76bdde3b5588",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "1f43686603d1b485758e7597099e76bdde3b5588",
+      "sandbox": "github-actions:50612538970:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:19:24.788Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "1f43686603d1b485758e7597099e76bdde3b5588",
+      "sandbox": "github-actions:50612538970:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:19:24.813Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
