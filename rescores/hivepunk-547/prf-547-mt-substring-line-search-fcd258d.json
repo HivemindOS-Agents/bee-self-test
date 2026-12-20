@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-mt-substring-line-search-fcd258d",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "fcd258da4093aeae3eb752dcd6c9c77397f43ce9",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T07:38:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50597417141",
+  "set_sha256": "aafaaf555fea8ec572175ad84ab3840229c57f1869d326407187e5a9c9e26b7f",
+  "sealed_at": "2026-12-10T10:33:48Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "aafaaf555fea8ec572175ad84ab3840229c57f1869d326407187e5a9c9e26b7f",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fcd258da4093: tools/mt-substring-line-search/self_test.py (sha256 aafaaf555fea) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T07:38:26.361Z",
+  "commit": "fcd258da4093aeae3eb752dcd6c9c77397f43ce9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fcd258da4093aeae3eb752dcd6c9c77397f43ce9",
+      "sandbox": "github-actions:50597417141:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:38:27.282Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fcd258da4093aeae3eb752dcd6c9c77397f43ce9",
+      "sandbox": "github-actions:50597417141:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:38:27.457Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
