@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-uuid-rows-6975751",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "6975751a39bb270f7485ad983082b8073dc61208",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T05:49:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50587852512",
+  "set_sha256": "f9bb702734538c63cdabf475924970a20350109ac553621d8748ef9ab4fd5ac2",
+  "sealed_at": "2026-12-15T21:11:19Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f9bb702734538c63cdabf475924970a20350109ac553621d8748ef9ab4fd5ac2",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6975751a39bb: tools/uuid-rows/self_test.py (sha256 f9bb70273453) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:49:23.017Z",
+  "commit": "6975751a39bb270f7485ad983082b8073dc61208",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6975751a39bb270f7485ad983082b8073dc61208",
+      "sandbox": "github-actions:50587852512:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:49:23.704Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6975751a39bb270f7485ad983082b8073dc61208",
+      "sandbox": "github-actions:50587852512:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:49:24.056Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
