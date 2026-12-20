@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-md-long-line-check-a787b48",
+  "result": "REPRODUCED",
+  "observed": "passed, 61/61",
+  "scorerCommit": "a787b481122d96fe98c77ba693e1498f571b9283",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T04:49:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582705406",
+  "set_sha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
+  "sealed_at": "2026-12-08T19:42:35Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "0cbf27c5c547a32d865d16a57d4c7a40455c0d6c1b50904fdf7e3e3f256afed6",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a787b481122d: tools/md-long-line-check/self_test.py (sha256 0cbf27c5c547) comes to passed, 61/61 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:49:37.915Z",
+  "commit": "a787b481122d96fe98c77ba693e1498f571b9283",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a787b481122d96fe98c77ba693e1498f571b9283",
+      "sandbox": "github-actions:50582705406:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:49:38.377Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 61/61"
+    },
+    {
+      "n": 2,
+      "commit": "a787b481122d96fe98c77ba693e1498f571b9283",
+      "sandbox": "github-actions:50582705406:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:49:38.644Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 61/61"
+    }
+  ]
+}
