@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "code-fence-language-lint",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e3c978c1ac26b51652eb1bef17b0dcc226afde61",
+  "tree": "dfaf4e11e48da1b3f4c8602217a569d272f01609",
+  "check_sha256": "b49c996c27bc3219006442cda2644f605e32b6107efc37c863a1744858206a47",
+  "at": "2026-12-20T02:45:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50571944563",
+  "tail": "ok - CLI missing file exits 2\nok - CLI non-UTF-8 exits 2\nok - CLI directory exits 2\nok - CLI unreadable takes priority over issues (2)\nok - main() clean returns 0\n/tmp/tmpkzx58jby/dirty.md:2:1: opening fence with no language identifier\nok - main() dirty returns 1\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "e3c978c1ac26b51652eb1bef17b0dcc226afde61",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50571944563",
+    "tested_sha": "e3c978c1ac26b51652eb1bef17b0dcc226afde61",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "b49c996c27bc3219006442cda2644f605e32b6107efc37c863a1744858206a47",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
