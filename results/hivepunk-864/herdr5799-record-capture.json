@@ -3,15 +3,15 @@
   "tool": "herdr5799-record-capture",
   "result": "success",
   "file": "self_test.py",
-  "sha": "434e4333ba15ae8af577a7940295485c10fd655a",
-  "tree": "9edcd0b62ae99d93f1859b59c907ab5654dd373d",
+  "sha": "5638cf4239d417801383b27a6fa3237c9ca29408",
+  "tree": "8aa67f7d87c2712a09d1457762418751f9361296",
   "check_sha256": "e380e5192d6ea99977e3bf0bf8ba698230d92cf676e9afeb4ffa9e9b801a08ea",
-  "at": "2026-12-12T22:46:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49036237521",
+  "at": "2026-12-20T01:04:03Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50562726330",
   "tail": "PASS json summary fields\nPASS second pass deduplicated\nPASS fail exit1 record written artifacts unchanged\nPASS fail creates no artifacts\nPASS not-clean exit1 no artifacts\nNOTE throwaway fixtures only; no network, fetch, upload or publish claimed\nNOTE real herdr-5799-repro-checklist folder was not run or confirmed here\n--- 0 failure(s) ---",
   "gates": {
     "v": 1,
-    "commit": "434e4333ba15ae8af577a7940295485c10fd655a",
+    "commit": "5638cf4239d417801383b27a6fa3237c9ca29408",
     "refused": false,
     "d1": [
       {
@@ -35,10 +35,10 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49036237521",
-    "tested_sha": "434e4333ba15ae8af577a7940295485c10fd655a",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50562726330",
+    "tested_sha": "5638cf4239d417801383b27a6fa3237c9ca29408",
     "check_from": "base",
-    "base_sha": "4e0e0e5158bd4fde79fc70523330c7d3b007a5f4",
+    "base_sha": "434e4333ba15ae8af577a7940295485c10fd655a",
     "check_sha256": "e380e5192d6ea99977e3bf0bf8ba698230d92cf676e9afeb4ffa9e9b801a08ea",
     "check_edited": false,
     "base_check": "unchanged",
@@ -50,8 +50,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-12T23:01:38Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
