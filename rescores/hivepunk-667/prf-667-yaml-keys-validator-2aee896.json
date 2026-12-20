@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-667",
+  "bundle": "prf-667-yaml-keys-validator-2aee896",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T07:59:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50599234735",
+  "set_sha256": "38377c5225f49a645ff90979c473714df39fac21f941a4b01689b7cb493f1d9d",
+  "sealed_at": "2026-12-20T07:43:21Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "38377c5225f49a645ff90979c473714df39fac21f941a4b01689b7cb493f1d9d",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2aee896c249d: tools/yaml-keys-validator/self_test.py (sha256 38377c5225f4) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T07:59:34.311Z",
+  "commit": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+      "sandbox": "github-actions:50599234735:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:59:34.847Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "2aee896c249ddc64d7d6f9429487c96a351c4fd1",
+      "sandbox": "github-actions:50599234735:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:59:34.961Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
