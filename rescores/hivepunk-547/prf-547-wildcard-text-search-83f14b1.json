@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-wildcard-text-search-83f14b1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:36:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50591912219",
+  "set_sha256": "dc02d85874d81d2fb1f2e5073d75b86a0d6c557d9a91c5f3124e6e5b90112981",
+  "sealed_at": "2026-12-08T22:39:45Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "dc02d85874d81d2fb1f2e5073d75b86a0d6c557d9a91c5f3124e6e5b90112981",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 83f14b187f43: tools/wildcard-text-search/self_test.py (sha256 dc02d85874d8) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:35:58.108Z",
+  "commit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326",
+      "sandbox": "github-actions:50591912219:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:35:58.732Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "83f14b187f4332a8d48a6b7c9905dfe5f7ff6326",
+      "sandbox": "github-actions:50591912219:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:35:58.929Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
