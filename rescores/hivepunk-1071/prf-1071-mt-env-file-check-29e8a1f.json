@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-mt-env-file-check-29e8a1f",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "29e8a1ffd0b5d91ce962bfa3ab822f92d988d043",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:53:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582997516",
+  "set_sha256": "292e62a9ad6e9bfbdf8bcae4ad88b6eb01d01915fd2e96e4711c5dc870a8c3fd",
+  "sealed_at": "2026-12-09T07:58:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "292e62a9ad6e9bfbdf8bcae4ad88b6eb01d01915fd2e96e4711c5dc870a8c3fd",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 29e8a1ffd0b5: tools/mt-env-file-check/self_test.py (sha256 292e62a9ad6e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:53:05.074Z",
+  "commit": "29e8a1ffd0b5d91ce962bfa3ab822f92d988d043",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "29e8a1ffd0b5d91ce962bfa3ab822f92d988d043",
+      "sandbox": "github-actions:50582997516:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:53:05.534Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "29e8a1ffd0b5d91ce962bfa3ab822f92d988d043",
+      "sandbox": "github-actions:50582997516:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:53:05.569Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
