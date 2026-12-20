@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-trailing-ws-632-5e363b4",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5e363b48791221d9a84db5dc412241ea8cc8b556",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:34:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50613976044",
+  "set_sha256": "fdeeec5ac773d45e5020f4b3715698803daa0e3cb2612994e8a445e6f2d55e14",
+  "sealed_at": "2026-12-16T23:30:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "fdeeec5ac773d45e5020f4b3715698803daa0e3cb2612994e8a445e6f2d55e14",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5e363b487912: tools/trailing-ws-632/self_test.py (sha256 fdeeec5ac773) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:34:13.431Z",
+  "commit": "5e363b48791221d9a84db5dc412241ea8cc8b556",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5e363b48791221d9a84db5dc412241ea8cc8b556",
+      "sandbox": "github-actions:50613976044:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:34:13.818Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5e363b48791221d9a84db5dc412241ea8cc8b556",
+      "sandbox": "github-actions:50613976044:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:34:14.125Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
