@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-paren-balance-check-35f8f88",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "35f8f889415e34718277b73208b02eb67d94adc1",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T09:04:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50605291569",
+  "set_sha256": "b364cb3ed63d5ce4fd7452e40783bb1879f9cd658547712ff5cc9ace56d03d2a",
+  "sealed_at": "2026-12-12T16:13:53Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "b364cb3ed63d5ce4fd7452e40783bb1879f9cd658547712ff5cc9ace56d03d2a",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 35f8f889415e: tools/paren-balance-check/self_test.py (sha256 b364cb3ed63d) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T09:04:30.949Z",
+  "commit": "35f8f889415e34718277b73208b02eb67d94adc1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "35f8f889415e34718277b73208b02eb67d94adc1",
+      "sandbox": "github-actions:50605291569:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T09:04:31.272Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "35f8f889415e34718277b73208b02eb67d94adc1",
+      "sandbox": "github-actions:50605291569:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T09:04:31.611Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
