@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-offline-word-frequency-7cf2c90",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "7cf2c90c5ae5820d438c64ec45c37da39e917648",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T06:30:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50591419250",
+  "set_sha256": "6ea16e80ce931e96123d6851792faec22a9c418be6e2aa8ea3730fa7d389f159",
+  "sealed_at": "2026-12-19T10:24:48Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "6ea16e80ce931e96123d6851792faec22a9c418be6e2aa8ea3730fa7d389f159",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 7cf2c90c5ae5: tools/offline-word-frequency/self_test.py (sha256 6ea16e80ce93) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:30:28.376Z",
+  "commit": "7cf2c90c5ae5820d438c64ec45c37da39e917648",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "7cf2c90c5ae5820d438c64ec45c37da39e917648",
+      "sandbox": "github-actions:50591419250:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:30:29.772Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "7cf2c90c5ae5820d438c64ec45c37da39e917648",
+      "sandbox": "github-actions:50591419250:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:30:29.987Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
