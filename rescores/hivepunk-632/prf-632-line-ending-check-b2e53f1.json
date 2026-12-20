@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-line-ending-check-b2e53f1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "b2e53f15a9c373e9d20802f158247dca2e405de5",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:32:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50613748033",
+  "set_sha256": "0a1ed622632e5ee7e17239b5ed164c96ab99d7c4c2c5e536f22a120e6f6dd002",
+  "sealed_at": "2026-12-16T10:02:56Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "0a1ed622632e5ee7e17239b5ed164c96ab99d7c4c2c5e536f22a120e6f6dd002",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b2e53f15a9c3: tools/line-ending-check/self_test.py (sha256 0a1ed622632e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:31:47.274Z",
+  "commit": "b2e53f15a9c373e9d20802f158247dca2e405de5",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b2e53f15a9c373e9d20802f158247dca2e405de5",
+      "sandbox": "github-actions:50613748033:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:31:47.743Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b2e53f15a9c373e9d20802f158247dca2e405de5",
+      "sandbox": "github-actions:50613748033:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:31:48.167Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
