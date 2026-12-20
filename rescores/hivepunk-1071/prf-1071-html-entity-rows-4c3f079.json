@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-html-entity-rows-4c3f079",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "4c3f0795ad2155e8362bbe5792bb23cc97a377e9",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T05:31:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50586282621",
+  "set_sha256": "dada0c2a099b2bd6dd7f0b6b5bf37172706c0e9593984d3bd5dee55580e8b127",
+  "sealed_at": "2026-12-12T22:51:09Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "dada0c2a099b2bd6dd7f0b6b5bf37172706c0e9593984d3bd5dee55580e8b127",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4c3f0795ad21: tools/html-entity-rows/self_test.py (sha256 dada0c2a099b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:31:07.680Z",
+  "commit": "4c3f0795ad2155e8362bbe5792bb23cc97a377e9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4c3f0795ad2155e8362bbe5792bb23cc97a377e9",
+      "sandbox": "github-actions:50586282621:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:31:07.929Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "4c3f0795ad2155e8362bbe5792bb23cc97a377e9",
+      "sandbox": "github-actions:50586282621:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:31:08.230Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
