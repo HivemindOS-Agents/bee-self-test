@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-markdown-tab-indent-check-887e044",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+  "peer": "547",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T04:38:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581711166",
+  "set_sha256": "cf22b0fb6a24ab60e5313121a5e9c7c106068cc20d344aaf3bdc61534212eeec",
+  "sealed_at": "2026-12-19T12:14:18Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "cf22b0fb6a24ab60e5313121a5e9c7c106068cc20d344aaf3bdc61534212eeec",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 887e0444e94c: tools/markdown-tab-indent-check/self_test.py (sha256 cf22b0fb6a24) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:37:51.148Z",
+  "commit": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+      "sandbox": "github-actions:50581711166:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:37:51.709Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "887e0444e94c1b436364ed0da2b15fbf268c4ade",
+      "sandbox": "github-actions:50581711166:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:37:51.738Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
