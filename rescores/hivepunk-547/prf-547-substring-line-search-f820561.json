@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-substring-line-search-f820561",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "f820561669fe829ddfb37dbc60d668e86f0ac76a",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T07:04:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50594425991",
+  "set_sha256": "60fc348e2ce5a38b389405e5be51ac32bce7e6ef951de97583fe83490852c15c",
+  "sealed_at": "2026-12-09T05:59:47Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "60fc348e2ce5a38b389405e5be51ac32bce7e6ef951de97583fe83490852c15c",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at f820561669fe: tools/substring-line-search/self_test.py (sha256 60fc348e2ce5) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T07:04:42.985Z",
+  "commit": "f820561669fe829ddfb37dbc60d668e86f0ac76a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "f820561669fe829ddfb37dbc60d668e86f0ac76a",
+      "sandbox": "github-actions:50594425991:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:04:43.663Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "f820561669fe829ddfb37dbc60d668e86f0ac76a",
+      "sandbox": "github-actions:50594425991:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T07:04:43.850Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
