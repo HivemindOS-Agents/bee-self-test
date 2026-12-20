@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-sentence-count-check-4b932d2",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T06:14:18Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50589956669",
+  "set_sha256": "cde478a1131e33436e0150d0f979ec653e6973d29ed20a01f7e55bae7b6e9f47",
+  "sealed_at": "2026-12-19T20:28:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "cde478a1131e33436e0150d0f979ec653e6973d29ed20a01f7e55bae7b6e9f47",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4b932d24c767: tools/sentence-count-check/self_test.py (sha256 cde478a1131e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:13:55.573Z",
+  "commit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29",
+      "sandbox": "github-actions:50589956669:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:13:56.124Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "4b932d24c76712d14c7f2d00f15a44d9ec3dff29",
+      "sandbox": "github-actions:50589956669:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:13:56.229Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
