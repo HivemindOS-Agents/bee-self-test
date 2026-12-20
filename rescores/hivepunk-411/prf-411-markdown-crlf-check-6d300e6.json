@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-markdown-crlf-check-6d300e6",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "6d300e638775ef8b533b4dbdf990456be4bac070",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-20T04:37:58Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581705981",
+  "set_sha256": "98f5bef3880f093e9b2aa643c3a60914c129edd8345f9de1778754675fb9b1f7",
+  "sealed_at": "2026-12-19T11:51:31Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "98f5bef3880f093e9b2aa643c3a60914c129edd8345f9de1778754675fb9b1f7",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 6d300e638775: tools/markdown-crlf-check/self_test.py (sha256 98f5bef3880f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:37:46.341Z",
+  "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
+      "sandbox": "github-actions:50581705981:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:37:46.623Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
+      "sandbox": "github-actions:50581705981:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:37:46.655Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
