@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "hyphen-count-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+  "tree": "e8f4382a053be7f8e12aa5b8d2ae42b23a3f6d43",
+  "check_sha256": "19cb78299704829a4e9f72f62b62cee84ae7abee1e1c083ff841f28773a468d3",
+  "at": "2026-12-20T00:24:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50558988802",
+  "tail": "PASS: no-hyphen file exit 0\nPASS: no-hyphen file count is 0\nPASS: empty file exit 0\nPASS: empty file count is 0\nPASS: missing file exit 2\nPASS: missing file prints error to stderr\nPASS: no argument exit 2\nAll checks passed.",
+  "gates": {
+    "v": 1,
+    "commit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50558988802",
+    "tested_sha": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "19cb78299704829a4e9f72f62b62cee84ae7abee1e1c083ff841f28773a468d3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
