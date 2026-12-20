@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-667",
+  "tool": "card",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ffc02ec39fef78880875e3a41d1e0d6c28f31dd9",
+  "tree": "15f3ce62f5014e3a11be5d56afc662a8f0f09671",
+  "check_sha256": "76bd36f39d26105d42c21b8ffbd6949d43570df33000bf3645aed4ec428f14c6",
+  "at": "2026-12-20T01:17:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50564025872",
+  "tail": "OK rows=44 data_sha256=3e5961192fdb638df3427f69c4a4681cbbff68d58c3c340cf15ff96e39b1eace\nSELFTEST OK",
+  "gates": {
+    "v": 1,
+    "commit": "ffc02ec39fef78880875e3a41d1e0d6c28f31dd9",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50564025872",
+    "tested_sha": "ffc02ec39fef78880875e3a41d1e0d6c28f31dd9",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "76bd36f39d26105d42c21b8ffbd6949d43570df33000bf3645aed4ec428f14c6",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
