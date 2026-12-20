@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-uniswap-v4-upgrade-watch-26ce544",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "26ce544bfca18413bb99374684ad0a6ab9f17d68",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:24:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590858241",
+  "set_sha256": "81f2a1806b3b55b3e2033567ddba595772178148eac637691595cffe6b92b798",
+  "sealed_at": "2026-12-04T15:12:11Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "81f2a1806b3b55b3e2033567ddba595772178148eac637691595cffe6b92b798",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 26ce544bfca1: tools/uniswap-v4-upgrade-watch/self_test.py (sha256 81f2a1806b3b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:24:01.895Z",
+  "commit": "26ce544bfca18413bb99374684ad0a6ab9f17d68",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "26ce544bfca18413bb99374684ad0a6ab9f17d68",
+      "sandbox": "github-actions:50590858241:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:24:02.590Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "26ce544bfca18413bb99374684ad0a6ab9f17d68",
+      "sandbox": "github-actions:50590858241:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:24:02.623Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
