@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-text-encoding-check-df9f215",
+  "result": "REPRODUCED",
+  "observed": "passed, 31/31",
+  "scorerCommit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:35:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581464926",
+  "set_sha256": "5efdd6a5e4d45175fbbfb1ac428133a96b8ba04aea5704a8228a707e67be6e73",
+  "sealed_at": "2026-12-03T08:07:13Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5efdd6a5e4d45175fbbfb1ac428133a96b8ba04aea5704a8228a707e67be6e73",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at df9f215633dd: tools/text-encoding-check/self_test.py (sha256 5efdd6a5e4d4) comes to passed, 31/31 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:34:57.310Z",
+  "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+      "sandbox": "github-actions:50581464926:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:34:57.811Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 31/31"
+    },
+    {
+      "n": 2,
+      "commit": "df9f215633dd317d8cdfacd7c92ad6c3af52affa",
+      "sandbox": "github-actions:50581464926:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:34:57.835Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 31/31"
+    }
+  ]
+}
