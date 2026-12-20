@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-mass-rows-5448413",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "544841312efbdab9bfd2d7f744cc38807449181c",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T05:55:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50588329015",
+  "set_sha256": "228c7804461268a40132ec176b87c46fe7762193dad6283e860c20c8df737416",
+  "sealed_at": "2026-12-17T00:39:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "228c7804461268a40132ec176b87c46fe7762193dad6283e860c20c8df737416",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 544841312efb: tools/mass-rows/self_test.py (sha256 228c78044612) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:55:10.307Z",
+  "commit": "544841312efbdab9bfd2d7f744cc38807449181c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "544841312efbdab9bfd2d7f744cc38807449181c",
+      "sandbox": "github-actions:50588329015:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:55:10.916Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "544841312efbdab9bfd2d7f744cc38807449181c",
+      "sandbox": "github-actions:50588329015:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:55:11.002Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
