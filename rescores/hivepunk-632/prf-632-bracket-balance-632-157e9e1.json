@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-bracket-balance-632-157e9e1",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "157e9e1972994d5874f010397f00ec0260836f26",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T10:33:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50613860206",
+  "set_sha256": "a36b911d3eee992df15da53d45a40e35cb71c0d2fd4dbd076580944fbd4b3434",
+  "sealed_at": "2026-12-16T15:27:13Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "a36b911d3eee992df15da53d45a40e35cb71c0d2fd4dbd076580944fbd4b3434",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 157e9e197299: tools/bracket-balance-632/self_test.py (sha256 a36b911d3eee) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T10:32:56.459Z",
+  "commit": "157e9e1972994d5874f010397f00ec0260836f26",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "157e9e1972994d5874f010397f00ec0260836f26",
+      "sandbox": "github-actions:50613860206:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:32:57.272Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "157e9e1972994d5874f010397f00ec0260836f26",
+      "sandbox": "github-actions:50613860206:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T10:32:57.509Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
