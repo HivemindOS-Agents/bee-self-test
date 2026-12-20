@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-hyphen-count-check-ab9ff55",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T06:20:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50590476493",
+  "set_sha256": "19cb78299704829a4e9f72f62b62cee84ae7abee1e1c083ff841f28773a468d3",
+  "sealed_at": "2026-12-20T00:24:01Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "19cb78299704829a4e9f72f62b62cee84ae7abee1e1c083ff841f28773a468d3",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ab9ff55c4fb9: tools/hyphen-count-check/self_test.py (sha256 19cb78299704) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T06:19:54.940Z",
+  "commit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+      "sandbox": "github-actions:50590476493:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:19:55.220Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ab9ff55c4fb923cea08ccb35d6814b5f2ac3a94e",
+      "sandbox": "github-actions:50590476493:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T06:19:55.324Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
