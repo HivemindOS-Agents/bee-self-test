@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-tzdata-rows-9a18109",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T05:26:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50585882604",
+  "set_sha256": "c995ec384c47ee7fa7dae557adf94c5623343fc1540a7ee2173c3f26c86c26dd",
+  "sealed_at": "2026-12-13T03:42:58Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "c995ec384c47ee7fa7dae557adf94c5623343fc1540a7ee2173c3f26c86c26dd",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 9a18109db294: tools/tzdata-rows/self_test.py (sha256 c995ec384c47) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:26:08.428Z",
+  "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+      "sandbox": "github-actions:50585882604:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:26:08.744Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "9a18109db2948060cf9aa6d04928528cd38e86ae",
+      "sandbox": "github-actions:50585882604:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:26:09.534Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
