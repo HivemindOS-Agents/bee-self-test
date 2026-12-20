@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-jsonl-file-profile-415f821",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "415f821684871862964ea10910067757b973a5e3",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-20T05:05:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50584068657",
+  "set_sha256": "575fe689e718521db9682da71d14469ac92d18e26a85e3eccc34dbe4a17b58de",
+  "sealed_at": "2026-12-09T19:25:09Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "575fe689e718521db9682da71d14469ac92d18e26a85e3eccc34dbe4a17b58de",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 415f82168487: tools/jsonl-file-profile/self_test.py (sha256 575fe689e718) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:05:32.698Z",
+  "commit": "415f821684871862964ea10910067757b973a5e3",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "415f821684871862964ea10910067757b973a5e3",
+      "sandbox": "github-actions:50584068657:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:05:33.360Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "415f821684871862964ea10910067757b973a5e3",
+      "sandbox": "github-actions:50584068657:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:05:33.395Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
