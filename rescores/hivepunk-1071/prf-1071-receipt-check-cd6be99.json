@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-receipt-check-cd6be99",
+  "result": "REPRODUCED",
+  "observed": "passed, 21/21",
+  "scorerCommit": "cd6be994b597620a4acbcd685de10c8d8913d2be",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T04:26:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50580734502",
+  "set_sha256": "fbb196cd19efc52d0773322f2406ecbd6b227c5b8735c1f16a9e06ef9b00e88a",
+  "sealed_at": "2026-12-07T08:32:48Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "fbb196cd19efc52d0773322f2406ecbd6b227c5b8735c1f16a9e06ef9b00e88a",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at cd6be994b597: tools/receipt-check/self_test.py (sha256 fbb196cd19ef) comes to passed, 21/21 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T04:26:26.585Z",
+  "commit": "cd6be994b597620a4acbcd685de10c8d8913d2be",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "cd6be994b597620a4acbcd685de10c8d8913d2be",
+      "sandbox": "github-actions:50580734502:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:26:27.215Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 21/21"
+    },
+    {
+      "n": 2,
+      "commit": "cd6be994b597620a4acbcd685de10c8d8913d2be",
+      "sandbox": "github-actions:50580734502:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T04:26:27.253Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 21/21"
+    }
+  ]
+}
