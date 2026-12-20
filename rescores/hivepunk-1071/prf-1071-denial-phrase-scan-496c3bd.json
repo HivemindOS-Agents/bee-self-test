@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-denial-phrase-scan-496c3bd",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "496c3bd54cb13422ed06b21370cc777c6d4ac019",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-20T05:55:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50588353550",
+  "set_sha256": "f8105db16efa1d3181030521cdafcf2805573a3df7fd7ef4af08013d8a650f92",
+  "sealed_at": "2026-12-17T16:19:22Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f8105db16efa1d3181030521cdafcf2805573a3df7fd7ef4af08013d8a650f92",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 496c3bd54cb1: tools/denial-phrase-scan/self_test.py (sha256 f8105db16efa) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-20T05:55:39.139Z",
+  "commit": "496c3bd54cb13422ed06b21370cc777c6d4ac019",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "496c3bd54cb13422ed06b21370cc777c6d4ac019",
+      "sandbox": "github-actions:50588353550:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:55:39.394Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "496c3bd54cb13422ed06b21370cc777c6d4ac019",
+      "sandbox": "github-actions:50588353550:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-20T05:55:39.682Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
