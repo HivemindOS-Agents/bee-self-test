@@ -3,15 +3,15 @@
   "tool": "jsonl-check",
   "result": "failure",
   "file": "self_test.py",
-  "sha": "eb6f2cf1a19098e93e80d662438beec28a4069fe",
-  "tree": "81eed4353ca95345d9b876fb595cf681b5710a24",
+  "sha": "a5912397217c794e8282f4cdcdc009de347b91ae",
+  "tree": "76096a6927c74ce9b50f2417617754581c72024b",
   "check_sha256": "6151ac500d4a53ec377eedfcb7983731a486bf0e7ac93540cca3e2eb013e0e5d",
-  "at": "2026-12-21T06:16:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50741438672",
+  "at": "2026-12-21T09:08:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50766574268",
   "tail": "FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False}\nPASS cli bad flag exit2\nPASS cli directory exit2\nPASS cli json exit1 shape\nPASS cli json one line\nPASS cli json bad detail\nPASS cli json exit0 ok\nPASS main returns 0\n32/33 checks passed",
   "gates": {
     "v": 1,
-    "commit": "eb6f2cf1a19098e93e80d662438beec28a4069fe",
+    "commit": "a5912397217c794e8282f4cdcdc009de347b91ae",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50741438672",
-    "tested_sha": "eb6f2cf1a19098e93e80d662438beec28a4069fe",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50766574268",
+    "tested_sha": "a5912397217c794e8282f4cdcdc009de347b91ae",
     "check_from": "none",
     "base_sha": "c918c501a642ebe43c0030697cf47f6b5e2ec680",
     "check_sha256": "6151ac500d4a53ec377eedfcb7983731a486bf0e7ac93540cca3e2eb013e0e5d",
@@ -41,8 +41,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-21T06:31:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
