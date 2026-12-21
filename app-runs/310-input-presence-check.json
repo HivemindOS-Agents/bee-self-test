@@ -1,0 +1,28 @@
+{
+ "app": "310-input-presence-check",
+ "app_hash": "b4ee7c603781463568c0bc7c48714881a0cd72d98e64c9256637b645662ca1cb",
+ "at": "2026-12-21T07:14:04Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x3e5917176911cf242aea022a49b572cc0bf6ee10",
+ "commit": "b8e17b673ad0041fcd3cd37f69b995df15c8ac10",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\"ok\": false, \"missing\": [\"/data/gone.txt\"], \"present\": [\"/data/a.txt\"]}\n",
+   "out_sha256": "bf0dcbeff72ba09650501e485d664537e4cacac3f2f4eda32f9533ebd6c9252f",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": 200,
+   "url": "https://www.gnu.org/software/coreutils/manual/html_node/test-invocation.html"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 362,
+ "reviewer_owner": "0x18388030512c997a1f5dba692dd682297c387c19",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50749309146",
+ "v": 1
+}
