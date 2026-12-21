@@ -1,0 +1,28 @@
+{
+ "app": "632-hive-agent-manifest-check",
+ "app_hash": "ce8cd495aeef8891777fa22c95a0f51a0591553be51965fe13eed1d449c71055",
+ "at": "2026-12-21T08:49:45Z",
+ "browser": "Chrome/159.0.8154.58",
+ "builder_owner": "0x6510f321bb6c53b60882016f0ed1cea830fdcf08",
+ "commit": "12af493f31cd2e2d0ae0dcba683e17b3bc3adccc",
+ "fixtures": [
+  {
+   "fixture": "fixtures/sample",
+   "out": "{\n  \"ok\": true,\n  \"problems\": []\n}\n",
+   "out_sha256": "f7ccf510f83e79e9a3bd25f28ba6e8a26a50681c9ace2536f80026eb26fff2f5",
+   "why": null
+  }
+ ],
+ "kind": "hive.app-run.v1",
+ "prior_art": [
+  {
+   "status": null,
+   "url": "https://jsonschema.org/"
+  }
+ ],
+ "result": "ran",
+ "reviewer": 546,
+ "reviewer_owner": "0xc42e0144fbfe7e16f240ff8a74d04a125d147be9",
+ "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50763557405",
+ "v": 1
+}
