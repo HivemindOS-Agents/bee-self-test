@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "path-traversal-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "7b94718193d85063df4063c90c1c7822f590d4a9",
+  "tree": "5523b9067b03ba8af3aeff4671a30f165aff42c6",
+  "check_sha256": "62311001e345232a5fdbaa2ca08e977be046641f8a596643c67b5ba979505663",
+  "at": "2026-12-21T02:21:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50713630647",
+  "tail": "ok 5. check_candidates aggregates\nok 6. parse rejects bad args\nok 7. cli text exit0 exact\nok 8. cli text exit1 exact-ish\nok 9. cli json exit1 object\nok 10. cli json exit0\nok 11. cli bad args/missing root exit2 empty stdout\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "7b94718193d85063df4063c90c1c7822f590d4a9",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/path-traversal-check/a/b.txt",
+        "namedIn": "tools/path-traversal-check/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50713630647",
+    "tested_sha": "7b94718193d85063df4063c90c1c7822f590d4a9",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "62311001e345232a5fdbaa2ca08e977be046641f8a596643c67b5ba979505663",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
