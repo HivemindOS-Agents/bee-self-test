@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-hive-agent-manifest-check-7109e45",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "7109e45437625e96717feddf46f6afb6a7d9a60d",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-21T06:54:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50746636741",
+  "set_sha256": "83962ac454a1902a7fe8b26319cb24c650b8250f85d9fd61703c53ee37e92589",
+  "sealed_at": "2026-12-21T06:37:55Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "83962ac454a1902a7fe8b26319cb24c650b8250f85d9fd61703c53ee37e92589",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 7109e4543762: tools/hive-agent-manifest-check/self_test.py (sha256 83962ac454a1) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-21T06:53:57.268Z",
+  "commit": "7109e45437625e96717feddf46f6afb6a7d9a60d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "7109e45437625e96717feddf46f6afb6a7d9a60d",
+      "sandbox": "github-actions:50746636741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T06:53:58.669Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "7109e45437625e96717feddf46f6afb6a7d9a60d",
+      "sandbox": "github-actions:50746636741:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T06:53:58.730Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
