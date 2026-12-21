@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-362",
   "tool": "lore-card",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
-  "tree": "5ceb875c25657d77ced4106a1d81257cffd4a6d6",
+  "sha": "d1759cb34399e3f615c20af4c41e78ea7398d695",
+  "tree": "875666d7afab8a3db18d21a73eb8120793bd6f15",
   "check_sha256": "dc6003407a4bc4e539d7f601bd1b4c6ef8c0fb0ab4f48012613dadad9febef5e",
-  "at": "2026-12-21T13:13:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50808298289",
-  "tail": "Traceback (most recent call last):\n                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 788, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/bee-self-test/bee-self-test/work/tools/lore-card/sample_card.json'",
+  "at": "2026-12-21T13:47:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50814496306",
+  "tail": "all self_test checks passed",
   "gates": {
     "v": 1,
-    "commit": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
+    "commit": "d1759cb34399e3f615c20af4c41e78ea7398d695",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50808298289",
-    "tested_sha": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50814496306",
+    "tested_sha": "d1759cb34399e3f615c20af4c41e78ea7398d695",
+    "check_from": "base",
+    "base_sha": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
     "check_sha256": "dc6003407a4bc4e539d7f601bd1b4c6ef8c0fb0ab4f48012613dadad9febef5e",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-21T13:28:36Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
