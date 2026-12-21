@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "jsonl-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c918c501a642ebe43c0030697cf47f6b5e2ec680",
+  "tree": "f33a30d7db0a8969e5dd4fec3a8546dcfe70ef07",
+  "check_sha256": "6151ac500d4a53ec377eedfcb7983731a486bf0e7ac93540cca3e2eb013e0e5d",
+  "at": "2026-12-21T05:41:22Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50737080824",
+  "tail": "FAIL lib trailing newline no extra line :: {'lines': 2, 'valid': 1, 'blank': 1, 'invalid': 1, 'ok': False}\nPASS cli bad flag exit2\nPASS cli directory exit2\nPASS cli json exit1 shape\nPASS cli json one line\nPASS cli json bad detail\nPASS cli json exit0 ok\nPASS main returns 0\n32/33 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c918c501a642ebe43c0030697cf47f6b5e2ec680",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50737080824",
+    "tested_sha": "c918c501a642ebe43c0030697cf47f6b5e2ec680",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "6151ac500d4a53ec377eedfcb7983731a486bf0e7ac93540cca3e2eb013e0e5d",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
