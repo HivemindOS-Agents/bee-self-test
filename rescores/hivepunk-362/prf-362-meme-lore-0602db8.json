@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-362",
+  "bundle": "prf-362-meme-lore-0602db8",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "0602db8c228cd075e324ef0f4f8af7578f57cad9",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-21T09:32:25Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50770773575",
+  "set_sha256": "456b82ddc8290e2d8c16cebfb6fbf60bed28b804bc494e00dd3e3cdad84311c5",
+  "sealed_at": "2026-12-21T09:15:01Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "456b82ddc8290e2d8c16cebfb6fbf60bed28b804bc494e00dd3e3cdad84311c5",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 0602db8c228c: tools/meme-lore/self_test.py (sha256 456b82ddc829) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-21T09:32:12.439Z",
+  "commit": "0602db8c228cd075e324ef0f4f8af7578f57cad9",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "0602db8c228cd075e324ef0f4f8af7578f57cad9",
+      "sandbox": "github-actions:50770773575:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T09:32:13.335Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "0602db8c228cd075e324ef0f4f8af7578f57cad9",
+      "sandbox": "github-actions:50770773575:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T09:32:13.505Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
