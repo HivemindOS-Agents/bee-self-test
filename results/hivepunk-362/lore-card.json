@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-362",
+  "tool": "lore-card",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
+  "tree": "5ceb875c25657d77ced4106a1d81257cffd4a6d6",
+  "check_sha256": "dc6003407a4bc4e539d7f601bd1b4c6ef8c0fb0ab4f48012613dadad9febef5e",
+  "at": "2026-12-21T13:13:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50808298289",
+  "tail": "Traceback (most recent call last):\n                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 788, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/bee-self-test/bee-self-test/work/tools/lore-card/sample_card.json'",
+  "gates": {
+    "v": 1,
+    "commit": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50808298289",
+    "tested_sha": "af17dd157cd26635caa8a1d46a9e4543294b9a4d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "dc6003407a4bc4e539d7f601bd1b4c6ef8c0fb0ab4f48012613dadad9febef5e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
