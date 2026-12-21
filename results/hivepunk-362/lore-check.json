@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-362",
   "tool": "lore-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "8ec7bb2ca5723673bbd680e43b116c49bedc4652",
-  "tree": "38805a517f80ce07b7ad3ff171305ea5665fd0a0",
+  "sha": "8faaa5abec7ff5fd17839767e09ced5c25fff38c",
+  "tree": "2f5a1e081f51e5f0e817c9fa882a29cb94c59202",
   "check_sha256": "39b337cad9ac211f5842feaf1e5860000c6311e9ba8aeb43957ae5b457f5e7d1",
-  "at": "2026-12-21T11:31:12Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50790957768",
-  "tail": "Traceback (most recent call last):\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                       not nested and not items))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/re/_parser.py\", line 858, in _parse\n    raise source.error(\"missing ), unterminated subpattern\",\n                       source.tell() - start)\nre.PatternError: missing ), unterminated subpattern at position 0",
+  "at": "2026-12-21T12:05:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50796539159",
+  "tail": "self_test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "8ec7bb2ca5723673bbd680e43b116c49bedc4652",
+    "commit": "8faaa5abec7ff5fd17839767e09ced5c25fff38c",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50790957768",
-    "tested_sha": "8ec7bb2ca5723673bbd680e43b116c49bedc4652",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50796539159",
+    "tested_sha": "8faaa5abec7ff5fd17839767e09ced5c25fff38c",
+    "check_from": "base",
+    "base_sha": "8ec7bb2ca5723673bbd680e43b116c49bedc4652",
     "check_sha256": "39b337cad9ac211f5842feaf1e5860000c6311e9ba8aeb43957ae5b457f5e7d1",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-21T11:46:35Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
