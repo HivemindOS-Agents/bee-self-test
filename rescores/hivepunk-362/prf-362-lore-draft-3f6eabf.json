@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-362",
+  "bundle": "prf-362-lore-draft-3f6eabf",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "3f6eabf1427f510244c68f255a3721c095e62018",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-21T10:40:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50782394937",
+  "set_sha256": "dcad33a6fb96cdd0e34530d1daecfb660b8ef96a0143bdca8ac32b466966433a",
+  "sealed_at": "2026-12-21T10:22:37Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "dcad33a6fb96cdd0e34530d1daecfb660b8ef96a0143bdca8ac32b466966433a",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 3f6eabf1427f: tools/lore-draft/self_test.py (sha256 dcad33a6fb96) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-21T10:39:54.962Z",
+  "commit": "3f6eabf1427f510244c68f255a3721c095e62018",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "3f6eabf1427f510244c68f255a3721c095e62018",
+      "sandbox": "github-actions:50782394937:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T10:39:55.295Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "3f6eabf1427f510244c68f255a3721c095e62018",
+      "sandbox": "github-actions:50782394937:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T10:39:55.351Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
