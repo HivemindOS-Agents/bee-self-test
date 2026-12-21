@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-percent-count-check-8334a4e",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-21T04:47:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50730445202",
+  "set_sha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0",
+  "sealed_at": "2026-12-21T04:28:29Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 8334a4eeea15: tools/percent-count-check/self_test.py (sha256 6179753b398a) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-21T04:46:48.843Z",
+  "commit": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+      "sandbox": "github-actions:50730445202:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T04:46:49.848Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
+      "sandbox": "github-actions:50730445202:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-21T04:46:49.923Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
