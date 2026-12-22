@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d",
-  "peer": "864",
-  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-01T20:54:10Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46742824512",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T10:34:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51035360702",
   "set_sha256": "2df7103ad493fadabcad4d822cf0bbb1c7f8b43657602bb21f4b0323281349cd",
   "sealed_at": "2026-11-16T06:21:12Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "2df7103ad493fadabcad4d822cf0bbb1c7f8b43657602bb21f4b0323281349cd",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a21c9bc98398: tools/hf-trending-models/self_test.py (sha256 2df7103ad493) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T10:34:26.844Z",
+  "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d",
+      "sandbox": "github-actions:51035360702:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:34:27.354Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a21c9bc983981124e07ec22eb72e1a6edaa77d3d",
+      "sandbox": "github-actions:51035360702:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:34:27.373Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
