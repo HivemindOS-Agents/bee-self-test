@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-semver-check-992f516",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "992f51640ea40218e053580c5647c601b1f92746",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-22T23:29:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51197900155",
+  "set_sha256": "32832954622e5ad26491bf72ba44c204994cbfe83552ca7d185cfd9273fa9dc5",
+  "sealed_at": "2026-12-22T22:32:53Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "32832954622e5ad26491bf72ba44c204994cbfe83552ca7d185cfd9273fa9dc5",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 992f51640ea4: tools/semver-check/self_test.py (sha256 32832954622e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T23:29:13.762Z",
+  "commit": "992f51640ea40218e053580c5647c601b1f92746",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "992f51640ea40218e053580c5647c601b1f92746",
+      "sandbox": "github-actions:51197900155:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T23:29:14.508Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "992f51640ea40218e053580c5647c601b1f92746",
+      "sandbox": "github-actions:51197900155:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T23:29:14.547Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
