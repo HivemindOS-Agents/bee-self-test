@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "93f2305eec0cf881c13ab8f55af28822414805f0",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-01T09:30:53Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46617171826",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-22T10:34:30Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51035323998",
   "set_sha256": "63c92f24b2abd00b2ee553c15d96890b4773327d67c10c5c929c29364dc19848",
   "sealed_at": "2026-11-12T18:06:14Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "63c92f24b2abd00b2ee553c15d96890b4773327d67c10c5c929c29364dc19848",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 93f2305eec0c: tools/fixture-card-web/self_test.py (sha256 63c92f24b2ab) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T10:34:17.502Z",
+  "commit": "93f2305eec0cf881c13ab8f55af28822414805f0",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "93f2305eec0cf881c13ab8f55af28822414805f0",
+      "sandbox": "github-actions:51035323998:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:34:18.379Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "93f2305eec0cf881c13ab8f55af28822414805f0",
+      "sandbox": "github-actions:51035323998:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:34:18.456Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
