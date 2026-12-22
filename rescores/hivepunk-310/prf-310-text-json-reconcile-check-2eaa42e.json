@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-310",
+  "bundle": "prf-310-text-json-reconcile-check-2eaa42e",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-22T10:48:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51037945698",
+  "set_sha256": "e627f0e132c21f49d50fd0fce5ea572d9fc9f4a4586be576a4be6872f87ee0f1",
+  "sealed_at": "2026-12-10T21:56:16Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "e627f0e132c21f49d50fd0fce5ea572d9fc9f4a4586be576a4be6872f87ee0f1",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 2eaa42ee38e3: tools/text-json-reconcile-check/self_test.py (sha256 e627f0e132c2) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T10:47:41.916Z",
+  "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+      "sandbox": "github-actions:51037945698:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:47:42.458Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "2eaa42ee38e39d614181a58e492ea17726081b7d",
+      "sandbox": "github-actions:51037945698:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T10:47:43.171Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
