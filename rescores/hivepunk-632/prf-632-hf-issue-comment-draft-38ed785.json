@@ -6,11 +6,47 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-11-28T16:54:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46167576665",
+  "peer": "667",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T11:25:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51045247480",
+  "set_sha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
+  "sealed_at": "2026-11-28T15:48:30Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "11f29a798b94ca033b77986d044cf6133d00c7cc3c74c0b6b596850cd7ac49a1",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 38ed7853f06e: tools/hf-issue-comment-draft/self_test.py (sha256 11f29a798b94) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T11:25:09.154Z",
+  "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
+      "sandbox": "github-actions:51045247480:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:25:09.539Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "38ed7853f06e428c07c9505c7e18d46ebac04e0f",
+      "sandbox": "github-actions:51045247480:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:25:09.581Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
