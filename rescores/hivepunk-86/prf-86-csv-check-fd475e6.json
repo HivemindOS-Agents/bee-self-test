@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-csv-check-fd475e6",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+  "peer": "106",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2026-12-22T05:25:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50980808798",
+  "set_sha256": "cb03809583bfd3169e6060fe10b38c326e4fca5b8ac75f71eb799d337789a793",
+  "sealed_at": "2026-12-22T04:35:14Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "cb03809583bfd3169e6060fe10b38c326e4fca5b8ac75f71eb799d337789a793",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at fd475e6355bf: tools/csv-check/self_test.py (sha256 cb03809583bf) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T05:25:39.671Z",
+  "commit": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+      "sandbox": "github-actions:50980808798:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T05:25:39.978Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+      "sandbox": "github-actions:50980808798:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T05:25:40.068Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
