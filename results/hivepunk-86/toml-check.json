@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "toml-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+  "tree": "0273dd246cf7490ff98899d9269fd7598e97c694",
+  "check_sha256": "9f2917d7662f31eff6bb692191d8bca88454a324f6f44f46e2f304da2c728a51",
+  "at": "2026-12-22T06:16:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50988526635",
+  "tail": "ok - main missing file exits 2\nok - --json valid file\nok - --json keys sorted\nok - stdin valid exits 0\nok - stdin invalid exits 1\nok - stdin --json valid\nok - bad args exit 2\ntoml-check self-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50988526635",
+    "tested_sha": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "9f2917d7662f31eff6bb692191d8bca88454a324f6f44f46e2f304da2c728a51",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
