@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "689d098ec7003169f3502a59b784fddeb7cb0727",
-  "peer": "864",
+  "peer": "310",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T19:44:41Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47188305830",
+  "at": "2026-12-22T12:18:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51055485062",
   "set_sha256": "050d90dcbec33b003af05d5ab1c8aa0ff2a4693ea7d8d3569891314ce5113e38",
   "sealed_at": "2026-11-19T07:10:23Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "050d90dcbec33b003af05d5ab1c8aa0ff2a4693ea7d8d3569891314ce5113e38",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 689d098ec700: tools/hf-listing-to-text/self_test.py (sha256 050d90dcbec3) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T12:18:29.466Z",
+  "commit": "689d098ec7003169f3502a59b784fddeb7cb0727",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "689d098ec7003169f3502a59b784fddeb7cb0727",
+      "sandbox": "github-actions:51055485062:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:18:30.088Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "689d098ec7003169f3502a59b784fddeb7cb0727",
+      "sandbox": "github-actions:51055485062:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:18:30.117Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
