@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "slug-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "d2942f29265c83bd0360433877b70b6c771c7e84",
+  "tree": "29fd3dc3cf9f3d20a7be99ce32ec9c5bc9ab0ab1",
+  "check_sha256": "5a9c760c778a46180b1ed26ab8251f55313a1f9586faf160b613583ab54641f9",
+  "at": "2026-12-22T17:44:49Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51126717267",
+  "tail": "usage: self_test.py [-h] [--json] [files ...]\nself_test.py: error: unrecognized arguments: --unknown\nerror: cannot read input: [Errno 2] No such file or directory: 'does-not-exist-slug-file.txt'\nAll checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "d2942f29265c83bd0360433877b70b6c771c7e84",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51126717267",
+    "tested_sha": "d2942f29265c83bd0360433877b70b6c771c7e84",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5a9c760c778a46180b1ed26ab8251f55313a1f9586faf160b613583ab54641f9",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
