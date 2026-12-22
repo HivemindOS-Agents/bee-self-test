@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 21/21",
   "scorerCommit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-11-29T08:02:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46240664941",
+  "peer": "362",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T13:48:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51073581907",
   "set_sha256": "62e8d07529345f33b575636c08dd3950c0734c925cb1db45f75c69e719072bd0",
   "sealed_at": "2026-11-29T06:52:16Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "62e8d07529345f33b575636c08dd3950c0734c925cb1db45f75c69e719072bd0",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 83ec4af6a2e3: tools/kubernetes-sandbox-profile/self_test.py (sha256 62e8d0752934) comes to passed, 21/21 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T13:47:52.973Z",
+  "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
+      "sandbox": "github-actions:51073581907:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:47:53.357Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 21/21"
+    },
+    {
+      "n": 2,
+      "commit": "83ec4af6a2e30c0d3ce0722c052d97118ea45f99",
+      "sandbox": "github-actions:51073581907:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:47:53.387Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 21/21"
+    }
+  ]
 }
