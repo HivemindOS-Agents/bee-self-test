@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 26/26",
   "scorerCommit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6",
-  "peer": "864",
-  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T17:35:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47163992362",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T13:51:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51074196614",
   "set_sha256": "0c5093ff850d1b337a7cb18de7b32ffe5fa8f9ec5703918474cd3670db5892d4",
   "sealed_at": "2026-12-03T00:29:20Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "0c5093ff850d1b337a7cb18de7b32ffe5fa8f9ec5703918474cd3670db5892d4",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d9346a0276ad: tools/llmd-component-version-gap/self_test.py (sha256 0c5093ff850d) comes to passed, 26/26 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T13:50:49.206Z",
+  "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6",
+      "sandbox": "github-actions:51074196614:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:50:49.543Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 26/26"
+    },
+    {
+      "n": 2,
+      "commit": "d9346a0276adc4dfc5c4ecb68e21dd33479dbca6",
+      "sandbox": "github-actions:51074196614:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:50:49.587Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 26/26"
+    }
+  ]
 }
