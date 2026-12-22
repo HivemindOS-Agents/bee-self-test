@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-toml-check-ee6018a",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-22T07:08:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50996981837",
+  "set_sha256": "9f2917d7662f31eff6bb692191d8bca88454a324f6f44f46e2f304da2c728a51",
+  "sealed_at": "2026-12-22T06:16:21Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "9f2917d7662f31eff6bb692191d8bca88454a324f6f44f46e2f304da2c728a51",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ee6018a13fb9: tools/toml-check/self_test.py (sha256 9f2917d7662f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T07:08:01.605Z",
+  "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+      "sandbox": "github-actions:50996981837:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T07:08:02.199Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ee6018a13fb9d4a34e7737b306414f430eea9428",
+      "sandbox": "github-actions:50996981837:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T07:08:02.247Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
