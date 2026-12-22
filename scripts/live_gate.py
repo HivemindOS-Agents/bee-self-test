@@ -10,9 +10,10 @@ verdict from shadow.json, the file that already holds each observing check's lif
   exit 2 or more (a STOP: an input that could not be read, or a security finding)   fails the run, always
   exit 1, the check not in shadow.json          fails the run: a check with no lifecycle is enforced
   exit 1, its lifecycle observing and today on or before its decideBy (or an extend's)   reported, does not fail
-  exit 1, past that date with no decision       fails the run: the planned switch to blocking happens on the date
-                                                (HB-074r1, HB-065's 28 Nov, L52's 30 Nov) unless the host records
-                                                an extend, with a reason, in shadow.json
+  exit 1, past that date with no decision       the outcome chosen in advance, its lifecycle's atDeadline (G-19, 22 Dec
+                                                2026): enforce fails the run (the planned switch to blocking happens
+                                                on the date: HB-074r1, HB-065's 28 Nov, L52's 30 Nov); drop is
+                                                reported as dropped and does not fail. None set reads as enforce
   exit 1, decision enforce                      fails the run
   any exit, decision retired                    fails the run: a retired check no longer runs here
   an input recorded as unread                   fails the run (an agent repository that could not be cloned)
@@ -54,6 +55,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OBSERVING = ("prose", "in part", "partly", "observe", "shadow", "report-only")
+# G-19 (22 Dec 2026): what a check past its decide-by date comes to when nobody decided, chosen while it still observes.
+DEADLINE_OUTCOMES = ("enforce", "drop")
+DEADLINE_DEFAULT = "enforce"
 SHA_PIN = re.compile(r"^\s*-?\s*uses:\s*([^@\s]+)@([0-9a-f]{40})\s*(#.*)?$")
 USES = re.compile(r"^\s*-?\s*uses:\s*(\S+)")
 SWALLOW = re.compile(r"\|\|\s*(?:echo\b|true\b|:(?:\s|$)|exit\s+0\b)")
@@ -95,6 +99,13 @@ def lifecycles(shadow):
     return {c["id"]: c for c in shadow.get("checks") or [] if isinstance(c, dict) and c.get("id")}
 
 
+def deadline_outcome(entry):
+    """What this check or rule comes to on its decide-by date: its lifecycle's atDeadline, or the default. A word that
+    is not one of the two reads as the default, which blocks."""
+    chosen = ((entry or {}).get("lifecycle") or {}).get("atDeadline")
+    return chosen if chosen in DEADLINE_OUTCOMES else DEADLINE_DEFAULT
+
+
 def decide(check, code, entry, today):
     """(fails, why) for one recorded exit."""
     if code == 0:
@@ -117,8 +128,10 @@ def decide(check, code, entry, today):
         return True, "exit 1, and its lifecycle has no readable decideBy"
     if lc.get("stage") not in OBSERVING:
         return True, f"exit 1, stage {lc.get('stage')!r} is not an observing stage"
+    if today > by and deadline_outcome(entry) == "drop":
+        return False, f"exit 1, dropped on its decide-by date {by}, as chosen in advance (atDeadline drop): remove its step and record retired"
     if today > by:
-        return True, f"exit 1, past its decide-by date {by} with no decision: it blocks from that date"
+        return True, f"exit 1, past its decide-by date {by} with no decision: it blocks from that date (atDeadline enforce)"
     return False, f"exit 1, report-only until {by} ({entry.get('id')}, stage {lc.get('stage')})"
 
 
@@ -368,7 +381,7 @@ def history(since=HISTORY_FROM, cwd=None):
     return out, len(revs)
 
 
-SELF_TEST_CASES = 32
+SELF_TEST_CASES = 36
 
 
 def self_test():
@@ -379,6 +392,9 @@ def self_test():
         {"id": "past", "lifecycle": {"stage": "shadow", "since": "2026-11-12", "decideBy": "2026-11-25"}, "decisions": []},
         {"id": "extended", "lifecycle": {"stage": "shadow", "since": "2026-11-12", "decideBy": "2026-11-25"},
          "decisions": [{"decision": "extend", "at": "2026-11-25", "reason": "one more week of numbers", "decideBy": "2026-12-02"}]},
+        {"id": "dropped", "lifecycle": {"stage": "shadow", "since": "2026-11-12", "decideBy": "2026-11-25", "atDeadline": "drop"}, "decisions": []},
+        {"id": "due today", "lifecycle": {"stage": "shadow", "since": "2026-11-12", "decideBy": "2026-11-26", "atDeadline": "enforce"}, "decisions": []},
+        {"id": "misspelt", "lifecycle": {"stage": "shadow", "since": "2026-11-12", "decideBy": "2026-11-25", "atDeadline": "dropp"}, "decisions": []},
         {"id": "enforced", "lifecycle": {"stage": "report-only", "since": "2026-11-20", "decideBy": "2026-11-30"}, "decisions": [{"decision": "enforce", "at": "2026-11-25"}]},
         {"id": "retired", "lifecycle": {"stage": "shadow", "since": "2026-11-20", "decideBy": "2026-11-30"}, "decisions": [{"decision": "retired", "at": "2026-11-25"}]},
     ]}
@@ -388,6 +404,10 @@ def self_test():
         ("report-only before its date", "watching", 1, False),
         ("a STOP is never report-only", "watching", 2, True),
         ("past its date with no decision it blocks (HB-074r1)", "past", 1, True),
+        ("past its date it is dropped when that was chosen in advance (G-19)", "dropped", 1, False),
+        ("a dropped check's STOP still fails (G-19)", "dropped", 2, True),
+        ("its outcome waits for the date to pass (G-19)", "due today", 1, False),
+        ("an outcome that is not one of the two blocks (G-19)", "misspelt", 1, True),
         ("an extend with a new date keeps it report-only", "extended", 1, False),
         ("enforce blocks", "enforced", 1, True),
         ("a retired check that still runs fails", "retired", 0, True),

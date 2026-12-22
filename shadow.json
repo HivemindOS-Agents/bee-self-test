@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "about": "Every host check that only observes, reports or runs in shadow, and every rule the rule map marks prose or partly, with the date by which the host decides it: enforce, retired (moved to PLAYBOOK guidance) or extend (once, with a reason). decideBy is at most 14 days after since. The rule map lives in bee-scouts (templates/rule_map.json) and carries no lifecycle yet, so the lifecycles of its prose and partly rules are kept here under rules. Read by scripts/rule_lifecycle.py. Every live step of host-checks.yml runs through scripts/live_gate.py, which reads this file: a check listed here reports its exit 1 until its decideBy (or an extend's), then blocks unless a decision is recorded; a check not listed here is enforced (25 Nov 2026 update, row 41r1).",
+  "about": "Every host check that only observes, reports or runs in shadow, and every rule the rule map marks prose or partly, with the date by which the host decides it: enforce, retired (moved to PLAYBOOK guidance) or extend (once, with a reason). decideBy is at most 14 days after since. The rule map lives in bee-scouts (templates/rule_map.json) and carries no lifecycle yet, so the lifecycles of its prose and partly rules are kept here under rules. Read by scripts/rule_lifecycle.py. Every live step of host-checks.yml runs through scripts/live_gate.py, which reads this file: a check listed here reports its exit 1 until its decideBy (or an extend's), then blocks unless a decision is recorded; a check not listed here is enforced (25 Nov 2026 update, row 41r1). Each check still open carries lifecycle.atDeadline, chosen in advance (22 Dec 2026, G-19): enforce or drop, which live_gate.py applies from the day after its decideBy when no decision is recorded.",
   "maxWindowDays": 14,
   "ruleMap": {
     "source": "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/templates/rule_map.json",
@@ -1027,7 +1027,8 @@
         "since": "2026-12-11",
         "decideBy": "2026-12-25",
         "check": "guard 280 (row 116): every re-run (rescores/<repo>/<bundle>.json) and lift run dated 2026-11-30 or later was sealed before it ran (a 64-hex set_sha256 and a sealed_at before its own at), graded mechanically, with its spend",
-        "metric": "records dated 2026-11-30 or later that fail per run (0 to 9 Dec 21:44 UTC; 9 at 17:23 UTC 10 Dec, 50 at 23:33 UTC, 164 at main dd7c959 12:16 UTC 11 Dec, every one UNABLE, 'the run did not finish', with set_sha256 and sealed_at null). Record enforce when eval_seal.py --check rescores lift exits 0 on three host-checks runs in a row: rescore.yml's record step writes the seal on a re-run that did not finish too (RS-1), and each of those records carries the set_sha256 and sealed_at its proof bundle held before the run, never a seal made after it"
+        "metric": "records dated 2026-11-30 or later that fail per run (0 to 9 Dec 21:44 UTC; 9 at 17:23 UTC 10 Dec, 50 at 23:33 UTC, 164 at main dd7c959 12:16 UTC 11 Dec, every one UNABLE, 'the run did not finish', with set_sha256 and sealed_at null). Record enforce when eval_seal.py --check rescores lift exits 0 on three host-checks runs in a row: rescore.yml's record step writes the seal on a re-run that did not finish too (RS-1), and each of those records carries the set_sha256 and sealed_at its proof bundle held before the run, never a seal made after it",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1315,7 +1316,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "guard 453 (2 Dec 2026 update row 219, 3 Dec add-on): every test-edit repair row (cause_code test-edit-green) written after the guard's ship time carries originalAssertion {sha256, ranAt, passed}; its sha256 is the runner's hash of the failing check at the tool's first failing runner record (scripts/original_assertion.py's rule), and passed is true only when that assertion is unchanged at the newest passing record",
-        "metric": "test-edit rows after the ship time with a missing, wrong or overstated originalAssertion (4 Dec 2026: 0 rows yet; the agents service writes no originalAssertion today)"
+        "metric": "test-edit rows after the ship time with a missing, wrong or overstated originalAssertion (4 Dec 2026: 0 rows yet; the agents service writes no originalAssertion today)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1336,7 +1338,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "guard 454 (2 Dec 2026 update row 220, 3 Dec add-on, Q196): every repair row closed after the guard's ship time closed on a later same-play passing judge, a recorded policy skip with a non-empty compared list, or the runner's base-commit check, and its id or sha resolves in public history; a test-edit row closes only with originalAssertion.passed true (repair_heal.py --only closes)",
-        "metric": "closes after the ship time that fail (4 Dec 2026, a survey of every close since 1 Nov on the five agents: 19; 7 test-edit rows with no originalAssertion.passed, 5 'other' (Lab re-runs, a research close), 3 'publication', 3 build-tool closes whose ref is a step uuid, 1071's research close whose judge id names 84 files)"
+        "metric": "closes after the ship time that fail (4 Dec 2026, a survey of every close since 1 Nov on the five agents: 19; 7 test-edit rows with no originalAssertion.passed, 5 'other' (Lab re-runs, a research close), 3 'publication', 3 build-tool closes whose ref is a step uuid, 1071's research close whose judge id names 84 files)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1397,7 +1400,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "Q198 (2 Dec 2026 update, the 3 Dec add-on's default): every LESSONS.md list line and bee-scouts health log line dated after the Q198 ship time that says hold or held (whole words) also says 'held play' or 'parked repair' (row 214's 'Skipped (rule held)' and 'rules that held' count as terms) (lesson_lines.py --hold-words)",
-        "metric": "lines after the ship time that say hold or held alone (a survey of 3 to 4 Dec: 145 LESSONS.md lines of the five agents, every one only through the lesson stats '· state held · applied N · held N'; 0 health log lines. 5 Dec: the host's stats say 'state settled · worked N' and its funds line 'Held play:' from the agents service's next release; lines already written stay)"
+        "metric": "lines after the ship time that say hold or held alone (a survey of 3 to 4 Dec: 145 LESSONS.md lines of the five agents, every one only through the lesson stats '· state held · applied N · held N'; 0 health log lines. 5 Dec: the host's stats say 'state settled · worked N' and its funds line 'Held play:' from the agents service's next release; lines already written stay)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1538,7 +1542,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "B-73r: every file in the five agent trees matches a row of bee-scouts READERS.md; a file no row covers is an UNKNOWN host read",
-        "metric": "UNKNOWN host read kinds (5 Dec 2026: 13 before the agents release that adds their rows to core agent-repo-readers.ts)"
+        "metric": "UNKNOWN host read kinds (5 Dec 2026: 13 before the agents release that adds their rows to core agent-repo-readers.ts)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1619,7 +1624,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "B-02r: every work note after its ship time carries its 'Step record:' line (finish_reason, continuations, repair calls, cost or 'not read')",
-        "metric": "notes without it per run (until the agents release that writes the line)"
+        "metric": "notes without it per run (until the agents release that writes the line)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1760,7 +1766,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "B-22r: bee-scouts skills/registry.json declares minimumSkills and each agent's skills/ holds every one (an empty minimum passes; a run with no skill is still allowed)",
-        "metric": "agents missing a minimum skill (5 Dec 2026: the registry declares none yet)"
+        "metric": "agents missing a minimum skill (5 Dec 2026: the registry declares none yet)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1781,7 +1788,8 @@
         "since": "2026-12-04",
         "decideBy": "2026-12-18",
         "check": "B-24r2: the newest judge-test/*.json lists its model and five results, and that model is the judge's current one (a change of judge model makes the test due again)",
-        "metric": "findings per run"
+        "metric": "findings per run",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1882,7 +1890,8 @@
         "since": "2026-12-05",
         "decideBy": "2026-12-19",
         "check": "HB-100 (25 Nov 2026 rows 56, 57, 64, 65; 4 Dec leftover rows): in each agent's bee-scouts health file, no play rests while a newer package of another stem is ready, no open step repair waits on a play that is not offered, and no play is offered while the agent is paused for funding",
-        "metric": "findings per run (4 Dec 2026: 1, 632's rp-632-s-publish-dataset ESCALATED on its parked publish-dataset play, holding its health at repairing)"
+        "metric": "findings per run (4 Dec 2026: 1, 632's rp-632-s-publish-dataset ESCALATED on its parked publish-dataset play, holding its health at repairing)",
+        "atDeadline": "enforce"
       },
       "decisions": [
         {
@@ -1993,6 +2002,20 @@
           "reason": "guard 307 readme_files. Record the existing enforcement explicitly. The current files passed in run 49861134466."
         }
       ]
+    },
+    {
+      "id": "BF-7 precheck_scan",
+      "script": "scripts/precheck_scan.py --judge-days 7 hivepunk-*",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-22",
+        "decideBy": "2027-01-05",
+        "check": "A tool that passed is not broken by a host step that landed without its self-test.",
+        "metric": "Tools that passed, were changed by an unmarked host step and failed on the first run after, per 7 days",
+        "atDeadline": "enforce"
+      },
+      "decisions": []
     }
   ],
   "rules": [

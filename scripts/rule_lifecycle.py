@@ -12,7 +12,9 @@ lifecycle for its rule ids in shadow.json's `rules` section is accepted.
 Problems:
   no-lifecycle       a prose or partly rule, or a shadow check, with no lifecycle
   window-too-long    decideBy more than 14 days after since (after an extend, after the extend)
-  past-decide-by     today is after decideBy and no enforce or retired decision is recorded
+  past-decide-by     today is after decideBy, no enforce or retired decision is recorded, and no outcome was chosen in
+                     advance (G-19, 22 Dec 2026: the lifecycle's atDeadline, enforce or drop, which live_gate.py applies)
+  no-deadline-outcome  a shadow check still open with no atDeadline, or one that is not enforce or drop
   extended-twice     more than one extend decision, or an extend with no reason
   coded-but-observe  the rule map says coded, and the lifecycle still says prose, partly or observe with no decision
   prose-grew         the rule map has more prose rules than shadow.json last recorded
@@ -35,6 +37,8 @@ import sys
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from live_gate import DEADLINE_OUTCOMES  # noqa: E402
 MAP_URL = "https://raw.githubusercontent.com/HivemindOS-Agents/bee-scouts/main/templates/rule_map.json"
 MAX_DAYS = 14
 SILENT_DAYS = 2
@@ -66,9 +70,16 @@ def lifecycle_problems(lc, decisions, today, max_days=MAX_DAYS):
     by = day(extends[-1]["decideBy"]) if extends and extends[-1].get("decideBy") else day(lc["decideBy"])
     if (by - since).days > max_days:
         p.append(f"window-too-long: {since} to {by} is {(by - since).days} days")
-    if lc["stage"] in OBSERVING and not final and today > by:
+    if lc["stage"] in OBSERVING and not final and today > by and lc.get("atDeadline") not in DEADLINE_OUTCOMES:
         p.append(f"past-decide-by: decideBy {by}, no decision")
     return p
+
+
+def outcome_problems(lc, decisions):
+    """G-19: a check still open says now what it comes to on its date."""
+    if not lc or lc.get("stage") not in OBSERVING or any(d.get("decision") in FINAL for d in decisions) or lc.get("atDeadline") in DEADLINE_OUTCOMES:
+        return []
+    return [f"no-deadline-outcome: atDeadline is {lc.get('atDeadline')!r}, not {' or '.join(DEADLINE_OUTCOMES)}"]
 
 
 def due(lc, decisions, today):
@@ -103,7 +114,7 @@ def problems(rule_map, shadow, today, silent=()):
             dues.append(f"rule {rid}")
     for c in shadow.get("checks") or []:
         lc, decisions = c.get("lifecycle"), c.get("decisions") or []
-        p = ["no-lifecycle"] if not lc else lifecycle_problems(lc, decisions, today, max_days)
+        p = ["no-lifecycle"] if not lc else lifecycle_problems(lc, decisions, today, max_days) + outcome_problems(lc, decisions)
         if p:
             found[f"check {c.get('id')}"] = p
         if lc and due(lc, decisions, today):
@@ -144,7 +155,8 @@ def coded_but_silent(preflight, work):
 def self_test():
     bad = []
     today = datetime.date(2026, 11, 22)
-    lc = lambda stage="observe", since="2026-11-21", by="2026-11-28": {"stage": stage, "since": since, "decideBy": by, "check": "x.py", "metric": "would-block count"}
+    lc = lambda stage="observe", since="2026-11-21", by="2026-11-28": {"stage": stage, "since": since, "decideBy": by, "check": "x.py", "metric": "would-block count", "atDeadline": "enforce"}
+    unset = lambda **k: {key: v for key, v in lc(**k).items() if key != "atDeadline"}
     rmap = lambda *rules: {"rules": [{"id": rid, "status": st, "text": "t", **extra} for rid, st, extra in rules]}
     shadow = lambda checks=(), rules=(), prose=1: {"maxWindowDays": 14, "ruleMap": {"prose": prose}, "checks": list(checks), "rules": list(rules)}
     check = lambda cid, life, decisions=(): {"id": cid, "lifecycle": life, "decisions": list(decisions)}
@@ -155,7 +167,11 @@ def self_test():
         ("a coded rule needs none", rmap(("R1", "coded", {})), shadow(prose=0), {}),
         ("a shadow check with no lifecycle", rmap(), shadow([check("watchdog", None)], prose=0), {"check watchdog": ["no-lifecycle"]}),
         ("a window of 15 days", rmap(), shadow([check("c", lc(since="2026-11-15", by="2026-11-30"))], prose=0), {"check c": ["window-too-long: 2026-11-15 to 2026-11-30 is 15 days"]}),
-        ("past its decideBy with no decision", rmap(), shadow([check("c", lc(since="2026-11-07", by="2026-11-21"))], prose=0), {"check c": ["past-decide-by: decideBy 2026-11-21, no decision"]}),
+        ("past its decideBy with no decision and no outcome", rmap(), shadow([check("c", unset(since="2026-11-07", by="2026-11-21"))], prose=0),
+         {"check c": ["past-decide-by: decideBy 2026-11-21, no decision", "no-deadline-outcome: atDeadline is None, not enforce or drop"]}),
+        ("past its decideBy, its outcome chosen in advance (G-19)", rmap(), shadow([check("c", lc(since="2026-11-07", by="2026-11-21"))], prose=0), {}),
+        ("open with no outcome chosen (G-19)", rmap(), shadow([check("c", unset())], prose=0), {"check c": ["no-deadline-outcome: atDeadline is None, not enforce or drop"]}),
+        ("a decided check needs no outcome (G-19)", rmap(), shadow([check("c", unset(), [{"decision": "enforce", "at": "2026-11-21"}])], prose=0), {}),
         ("past its decideBy, enforced", rmap(), shadow([check("c", lc(since="2026-11-07", by="2026-11-21"), [{"decision": "enforce", "at": "2026-11-21"}])], prose=0), {}),
         ("extended once with a reason", rmap(), shadow([check("c", lc(since="2026-11-07", by="2026-11-21"), [{"decision": "extend", "at": "2026-11-21", "decideBy": "2026-12-01", "reason": "two fixture false positives"}])], prose=0), {}),
         ("extended twice", rmap(), shadow([check("c", lc(since="2026-11-01", by="2026-11-14"), [{"decision": "extend", "at": "2026-11-14", "decideBy": "2026-11-20", "reason": "a"}, {"decision": "extend", "at": "2026-11-20", "decideBy": "2026-11-30", "reason": "b"}])], prose=0),

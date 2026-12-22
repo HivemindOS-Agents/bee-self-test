@@ -17,8 +17,9 @@ at most 30 runs are looked at. Then:
   EXTEND               any of them exit 1 or more (named), or fewer than N runs could be read, or a log could not be
                        read: never ENFORCE on missing numbers (fail closed). The new decideBy is --days on (7 by default,
                        at most 14, as rule_lifecycle.py's window)
-  DECIDE BY HAND       EXTEND was due, but an extend is already recorded: a check is extended once only, so the host
-                       chooses enforce or retired itself, with a reason
+  the set outcome      EXTEND was due, but an extend is already recorded: a check is extended once only, so it comes to
+                       what its lifecycle's atDeadline chose in advance (G-19, 22 Dec 2026): ENFORCE, or DROP
+  DECIDE BY HAND       the same with no atDeadline: the host chooses enforce or retired itself, with a reason
   ALREADY DECIDED      shadow.json already records enforce or retired for it
 
     python3 scripts/shadow_decide.py "B-05r1 health_lessons"                  # what it would decide today
@@ -27,8 +28,8 @@ at most 30 runs are looked at. Then:
     python3 scripts/shadow_decide.py --self-test                              # fixture logs only, no network
 
 --record writes the decision into shadow.json (decision, at, by, reason with the run ids; an extend also its decideBy)
-and refuses before the check's decideBy (or an earlier extend's): a check is never decided early. DECIDE BY HAND is
-never recorded by this script. Runs are read with the GitHub CLI (`gh run list` and `gh run view --log`), so GH_TOKEN
+and refuses before the check's decideBy (or an earlier extend's): a check is never decided early. DROP and DECIDE BY
+HAND are never recorded by this script: a dropped check's step is removed, and retired recorded, in one commit. Runs are read with the GitHub CLI (`gh run list` and `gh run view --log`), so GH_TOKEN
 or a signed-in gh is needed; the repository is public. Exit 0 when it printed a decision, 2 when it could not (an
 unknown check id, an unreadable shadow.json, no gh), 3 when --record refused.
 """
@@ -40,6 +41,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from live_gate import DEADLINE_OUTCOMES  # noqa: E402
 SHADOW = os.path.join(HERE, "..", "shadow.json")
 REPO = "HivemindOS-Agents/bee-self-test"
 WORKFLOW = "host-checks.yml"
@@ -112,6 +115,9 @@ def decide(entry, read, unread, runs_wanted, today, days=DAYS):
         bad = [f"{r} exit {c}" for r, _, c in read if c != 0]
         why = f"{len(bad)} of the last {runs_wanted} runs did not exit 0: {', '.join(bad)}"
     if any(d.get("decision") == "extend" for d in decisions):
+        chosen = (entry.get("lifecycle") or {}).get("atDeadline")
+        if chosen in DEADLINE_OUTCOMES:
+            return {"decision": chosen.upper(), "reason": f"{entry.get('id')}: {why}; it was extended once already, so it comes to the outcome chosen in advance (atDeadline {chosen})"}
         return {"decision": "DECIDE BY HAND", "reason": why + "; it was extended once already, so the host records enforce or retired itself, with a reason"}
     by = today + datetime.timedelta(days=max(1, min(days, MAX_DAYS)))
     return {"decision": "EXTEND", "reason": why, "decideBy": str(by)}
@@ -139,7 +145,7 @@ def record(shadow, check, verdict, today):
     return shadow
 
 
-SELF_TEST_CASES = 11
+SELF_TEST_CASES = 13
 
 
 def self_test():
@@ -177,6 +183,10 @@ def self_test():
     once = {**entry, "decisions": [{"decision": "extend", "at": "2026-12-08", "decideBy": "2026-12-15", "reason": "r"}]}
     if decide(once, [("1", "x", 1)] * 6, [], 6, today)["decision"] != "DECIDE BY HAND":
         bad.append("a second extend is never automatic")
+    for chosen in ("enforce", "drop"):
+        got = decide({**once, "lifecycle": {**once["lifecycle"], "atDeadline": chosen}}, [("1", "x", 1)] * 6, [], 6, today)
+        if got["decision"] != chosen.upper() or f"atDeadline {chosen}" not in got["reason"]:
+            bad.append(f"G-19: past its one extend a check comes to {chosen}, as chosen in advance: {got}")
     if decide({**entry, "decisions": [{"decision": "enforce", "at": "2026-12-04"}]}, [], [], 6, today)["decision"] != "ALREADY DECIDED":
         bad.append("an enforced check is already decided")
     shadow = {"checks": [json.loads(json.dumps(entry))]}

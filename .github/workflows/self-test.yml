@@ -13,6 +13,11 @@
 # "missing in commit: <path>". D5 (an undefined name in any .py under the folder) and D22 (a file a work note or commit
 # message of the last 48 h says it built, never committed) are recorded in the result's `gates` field, never a refusal.
 # A gate that could not read the commit records {"v": 1, "error": ...} and never fails the tool.
+#
+# BF-7 (16 Dec 2026 add-on): a dispatch that names `precheck`, a candidate commit the agents service made on main's head
+# and keeps under refs/hive-precheck/<tool> (main is not moved), tests the folder as a build step would leave it, before
+# the step lands. It checks out that commit, names no base (so the base jobs do not run), and records
+# prechecks/<repo>/<tool>.json, never results/: the tool's own record is only ever of what is on main.
 name: self-test
 on:
   repository_dispatch:
@@ -26,6 +31,7 @@ jobs:
     env:
       REPO: ${{ github.event.client_payload.repo }}
       TOOL: ${{ github.event.client_payload.tool }}
+      PRECHECK: ${{ github.event.client_payload.precheck }}
     outputs:
       kind: ${{ steps.find.outputs.kind }}
       sha: ${{ steps.find.outputs.sha }}
@@ -45,6 +51,11 @@ jobs:
           [[ "$TOOL" =~ ^[a-z0-9][a-z0-9-]{1,47}$ ]] || { echo "Not a tool name."; exit 2; }
           git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/${GITHUB_REPOSITORY_OWNER}/${REPO}.git" work
           git -C work sparse-checkout set "tools/${TOOL}"
+          if [ -n "${PRECHECK:-}" ]; then
+            [[ "$PRECHECK" =~ ^[0-9a-f]{40}$ ]] || { echo "Not a commit."; exit 2; }
+            git -C work fetch --quiet --depth 1 --filter=blob:none origin "$PRECHECK"
+            git -C work checkout --quiet FETCH_HEAD
+          fi
           echo "sha=$(git -C work rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           # The tool folder's git tree hash: what this run tested. The agents service tells a changed tool from a re-run
           # of the same files by it, so a repair parked on two same-cause failures waits for new files (BS22, 2026-11-16).
@@ -99,6 +110,8 @@ jobs:
               && python3 -m pip install --quiet pyflakes==3.2.0 \
               && git clone --quiet --filter=blob:none --no-checkout "https://github.com/${GITHUB_REPOSITORY_OWNER}/${REPO}.git" history; then
             code=0
+            # BF-7: a candidate is on no branch, so the clone does not have it.
+            if [ -n "${PRECHECK:-}" ]; then git -C history fetch --quiet --filter=blob:none origin "$SHA" || true; fi
             python3 runner/scripts/commit_gates.py history --commit "$SHA" --tool "$TOOL" --pregate --json "$RUNNER_TEMP/gates.json" > "$RUNNER_TEMP/gates.txt" 2>&1 || code=$?
             cat "$RUNNER_TEMP/gates.txt" | tee -a "$RUNNER_TEMP/out.txt"
           fi
@@ -316,6 +329,7 @@ jobs:
         env:
           REPO: ${{ github.event.client_payload.repo }}
           TOOL: ${{ github.event.client_payload.tool }}
+          PRECHECK: ${{ github.event.client_payload.precheck }}
           RESULT: ${{ needs.test.result }}
           KIND: ${{ needs.test.outputs.kind }}
           SHA: ${{ needs.test.outputs.sha }}
@@ -335,7 +349,9 @@ jobs:
         run: |
           set -eu
           [[ "$REPO" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$ && "$TOOL" =~ ^[a-z0-9][a-z0-9-]{1,47}$ ]] || exit 0
-          mkdir -p "results/${REPO}"
+          FOLDER=results; [ -n "${PRECHECK:-}" ] && FOLDER=prechecks
+          export FOLDER
+          mkdir -p "${FOLDER}/${REPO}"
           python3 - <<'PY'
           import json, os, datetime, sys
           sys.path.insert(0, "scripts")
@@ -374,15 +390,19 @@ jobs:
           from runtime_verdict import stamp as runtime_stamp
           none = os.environ["KIND"] in ("", "none")
           record = runtime_stamp(record, "none" if none else os.environ.get("RUNTIME_REQUIRED") or "", "none" if none else os.environ.get("RUNTIME_RAN") or "")
-          with open(f"results/{record['repo']}/{record['tool']}.json", "w") as out:
+          # BF-7: a candidate's record says so, and goes under prechecks/.
+          if os.environ.get("PRECHECK"):
+              record["precheck"] = True
+          with open(f"{os.environ['FOLDER']}/{record['repo']}/{record['tool']}.json", "w") as out:
               json.dump(record, out, indent=2)
               out.write("\n")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results
+          git add "$FOLDER"
           # The title says what was recorded: a run that found no self-test is "none", never "success" (living spec L14).
           SHOWN="$RESULT"; [ "$KIND" = "none" ] && SHOWN="none"
+          [ -n "${PRECHECK:-}" ] && SHOWN="precheck ${SHOWN}"
           git commit --quiet -m "${REPO} ${TOOL}: ${SHOWN}" || exit 0
           for try in 1 2 3 4 5 6; do
             git push --quiet && exit 0

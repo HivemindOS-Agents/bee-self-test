@@ -166,8 +166,9 @@ words against the host's (`host-words.json`). `chain-config` runs the lint and t
 The daily `host-checks` reads where the agents stand from their public files. No live step swallows its exit: each
 runs through `scripts/live_gate.py`, and the job's last step decides from `shadow.json`. A STOP or a security finding
 always fails the run; a check with no lifecycle there is enforced; one that is observing is reported as a warning on
-the run until its decide-by date, and then fails the run unless the host records a decision (enforce, retired, or
-one extend with a reason). It blocks the dev's merge and tells the team; it never stops an agent. The same script's
+the run until its decide-by date. After it, with no decision recorded (enforce, retired, or one extend with a
+reason), it comes to the outcome its lifecycle chose in advance (`atDeadline`): `enforce` fails the run, `drop` is
+reported as dropped and does not. `scripts/rule_lifecycle.py` fails an open check that has not chosen. It blocks the dev's merge and tells the team; it never stops an agent. The same script's
 lint fails any workflow here that swallows a check's failure or uses an action by a tag instead of a commit SHA.
 The verdict also lists every failing and every report-only check, by its id, in the run's summary: GitHub shows only
 10 annotations a step. Its `history` fails a `shadow.json` change that moves an enforced check back with no decision
@@ -185,7 +186,7 @@ python3 scripts/shadow_decide.py "<check id>" --runs 6 --record                 
 ```
 
 ENFORCE only when all N runs recorded exit 0. Otherwise EXTEND, with a new decide-by at most 14 days on, once; a
-check already extended says DECIDE BY HAND. Fewer than N runs read, or a log that could not be read, is never ENFORCE.
+check already extended comes to its `atDeadline`, ENFORCE or DROP (DECIDE BY HAND if it has none). Fewer than N runs read, or a log that could not be read, is never ENFORCE.
 `--record` refuses before the check's decide-by date. Commit and push shadow.json after it.
 
 ## Outside safeguards (HB-084)
