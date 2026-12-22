@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525",
-  "peer": "411",
+  "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-05T18:56:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47556590130",
+  "at": "2026-12-22T12:50:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51061693680",
   "set_sha256": "e3992389962bff5551271b7b4d688823107ddbbea1e77ce4ee0cbe9ed82dafdd",
   "sealed_at": "2026-12-05T16:36:42Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at dc0318d57d15: tools/opp-547-2001-hf-manifest-lint/self_test.py (sha256 e3992389962b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T12:49:59.437Z",
+  "commit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525",
+      "sandbox": "github-actions:51061693680:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:49:59.739Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "dc0318d57d1539fb8f125af1cf5a1a5939de0525",
+      "sandbox": "github-actions:51061693680:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:49:59.802Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
