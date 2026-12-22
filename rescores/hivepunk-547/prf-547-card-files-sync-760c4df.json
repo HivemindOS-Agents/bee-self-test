@@ -8,8 +8,8 @@
   "scorerCommit": "760c4df4387f8b8245354b7fcef96cb765822ed4",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-15T08:30:11Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49497914963",
+  "at": "2026-12-22T12:14:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51054714734",
   "set_sha256": "40da7c6002d7ab23f3fa81d1610d38443eac8aaf9aa85350cb053be59c461c5a",
   "sealed_at": "2026-11-17T08:27:04Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 760c4df4387f: tools/card-files-sync/self_test.py (sha256 40da7c6002d7) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T08:30:02.158Z",
+  "condition_at": "2026-12-22T12:14:34.263Z",
   "commit": "760c4df4387f8b8245354b7fcef96cb765822ed4",
   "runs": [
     {
       "n": 1,
       "commit": "760c4df4387f8b8245354b7fcef96cb765822ed4",
-      "sandbox": "github-actions:49497914963:1:test",
+      "sandbox": "github-actions:51054714734:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T08:30:02.927Z",
+      "started_at": "2026-12-22T12:14:34.822Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "760c4df4387f8b8245354b7fcef96cb765822ed4",
-      "sandbox": "github-actions:49497914963:1:test",
+      "sandbox": "github-actions:51054714734:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T08:30:02.966Z",
+      "started_at": "2026-12-22T12:14:34.849Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
