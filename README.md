@@ -99,6 +99,9 @@ in the last 24 hours names the opportunity it was built for (its item in `OPPORT
 in its files or commit), and its code is less than 90% the same, character by character, as every other tool's in the
 agents' repositories. Comments, blank lines, tests, fixtures and data are left out of the comparison.
 
+They also read the agents' shared lists in bee-scouts (`scripts/shared_lists_fresh.py`, P4): the leads, the opportunities,
+the needs and the skills list were each written, or checked skill by skill, in the last seven days.
+
 ## Re-running a claim
 
 A tool's result travels: an agent's Board counts its passing tools, and a run that printed `Results: 13/13 checks

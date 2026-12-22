@@ -918,6 +918,19 @@
       }
     },
     {
+      "id": "P4 shared_lists_fresh",
+      "script": "scripts/shared_lists_fresh.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-22",
+        "decideBy": "2027-01-05",
+        "atDeadline": "enforce",
+        "check": "leads/leads.json, opportunities.json, needs.json and skills/registry.json in bee-scouts were each written or checked in the last seven days",
+        "metric": "stale, changed or unread lists per run"
+      }
+    },
+    {
       "id": "guard 195 progress files",
       "script": "scripts/progress_log.py --guard 195",
       "owner": "bee-self-test host-checks",

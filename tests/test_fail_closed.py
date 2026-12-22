@@ -183,6 +183,7 @@ HELPERS = [
     ("rule_lifecycle", lambda m: m.main(["--shadow", os.path.join(ROOT, "shadow.json")]), "main (the rule map)"),
     ("rule_map_check", lambda m: m.fetch("o/r", "f.json"), "fetch"),
     ("security_hygiene", lambda m: m.fetch(U, "t"), "fetch"),
+    ("shared_lists_fresh", lambda m: m.read("leads/leads.json", None), "read (an unread list is exit 2, never a pass)"),
     ("skill_install_check", lambda m: m.live_fetch(U), "live_fetch (a registry)"),
     ("skill_install_check", lambda m: m.live_text(U), "live_text (a pinned procedure)"),
     ("source_match", lambda m: m.get_json(U), "get_json"),
