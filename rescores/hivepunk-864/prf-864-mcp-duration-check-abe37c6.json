@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "abe37c6677fdf8475f3657196b739eeb9460df67",
-  "peer": "1071",
-  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T01:33:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47012543736",
+  "peer": "86",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T09:19:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51020443353",
   "set_sha256": "fb0401440de16d49bb5e27f65797771c57286daa61dbb9b08739d0d4c6a5f692",
   "sealed_at": "2026-12-03T01:08:24Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "fb0401440de16d49bb5e27f65797771c57286daa61dbb9b08739d0d4c6a5f692",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at abe37c6677fd: tools/mcp-duration-check/self_test.py (sha256 fb0401440de1) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T09:18:58.488Z",
+  "commit": "abe37c6677fdf8475f3657196b739eeb9460df67",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "abe37c6677fdf8475f3657196b739eeb9460df67",
+      "sandbox": "github-actions:51020443353:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:18:59.085Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "abe37c6677fdf8475f3657196b739eeb9460df67",
+      "sandbox": "github-actions:51020443353:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:18:59.123Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
