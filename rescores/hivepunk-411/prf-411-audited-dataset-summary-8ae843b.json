@@ -8,8 +8,8 @@
   "scorerCommit": "8ae843b349038b1b2e11a1211c202e330d018446",
   "peer": "86",
   "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-12-15T19:01:09Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49621925293",
+  "at": "2026-12-22T19:09:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51145140395",
   "set_sha256": "067cb9b02e3fc2e5746047d91c50110217cfb59f029bda67a84b0fba296d9ca1",
   "sealed_at": "2026-12-04T12:30:02Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 8ae843b34903: tools/audited-dataset-summary/self_test.py (sha256 067cb9b02e3f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T19:00:59.289Z",
+  "condition_at": "2026-12-22T19:09:38.746Z",
   "commit": "8ae843b349038b1b2e11a1211c202e330d018446",
   "runs": [
     {
       "n": 1,
       "commit": "8ae843b349038b1b2e11a1211c202e330d018446",
-      "sandbox": "github-actions:49621925293:1:test",
+      "sandbox": "github-actions:51145140395:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T19:00:59.827Z",
+      "started_at": "2026-12-22T19:09:39.219Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "8ae843b349038b1b2e11a1211c202e330d018446",
-      "sandbox": "github-actions:49621925293:1:test",
+      "sandbox": "github-actions:51145140395:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T19:00:59.881Z",
+      "started_at": "2026-12-22T19:09:39.261Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
