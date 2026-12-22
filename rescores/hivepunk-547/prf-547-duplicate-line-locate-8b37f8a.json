@@ -8,8 +8,8 @@
   "scorerCommit": "8b37f8aee549391a675dac04448efe064310ecb7",
   "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-15T09:13:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49505387558",
+  "at": "2026-12-22T12:50:34Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51061797673",
   "set_sha256": "583bfaa69650837df99172ac6c9f55253ac541226c5e2fdd8b422da3cd379ff6",
   "sealed_at": "2026-12-12T01:52:59Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 8b37f8aee549: tools/duplicate-line-locate/self_test.py (sha256 583bfaa69650) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T09:13:48.175Z",
+  "condition_at": "2026-12-22T12:50:22.612Z",
   "commit": "8b37f8aee549391a675dac04448efe064310ecb7",
   "runs": [
     {
       "n": 1,
       "commit": "8b37f8aee549391a675dac04448efe064310ecb7",
-      "sandbox": "github-actions:49505387558:1:test",
+      "sandbox": "github-actions:51061797673:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T09:13:48.791Z",
+      "started_at": "2026-12-22T12:50:22.987Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "8b37f8aee549391a675dac04448efe064310ecb7",
-      "sandbox": "github-actions:49505387558:1:test",
+      "sandbox": "github-actions:51061797673:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T09:13:49.141Z",
+      "started_at": "2026-12-22T12:50:23.328Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
