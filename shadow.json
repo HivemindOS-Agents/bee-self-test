@@ -905,6 +905,19 @@
       ]
     },
     {
+      "id": "O3 tool_origin",
+      "script": "scripts/tool_origin.py",
+      "owner": "bee-self-test host-checks",
+      "lifecycle": {
+        "stage": "report-only",
+        "since": "2026-12-22",
+        "decideBy": "2027-01-05",
+        "atDeadline": "enforce",
+        "check": "every tool folder new in 24 h names the opportunity it was built for, and its code is less than 90% the same, character by character, as any other agent's tool",
+        "metric": "no_opportunity and near_copy findings per run, and near_copy findings a reader calls wrong"
+      }
+    },
+    {
       "id": "guard 195 progress files",
       "script": "scripts/progress_log.py --guard 195",
       "owner": "bee-self-test host-checks",

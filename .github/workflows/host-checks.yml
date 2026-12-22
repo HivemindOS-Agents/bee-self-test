@@ -167,6 +167,8 @@
 #                                  run in self-test.yml before any tool code (D1 refuses the run). Rule 3 (30 Nov update,
 #                                  section 84.4; guard 304's fixtures): --fixed-claims, a note or message that says
 #                                  "fixed" before the tool's runner record passed (1071 99d68ef is its fixture)
+#   scripts/tool_origin.py         O3 (22 Dec 2026): a tool folder new in 24 h names its opportunity id, and its code is
+#                                  under 90% the same, character by character, as any other agent's tool
 #   scripts/progress_log.py        Guards 195, 196 and 197 (25 Nov update, section 58, row 63, HB-098), on every hivepunk-*
 #                                  and agent-* repository in the org's own listing: a tool changed in 24 h with no
 #                                  progress/<tool>.md (195), a commit holding only a progress file (196, --judge-days 7),
@@ -329,6 +331,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_live_gate.py'
           python3 scripts/launch_quotes.py --self-test
           python3 scripts/commit_gates.py --self-test
+          python3 scripts/tool_origin.py --self-test
           python3 scripts/progress_log.py --self-test
           python3 -m unittest discover -s tests -p 'test_progress_log.py'
           python3 scripts/repo_layout.py --self-test
@@ -488,6 +491,9 @@ jobs:
       - name: Live, rule 3 a note says "fixed" only once the tool's runner record passed, from each agent repository's last 48 h (enforced)
         run: |
           python3 scripts/live_gate.py run "rule 3 commit_gates fixed claims" -- python3 scripts/commit_gates.py --fixed-claims "$RUNNER_TEMP"/history/hivepunk-*
+      - name: Live, O3 a new tool names its opportunity and is no near copy of another agent's (report-only until its decide-by date, 2027-01-05)
+        run: |
+          python3 scripts/live_gate.py run "O3 tool_origin" -- python3 scripts/tool_origin.py "$RUNNER_TEMP"/history/hivepunk-*
       - name: Live, guard 280 (row 116) every re-run and lift run from 2026-11-30 sealed before it ran, graded mechanically, with its spend (report-only until its decide-by date, 2026-12-25)
         run: |
           python3 scripts/live_gate.py run "guard 280 eval_seal" -- python3 scripts/eval_seal.py --check rescores lift
