@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093",
-  "peer": "310",
+  "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-04T01:31:46Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47244213389",
+  "at": "2026-12-22T12:29:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51057519589",
   "set_sha256": "98ec45279b37cb0b62677cfe9b4ef411c3fdf7e59ba64e13405df510104b6cfe",
   "sealed_at": "2026-11-20T23:59:21Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "98ec45279b37cb0b62677cfe9b4ef411c3fdf7e59ba64e13405df510104b6cfe",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 737813b9d8f7: tools/microduck-stated-facts/self_test.py (sha256 98ec45279b37) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T12:28:50.000Z",
+  "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093",
+      "sandbox": "github-actions:51057519589:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:28:51.037Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "737813b9d8f7f67d8aa0c7e2c23987fdc78da093",
+      "sandbox": "github-actions:51057519589:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:28:51.066Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
