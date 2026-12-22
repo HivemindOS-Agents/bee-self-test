@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "repository": "HivemindOS-Agents/bee-self-test",
+  "statement": "The Lab signer has retrospectively reviewed and approved only the guarded changes in these 3 commits of 22 December 2026. The original commits remain unsigned. This review grants no exception for future commits.",
+  "reviews": [
+    {
+      "commit": "1a544a394854c93b6186f19f20493c871a7e2951",
+      "subject": "BF-7: a candidate commit is tested before a build step lands, and a daily scan; G-19: a check's outcome is chosen before its date",
+      "guardedChanges": {
+        ".github/workflows/host-checks.yml": "730e9f809473fc3f76fb367d7314e93dce781f5b",
+        ".github/workflows/self-test.yml": "b1f2b8b500bba4defc5978324705e3edf64b42a8",
+        "scripts/live_gate.py": "348379a8cbf27729112698484ce4e6630b07aed7",
+        "scripts/precheck_scan.py": "a81ea6894c0ad0942573db5b3ca0862898c0a219",
+        "scripts/rule_lifecycle.py": "779b18bed884fa68ce38f080ae77fce2bc252338",
+        "scripts/shadow_decide.py": "d22df2cbe393d509a38c94dd24b71c79478154dd"
+      }
+    },
+    {
+      "commit": "b3513c7ee878cab2af83cc7e477b59bb29ebab36",
+      "subject": "O3: a new tool names its opportunity and is no near copy of another agent's (report-only until 2027-01-05)",
+      "guardedChanges": {
+        ".github/workflows/host-checks.yml": "1da66a13444124d29b80c74f56bbc01d977f6830",
+        "scripts/tool_origin.py": "5e48ce9554588bee54fc72d8f5b327342ffe38ab"
+      }
+    },
+    {
+      "commit": "6cd45cecd30ac7987239b6f086c64bfa5effd778",
+      "subject": "P4: the agents' shared lists were written or checked in the last seven days (report-only until 2027-01-05)",
+      "guardedChanges": {
+        ".github/workflows/host-checks.yml": "f344e7044343b9db1540263cca1dd94bac046831",
+        "scripts/shared_lists_fresh.py": "1bf0a3664cee0ddb0d59a51a47d9ebff82fa827c"
+      }
+    }
+  ]
+}
