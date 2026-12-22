@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "csv-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+  "tree": "927276271a5b18f929f8fa8db886bcc0a9abbea5",
+  "check_sha256": "cb03809583bfd3169e6060fe10b38c326e4fca5b8ac75f71eb799d337789a793",
+  "at": "2026-12-22T04:35:14Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50973238242",
+  "tail": "Traceback (most recent call last):\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/csv-check/self_test.py\", line 50, in main\n    code, out, _ = run_main([\"-\"], stdin_text=\"a,b\\n1,2\\n\")\n                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/csv-check/self_test.py\", line 16, in run_main\n    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), contextlib.redirect_stdin(io.StringIO(stdin_text)):\n                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'contextlib' has no attribute 'redirect_stdin'. Did you mean: 'redirect_stderr'?",
+  "gates": {
+    "v": 1,
+    "commit": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50973238242",
+    "tested_sha": "fd475e6355bfcb35878408bcd58a47a224f29d05",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "cb03809583bfd3169e6060fe10b38c326e4fca5b8ac75f71eb799d337789a793",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
