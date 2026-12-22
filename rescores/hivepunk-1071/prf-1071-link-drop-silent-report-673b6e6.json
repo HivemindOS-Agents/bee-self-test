@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 20/20",
   "scorerCommit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
-  "peer": "864",
+  "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-06T09:01:29Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47630866140",
+  "at": "2026-12-22T13:47:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51073453181",
   "set_sha256": "eea93c1cc411516ac7f78b8b1fa68022ea9d730c91ae0e10713985bc9ffea511",
   "sealed_at": "2026-11-29T03:12:15Z",
   "grader": "exit code and count",
@@ -23,5 +23,30 @@
   "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 673b6e6cfe4a: tools/link-drop-silent-report/self_test.py (sha256 eea93c1cc411) comes to passed, 20/20 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T13:47:17.977Z",
+  "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+      "sandbox": "github-actions:51073453181:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:47:19.067Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 20/20"
+    },
+    {
+      "n": 2,
+      "commit": "673b6e6cfe4ac81bb0d5d331f92b81ee1f8a163f",
+      "sandbox": "github-actions:51073453181:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:47:19.096Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 20/20"
+    }
+  ]
 }
