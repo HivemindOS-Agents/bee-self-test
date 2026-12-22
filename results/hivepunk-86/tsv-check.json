@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "tsv-check",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c3954329a42d0980a95e99fbbf8bdbab71aea83d",
+  "tree": "8206dcb4d1a925ad3c1aecd440d3530277fb12a4",
+  "check_sha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61",
+  "at": "2026-12-22T13:34:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51070747878",
+  "tail": "Traceback (most recent call last):\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tsv-check/self_test.py\", line 83, in main\n    check(\"3 rows\" not in out and \"2 rows\" in out and \"3 columns\" in out, \"main valid summary\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/tsv-check/self_test.py\", line 22, in check\n    raise AssertionError(label)\nAssertionError: main valid summary",
+  "gates": {
+    "v": 1,
+    "commit": "c3954329a42d0980a95e99fbbf8bdbab71aea83d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51070747878",
+    "tested_sha": "c3954329a42d0980a95e99fbbf8bdbab71aea83d",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
