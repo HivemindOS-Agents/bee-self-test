@@ -6,11 +6,47 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "815ddf05fba2544490c6a83684c168ae4db7c3c0",
-  "peer": "667",
+  "peer": "86",
   "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-11-15T19:26:44Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/43752435468",
+  "at": "2026-12-22T11:50:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51050052880",
+  "set_sha256": "4e9548669acbb9262433a565ff5deff6bd8ac64bab87d4c6fbd38b7629f97212",
+  "sealed_at": "2026-11-08T16:19:25Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "4e9548669acbb9262433a565ff5deff6bd8ac64bab87d4c6fbd38b7629f97212",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 815ddf05fba2: tools/stated-issues/self_test.py (sha256 4e9548669acb) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T11:50:24.395Z",
+  "commit": "815ddf05fba2544490c6a83684c168ae4db7c3c0",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "815ddf05fba2544490c6a83684c168ae4db7c3c0",
+      "sandbox": "github-actions:51050052880:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:50:25.271Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "815ddf05fba2544490c6a83684c168ae4db7c3c0",
+      "sandbox": "github-actions:51050052880:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:50:25.293Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
