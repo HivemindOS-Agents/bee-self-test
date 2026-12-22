@@ -6,11 +6,47 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "1811e7cd772809feb92eb4a9fd51747a012bef2f",
-  "peer": "667",
+  "peer": "362",
   "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
-  "at": "2026-11-22T03:22:47Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/44980330937",
+  "at": "2026-12-22T11:09:21Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51042074255",
+  "set_sha256": "9d7dba128c486359340336a37577f7ee2e22f3718549cc66a25a9cf713c17d2b",
+  "sealed_at": "2026-11-22T01:17:56Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "9d7dba128c486359340336a37577f7ee2e22f3718549cc66a25a9cf713c17d2b",
+  "cleanEnv": true,
   "runtime_required": "python-3",
-  "runtime_ran": "python-3",
-  "runtime_verdict": "matches"
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 1811e7cd7728: tools/simon-says-permission-request/self_test.py (sha256 9d7dba128c48) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T11:09:07.945Z",
+  "commit": "1811e7cd772809feb92eb4a9fd51747a012bef2f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "1811e7cd772809feb92eb4a9fd51747a012bef2f",
+      "sandbox": "github-actions:51042074255:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:09:08.554Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "1811e7cd772809feb92eb4a9fd51747a012bef2f",
+      "sandbox": "github-actions:51042074255:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:09:08.571Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
