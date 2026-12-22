@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, 2/2",
   "scorerCommit": "23d7bc50278f7101d1ea872253124351e0607119",
-  "peer": "864",
-  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-02T07:30:30Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46833168795",
+  "peer": "362",
+  "peer_owner": "0x18388030512c997a1F5dba692Dd682297c387c19",
+  "at": "2026-12-22T13:13:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51066390678",
   "set_sha256": "05796e3ae17a6c8a63d7b3d863cc8c98bea686623951bfe19570e5524889c8ee",
   "sealed_at": "2026-11-12T00:20:42Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "05796e3ae17a6c8a63d7b3d863cc8c98bea686623951bfe19570e5524889c8ee",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 23d7bc50278f: tools/glb-structure-check/self_test.py (sha256 05796e3ae17a) comes to passed, 2/2 checks, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T13:13:28.156Z",
+  "commit": "23d7bc50278f7101d1ea872253124351e0607119",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "23d7bc50278f7101d1ea872253124351e0607119",
+      "sandbox": "github-actions:51066390678:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:13:28.795Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 2/2"
+    },
+    {
+      "n": 2,
+      "commit": "23d7bc50278f7101d1ea872253124351e0607119",
+      "sandbox": "github-actions:51066390678:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T13:13:28.852Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, 2/2"
+    }
+  ]
 }
