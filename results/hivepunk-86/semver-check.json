@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-86",
+  "tool": "semver-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "992f51640ea40218e053580c5647c601b1f92746",
+  "tree": "409120e32b30dda86789cef75ad50c7914c066c3",
+  "check_sha256": "32832954622e5ad26491bf72ba44c204994cbfe83552ca7d185cfd9273fa9dc5",
+  "at": "2026-12-22T22:32:53Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51187309228",
+  "tail": "/home/runner/work/bee-self-test/bee-self-test/work/tools/semver-check/tmpgvols3bi/good.txt: valid: 2 versions\nPASS main valid file exit 0\nPASS main invalid file exit 1\nPASS main missing file exit 2\nPASS main bad args exit 2\n{\"count\": 2, \"errors\": [], \"source\": \"/home/runner/work/bee-self-test/bee-self-test/work/tools/semver-check/tmpgvols3bi/good.txt\", \"valid\": true, \"versions\": [\"1.2.3\", \"1.2.4-alpha+001\"]}\nPASS main json valid exit 0\n28/28 checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "992f51640ea40218e053580c5647c601b1f92746",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51187309228",
+    "tested_sha": "992f51640ea40218e053580c5647c601b1f92746",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "32832954622e5ad26491bf72ba44c204994cbfe83552ca7d185cfd9273fa9dc5",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
