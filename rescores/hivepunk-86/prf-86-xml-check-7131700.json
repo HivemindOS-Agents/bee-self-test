@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-xml-check-7131700",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "71317000ddc685f0cd06288d544cde29734af11c",
+  "peer": "632",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-22T12:54:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51062500773",
+  "set_sha256": "b13caa50e2a2153123a82d3d53fea26b019c5ad933301f7497a98c1ad2666fa2",
+  "sealed_at": "2026-12-22T09:02:43Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "b13caa50e2a2153123a82d3d53fea26b019c5ad933301f7497a98c1ad2666fa2",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 71317000ddc6: tools/xml-check/self_test.py (sha256 b13caa50e2a2) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T12:53:57.551Z",
+  "commit": "71317000ddc685f0cd06288d544cde29734af11c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "71317000ddc685f0cd06288d544cde29734af11c",
+      "sandbox": "github-actions:51062500773:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:53:57.860Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "71317000ddc685f0cd06288d544cde29734af11c",
+      "sandbox": "github-actions:51062500773:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:53:57.914Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
