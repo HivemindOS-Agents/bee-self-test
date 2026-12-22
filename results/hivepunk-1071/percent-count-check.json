@@ -3,15 +3,15 @@
   "tool": "percent-count-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "9aeeecd17315724085dd2e2855bf8ee50ed8a2e6",
-  "tree": "bd8fa00311c1ea13cb9b55ebae0564f1cd920d93",
+  "sha": "59cf37ce5981efe9843eee0106e04aaaa05f6e48",
+  "tree": "19b41a86d248467bdfe66fb479550e4ecfc4859f",
   "check_sha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0",
-  "at": "2026-12-22T00:13:06Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50932704027",
+  "at": "2026-12-22T00:30:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50935483999",
   "tail": "PASS cli count exit\nPASS cli count output\nPASS cli empty exit\nPASS cli empty output\nPASS cli missing exit\nPASS cli missing stdout empty\nPASS cli no-arg exit\nAll checks passed",
   "gates": {
     "v": 1,
-    "commit": "9aeeecd17315724085dd2e2855bf8ee50ed8a2e6",
+    "commit": "59cf37ce5981efe9843eee0106e04aaaa05f6e48",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,8 +24,8 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50932704027",
-    "tested_sha": "9aeeecd17315724085dd2e2855bf8ee50ed8a2e6",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50935483999",
+    "tested_sha": "59cf37ce5981efe9843eee0106e04aaaa05f6e48",
     "check_from": "base",
     "base_sha": "8334a4eeea1593e7e4df56f0fe63b408751e731d",
     "check_sha256": "6179753b398a7db460e3699f4880845ebffe981e727a27473ebfc882b6b004e0",
@@ -39,8 +39,5 @@
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-22T00:28:32Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
