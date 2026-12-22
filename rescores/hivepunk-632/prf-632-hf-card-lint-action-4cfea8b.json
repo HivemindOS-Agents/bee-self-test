@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb",
-  "peer": "411",
+  "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-03T15:37:04Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47140626179",
+  "at": "2026-12-22T11:21:46Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51044502932",
   "set_sha256": "9194e0decd132a3ff741c49d34a2fb9f4a604c34df75516e7eca376ece713aae",
   "sealed_at": "2026-11-26T10:35:29Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "9194e0decd132a3ff741c49d34a2fb9f4a604c34df75516e7eca376ece713aae",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4cfea8bb664f: tools/hf-card-lint-action/self_test.py (sha256 9194e0decd13) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T11:21:34.860Z",
+  "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb",
+      "sandbox": "github-actions:51044502932:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:21:35.120Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "4cfea8bb664fb5a7ae57efb71eead26f74bc5cbb",
+      "sandbox": "github-actions:51044502932:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:21:35.722Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
