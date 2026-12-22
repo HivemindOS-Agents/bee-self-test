@@ -8,8 +8,8 @@
   "scorerCommit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7",
   "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-15T01:56:48Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49442532312",
+  "at": "2026-12-22T11:06:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51041529428",
   "set_sha256": "d4ced95e77cd105771719862b708cde0221cf581f45f5b044cc39096d4c25ee4",
   "sealed_at": "2026-12-13T19:53:27Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at de128e953dde: tools/fixture-parity/self_test.py (sha256 d4ced95e77cd) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T01:56:39.971Z",
+  "condition_at": "2026-12-22T11:06:12.872Z",
   "commit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7",
   "runs": [
     {
       "n": 1,
       "commit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7",
-      "sandbox": "github-actions:49442532312:1:test",
+      "sandbox": "github-actions:51041529428:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T01:56:40.244Z",
+      "started_at": "2026-12-22T11:06:13.310Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "de128e953dde0fa8a10e2b50e8ca51d79a4b93c7",
-      "sandbox": "github-actions:49442532312:1:test",
+      "sandbox": "github-actions:51041529428:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T01:56:40.285Z",
+      "started_at": "2026-12-22T11:06:13.373Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
