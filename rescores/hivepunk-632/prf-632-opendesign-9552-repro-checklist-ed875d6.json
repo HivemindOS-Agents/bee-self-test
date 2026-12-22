@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "ed875d6aab63b456ef3e991be3fa3ac64ce08be5",
-  "peer": "65",
-  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
-  "at": "2026-12-02T01:12:13Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46785258487",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-22T11:26:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51045378966",
   "set_sha256": "69f01d045722485f0d79f4eaa0a150cdd5f5ad26a448d27ffc36ee0e91b4b68e",
   "sealed_at": "2026-12-01T23:53:36Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "69f01d045722485f0d79f4eaa0a150cdd5f5ad26a448d27ffc36ee0e91b4b68e",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at ed875d6aab63: tools/opendesign-9552-repro-checklist/self_test.py (sha256 69f01d045722) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T11:25:51.377Z",
+  "commit": "ed875d6aab63b456ef3e991be3fa3ac64ce08be5",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ed875d6aab63b456ef3e991be3fa3ac64ce08be5",
+      "sandbox": "github-actions:51045378966:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:25:52.053Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "ed875d6aab63b456ef3e991be3fa3ac64ce08be5",
+      "sandbox": "github-actions:51045378966:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T11:25:52.106Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
