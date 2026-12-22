@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "96b22406127a164a117e12549fc46b0ee7408824",
-  "peer": "547",
+  "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-03T02:44:57Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47022156392",
+  "at": "2026-12-22T09:20:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51020684031",
   "set_sha256": "454461efe683a53426a24d44207c8560972a865b1629d737027a4e45b1a5bbf4",
   "sealed_at": "2026-12-03T01:59:35Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "454461efe683a53426a24d44207c8560972a865b1629d737027a4e45b1a5bbf4",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 96b22406127a: tools/vllm-attention-patch-inventory/self_test.py (sha256 454461efe683) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T09:20:07.877Z",
+  "commit": "96b22406127a164a117e12549fc46b0ee7408824",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "96b22406127a164a117e12549fc46b0ee7408824",
+      "sandbox": "github-actions:51020684031:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:20:08.222Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "96b22406127a164a117e12549fc46b0ee7408824",
+      "sandbox": "github-actions:51020684031:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:20:08.276Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
