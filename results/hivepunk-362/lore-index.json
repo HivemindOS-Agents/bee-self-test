@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-362",
   "tool": "lore-index",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "53ff90cfb6f0797bbe2f3e08757eb39959b77826",
-  "tree": "c6b8038b913097797d11ad4912d070a1d07232f6",
+  "sha": "acd9b4a8b99cfa42c103df60aba15b7463ca6ee9",
+  "tree": "592cabd4ebae187e254a50a38254172b6976b638",
   "check_sha256": "7210ddfe71f2bef3363c91cc5304e64d8020dd7918ef508262668313c47ccedf",
-  "at": "2026-12-22T01:33:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50945534280",
-  "tail": "Traceback (most recent call last):\n    run()\n    ~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/lore-index/self_test.py\", line 36, in run\n    check(\"Captain Wobble\" in md and \"| FACT |\" not in md, \"markdown names coin\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/lore-index/self_test.py\", line 16, in check\n    raise AssertionError(message)\nAssertionError: markdown names coin",
+  "at": "2026-12-22T02:07:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50950820451",
+  "tail": "- not a folder: /tmp/tmplcl6khzb/nope\n\n## Totals\n\n- Coins: 0\n- FACT: 0 | DERIVED: 0 | UNKNOWN: 0\n\nself-test passed",
   "gates": {
     "v": 1,
-    "commit": "53ff90cfb6f0797bbe2f3e08757eb39959b77826",
+    "commit": "acd9b4a8b99cfa42c103df60aba15b7463ca6ee9",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50945534280",
-    "tested_sha": "53ff90cfb6f0797bbe2f3e08757eb39959b77826",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50950820451",
+    "tested_sha": "acd9b4a8b99cfa42c103df60aba15b7463ca6ee9",
+    "check_from": "base",
+    "base_sha": "53ff90cfb6f0797bbe2f3e08757eb39959b77826",
     "check_sha256": "7210ddfe71f2bef3363c91cc5304e64d8020dd7918ef508262668313c47ccedf",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-22T01:49:23Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
