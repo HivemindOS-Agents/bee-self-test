@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
-  "peer": "632",
+  "peer": "1071",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-04T04:59:23Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47270490312",
+  "at": "2026-12-22T09:43:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51025242934",
   "set_sha256": "91d5b28232fba8130b1b5f4db7bf469e0fbd0369fee70fe257e1e6bca827ab63",
   "sealed_at": "2026-12-04T04:17:46Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "91d5b28232fba8130b1b5f4db7bf469e0fbd0369fee70fe257e1e6bca827ab63",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e5b93fcbea44: tools/receipt-check/self_test.py (sha256 91d5b28232fb) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T09:43:17.358Z",
+  "commit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
+      "sandbox": "github-actions:51025242934:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:43:18.112Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a",
+      "sandbox": "github-actions:51025242934:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T09:43:18.154Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
