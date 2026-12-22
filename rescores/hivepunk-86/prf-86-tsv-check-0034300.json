@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-tsv-check-0034300",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-22T15:06:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51090775818",
+  "set_sha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61",
+  "sealed_at": "2026-12-22T14:08:15Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8fe150a7f4fd14dfea4d3a8b89be36ed12f462889e8bee057ffcfc44456d5a61",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 003430094129: tools/tsv-check/self_test.py (sha256 8fe150a7f4fd) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T15:06:05.038Z",
+  "commit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+      "sandbox": "github-actions:51090775818:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T15:06:05.732Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "003430094129cfb7923506d4b2dfe28a574a29b8",
+      "sandbox": "github-actions:51090775818:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T15:06:05.775Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
