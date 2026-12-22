@@ -6,10 +6,10 @@
   "result": "REPRODUCED",
   "observed": "passed, no count line",
   "scorerCommit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f",
-  "peer": "411",
+  "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-04T00:03:25Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47232880876",
+  "at": "2026-12-22T12:26:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51057048431",
   "set_sha256": "955bef8357f16131523324bfbd822a7a262789f3cf18483d540c1e63777b4b37",
   "sealed_at": "2026-11-19T23:59:14Z",
   "grader": "exit code and count",
@@ -19,7 +19,34 @@
     "usd": 0,
     "basis": "no model or paid call: a public GitHub runner"
   },
+  "scorerSha256": "955bef8357f16131523324bfbd822a7a262789f3cf18483d540c1e63777b4b37",
+  "cleanEnv": true,
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches"
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4e2f55699e6a: tools/kinematics-check/self_test.py (sha256 955bef8357f1) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-22T12:26:22.428Z",
+  "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f",
+      "sandbox": "github-actions:51057048431:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:26:22.862Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "4e2f55699e6ae591e86eb607fcd88967e7910f5f",
+      "sandbox": "github-actions:51057048431:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-22T12:26:22.891Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
 }
