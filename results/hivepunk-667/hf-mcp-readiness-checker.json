@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-667",
   "tool": "hf-mcp-readiness-checker",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "5439a463bd781e79d77f8417129a8386652b2563",
-  "tree": "832f13fc9c5841ae8b20da31a463170dc59fdd49",
-  "check_sha256": "108456dc1f713121930110a4a69f1404d8afebdccaa2aa77add44cbd04cb4163",
-  "at": "2026-12-23T11:59:00Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51326517619",
-  "tail": "ok - full ready scores 100\nok - probe flag\nok - embedded probe\nFAIL - no probe is UNKNOWN not READY\nok - weak is NOT_MCP\nok - checks listed\nok - json serialisable\n13/14 passed",
+  "sha": "670a9bb3a2beec550c91afb82e46b2313c67b198",
+  "tree": "c77e00f1ed9c23024bdeff0f29d106282cd8d637",
+  "check_sha256": "0ad5014e94aa79a773f758013a69fd9f1f49b6679e3e51438e33ab6e14e39db6",
+  "at": "2026-12-23T12:32:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51332916527",
+  "tail": "ok - null probe arg is UNKNOWN\nok - null embedded probe is UNKNOWN\nok - empty embedded probe is UNKNOWN\nok - empty probe never READY\nok - weak is NOT_MCP\nok - checks listed\nok - json serialisable\n21/21 passed",
   "gates": {
     "v": 1,
-    "commit": "5439a463bd781e79d77f8417129a8386652b2563",
+    "commit": "670a9bb3a2beec550c91afb82e46b2313c67b198",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,23 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51326517619",
-    "tested_sha": "5439a463bd781e79d77f8417129a8386652b2563",
-    "check_from": "none",
-    "base_sha": null,
-    "check_sha256": "108456dc1f713121930110a4a69f1404d8afebdccaa2aa77add44cbd04cb4163",
-    "check_edited": null,
-    "base_check": "not-run",
-    "new_check_on_base": "not-run",
-    "signal": null,
-    "would_block": false,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51332916527",
+    "tested_sha": "670a9bb3a2beec550c91afb82e46b2313c67b198",
+    "check_from": "same-change",
+    "base_sha": "5439a463bd781e79d77f8417129a8386652b2563",
+    "check_sha256": "0ad5014e94aa79a773f758013a69fd9f1f49b6679e3e51438e33ab6e14e39db6",
+    "check_edited": true,
+    "base_check": "failed",
+    "new_check_on_base": "failed",
+    "signal": "behavior-changed",
+    "would_block": true,
     "reasons": [
-      "the run did not pass"
+      "the base check fails on the new code, and the edited check fails the base code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-23T12:14:17Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
