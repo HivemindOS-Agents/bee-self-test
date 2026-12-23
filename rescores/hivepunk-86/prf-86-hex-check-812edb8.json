@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-86",
+  "bundle": "prf-86-hex-check-812edb8",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-23T05:23:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51255599388",
+  "set_sha256": "f5a0ccc5a4e975a58ee13c80f3a5a5c31c43607e529df2afc83b2ad1453575fa",
+  "sealed_at": "2026-12-23T04:26:47Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f5a0ccc5a4e975a58ee13c80f3a5a5c31c43607e529df2afc83b2ad1453575fa",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 812edb87badc: tools/hex-check/self_test.py (sha256 f5a0ccc5a4e9) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-23T05:22:47.415Z",
+  "commit": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+      "sandbox": "github-actions:51255599388:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T05:22:48.284Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+      "sandbox": "github-actions:51255599388:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T05:22:48.316Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
