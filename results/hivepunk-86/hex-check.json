@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-86",
   "tool": "hex-check",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "3e53dd4beff653c0778838d0b3adf88ef85c1c0c",
-  "tree": "c44158cb87d514f51b8e2fbff42b7970912d0a84",
+  "sha": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+  "tree": "ea186cae5f0dd6beb8deada19506a58ef4ad710f",
   "check_sha256": "f5a0ccc5a4e975a58ee13c80f3a5a5c31c43607e529df2afc83b2ad1453575fa",
-  "at": "2026-12-23T03:53:18Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51241683288",
-  "tail": "Traceback (most recent call last):\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/hex-check/self_test.py\", line 40, in main\n    check(\"invalid count\", len(result[\"invalid\"]) == 6)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/hex-check/self_test.py\", line 20, in check\n    raise AssertionError(f\"check failed: {name}\")\nAssertionError: check failed: invalid count",
+  "at": "2026-12-23T04:26:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51246919438",
+  "tail": "usage: self_test.py [-h] [--json] [paths ...]\nself_test.py: error: unrecognized arguments: --no-such-option\nself_test: 27 checks passed",
   "gates": {
     "v": 1,
-    "commit": "3e53dd4beff653c0778838d0b3adf88ef85c1c0c",
+    "commit": "812edb87badc8da2ea4810eb293f27c5df3c0074",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51241683288",
-    "tested_sha": "3e53dd4beff653c0778838d0b3adf88ef85c1c0c",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51246919438",
+    "tested_sha": "812edb87badc8da2ea4810eb293f27c5df3c0074",
+    "check_from": "base",
+    "base_sha": "3e53dd4beff653c0778838d0b3adf88ef85c1c0c",
     "check_sha256": "f5a0ccc5a4e975a58ee13c80f3a5a5c31c43607e529df2afc83b2ad1453575fa",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-23T04:09:02Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
