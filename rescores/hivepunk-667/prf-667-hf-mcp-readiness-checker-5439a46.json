@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-667",
+  "bundle": "prf-667-hf-mcp-readiness-checker-5439a46",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "5439a463bd781e79d77f8417129a8386652b2563",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-23T12:57:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51337687926",
+  "set_sha256": "108456dc1f713121930110a4a69f1404d8afebdccaa2aa77add44cbd04cb4163",
+  "sealed_at": "2026-12-23T11:59:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "108456dc1f713121930110a4a69f1404d8afebdccaa2aa77add44cbd04cb4163",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5439a463bd78: tools/hf-mcp-readiness-checker/self_test.py (sha256 108456dc1f71) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-23T12:56:57.826Z",
+  "commit": "5439a463bd781e79d77f8417129a8386652b2563",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5439a463bd781e79d77f8417129a8386652b2563",
+      "sandbox": "github-actions:51337687926:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T12:56:58.624Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5439a463bd781e79d77f8417129a8386652b2563",
+      "sandbox": "github-actions:51337687926:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T12:56:58.646Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
