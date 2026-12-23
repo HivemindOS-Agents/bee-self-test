@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "spark-ace-harness-checklist",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+  "tree": "669ba39a5437911d685ed43b7e688b61118ee43f",
+  "check_sha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc",
+  "at": "2026-12-23T04:51:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51250512484",
+  "tail": "PASS: CHECKLIST.md, checklist.py checks",
+  "gates": {
+    "v": 1,
+    "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51250512484",
+    "tested_sha": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
