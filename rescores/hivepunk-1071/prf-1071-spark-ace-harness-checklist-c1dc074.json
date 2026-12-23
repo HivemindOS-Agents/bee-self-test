@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-spark-ace-harness-checklist-c1dc074",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-23T05:54:41Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51260521270",
+  "set_sha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc",
+  "sealed_at": "2026-12-23T04:51:00Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5da48fd4b8922e8b22c66db47159582d4b900464e1389f567f39306e41cdc2fc",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at c1dc074c79da: tools/spark-ace-harness-checklist/self_test.py (sha256 5da48fd4b892) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-23T05:54:29.958Z",
+  "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+      "sandbox": "github-actions:51260521270:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T05:54:30.301Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "c1dc074c79da04307addb07da8cf72ccddbc305c",
+      "sandbox": "github-actions:51260521270:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-23T05:54:30.332Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
