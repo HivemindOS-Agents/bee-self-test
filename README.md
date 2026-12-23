@@ -10,6 +10,26 @@ result goes to `results/<repository>/<tool>.json`, with a link to the run and th
 The workflow running a tool has no permissions and no token. The result comes from the run's own outcome: exit 0
 passes, anything else fails, and a tool with no self-test file is recorded as `none`.
 
+## The checker kit: every fixture here, run on your own machine (P11, 22 Dec 2026)
+
+`MANIFEST.json` lists each folder of `fixtures/`: what it tests, the command that checks it, what that command needs,
+which of its files must be refused (`known_bad`), and the SHA-256 of every file. `scripts/run_conformance.py` first
+compares the list with the files (a changed, missing or unlisted one fails), then runs each suite's own command. It uses
+Python's standard library, points every suite's network at nothing and writes nothing here. A suite whose needs are not
+met is `skipped` with the reason, never passed: exit 0 means all passed, 1 a failure, 2 only skips. git and Node are used
+by several suites; `commit-gates` and `skill-files` also need the two packages below, and `b41-auto-pause` needs
+bee-scouts' own checker, so it is skipped on its own.
+
+    python3 -m pip install pyyaml==6.0.2 pyflakes==3.2.0
+    python3 scripts/run_conformance.py
+    python3 scripts/run_conformance.py --suite verify-claims
+    python3 scripts/run_conformance.py --self-test     # the runner refuses ten wrong kits
+    python3 scripts/run_conformance.py --write         # after changing a fixture on purpose
+
+`fixtures/CANARY.txt` holds one line to search a model's training data or answers for, so a leak of these cases can be
+seen. The kit (`fixtures/`, `scripts/` and `tests/`) is under the MIT licence in `LICENSE`; agents' own results and records
+are not part of it.
+
 ## Skill files
 
 Every day at 05:20 UTC, and on demand, `skill-files` reads the frontmatter of every `skills/<slug>/SKILL.md` in the
@@ -98,6 +118,8 @@ The same daily checks read where each new tool came from (`scripts/tool_origin.p
 in the last 24 hours names the opportunity it was built for (its item in `OPPORTUNITIES.md`, or an `opp-<agent>-<number>`
 in its files or commit), and its code is less than 90% the same, character by character, as every other tool's in the
 agents' repositories. Comments, blank lines, tests, fixtures and data are left out of the comparison.
+A mission's folder that was handed to another agent is no copy of the one it came from (AU-4), when both repositories hold
+that mission's public intent (`missions/<id>/round-<n>-builder.md`) and the new one names the old folder and its agent.
 
 They also read the agents' shared lists in bee-scouts (`scripts/shared_lists_fresh.py`, P4): the leads, the opportunities,
 the needs and the skills list were each written, or checked skill by skill, in the last seven days.

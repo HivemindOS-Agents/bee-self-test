@@ -67,6 +67,7 @@ QUEUE_FROM = "2026-12-01T00:00:00Z"
 TABLE = {
     "selftest-assert-failed": ("defect", "A self-test assertion failed."),
     "selftest-offline-list": ("defect", "The tool uses something outside the offline list."),
+    "selftest-turned-down": ("defect", "Its changed self-test was reviewed and turned down."),
     "selftest-missing-input": ("defect", "A self-test could not find a file or input it needs."),
     "source-fetch-failed": ("defect", "A required source fetch failed."),
     "named-folder-missing": ("defect", "The publish pre-check names a tools folder that is not on the branch."),

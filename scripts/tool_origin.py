@@ -10,6 +10,10 @@ on every tool folder whose code first arrived in the 24 hours up to HEAD:
                    the repositories given. The comparison is difflib's ratio over each folder's code files joined in
                    path order, after comments, blank lines and leading spaces are taken out. Tests, fixtures, READMEs
                    and data never count: two tools may share a test's shape. Code under MIN_CHARS is too short to judge.
+                   One pair is left out (AU-4): a mission's folder and the folder of the agent it was handed to. Both
+                   repositories must hold the public intent HivemindOS commits for a builder of that mission, the new
+                   one's must name the old folder and its agent, and the new folder must be named for the old one. Any
+                   other copy is found as before, also one by the same two agents.
 
     python3 scripts/tool_origin.py --self-test
     python3 scripts/tool_origin.py [--all] REPO...     # full-history clones (blobless is fine); --all: every folder
@@ -36,6 +40,11 @@ WINDOW_HOURS = 24
 OPP = re.compile(r"\bopp-\d+-\d+\b")
 TOOL_LINE = re.compile(r"^- Tool: tools/([A-Za-z0-9_.-]+)/", re.M)
 CODE = (".py", ".mjs", ".js", ".ts", ".sh")
+INTENT = re.compile(r"missions/([a-z0-9-]+)/round-\d+-builder\.md")
+# The hosted agents service writes these lines (core agent-mission-board.ts agentMissionIntentText).
+TAKES_OVER = re.compile(r"^- Takes over: tools/([a-z0-9][a-z0-9_-]*)/ from agent (\d+)$", re.M)
+FREE_NAME = re.compile(r"(?:opp-\d+-\d+-)*")
+FREE_NAME_MOST = 80
 NOT_THE_TOOL = re.compile(r"(?:^|/)(?:self_test|selftest|test_[^/]*|[^/]*_test|[^/]*\.test)\.[a-z]+$|/(?:tests?|fixtures?|nested|node_modules)/", re.I)
 
 
@@ -92,6 +101,30 @@ def names_opportunity(tree, tool):
     return any(OPP.search(p) or OPP.search(tree.text(p)) for p in tree.paths if p.startswith(f"tools/{tool}/") and p.endswith((".md", ".py", ".json")))
 
 
+def missions(name, tree):
+    """{mission: {(folder, agent)}}: the missions this repository's agent took as builder, and what each handed to it."""
+    out, me = {}, name.rsplit("-", 1)[-1]
+    paths = sorted(p for p in tree.paths if INTENT.fullmatch(p))
+    tree.prefetch(paths)
+    for path in paths:
+        text = tree.text(path)
+        if text.startswith("# Taken: ") and f"\n- Agent: {me}\n" in text:
+            out.setdefault(INTENT.fullmatch(path)[1], set()).update(TAKES_OVER.findall(text))
+    return out
+
+
+def named_for(folder, old):
+    """Whether two folders have one name, the items put before it left out (a name is cut at its longest)."""
+    rest, was = (name[FREE_NAME.match(name).end():] for name in (folder, old))
+    return rest == was or (len(folder) == FREE_NAME_MOST and rest != "" and was.startswith(rest))
+
+
+def went_on(taken, new, old):
+    """Whether `new` is a mission's folder in the hands of the agent it went to, and `old` the one it came from."""
+    agent = old[0].rsplit("-", 1)[-1]
+    return any((old[1], agent) in handed and mission in taken[old[0]] and named_for(new[1], old[1]) for mission, handed in taken[new[0]].items())
+
+
 def check(repos, every=False):
     """[{repo, tool, finding, ...}] over the repositories given, each compared with all of them."""
     trees = {os.path.basename(os.path.normpath(r)): commit_gates.Tree(r) for r in repos}
@@ -104,13 +137,15 @@ def check(repos, every=False):
         tree.prefetch([p for tool in tools for p in code_paths(tree, tool)])
         for tool in tools:
             code[(name, tool)] = code_of(tree, tool)
+    taken = {name: missions(name, tree) for name, tree in trees.items()}
     found, seen = [], set()
     for name, tools in judged.items():
         for tool in tools:
             if not names_opportunity(trees[name], tool):
                 found.append({"repo": name, "tool": tool, "finding": "no_opportunity"})
             best = max(((same(code[(name, tool)], text), other) for other, text in code.items()
-                        if other != (name, tool) and frozenset((other, (name, tool))) not in seen), default=(0.0, None))
+                        if other != (name, tool) and frozenset((other, (name, tool))) not in seen
+                        and not went_on(taken, (name, tool), other) and not went_on(taken, other, (name, tool))), default=(0.0, None))
             if best[0] >= NEAR_COPY:
                 seen.add(frozenset((best[1], (name, tool))))
                 found.append({"repo": name, "tool": tool, "finding": "near_copy", "of": "/".join(best[1]), "same": round(best[0], 3)})
@@ -148,6 +183,35 @@ def self_test():
         found, judged = check([a, b], every=True)
         want("--all judges every folder", judged["hivepunk-1"] == ["row-count", "shapes"], judged)
         want("--all counts a pair once", len([f for f in found if f["finding"] == "near_copy"]) == 1, found)
+    # AU-4: a mission handed from agent 1 to agent 2, and from there to agent 3.
+    def intent(agent, *lines, mission="core-rows", head="# Taken: Count rows"):
+        return {f"missions/{mission}/round-1-builder.md": "\n".join([head, "", f"- Mission: {mission} (core, round 1)", f"- Agent: {agent}", "- Role: builder", *lines, "- Deliverable: a tool", ""])}
+
+    from_1, item = "- Takes over: tools/row-count/ from agent 1", "opp-2-4-row-count"
+    first = {"tools/row-count/row_count.py": code, **intent(1)}
+
+    def copies_of(second, base=first, third=None):
+        with tempfile.TemporaryDirectory() as root:
+            repos = [commit_gates.build(root, "hivepunk-1", [(old, "first\n\nFor opp-1-1", base)]), commit_gates.build(root, "hivepunk-2", [(now, "goes on\n\nFor opp-2-4", second)])]
+            if third:
+                repos.append(commit_gates.build(root, "hivepunk-3", [(now, "goes on\n\nFor opp-3-1", third)]))
+            return sorted(f"{f['repo']}/{f['tool']}={f['of']}" for f in check(repos, every=True)[0] if f["finding"] == "near_copy")
+
+    copy = ["hivepunk-1/row-count=hivepunk-2/row-count"]
+    want("a mission's folder in its next agent's hands is no copy", copies_of({"tools/row-count/row_count.py": renamed, **intent(2, from_1)}) == [])
+    want("nor under the free name it was given", copies_of({f"tools/{item}/row_count.py": renamed, **intent(2, from_1)}) == [])
+    want("nor two handovers on", copies_of({f"tools/{item}/row_count.py": code, **intent(2, from_1)}, third={
+        f"tools/opp-3-1-{item}/row_count.py": renamed, **intent(3, from_1, f"- Takes over: tools/{item}/ from agent 2")}) == [])
+    want("with no intent it is a copy", copies_of({"tools/row-count/row_count.py": renamed}) == copy)
+    want("an intent that takes nothing over changes nothing", copies_of({"tools/row-count/row_count.py": renamed, **intent(2)}) == copy)
+    want("nor one that names another agent", copies_of({"tools/row-count/row_count.py": renamed, **intent(2, "- Takes over: tools/row-count/ from agent 11")}) == copy)
+    want("nor one that names another folder", copies_of({"tools/row-count/row_count.py": renamed, **intent(2, "- Takes over: tools/rows/ from agent 1")}) == copy)
+    want("nor another agent's intent copied in", copies_of({"tools/row-count/row_count.py": renamed, **intent(3, from_1)}) == copy)
+    want("nor a declined one", copies_of({"tools/row-count/row_count.py": renamed, **intent(2, from_1, head="# Declined: Count rows")}) == copy)
+    want("nor one of a mission the first agent never built", copies_of({"tools/row-count/row_count.py": renamed, **intent(2, from_1, mission="core-other")}) == copy)
+    want("another copy by the same agent is still found", copies_of({f"tools/{item}/row_count.py": renamed, "tools/line-rows/line_rows.py": code, **intent(2, from_1)})
+         == ["hivepunk-1/row-count=hivepunk-2/line-rows", f"hivepunk-2/line-rows=hivepunk-2/{item}"])
+    want("a cut name is still the old one's", named_for(("opp-2-4-" + "a" * 90)[:80], "a" * 78) and not named_for("opp-2-4-row", "row-count"))
     want("comments alone make no new tool", same(bare("a.py", code), bare("a.py", code.replace("# one row a line", "# x"))) == 1.0)
     want("different tools are not near copies", same(bare("a.py", code), bare("a.py", other)) < NEAR_COPY)
     want("short code is not judged", same("print(1)", "print(1)") == 0.0)

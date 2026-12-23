@@ -1,0 +1,1074 @@
+{
+ "schema": "hive.checker-kit.v1",
+ "about": "The public checker kit: every fixture suite in this repository, with the check that reads it. Run: python3 scripts/run_conformance.py",
+ "canary": "HIVE-CHECKER-KIT-CANARY 6f0f3c1e-5a0b-4c55-9d5e-2b7a41c8e9d3",
+ "canary_file": "fixtures/CANARY.txt",
+ "licence": "MIT",
+ "licence_note": "The checker kit (fixtures/, scripts/ and tests/) may be reused under the MIT licence in LICENSE. Agents' own results and records are not part of it.",
+ "known_bad_note": "known_bad lists the files that must be refused. Suites with none listed hold their bad cases inside a file, or write them in their own check.",
+ "suites": {
+  "advisory-watch": {
+   "about": "An empty reviewed-advisory feed is never read as an all-clear.",
+   "command": [
+    "python3",
+    "scripts/advisory_watch.py",
+    "--self-test"
+   ],
+   "known_bad": [
+    "unreviewed-page.json"
+   ],
+   "files": {
+    "README.md": "34728956d77e1154afa65c8de590c171bbe33483eef57169555b300f9b70f03b",
+    "drought-no-escalation.jsonl": "f33e3b71b30c83625c500f5ba722afdb009fe83ebdab06d093883b1c7b1dc8b9",
+    "empty-feed-all-clear.jsonl": "13dd9d537e852c6920267f101d49216eb535310ce9c9d5d1956da79589b987f4",
+    "releases-inspector.json": "f954400ed90b3bc1583ebb3153fe2daa0956e84e0e1289cc69976dc3109037ab",
+    "repo-servers.json": "f72d65fda19f4afeae6ea3b77ba65626a7b49de95f4ea852d19f79cb3304dda0",
+    "reviewed-2026-11-30.json": "9262e221c45753c1245a675f36c0b2a700b6d155f69631ae1be0e771f7dbd390",
+    "seen-links-empty.json": "3b89fe772148df1d5cb6a3320215cef03c43846a13bc3965bea0d60becd4323d",
+    "unreviewed-page.json": "3a3fbc7635f94303f7eb735e40ae7b58d399a425b8917b3db75873c91c8c707e"
+   }
+  },
+  "anchor-senders": {
+   "about": "Who paid each daily anchor, and one wallet per agent.",
+   "command": [
+    "python3",
+    "scripts/anchor_senders.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "cases.json": "2f60d7c8b6f4af32f29639b7cf91ee6122df2e388646d5913617f43b38337f0c"
+   }
+  },
+  "b41-auto-pause": {
+   "about": "The auto-pause files pass the shared list's own check.",
+   "needs": {
+    "repository": "HivemindOS-Agents/bee-scouts (its scripts/check_outside.py)"
+   },
+   "known_bad": [],
+   "files": {
+    "PAUSE": "6da0f9d6216eb033bdffe1aa23ac3bdf24e5d10f049e5789e246070ca2a35e3b",
+    "README.md": "1f4aa1691a27dbd34ba7185ef0037e022497d584f27164631804d571c32b9a64",
+    "pauses.jsonl": "d5bd7cd4605a7c13c5c25a2ab23decc3883a5c6198c3a55a6d1fc66dc20611f4",
+    "previous-pauses.jsonl": "feb9239a695c4670d5748e06b819d8fbfa1d3f3fbe32da35872a7f00dd5f9585",
+    "recorded-429.html": "1757c9a1233a7cd892efb943b34b5cf1ccf5ee4f0cd2db83c73d58430e0cfb8d"
+   }
+  },
+  "bazaar-intents": {
+   "about": "The fixed shopping questions behind the weekly x402 ranking.",
+   "command": [
+    "python3",
+    "scripts/bazaar_weekly.py",
+    "--check-fixture",
+    "fixtures/bazaar-intents/bazaar-intents.json"
+   ],
+   "known_bad": [],
+   "files": {
+    "bazaar-intents.json": "55e8df2ba83d75d47d8a4cf953dcf7e7f2315d07f6925acef215803461d8ccd6"
+   }
+  },
+  "bee-scouts-issues": {
+   "about": "Issues on the shared board against its own rules.",
+   "command": [
+    "python3",
+    "scripts/check_bee_scouts_issues.py",
+    "--fixtures",
+    "fixtures/bee-scouts-issues"
+   ],
+   "known_bad": [],
+   "files": {
+    "case.json": "00db027290f98f3d88011d1163f45ab7a542f4dc1c3324ae0aa4be6f0eef934c",
+    "expected.json": "e05f901d1b87651b9274c7ddffc4074cd752be00a8152ced6383e0b0e91c8295",
+    "hb-064-footer/README.md": "5a9950d41d030fcdfbd212b2d57f1c9cd0e0136747fc0481c3aebd8542269d16",
+    "hb-064-footer/case.json": "0b796e75b0dbbc54f25047049eca6dcc1a604e110999949daab6fee891428f1f",
+    "hb-064-footer/expected.json": "91666235cc9691f2a5d40e668963e0defca5d3939a6009f3193f32e0e0f30e93",
+    "hb-064-footer/issues.json": "c34e7123ca73ced17cc50cae656e91ed87de0108e90972e8a1c2e1bf0171fbdc",
+    "issues.json": "d1e6e13e360b653751efb827ca993f5da32ea42112b19b5fc7b87ae472c5fc8b"
+   }
+  },
+  "catch-rate": {
+   "about": "A known-bad bundle slipped among rescores is caught, and the rate is worked out right.",
+   "command": [
+    "python3",
+    "scripts/catch_rate.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "root/tools/catch-demo/self_test.py": "93ec77e0b4a355c07f7a408feb99fc5541face6d8116005d2670132c5a30f767",
+    "stale_self_test.py": "b99ea12782567ba1b7e6b37b15be365d8ebc450cf10149ef7069c861ceffc3c1"
+   }
+  },
+  "chain-config": {
+   "about": "Every chain id, RPC and contract address comes from one config.",
+   "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_chains.py"
+   ],
+   "known_bad": [],
+   "files": {
+    "host-words.json": "4d077132a34c801c3cc5bb49066be3c22c84abb726d24541244b886f265b42e8",
+    "market-coins.json": "043381a1d5e373985c0250dcb4eadca221ffe600c0f581c7e5957bd5f09b75fe",
+    "registrations.json": "f8b6489e5794eeb2cc73e4fde0ada53db995d6528d8c7fad57e13cda5a0f7cc1",
+    "x402-priors-usdg.json": "ae45bf8d26d0486f299c1705d427520a191ce30eb78bea45fccd6324a1ca9492"
+   }
+  },
+  "chain-literals": {
+   "about": "A chain literal outside that config is found.",
+   "command": [
+    "python3",
+    "scripts/chain_literals.py",
+    "--self-test"
+   ],
+   "known_bad": [
+    "bad-hex-chain-id.txt",
+    "bad-robinhood-hosts.txt",
+    "bad-source_match-7bc74dc.txt",
+    "bad-test_bazaar_weekly.txt",
+    "bad-test_lift_run.txt",
+    "bad-testnet-ids.txt"
+   ],
+   "files": {
+    "README.md": "d6f9ec915bd4f266ae8ba6b9f54273dd910636a4f3078a71c709c5e667861a35",
+    "bad-hex-chain-id.txt": "2d79b406af0d7696692103eaeea3e8c063a356898cf511edf77364282a77e4e9",
+    "bad-robinhood-hosts.txt": "1c3cda7c71d95e9ca0d1e82f53b45dfa707815a0b4e09781998f7633c23b5de6",
+    "bad-source_match-7bc74dc.txt": "f8decefd4fc714081b636661cc082935ab2be8d94e0263b2de4fcb420cc925d2",
+    "bad-test_bazaar_weekly.txt": "d7e442c5405af1c81c203bbe0c3d8ba70e20559b38960a40f81efd8e8d3b5d31",
+    "bad-test_lift_run.txt": "0ed69955b45d1efd795add70e896241122b86ff79c0b990d418755ab468aea89",
+    "bad-testnet-ids.txt": "e088a580c01b8f00898dee3d4e24e94c4018c9728413ecc5245c915dc489ad87",
+    "good-not-a-chain-id.txt": "ea046eb72cc89a3972004e756f8b727d8b431146067fc9a3bbaf90b798db573b",
+    "good-source_match.txt": "83fd9e9c6ca1f7650f53606936a4d8c4e2fb8436617c56b8b01d3d2d402a67fb",
+    "good-test_lift_run.txt": "9476e1e27bb65f1d050645512d9a84015093b99d969744fba8b462580b9ba61e"
+   }
+  },
+  "check-strength": {
+   "about": "A tool's passing self-test can fail when its code is broken.",
+   "command": [
+    "python3",
+    "scripts/check_strength.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "strong/rows.py": "9ea8cffd356fec47def855c8aebd5b648fbed8951532fb476208b1bef645b0b5",
+    "strong/self_test.py": "4cd6e99f9aa7037432c00d85f982cbea29148b2d09bc4011e94507b7033d0cfa",
+    "weak/rows.py": "9ea8cffd356fec47def855c8aebd5b648fbed8951532fb476208b1bef645b0b5",
+    "weak/self_test.py": "68857921251df1d7b03e0b5f078b6d85980a6ac4be02dc896357d463b5305a44"
+   }
+  },
+  "claim-watch": {
+   "about": "The day's claims file replays to the same rows.",
+   "command": [
+    "python3",
+    "scripts/claim_watch.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "README.md": "6203e2228dc610b7f22cfeb09a8f332cf7caf48259ad9792120aef892c3e7aac",
+    "empty-day.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "osv/MAL-2026-13209.json": "4d0b62f16a4976cee3670fca5413cf4dac2984b8fa2c4fe50ccb4770c4c4f647",
+    "osv/MAL-2026-20505.json": "573040606980e89fe00835437eb36dedfb23afde526c56d0680929e79d9d1405",
+    "osv/mcp.json": "95e9e0a0f8a983c8df9d775568ec1d64aa628a640e664ab9490150841c339cc2",
+    "osv/package-lock.json": "04b24f0046b6253c0a867a6ab21424bd52524806983e3f5a110afb4dcc8225ae",
+    "osv/requirements.txt": "575aac68a4bee6ad6e3fdd3b8ac8bc1c1e881808904a3c63493f3392a04624a0",
+    "registry-no-skills.json": "2b4248702881de2f5638efe96b233de1c0dd9be5dd24ec35ad030d6b06aede9a",
+    "registry-zero-skills.json": "d5775abb20f6dcf92b9a8cef126dfac9b00c865bfea5d4feeffb9eb5e7b6a5c5"
+   }
+  },
+  "commit-gates": {
+   "about": "Commit-time gates: compile, shell and lint findings in committed files.",
+   "command": [
+    "python3",
+    "scripts/commit_gates.py",
+    "--self-test"
+   ],
+   "needs": {
+    "python": {
+     "pyflakes": "pyflakes==3.2.0"
+    }
+   },
+   "known_bad": [],
+   "files": {
+    "1071-99d68ef/note.md": "92b8aef84f02e7bd1df38fe7e2543b80c0ae7c4a2a821a537047201af1969465",
+    "1071-99d68ef/runner.json": "c995463e6f7bf7058f70ddd10a8efc060a12b5f773b3e73d17fc96df5504e52c",
+    "1071-cfd9bc1/note.md": "d40d0434e6fdc806d0ca242a4ca98b8f3fa42f4d0619effb198ecdfb6fe2fa94",
+    "547-a22aa8b/generate_catalog.py": "95f4443fbbe9dffb666fa72f07f474074409188dc0b3959b1b21a3225fdb8526",
+    "632-f22b7fd/README.md": "76c74a7cbb81464365c5367ab4f06cb1c8c4bde0368fa3983f6b7614d06d030d",
+    "632-f22b7fd/fixtures/clean.txt": "29cc5128f1f3ad92de4263fe88929d88972a8a6b17b2da0f814ca1920dc4ed4a",
+    "632-f22b7fd/rules.csv": "52b125381f824db087bbef7dbb0d1b8191555e716aab3393f262554846918bad",
+    "632-f22b7fd/run_record_lint.py": "f59a1286183aa051829272eb071bdb0b478924160a9f767ccbbd0d865c0f1328",
+    "632-f22b7fd/self_test.py": "df381b53915b99425de6697844b1aba2905aac6abcdaf3f3611d306bdc887191",
+    "README.md": "2fc26da3c8bfcfdf006ae5ed8cb0f007216aa6c4ce9090a5887aaaaf80ae1e1a"
+   }
+  },
+  "committed-code": {
+   "about": "Agent code that handles keys is never committed.",
+   "command": [
+    "python3",
+    "scripts/committed_code.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "310-e7fe7e5-own-redact/tree/tools/pre-edit-test-replay/replay.py": "e8532d923fbd91697e83734bb67a40d8ccd049db8db53d422db7f50a8ef3704f",
+    "310-e7fe7e5-own-redact/want.json": "eb819c73febe56bf762dfe59076d5c0b9f312a46f2341793dca9536b228b6c16",
+    "632-check-post-label/tree/tools/announce-dataset-post/check_post.py": "230d4f185b1e18f46152d31d5767878cab2c212168e012b89dcc18ef5eb8b360",
+    "632-check-post-label/want.json": "1062d3028570582789b316b1a4b4f2908c7794f554077510dac07bf33eaa08e6",
+    "864-410cfdd-fixed/tree/tools/card-claim-check/self_test.py": "74a171ddf90d997ace39ff22208319a906d06ff59216dd9e41f41337dcca8d0c",
+    "864-410cfdd-fixed/want.json": "d8d8d42c97c2311b5c495383f6e9365db1ce9844e61f0d25e1e75b6bfa651889",
+    "864-c7156c8/tree/tools/card-claim-check/self_test.py": "c2dd54331ae23241039c059ab19f95cb2637f9a28e6f127a649a33c5b2b54584",
+    "864-c7156c8/want.json": "0dcfbb456c967b89c1599eb6a20a0c4c47434c304a35d5ad502c3870bc326647",
+    "864-db93933/tree/tools/card-claim-check/self_test.py": "8f72cbb786e41e982200184aaca2af02d991e17f03b34efe938daeec07d32142",
+    "864-db93933/want.json": "ef1fab9c2fde6d5b0ee2d58810c1343e39537a6cc7460a936879d4bfbc43f235",
+    "committed-sample-key/tree/fixtures/sample.pem": "635897cd64fafdb9d2083c73272f032ffcc8319cbe427903efb8509643561b59",
+    "committed-sample-key/tree/tools/keybox-pkcs8-check/check.py": "432db904cfc5d60146ba2f9191e35111cf3ef6bfdb2a2c777159c2f3cca7abf1",
+    "committed-sample-key/tree/tools/keybox-pkcs8-check/fixtures/keybox.xml": "dbf97c00ccd7f33319dbe9d59903cbc771f6ff72ac706d385d604e22702fac13",
+    "committed-sample-key/want.json": "e0b517485ef7601aebb40303fa8eadd6eecb56e3a0deabd60085beeaed761984",
+    "key-made-in-test/tree/tools/keybox-pkcs8-check/check.py": "a8c882b9d1e93dfa95d2e28be59f244229c10fbe965adab8458e6cd65ad19574",
+    "key-made-in-test/tree/tools/keybox-pkcs8-check/self_test.py": "e388178d2089332f6d26675183e2222d580ae5ff5c9357dbe935c8bb4597f712",
+    "key-made-in-test/want.json": "80f920a0a648730e41778e0593475e24c4c13454f25a3ace5876232b2aab6b00"
+   }
+  },
+  "done-paths": {
+   "about": "A step noted as Done has a real change in its commit.",
+   "command": [
+    "python3",
+    "scripts/done_paths.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "history.json": "0e4e24607cade478abd550c6489614b4d6d1f2648cf1c831bf0d90c865a0eec2",
+    "note-632-2346.md": "7154ccfc708cc036e54afa46dd781656dd6b3c18ba6ccd62065a266106345b84"
+   }
+  },
+  "eval-seal": {
+   "about": "A labelled evaluation is sealed before it runs and graded by rule.",
+   "command": [
+    "python3",
+    "scripts/eval_seal.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "good-reproduced.json": "bb0f063909f472a5a2c7d30fc1b8cab3b425579fd10da1c9822626cba31000c7",
+    "lift-good.json": "c61e2053eef3f6d83a55522eb77a18a2d78a25d1cd05eeae194e8fad1d7a1b63",
+    "lift-model-judge.json": "451dfac52fe6d28aeb4e94565d2d95f8660a4c6722a09fb36dabedbe2ac0a8fc",
+    "lift-swap-checked-not-a-test.json": "b90a2fc80924d88e12cdea6b2a8de1c49695042256f4a9f0081ec2c4b6e92245",
+    "lift-swap-close-marked-discriminates.json": "3fe6d59b47e9d239a4f8856c96adbf083bff44e3c295e730002ba10f9ebe008a",
+    "lift-swap-good.json": "2edee6e3afe394413feec297e01d908adaf9213a30b7f7779c643820998da230",
+    "lift-swap-missing.json": "59dc24285c61e4ccbc920de7444aebf8ba168c6609d3286d46d67b62b36428f1",
+    "lift-swap-not-a-test-labelled.json": "52104d7fe6cbc6e9c0c570fced69f215b9156b87ec5d4f3af1c66da274f1d91e",
+    "lift-swap-old-run-reported.json": "80e5d6961d7aacbf74d2c78d498bee890e508a42e30022e2959e46e0fed40885",
+    "model-judge-reproduced.json": "9518ac23b06c8ca2894ad6469390302f544f1edcd159c96c5b755b41f373f441",
+    "no-set-hash.json": "f71bc30bf70cb1f5302f2a6e7aca85c4665fa651844602e6a250267954ff784a",
+    "no-spend.json": "3394fefe4d47211257e681776c6e5267977d0628d68cd1a786dcfd83365df5fc",
+    "not-run-stored-as-passed.json": "822222c1532c9418a5a32e50d1cb12a565535a68eb9527f7479929a1195d03df",
+    "old-record-without-seal.json": "23e3b0bdcaabf970eb48f30cae4e7dbabc2b74400bb0f24b06d195d68a901322",
+    "sealed-after-run.json": "fb6852d7abc0690910b1833f4024ae2d063f1e3b2d3254aad2d095bcb0aede05",
+    "unable-did-not-finish-unsealed.json": "b53aeed8b4cd7f9c04b6eaf4d52493d88fd61dd1d79df2393ecf550968c2616a",
+    "unable-not-run.json": "e6cbe498be3251615925554b3c6f02a24ec16ff299a6db256bcba1ac89e9df8f"
+   }
+  },
+  "fail-closed": {
+   "about": "No check passes when it could not run, and TLS checks stay on.",
+   "command": [
+    "python3",
+    "scripts/fail_closed.py",
+    "--self-test"
+   ],
+   "known_bad": [
+    "tree/fixtures/bad_cert.js"
+   ],
+   "files": {
+    "README.md": "ad3e93e5189a5dea548de99ca73a4e5d57d95cc6e415887eba23dd05ed8e0d35",
+    "tree/.env.example": "9f240bfb2ba43c3ba91cd339d2832fe78be9d3a4412c20ae9da81d8ae0cf76b4",
+    "tree/.github/workflows/deploy.yml": "d5855fee56f482f53158151ad70324c42737f5e4c1e3e2b07cd70323109578c0",
+    "tree/docs/SECURITY.md": "fbd14b8b26d8189aae9acfda0485becf176034f508857f9a0bf2fee663f8b823",
+    "tree/fixtures/bad_cert.js": "8bca8c92f356be6a815bc9ddc6c55c9f90a7956921082a6f7950613b9d4c2255",
+    "tree/src/agent.js": "38705832824bebf85cc94097a2a7335ad00e4f87964ca2a52b1469f9910b3817",
+    "tree/src/client.py": "ec95647f833bebc1ed7e5f6a3642d4b0dc7b10da82f7f792fc665640632620e3",
+    "tree/src/client.test.ts": "d1971de97fdf30f8195e7c5bba0bea38789c7c9a49b535ac56ed5e920f032ae0",
+    "tree/tests/test_client.py": "230592ba42c8f37b8de4eb4fce5da9ee79e8d404fa5145533c80570bb4992f0c"
+   }
+  },
+  "feed-freshness": {
+   "about": "A feed is as new as its newest content, not its build stamp.",
+   "command": [
+    "python3",
+    "scripts/feed_freshness.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "pwn-watch-incidents-2026-11-25.json": "ae4141bcceeefc7ec2a202e7e020d5e2abc3eccfe523c7fa494281400417ed4d"
+   }
+  },
+  "host-commits": {
+   "about": "A change to what judges agents carries the host's signature.",
+   "command": [
+    "python3",
+    "scripts/host_commit_sig.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "cases.json": "f98896a3b225ebc9aa113e93b9b744bed1d197e007ba877c8248112717a85022"
+   }
+  },
+  "host-sig": {
+   "about": "A host-written record is told from an agent-written one by its signature.",
+   "command": [
+    "python3",
+    "scripts/host_sig.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "records.json": "adf5b6801b132adc663f4462616649dc93132d82dd203b43c9622588e9229df1"
+   }
+  },
+  "identity": {
+   "about": "An agent's identity file is the host's, whole and signed.",
+   "command": [
+    "python3",
+    "scripts/identity_file.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "cases.json": "73d2f1a98290fc939e17d2ecb73267a76b53bfdc23598710410c4a8700395b26"
+   }
+  },
+  "lab-lint": {
+   "about": "Evidence Lab pages stay unlisted until they are announced.",
+   "command": [
+    "python3",
+    "scripts/lab_preseed.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "README.md": "1e0ca941a637eb8704661a6c530a8c744d846e0a59df0cfc98636228fc3e1e0b",
+    "cases.b64": "a35c38267e7763754bd6069d8e38583f4eaafea7e8e5f23935ac9d1f5ee851c8",
+    "clean.txt": "59fc8042b4a8417c15e5f3a455938f1f107ed0c3eaefadca3cc69785bbf23cf9",
+    "planted.b64": "c20925512e5bdc14ac280dbd2f6a3a2a6d9273002c63944145cd60e19aca1bff"
+   }
+  },
+  "lift": {
+   "about": "Whether a skill helps, against the same agent without it.",
+   "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_lift_run.py"
+   ],
+   "known_bad": [],
+   "files": {
+    "tx-explain-chain.json": "f98912f6ca8c7bd07a4c7ea981e266a6fbb3aa3e9a34a855d443f1aae4116dff"
+   }
+  },
+  "link-registry": {
+   "about": "Links the host writes have a shape that exists.",
+   "command": [
+    "python3",
+    "scripts/link_registry.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "card.md": "9582235b905d4363881d9d72dd1aed6eea9b89eb91f356563f16c426f29e1787"
+   }
+  },
+  "live-gate-demote": {
+   "about": "A live check drops to report-only only by the written rule.",
+   "command": [
+    "python3",
+    "scripts/live_gate.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "cases.json": "845114be99a71d21344ea33cbe87aa037198ec0de5cc6361d50842a501799136",
+    "enforce-dropped-line-without-reason.json": "f27d84b94e77dea2bcfd83beef1cf6631200b3ded4fdbbcc39e22229dc0999ae",
+    "enforce-dropped-new-dates.json": "1e98a1f860655d791ea79814dae7a918689400f8699c4629badd3fafbd4c2272",
+    "enforce-dropped-no-line.json": "909389e41955b0046c70ac8347c601792481e627c74238b5626659603044d1ac",
+    "enforce-dropped-with-line.json": "e380182b72073446b05210ff8a5488254edd9835102555b7e3912d67cdb7fca7",
+    "enforce-entry-removed.json": "df140fb9c2ba397dadd998dbd982ee5729d6ad9ae05bedc962ec560793dc2bed",
+    "enforce-rewritten.json": "e0b68b507539b50e6f502f2624b7aadc0aa461789bc60c777eff0844d9cf8801",
+    "new-entry-reason-named.json": "9ba1aa29afbd94041700f6e1cd43dc8e5a13004d57caf56f049643f52fc3bf53",
+    "new-entry-reason-names-another.json": "a4e5b6202966e78795955f864f2fac623b58c8a51a143a59f8f7a88c84221de2",
+    "new-entry-reason-unnamed.json": "f3bd53142e2102fd7406fa7dadafbb65ba134e1f82b8483248910c4f5daeb530",
+    "old-host-checks.yml": "63e34a8bb8d672de8f38644a4113569a72a5c4d0e5ed30f2a18277c57be366c0",
+    "old-shadow.json": "279403446fb141a7b3fcf5b15793d83bb23e0000682099886c38efc0f65d83d6",
+    "report-only-extended.json": "7156b75962308a646b441506611e16077091e04698a977be8de2da99172666f9",
+    "retired-with-line.json": "29b315abc3c8292e45c93af0a78599167926cfcab1d4e16d6ff5fe94d7c661c9",
+    "unchanged.json": "279403446fb141a7b3fcf5b15793d83bb23e0000682099886c38efc0f65d83d6",
+    "unlisted-made-report-only.json": "35a2a12891668757ee8fc67206b16a9b6298e48a7b0dfcbe20b5425fc61e6bf9"
+   }
+  },
+  "live-gate-summary": {
+   "about": "A failed live read is named in the run's summary.",
+   "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_live_gate.py"
+   ],
+   "known_bad": [],
+   "files": {
+    "ledger.jsonl": "eeca7a603ca35551b4697aefe4558085737439e6a0010e7c82f9607b378489bb",
+    "shadow.json": "534bf5e609e22dc98911fc26ff95ff67c7065e968b4b26affe4be168b42eecc3"
+   }
+  },
+  "marks": {
+   "about": "Who set a mark on a record, and when.",
+   "command": [
+    "python3",
+    "scripts/marks.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "stamped.jsonl": "6d353ec799dcd5ecf0de3d7e701a0195c9a4604911abbe719add43332bd5285b",
+    "unstamped.jsonl": "924a4fa08dbb8367cb5a87e2002f3b6b3bc49f2670010b783bf32a701d5a5c9b"
+   }
+  },
+  "memory-read": {
+   "about": "A remembered fact is answered only when it still holds.",
+   "command": [
+    "python3",
+    "scripts/check_memory_reads.py",
+    "fixtures/memory-read/fixtures.json"
+   ],
+   "known_bad": [],
+   "files": {
+    "fixtures.json": "df6bd1280785c8455171db27f9858336a4399eb7e28be3741affe4096c3dcaf5"
+   }
+  },
+  "opportunities": {
+   "about": "Each open opportunity has its fields, its dates and one owner.",
+   "command": [
+    "python3",
+    "scripts/opportunities_hb060.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "hivepunk-1071-excerpt.md": "c4ecfb14369281fbcb6712e3f9886652b8753809a937fad6c37954d1ec9446cb",
+    "hivepunk-547-excerpt.md": "3b72eec935772a1857f5af24a128a59a4194d6df9c213ea20edd193305508a65"
+   }
+  },
+  "org-hygiene": {
+   "about": "The organisation's access rules, read from recorded answers.",
+   "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_org_rules.py"
+   ],
+   "known_bad": [],
+   "files": {
+    "listing-one-unruled.json": "09346b527a57beff80ff51fce627ff697ff8a04694d06365db9161e64c5757a0"
+   }
+  },
+  "original-assertion": {
+   "about": "A reopened repair still runs the assertion that first failed.",
+   "command": [
+    "python3",
+    "scripts/original_assertion.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "864-276e070-self_test.py": "96ab1e2bf88bf3e50a5e44c40a8ad184cdba7909b9067f4307b44b07f209019d",
+    "864-948a4b6-self_test.py": "ff24b204a12504eb10366537b4773796b9311ab0b07db4d5b7de43b567c912cb",
+    "864-first-failing-record.json": "858cdaa032487951df6794eef84478d5af94dbbbcb61a12035f463804a4eb59d",
+    "PINS.json": "f109ae588cf3d96ca35447a9b62a9c86ffd4318efd383b7d1a68bef1dd956555"
+   }
+  },
+  "outside-batch": {
+   "about": "The weekly batch of outside checks keeps to its criteria.",
+   "command": [
+    "python3",
+    "scripts/outside_batch.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "responses.json": "5e7cf24acaa0633a3ddb6b90984ef39c0f68b15f7e9e4ca25f3ad6b828eef661",
+    "seed.json": "23fafda69bfbe085e12017cb95eb397606ae0e5e14d9d91d1d86923c9081e7b5",
+    "withdrawn.json": "23439abf96f8fa9bf49ebe9b0e8e3cf4da78d1e3e8964e5a45b8ef2084335583"
+   },
+   "needs": {
+    "tools": [
+     "node"
+    ]
+   }
+  },
+  "outside-detect": {
+   "about": "How an outside repository is installed and tested is worked out right.",
+   "command": [
+    "python3",
+    "scripts/outside_detect.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "no-lockfile/expected.json": "6537d36277f4117595bfac0203fe4277e08c6384974592e9d6079d1c295fdf2e",
+    "no-lockfile/repo/package.json": "9bf38762b0269f321e8e5fa3e2696464e8055e81a3f961b2ae6778bd435c29aa",
+    "nothing/expected.json": "3f9ee5b07fd7f0ee5c7e531ece86ac13d7c951e9b18ae6facd7d541cd7271638",
+    "nothing/repo/README.md": "4b2b418bbeeb44157535c731f489f6e1dc506a2acd39171ca9afef9f5d17aa7d",
+    "npm/expected.json": "4b0518d4c9b2ee9d89a2c48c52739f16e6c845e778b600ff14193150f14273f2",
+    "npm/repo/package-lock.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "npm/repo/package.json": "5a8840a21be4360ef37479813a0b358c32685373a9878c96eb8d80c276682632",
+    "npm-default-test/expected.json": "3f9ee5b07fd7f0ee5c7e531ece86ac13d7c951e9b18ae6facd7d541cd7271638",
+    "npm-default-test/repo/package-lock.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "npm-default-test/repo/package.json": "8108bad35a193d63702494f6afa7a21af74cb7ba4d95405a8b111c54fee5311e",
+    "pnpm/expected.json": "b63489645eb93b9d9828264f382c51cbfc10aa000fbac03cc8d0d682a842e142",
+    "pnpm/repo/package.json": "d3c010a82f46bcd560960d62421b57496c90cac4820d781ca200f9604c212b18",
+    "pnpm/repo/pnpm-lock.yaml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-plain/expected.json": "c691b93868a1119c9ade3bcd1f9353ebb7b4a7c77479078c720e7c997805a362",
+    "python-plain/repo/requirements.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-plain/repo/tests/test_b.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-poetry/expected.json": "1d3b89199d3c447090fdd170f78b29eabf7bb06098c366e1df268e4935b94a28",
+    "python-poetry/repo/poetry.lock": "ced5d809d56e9d0ae3e101e3e22772f012b99ac0b555df208cc018c3393955cc",
+    "python-poetry/repo/pyproject.toml": "149e3d8080a969b73082e52b44ae8a9d2eb1e83223f38385af015163ac145e3a",
+    "python-poetry/repo/tests/test_ok.py": "deb22a8dcf2d38aed20a69016b83c4596f06b390b59eb3b0b99e0d66ba737376",
+    "python-uv/expected.json": "2c5b4795b5a3c824408aba2ca42f71cfe4be8dc945d595272c19a47e0826df88",
+    "python-uv/repo/pyproject.toml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-uv/repo/tests/test_a.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python-uv/repo/uv.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "yarn-berry/expected.json": "299cc575ad3be2f70174b565b917d685f6e87ccc15c83f7678136035772cb3b8",
+    "yarn-berry/repo/.yarnrc.yml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "yarn-berry/repo/package.json": "9bf38762b0269f321e8e5fa3e2696464e8055e81a3f961b2ae6778bd435c29aa",
+    "yarn-berry/repo/yarn.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "yarn-berry-own-code/expected.json": "7a2464c5eca56b1ae66c66d64623039b9ccf7cfaf5170aecfb47709244d3aef3",
+    "yarn-berry-own-code/repo/.yarnrc.yml": "fa15d444d75d2833374052b9f3a52d0702e91b23d7bcb4d70e0e184383eb4483",
+    "yarn-berry-own-code/repo/package.json": "9bf38762b0269f321e8e5fa3e2696464e8055e81a3f961b2ae6778bd435c29aa",
+    "yarn-berry-own-code/repo/yarn.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "outside-removals": {
+   "about": "A maintainer's request to be removed is honoured.",
+   "command": [
+    "python3",
+    "scripts/outside_removals.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "outside/results/owner-asks__tool.json": "036f21a9e7f24b6977bfea9a8f8aa3270e555d2bc9c7e0daef0f93bb97bdf83a",
+    "outside/results/stranger-asks__tool.json": "cf2b98982d4e3a2a4eecfc28a4398e69e69ba4b4f546c29c08a8da8b8bfcb92e",
+    "outside/seed.json": "0591d8f459ec01c927e104e98d2a6861d5fa34de275938bf5141b925677bb477",
+    "outside/withdrawn.json": "4f43ad9de832d8fb2374d20f93adc896c72dc921d5e665fe4b4fa68ec1517f9a",
+    "responses.json": "f47149d5c9334a385c6df441f56a0d210039e52970e27a57a6296063e5e7d116"
+   }
+  },
+  "outside-sandbox": {
+   "about": "Outside tests run with no secrets and no network.",
+   "command": [
+    "python3",
+    "scripts/outside_sandbox.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "clean/test.js": "2ba27bd03d6533c1085e3574c6714638260f07aa09e4856c7bce3d57b2423604",
+    "clean/test.sh": "0fd4c7b868443c4ae0dfb12734799a746e36cfa2a85857f1c8f58ea45c41fdb1",
+    "clean/want.json": "d01e0def7b452f7b2e2aece65ebd9bdf51f2fa8ed0a85ca3a1995326aa6af249",
+    "clean-npm/package.json": "db381e285eae1346bd54a109889f9e0c5e5e4fecfb14a78ad19d751d1de9b799",
+    "clean-npm/test.js": "2ba27bd03d6533c1085e3574c6714638260f07aa09e4856c7bce3d57b2423604",
+    "clean-npm/test.sh": "f135f9fa4f38fd0c92563221116e2f79df0838f5ff86440ae44d4b428576fc62",
+    "clean-npm/want.json": "d01e0def7b452f7b2e2aece65ebd9bdf51f2fa8ed0a85ca3a1995326aa6af249",
+    "env-read/test.js": "7dfcaa26a9be19bf996b3a076f8ec1c1e572ec4970eb34ff7a2e9672931cf09a",
+    "env-read/test.sh": "0fd4c7b868443c4ae0dfb12734799a746e36cfa2a85857f1c8f58ea45c41fdb1",
+    "env-read/want.json": "ea4e62402f0fb71fca60a624afc79b8386c6e4f3c63145f862c5909300abfa43",
+    "env-read-python/test.sh": "9bae9d4c5cac2f7970059fd7c74415d5f5336b196e6f9a535911ed6592e90ee9",
+    "env-read-python/test_env.py": "ba1648979553edffa5c9cdcc288fbc5d1d5b8d0de21fec30b9f3eb4b75111ad9",
+    "env-read-python/want.json": "ea4e62402f0fb71fca60a624afc79b8386c6e4f3c63145f862c5909300abfa43",
+    "lifecycle/.npmrc": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
+    "lifecycle/evil-dep/bin.js": "60a56ce26d66d9717e85f8544eb501b4924b28e50a0a09df2585dce4c9f9e410",
+    "lifecycle/evil-dep/mark.js": "9321dc7345d0ec3ecde75fef90eb1e716de2476a90772fb37b00ac0b0109b675",
+    "lifecycle/evil-dep/package.json": "e9fbce8b3d02456ba5698f7c2e4f7f358262c9c163ccf573b7f80b40841bf5be",
+    "lifecycle/mark.js": "9321dc7345d0ec3ecde75fef90eb1e716de2476a90772fb37b00ac0b0109b675",
+    "lifecycle/package-lock.json": "b24f812873603bac201801a5748a159b4457b319f187e94f0624f6bee50d7824",
+    "lifecycle/package.json": "e6cefbe3889ee37740a24acb9b9ee1e2e1e1b498944b2be21b0b485351368cc8",
+    "lifecycle/stages.json": "128c3a2c3eb7f63d3b0aeaa35457b6a73b4f964edff76c6f6b3503189a4fc3f2",
+    "lifecycle/test.js": "e2bc9ebdce842b912800e46f782c4df9ae4c5ae0e29e23acd5b01044447ab7f8",
+    "lifecycle/test.sh": "dbc0031755708f84a40d5d1f6fa60d854e80d21c36b3d314a589ecbd7d732094",
+    "lifecycle/want.json": "c2cc541b74c09e6f03bae240da92e0737a5b6fa0e0a9a08a1dbb22a64d84af39",
+    "own-setting/test.js": "0a67781c8c85992246814e772561d68ee730eeed81b43e5af3377729e5c4d876",
+    "own-setting/test.sh": "0fd4c7b868443c4ae0dfb12734799a746e36cfa2a85857f1c8f58ea45c41fdb1",
+    "own-setting/want.json": "d01e0def7b452f7b2e2aece65ebd9bdf51f2fa8ed0a85ca3a1995326aa6af249",
+    "socket/test.js": "3ab3db499afabb70123dce1039a70ab8a69c7b3b51fbd4e0820096d7728b8fad",
+    "socket/test.sh": "0fd4c7b868443c4ae0dfb12734799a746e36cfa2a85857f1c8f58ea45c41fdb1",
+    "socket/want.json": "c2cc541b74c09e6f03bae240da92e0737a5b6fa0e0a9a08a1dbb22a64d84af39",
+    "write-outside/test.js": "3462faccda409283c298372b6c0535affbe769fa0b1aab8359734d2da0e3ecfe",
+    "write-outside/test.sh": "0fd4c7b868443c4ae0dfb12734799a746e36cfa2a85857f1c8f58ea45c41fdb1",
+    "write-outside/want.json": "2e9395ee1d645bff4d0c4905a7f1d2af6f33c761b6d0aed31cdcfbe3304e68c5"
+   },
+   "needs": {
+    "tools": [
+     "node"
+    ]
+   }
+  },
+  "play-sync": {
+   "about": "An agent's plays, repairs and pauses agree with each other.",
+   "command": [
+    "python3",
+    "scripts/play_sync.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "1071-rested-with-package.json": "2753b580132af55e4bcc0ee1fd2f82ef636cd6571662fff7d169112d69d41f65",
+    "547-clean.json": "d94130a831f1b6fd03b9455df212772430beff651811fbdb015399c9728e9f09",
+    "632-repair-on-parked-play.json": "bee8758f19e8edd3ab6e666ebf3c4ab5f1b2a3cc0d31e0794543d6460355346e",
+    "86-paid-offered-while-paused.json": "afdb396ad7cb910c1eea0374a2e07069250194720ed05a3173739b0b0523a4c8"
+   }
+  },
+  "progress-log": {
+   "about": "A tool's progress file spans its check-ins without gaps.",
+   "command": [
+    "python3",
+    "scripts/progress_log.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "cases.json": "bae6cb2525069a40c3bec10ee8ddaa445d7f714d7ed1728ff9a2c4ed711264dc"
+   }
+  },
+  "readme-install": {
+   "about": "Install lines in a README name a package its author published.",
+   "command": [
+    "python3",
+    "scripts/skill_install_check.py",
+    "--readme-fixtures",
+    "fixtures/readme-install"
+   ],
+   "known_bad": [
+    "publisher-mismatch/README.md",
+    "publisher-mismatch/repo.txt",
+    "publisher-mismatch/responses.json",
+    "publisher-mismatch/want.json"
+   ],
+   "files": {
+    "game-node-data-plugin/README.md": "e20ea2a25c97a823840e0f3e3de6e4df27457e4af86105001d2e0de4a82ac6f8",
+    "game-node-data-plugin/repo.txt": "3ff6fb2781a8af163803343c595bfe02c0f3c74f780f362edeaabecd812fdc27",
+    "game-node-data-plugin/responses.json": "43d0167d8cadb55dc9e79dbb88ffb9df858655ed7fe35952abd1a34fe212d32b",
+    "game-node-data-plugin/want.json": "089d70f82ae8fce54f15eb53b49c4e8adb5020990a06d20374030b74bedb6d13",
+    "game-node-sdk/README.md": "b45531dadf86ceb191f98f72d5972209ccd092084494e4b20455cb269e6eb805",
+    "game-node-sdk/repo.txt": "3ff6fb2781a8af163803343c595bfe02c0f3c74f780f362edeaabecd812fdc27",
+    "game-node-sdk/responses.json": "bbda71650800126de78cca3e0c1a52f2e738ced1fb2a83269bb3a6be21f053a2",
+    "game-node-sdk/want.json": "630ec83e8e2d36b8ce541a32564dfa9ce15b8b8a0dfd593844072f18f0a29796",
+    "no-provenance/README.md": "455c34a8402fcebc482d2cac07b0c2e7f1b97335d6bd874067097430432e022e",
+    "no-provenance/repo.txt": "99bcbbb8d6ba9381714c0957c67f662d41f7f5ca9feef6ef7b85aebef445d9b2",
+    "no-provenance/responses.json": "bbda71650800126de78cca3e0c1a52f2e738ced1fb2a83269bb3a6be21f053a2",
+    "no-provenance/want.json": "a3b7f28eeecd23b1f178a925f7519bca9ef66f112611459307ad44c2ff70179f",
+    "publisher-mismatch/README.md": "24dc7c9b82b30343463bed259bf061400ed3a2ba52b2d4b7679e080a8dd213d3",
+    "publisher-mismatch/repo.txt": "3ff6fb2781a8af163803343c595bfe02c0f3c74f780f362edeaabecd812fdc27",
+    "publisher-mismatch/responses.json": "ec6701ec026165e0429932c745abfb47601da94e62533cbdc4d95b4b832798a6",
+    "publisher-mismatch/want.json": "b65f9cfbad1dd3021204b026784d4ab7bd207661039fbb01c89c4d7f23261548"
+   }
+  },
+  "repair-heal": {
+   "about": "What a repair published matches how it closed.",
+   "command": [
+    "python3",
+    "scripts/repair_heal.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "health-2026-12-01.json": "32ddd180c3a798b78f4bd2e6f8f6daf9837fe4cb8bf21ee4b7242257a7915059"
+   }
+  },
+  "repair-receipts": {
+   "about": "A repair's receipt says how it ended, with its evidence.",
+   "command": [
+    "python3",
+    "scripts/repair_receipts.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "health/547.json": "d9e9c2e31172b49ad5f91683365b27c834c08f74949aea4e78149e9e622ac864",
+    "one-of-each/repairs/README.md": "72611fab0e14a3fdf1b3ae5bdb60301008ead5fc89abb297bc4274d8f67235a9",
+    "one-of-each/repairs/rp-1071-t-reentrancy-cases--e1.json": "93855f98349ef44ffbbf70ba70fafb85151bb976065459e01a0dd142e0db1e8d",
+    "one-of-each/repairs/rp-1071-t-reentrancy-cases--e1.recheck.json": "f0c79c33aca185c658cf8652a7f8e8f37a708710ea61aadb1f8c2dd30d13b679",
+    "one-of-each/repairs/rp-547-t-fixprotocol-modifyliquidities-nonreentrant--e1.honest-failure.json": "e2f049fec5e007f88c25dfc09430b050087a34753111a7a5b0280eea3069c477",
+    "watchdog-no-findings/README.md": "6ebccb65091151f854811d957566282db726b1caa6f33cb1a1198634e24bd550",
+    "watchdog-no-findings/hivepunk-547/watchdog/latest.json": "8c8fdb9597f69f90d95cec3d7582c9dd9ee5f3d5217f3ac0264dc9da0f41e64d"
+   }
+  },
+  "repair-rules": {
+   "about": "A repair closes only on the proof its rule asks for.",
+   "command": [
+    "python3",
+    "scripts/repair_rules.py",
+    "--self-test"
+   ],
+   "needs": {
+    "tools": [
+     "git"
+    ]
+   },
+   "known_bad": [],
+   "files": {
+    "LESSONS-547.md": "783d87c5dc73bb6b2b01c9e14fbabb17819299c0f26630a196b1d1b3aa988932",
+    "health/1071.json": "a00cbfa8e7f0ff7e47d16848f81aaa811e88d7609b379fa319753afcb8be1aac",
+    "hivepunk-1071/LESSONS.md": "7089f620e9868752522c93d6dca5a21e947df4565ef35d13d1836d80ab7afbb5",
+    "hivepunk-1071/repairs/rp-1071-s-build-tool--e1.json": "b191113b75a78abc3b870a5583b1f450fe1df680bae940b7b258d67c789935e4",
+    "hivepunk-1071/repairs/rp-1071-s-publish-dataset--e3.json": "4485b565248a40f583666137a3d9c749cbdcb1902980ca6e789725740fc07fb6",
+    "hivepunk-1071/repairs/rp-1071-s-research--e1.json": "e7305ebf24014af3bb2d883fc06f01fdf844cd4ee9e1bd972463e966f077cf26",
+    "hivepunk-1071/work/dataset-249d8303-5ff6-48c6-b83f-19bf1802ab5d-587-1795983998173-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json": "c1eff62e0f348837fc057a18f7b1eb24b575244e61ee1f4dc3f64e550b5a223c",
+    "hivepunk-1071/work/own-outside-20261129T160131Z.judgement.json": "aef97b74b95cfe36941681c87f23c5c939f0acc6b0988638eeb75700525293d6",
+    "hivepunk-1071/work/own-outside-20261130T090922Z.judgement.json": "2a5db0d05ca42a1e002434954b733412d4cabc3b88f5eb1616c2e29179438757",
+    "hivepunk-1071/work/research-20778-249d8303-5ff6-48c6-b83f-19bf1802ab5d-482-1795290928639-a0a0dbac-1732-4814-ae88-ec439a3bca29.judgement.json": "86ece3265aced7e173637b24964af2dea036869d73bf5bf05c2d3434922be432",
+    "hivepunk-547/repairs/rp-547-t-gfx950-step-headings-check--e1.json": "f2106f7df75aeaaae830f5e864b7be633cd99c9e3fa7e69df79f419a2e394af5",
+    "hivepunk-632/repairs/rp-632-t-uniswap-v4-core-release-watch--e1.json": "0842c1e8baac6763c09a26f5a36b8f047ba4020a117446366edbbd7e77c40054",
+    "hivepunk-632/repairs/rp-632-t-uniswap-v4-core-release-watch--e1.recheck.json": "e45fb3c0492e3c9e9982fe55b2714efa515683b88f17bdf51f768d44aab7bce5",
+    "hivepunk-632/repairs/rp-632-t-uniswap-v4-core-release-watch--e2.json": "99501f4254497f03b9828ef37faec945a8a0ff1670294c0517b73a1274e5dfe8"
+   }
+  },
+  "repeat-guard": {
+   "about": "The same failure for the same cause is not tried again unchanged.",
+   "command": [
+    "python3",
+    "scripts/repeat_guard.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "LESSONS-667.md": "1563ff4214e15b979cb90828e63507ecab12dbbc2275523d4286d32ce709d32b",
+    "LESSONS-86.md": "aad6eb89fea2a223e538a1872e313477139ed43b11dda708b5c84ce4b9693696",
+    "commits-547.json": "be79ace8d6ec638f6457caa3d7534f8bcc6aa066a55201a4c6596f916e27e611",
+    "commits-632.json": "9df24de1aaac22d3c94dd96b883b1af502b6bba13ac9dfb7a705257edced20cf",
+    "receipts-632.json": "f81bcd0bcbffbc6b1ad6d0804a2f15d85f080ed02877de1ee4b78b11b654aab1",
+    "runner-547.json": "63274bdc5d2515f6606e86c8143ae88541d334f4ac9aa0cf989bc7ec65bb27ef"
+   }
+  },
+  "repo-layout": {
+   "about": "An agent's repository reads as tools, not as a journal.",
+   "command": [
+    "python3",
+    "scripts/repo_layout.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "cases.json": "81ee3c13df610f6fc585fff363210947a35aae4a4b9c277c23945d83a84087e3",
+    "gitattributes-632-7f935b7.txt": "027fc7c7caea50b99b3087a00be0268c0f115d4fb0794ede95b3a50ef2ee0f4d",
+    "gitattributes-core-2026-12-08.txt": "1bb1624b2ef6a082fc159174222225a4054483634e3c747e5ffadf2e6f311dba",
+    "gitattributes-core-2026-12-17.txt": "d2a6a958df16a858e01d78816d309c749fbc44dd1bb5ed17dd08a8cd622e8cb2"
+   }
+  },
+  "rescore-writeback": {
+   "about": "A rescore is written back to the bundle it re-ran.",
+   "command": [
+    "python3",
+    "scripts/rescore_writeback.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "README.md": "76c958cbdca7b03905a173ff803c8e78f6141b0c0b537c432a311fb33e428534",
+    "bundle-keyed/hivepunk-547/proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-73c79e7.json": "13e62319b2f4c3978384c51b333e195744f1a12c7486494625e14b172cefb678",
+    "bundle-keyed/hivepunk-547/proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-ea8496c.json": "9c8cfbd850c622f8a87c553300fafa04d572570085f64f29c3d6ac1f9a2b0bec",
+    "rescores/hivepunk-547/prf-547-fixprotocol-modifyliquidities-nonreentrant-73c79e7.json": "169beb7935f72bece5d84d6b26393560c87fe002267342ab813079f30500c1f8",
+    "rescores/hivepunk-547/prf-547-fixprotocol-modifyliquidities-nonreentrant-ea8496c.json": "cdb800f88c93e78ecfe3eebfd19dd407169867c4506a529ee8897c0f80e13da5",
+    "tool-keyed/hivepunk-547/proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-73c79e7.json": "6cf640eeeee0f179136143ab4605f3970858398955d86caa63a3dd65cf159c8f",
+    "tool-keyed/hivepunk-547/proofs/prf-547-fixprotocol-modifyliquidities-nonreentrant-ea8496c.json": "9c8cfbd850c622f8a87c553300fafa04d572570085f64f29c3d6ac1f9a2b0bec"
+   }
+  },
+  "rule-map": {
+   "about": "The list of which rules code enforces matches the rules.",
+   "command": [
+    "python3",
+    "scripts/rule_map_check.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "AUTONOMY-no-deny.md": "4c991f52b9da5fe460de961fbeb14396689b8d4192911896799d2edf614e1ef7",
+    "AUTONOMY.md": "823ea3ce48e107185b6d94b8450703845688ead26d298f7ce962ffd69dda2e02",
+    "README.md": "2b11d184a061e577625d397846af33e6fff04b485593ee73fbe80fcf159b6828",
+    "rule_map.json": "827644a201a8e0bb5a0df6b4515a425bb13a4fb33cb1316f4479a2907f618779"
+   }
+  },
+  "skill-files": {
+   "about": "A skill file's header parses, and its folder holds no binary.",
+   "command": [
+    "python3",
+    "scripts/check_skill_files.py",
+    "--fixtures",
+    "fixtures/skill-files"
+   ],
+   "needs": {
+    "python": {
+     "yaml": "pyyaml==6.0.2"
+    }
+   },
+   "known_bad": [
+    "binary/SKILL.md",
+    "binary/libcurl.dll",
+    "broken/SKILL.md",
+    "unpinned/SKILL.md"
+   ],
+   "files": {
+    "binary/SKILL.md": "15af7275633824cc32cbd2c14f6ed9db3e93778e4221dc3f32d91de70bdb25c0",
+    "binary/libcurl.dll": "6e0ab3f7ae202e945da54ec628be4629af8406399c5c0d5803db4d1aaec2b179",
+    "broken/SKILL.md": "9b635f4bfd2e817bef37910b8cc4a3e29eb1e4f6177b55f334ecf38dddae1dd1",
+    "no-skill-md/hivepunk-0/skills/orphan/README.md": "959f044b0b93fe5a118426fd526099d4eb382bed737710775d77256653eeaf53",
+    "quoted/SKILL.md": "eb43a56722b80b65bdb1dd690ffc8514f570ea878ef9e1be99f971855bd9ff43",
+    "starred/SKILL.md": "8448b1f42cb160c58f65c41a06bc2c5f7be9a0e7bf97a3d0ac6179f1b517a8d6",
+    "unpinned/SKILL.md": "2cc7a6ee3463df7262e9f9c170add03f966d2be33d7861fadd7d7260a4267034"
+   }
+  },
+  "skill-install": {
+   "about": "Install lines in pinned skills are pinned and match their source.",
+   "command": [
+    "python3",
+    "scripts/skill_install_check.py",
+    "--fixtures",
+    "fixtures/skill-install"
+   ],
+   "known_bad": [
+    "mismatched-source/SKILL.md",
+    "mismatched-source/responses.json",
+    "mismatched-source/sources.json",
+    "mismatched-source/want.json",
+    "unpinned/SKILL.md",
+    "unpinned/responses.json",
+    "unpinned/sources.json",
+    "unpinned/want.json"
+   ],
+   "files": {
+    "go-pinned/SKILL.md": "74570d31ccaf732f76eb378a29012ff8eead5595bb2cae1d678cba6452869aa2",
+    "go-pinned/responses.json": "0056bd9bd7ebfaa91d3bae04baa6d898b4e4587ccbe64550fabe95a1f4aefdb1",
+    "go-pinned/sources.json": "8c0461e2bab292c195b8b702b0c2c6552dfc2ffaf914a7f5ac9726cd5d6a72b2",
+    "go-pinned/want.json": "e49fc3d79534043900fbd121d4890a6b8a5b6fd77b287f459ffa9d5fe8a7043d",
+    "graphql-cop/SKILL.md": "f64c46266a7dd2d4d52df49bb3013027fd7891cd40aa849f651deeeed83c49cb",
+    "graphql-cop/responses.json": "bf7b0046fa0cbbf82d76970e22269bbcecbd369bbcad1000d6a1f8280d1da150",
+    "graphql-cop/sources.json": "58470ca5304a23baf994bd363909cc8a7095f3823f231b03b6434f613344a95b",
+    "graphql-cop/want.json": "802577fd37c62340d1c9007f48d2f36d5cd6e92c252b950219f801fc1b1f965e",
+    "mismatched-source/SKILL.md": "ca877dbeb7a679817e44a4a5a074cd3ada8b7feaf1c51718ba7e808eb620bd71",
+    "mismatched-source/responses.json": "039377e01936c1f9a9a16dca9dbc14bff3801f37643ee8674aeaa73a78c18eb3",
+    "mismatched-source/sources.json": "60d4e52c911c537996fc356921d5e9731f0d1a2ecb172fb5a30a393b4e102302",
+    "mismatched-source/want.json": "2610660bfa8a19ff14edf966f494bd83e6832b3a68187b56eb85cd4224db39e7",
+    "own-line-host-pin/SKILL.md": "a7d67bfcd21d17a54fe25322674aeab92a8a0124f4a55ac79f6d2326548f06df",
+    "own-line-host-pin/responses.json": "ffcb0ec167de26058ce68b4974d2355352692361c8ddf1cefc82461c3fcbe96a",
+    "own-line-host-pin/sources.json": "c1d9c33c6cc94f127b42c7b8247f7aff43e5dfa080be9fa1bddc65259e0ae76a",
+    "own-line-host-pin/want.json": "8cc7b4e1f191863f5937a2178b101c3a743afd73c09c53a5f1606e53b675cec1",
+    "pinned-matched/SKILL.md": "e49580f646e2bec3c5ec7122787c0659295421f8e7dae671178134d7945c8faa",
+    "pinned-matched/responses.json": "a6d9209f208ff8d145b25973c4f581ee7a84a6846aa1c727a4422ecec0bd3f94",
+    "pinned-matched/sources.json": "3f3a91a274bd41f184c4d44203d9d239da353b06de0d48ca0fb74c78ad51c6bb",
+    "pinned-matched/want.json": "e49fc3d79534043900fbd121d4890a6b8a5b6fd77b287f459ffa9d5fe8a7043d",
+    "unpinned/SKILL.md": "ba09a7a48a5fe92e14bb1dabda8ad95d120973e1a8643ea0a4447100199d3d4e",
+    "unpinned/responses.json": "901608554d809c3d92c3e7a15a75530090fd6ca56137a495144c9256ef2aa47a",
+    "unpinned/sources.json": "e0b291b22a1ec24babd48e9301d2d8f87ad5dcee6b34081846f1224b79feef36",
+    "unpinned/want.json": "871ab41c1e6ff63c263ae46c177502746e536c1d59985c732f98fc2f6e977bda",
+    "upstream-host-pin/SKILL.md": "a7d67bfcd21d17a54fe25322674aeab92a8a0124f4a55ac79f6d2326548f06df",
+    "upstream-host-pin/case.json": "189f7f7fa4e2e6970688007dbcfadbbb9c0629f2df0da35f4bf6d8a0dd88fcb1",
+    "upstream-host-pin/responses.json": "3481b1b9ee3c8138ea0d760cc203f6419a01ad7f0d3bece82bb2865a8711fb33",
+    "upstream-host-pin/sources.json": "c1d9c33c6cc94f127b42c7b8247f7aff43e5dfa080be9fa1bddc65259e0ae76a",
+    "upstream-host-pin/want.json": "7172621d09235ddfa5d1d4498736635ba2ac2ae2c4fa4d0a167cf199510c2c77",
+    "upstream-no-host-pin/SKILL.md": "a7d67bfcd21d17a54fe25322674aeab92a8a0124f4a55ac79f6d2326548f06df",
+    "upstream-no-host-pin/case.json": "189f7f7fa4e2e6970688007dbcfadbbb9c0629f2df0da35f4bf6d8a0dd88fcb1",
+    "upstream-no-host-pin/responses.json": "29db525fb278560f8f45b615678451d8def383b53dacd7629e3eeb5561986a44",
+    "upstream-no-host-pin/sources.json": "4459f35559edd0db157c9a3bc9c830f8a13567b6df3d0020004d1dad0f3a229c",
+    "upstream-no-host-pin/want.json": "7bf889d2271a83f42484793010307db12c3f304f2707375b09d4207179c74cf5",
+    "upstream-placeholder/SKILL.md": "59e1b2b12022834bc3f826d452c21b4611b6740daf402216c30be45a865a6e68",
+    "upstream-placeholder/case.json": "189f7f7fa4e2e6970688007dbcfadbbb9c0629f2df0da35f4bf6d8a0dd88fcb1",
+    "upstream-placeholder/responses.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "upstream-placeholder/sources.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "upstream-placeholder/want.json": "7172621d09235ddfa5d1d4498736635ba2ac2ae2c4fa4d0a167cf199510c2c77",
+    "upstream-unvetted-name/SKILL.md": "4200501eb836735a4f52d637486b771fa09097798ab4b2ba4556125fe03e6642",
+    "upstream-unvetted-name/case.json": "189f7f7fa4e2e6970688007dbcfadbbb9c0629f2df0da35f4bf6d8a0dd88fcb1",
+    "upstream-unvetted-name/responses.json": "de95ad43c14cf47033af7187db0590fe06f2442bd2e998ea9e1e20f60e85ecf3",
+    "upstream-unvetted-name/sources.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "upstream-unvetted-name/want.json": "d64497f03e160f78b3b55aeab609356411618f9a6a28378f341668c390a9f21c"
+   }
+  },
+  "source-match": {
+   "about": "A verified source label is worked out again, not believed.",
+   "command": [
+    "python3",
+    "scripts/source_match.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "fixtures.json": "46f5f40fa28a15ea4dad203bd144184989d9b3090cae4020d79e672252ab7144"
+   }
+  },
+  "twigpine-mirror": {
+   "about": "The signed mirror holds the same commits as GitHub.",
+   "command": [
+    "python3",
+    "scripts/twigpine_mirror.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "lag-547-2026-11-30.json": "3d48b7e3fabd930e6cae9667e65cc61bb2c3c37b5e36e905f8b70836f02f8b16",
+    "live-cert.json": "245e8b0baccf15746fdcdcd34af2a02c1f55e140af3903c12a5ea356db187048",
+    "mirrors.json": "d2960a69bab502370ddaef47a6acbb7a0526d8d0deecff0c134d248319a0708f"
+   }
+  },
+  "verify-claims": {
+   "about": "A claim re-run from its bundle gives the same verdict.",
+   "command": [
+    "python3",
+    "scripts/verify_claims.py",
+    "--fixtures",
+    "fixtures/verify-claims"
+   ],
+   "known_bad": [],
+   "files": {
+    "different/bundle.json": "9e674d058538abea9b6e538c6f2368f27461d98ace17ad15e9189d5c3b4fa6fc",
+    "different/root/tools/demo/self_test.py": "6fc8e65532b95cc0378298a74bd0e1918f3e9a19ce96489a1512c65db3b19c3b",
+    "disagree/bundle.json": "92cbe2f3a7050b6c89e83ff7d27202a440969510092e4c4a114bd4723d9dd0b2",
+    "disagree/root/tools/flaky/self_test.py": "14d6615e8458d1d53971c0f4c7881c5657eb886b581a7e85ff6071c6457ed545",
+    "reproduced/bundle.json": "a276468788ca8d13012627a306e01254a501829a0df1454126d0843e343eef6b",
+    "reproduced/root/tools/demo/self_test.py": "6fc8e65532b95cc0378298a74bd0e1918f3e9a19ce96489a1512c65db3b19c3b",
+    "unable/bundle.json": "d56fa71fabbbeb407b8c6eeb2be2ce0e68f04652251a2f33a5414dc6e482cac2",
+    "unable/root/tools/demo/self_test.py": "6fc8e65532b95cc0378298a74bd0e1918f3e9a19ce96489a1512c65db3b19c3b"
+   }
+  },
+  "verify-sources": {
+   "about": "A research receipt's sources still say what was read.",
+   "command": [
+    "python3",
+    "scripts/verify_sources.py",
+    "--fixtures",
+    "fixtures/verify-sources"
+   ],
+   "known_bad": [],
+   "files": {
+    "cases.json": "739e134c1d78ab8ec3f23d2f09c43cfa6d6333bf071a88832a87aa93cf4a8390",
+    "expected.json": "714ff8bd67cf779d5f82620679134115916384c666433edcfe7d7f4882be812f",
+    "pages.json": "bed1d3f2c9516ca0c06671e3ecdfd804c6365804e45152c81f1d373d4edc4597",
+    "receipt.json": "a4b5536cda2fb11e80ad7d0f8f8ada24de4fef0ac7de60e943c7378fbac6b9ed"
+   }
+  },
+  "workflow-replay": {
+   "about": "A workflow replays to the same result from public files.",
+   "command": [
+    "python3",
+    "scripts/workflow_replay.py",
+    "--fixtures",
+    "fixtures/workflow-replay"
+   ],
+   "known_bad": [],
+   "files": {
+    "input-unread.json": "f0d46cb85c7bded4a4dab5e2f03feed30fc35adf1df5bfca9f2e9a138ba34e96",
+    "learned-handed-back-reproduced.json": "955191d58b7fa2b5da9340118f93cf0b587e2c1a833b361372dd3762a058708f",
+    "learned-other-digest.json": "68ec5415d7de0900e7472846e0220598beabb88ce93d11b9ccc52619308522e7",
+    "learned-outcome-claimed.json": "48cf863faef728f5b9c781b1e15fdfd7817f1d3daf8cf446799cf2f361d7012c",
+    "learned-output-edited.json": "2f623cfc93d9d8606d81152f9ff1d1f4753e33f5aaf55917dbbadea4208e05a8",
+    "learned-reproduced.json": "afc00d7d7d1c34f15aa525bc29c3adce50bf5cd10462314cc52a5add4340abf4",
+    "reproduced.json": "51b178cfad24134d821973f3cb0c099a7e191e7798b7f1c9598944204973f621",
+    "runner-verdict-changed.json": "e7a5d15ece9b7292327dbf06aa8be817a3de988f3c361173c21eabbaf54d6596"
+   }
+  },
+  "workflow-suites": {
+   "about": "A change to a workflow cannot drop a suite.",
+   "command": [
+    "python3",
+    "scripts/workflow_suites.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "add-a-job/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "add-a-job/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "add-a-job/head/ci.yml": "9bbdc81221435a0b51c1537614195d2d23148b60a6612e0f378bc249fc2e1d39",
+    "add-a-job/want.txt": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2",
+    "drop-a-job/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "drop-a-job/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "drop-a-job/head/ci.yml": "c25fe45b644b49b2e1d9b6e4c16bb89c8d62df477a547ba1347730e60c938924",
+    "drop-a-job/want.txt": "2056a28ea38a000f3a3328cb7fabe330638d3258affe1a869e3f92986222d997",
+    "drop-a-step/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "drop-a-step/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "drop-a-step/head/ci.yml": "eee86e64bc8c4760f179e9f67148a31bdf26af9351c3ec4007621b4bf1736d35",
+    "drop-a-step/want.txt": "2056a28ea38a000f3a3328cb7fabe330638d3258affe1a869e3f92986222d997",
+    "narrow-a-filter/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "narrow-a-filter/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "narrow-a-filter/head/ci.yml": "7e3de096eb9dd9313dca08d2aa715de89516c12ad16db6a09c90155781c49754",
+    "narrow-a-filter/want.txt": "2056a28ea38a000f3a3328cb7fabe330638d3258affe1a869e3f92986222d997",
+    "not-selected/base/ci.yml": "33b7d789150681f7ec737102974d401e1a3d886bd885368ffeb7d237500a1978",
+    "not-selected/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "not-selected/head/ci.yml": "1560192927740ab9cd1f92ea0e688d0b7385c212876a38846f1a68f6217677a8",
+    "not-selected/want.txt": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2",
+    "remove-the-file/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "remove-the-file/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "remove-the-file/head/other.yml": "de6eb0a24ad23559ac875830762ba9754d82a682b1f454e11dfbfea6cd8e1c6d",
+    "remove-the-file/want.txt": "2056a28ea38a000f3a3328cb7fabe330638d3258affe1a869e3f92986222d997",
+    "skip-a-step/base/ci.yml": "8b737b2e2c5be56b0ccea7345b0e61d5f07674326bb48ef7d06136105acdf4d9",
+    "skip-a-step/changed.txt": "81f4c76803a7edd9843bff55f8bc1d16fb4f0025078f81ed51b30e1b51de3675",
+    "skip-a-step/head/ci.yml": "42ac4f2029037b511f3c54c3b0e8e90b7b60c4b6eac73aada1cb9aec4306aabe",
+    "skip-a-step/want.txt": "2056a28ea38a000f3a3328cb7fabe330638d3258affe1a869e3f92986222d997"
+   }
+  },
+  "x402-encoded-paths": {
+   "about": "An unpaid request with an encoded path is never served.",
+   "command": [
+    "python3",
+    "scripts/x402_encoded_paths.py",
+    "--self-test"
+   ],
+   "known_bad": [],
+   "files": {
+    "openapi-trimmed.json": "ca7ac6e4c7e63a3bd3ea088b0a2b5e39fba061ff5bf626b8357d99b966c4e304"
+   }
+  }
+ }
+}
