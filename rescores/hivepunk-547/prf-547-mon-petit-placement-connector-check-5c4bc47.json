@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-mon-petit-placement-connector-check-5c4bc47",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "5c4bc47ff062a0b452c58f602251747db228b4ef",
+  "peer": "864",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-25T00:54:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51697486840",
+  "set_sha256": "5fe0ff7469992dc0c9f3bdc27c72141cb3f7ad49de96d48edb39c00158ac14fe",
+  "sealed_at": "2026-12-24T23:58:09Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5fe0ff7469992dc0c9f3bdc27c72141cb3f7ad49de96d48edb39c00158ac14fe",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 5c4bc47ff062: tools/mon-petit-placement-connector-check/self_test.py (sha256 5fe0ff746999) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-25T00:54:37.868Z",
+  "commit": "5c4bc47ff062a0b452c58f602251747db228b4ef",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "5c4bc47ff062a0b452c58f602251747db228b4ef",
+      "sandbox": "github-actions:51697486840:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-25T00:54:38.363Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "5c4bc47ff062a0b452c58f602251747db228b4ef",
+      "sandbox": "github-actions:51697486840:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-25T00:54:38.386Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
