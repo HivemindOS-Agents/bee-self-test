@@ -1,7 +1,7 @@
 {
   "v": 1,
   "kind": "hiveos-second-read-board",
-  "at": "2026-12-24T15:06:25Z",
+  "at": "2026-12-25T15:10:05Z",
   "kit": "outside/cross-rerun-template.yml",
   "how": "Copy the kit to .github/workflows/hiveos-cross-rerun.yml in a public repository you own, run the row's command there, then open a bee-scouts issue 'HiveOS Evidence Lab re-run: <target>' with the run's address.",
   "order": "fewest different-operator reads first, then the longest wait; Hive's tools and outside entries under the same rules",
@@ -3761,6 +3761,14 @@
       "reads": 0,
       "waiting_since": "2026-12-24T12:25:37Z",
       "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-1071/prf-1071-consonant-count-rows-4c995bd"
+    },
+    {
+      "target": "hivepunk-547/prf-547-mon-petit-placement-connector-check-5c4bc47",
+      "kind": "hive",
+      "commit": "5c4bc47ff062a0b452c58f602251747db228b4ef",
+      "reads": 0,
+      "waiting_since": "2026-12-25T00:54:59Z",
+      "command": "gh workflow run hiveos-cross-rerun.yml -f target=hivepunk-547/prf-547-mon-petit-placement-connector-check-5c4bc47"
     }
   ]
 }
