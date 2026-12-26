@@ -8,8 +8,8 @@
   "scorerCommit": "b5ece85618f1611d56a920d8140957c09d895406",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-15T11:44:17Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49532218722",
+  "at": "2026-12-26T03:44:19Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51892113601",
   "set_sha256": "241c0c5f36aa91d713bc382b2881e2fab1a21a54b0846a0d85d023412c7830a7",
   "sealed_at": "2026-12-14T00:15:00Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at b5ece85618f1: tools/artifact-link-lint/self_test.py (sha256 241c0c5f36aa) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T11:44:09.312Z",
+  "condition_at": "2026-12-26T03:44:08.530Z",
   "commit": "b5ece85618f1611d56a920d8140957c09d895406",
   "runs": [
     {
       "n": 1,
       "commit": "b5ece85618f1611d56a920d8140957c09d895406",
-      "sandbox": "github-actions:49532218722:1:test",
+      "sandbox": "github-actions:51892113601:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T11:44:09.813Z",
+      "started_at": "2026-12-26T03:44:08.824Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "failed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "b5ece85618f1611d56a920d8140957c09d895406",
-      "sandbox": "github-actions:49532218722:1:test",
+      "sandbox": "github-actions:51892113601:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T11:44:10.065Z",
+      "started_at": "2026-12-26T03:44:09.036Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "failed, no count line"
