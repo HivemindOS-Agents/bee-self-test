@@ -1,8 +1,13 @@
 {
-  "at": "2026-12-25T12:16:38Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51783548951",
-  "files": 102,
+  "at": "2026-12-26T11:43:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51942709259",
+  "files": 103,
   "bad": [
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-667--hf-mcp-readiness-checker",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
     {
       "repo": "hivepunk-667",
       "skill": "hivepunk-547--dataset-card-licence",
