@@ -1,0 +1,46 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "regex-grep-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "9d58f65276f2adbfcc1d96daec2894646bc46f3c",
+  "tree": "4d7001fbc364ec25cbd27ac11a37c023b5db4523",
+  "check_sha256": "8b457f99e1b3c233c002d99ed51daaadf80746892a3c657e0420e7f73281a3f0",
+  "at": "2026-12-26T00:22:47Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51870228747",
+  "tail": "FAIL t_found: AssertionError(['def check_'])\nFAIL t_none_and_exits: AssertionError()\nFAIL t_ext_max_count: AssertionError(['check', 'check'])\nFAIL t_json_shape: AssertionError({'pattern': 'TODO|FIXME', 'match_count': 1, 'count': 1, 'total': 1, 'found': True, 'ok': True, 'file_count': 1, 'files': ['/tmp/rg-tmp-v_rkqs8b/b.md'], 'paths': ['/tm\nPASS readme_and_no_network\nself_test: 5 check(s), 4 failed",
+  "gates": {
+    "v": 1,
+    "commit": "9d58f65276f2adbfcc1d96daec2894646bc46f3c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51870228747",
+    "tested_sha": "9d58f65276f2adbfcc1d96daec2894646bc46f3c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "8b457f99e1b3c233c002d99ed51daaadf80746892a3c657e0420e7f73281a3f0",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
