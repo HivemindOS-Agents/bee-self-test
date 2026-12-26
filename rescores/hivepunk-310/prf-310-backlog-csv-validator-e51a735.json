@@ -8,8 +8,8 @@
   "scorerCommit": "e51a73555f28b4c0ca276aa6de39473bb8bb49a7",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-16T00:54:22Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49687777498",
+  "at": "2026-12-26T06:30:11Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51909403352",
   "set_sha256": "57f6c396d44ee7df9409f9518a44387c0aaf2c40e10faf2fd6bb972fe815116a",
   "sealed_at": "2026-12-08T15:15:10Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at e51a73555f28: tools/backlog-csv-validator/self_test.py (sha256 57f6c396d44e) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-16T00:54:14.340Z",
+  "condition_at": "2026-12-26T06:29:56.539Z",
   "commit": "e51a73555f28b4c0ca276aa6de39473bb8bb49a7",
   "runs": [
     {
       "n": 1,
       "commit": "e51a73555f28b4c0ca276aa6de39473bb8bb49a7",
-      "sandbox": "github-actions:49687777498:1:test",
+      "sandbox": "github-actions:51909403352:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-16T00:54:14.644Z",
+      "started_at": "2026-12-26T06:29:57.198Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "e51a73555f28b4c0ca276aa6de39473bb8bb49a7",
-      "sandbox": "github-actions:49687777498:1:test",
+      "sandbox": "github-actions:51909403352:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-16T00:54:14.960Z",
+      "started_at": "2026-12-26T06:29:57.608Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
