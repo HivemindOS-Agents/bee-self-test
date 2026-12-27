@@ -8,8 +8,8 @@
   "scorerCommit": "a6ded5e8143c29908f3af1588ad95a3d94061a6b",
   "peer": "547",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-20T04:46:15Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50582409883",
+  "at": "2026-12-27T05:18:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52061760077",
   "set_sha256": "26705bf250446cc1ffd16d5babef9a811aa23550fdcdf79e23fd78efeb36fc77",
   "sealed_at": "2026-12-17T01:16:18Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at a6ded5e8143c: tools/herdr5799-publish-bundle/self_test.py (sha256 26705bf25044) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-20T04:46:02.382Z",
+  "condition_at": "2026-12-27T05:17:51.659Z",
   "commit": "a6ded5e8143c29908f3af1588ad95a3d94061a6b",
   "runs": [
     {
       "n": 1,
       "commit": "a6ded5e8143c29908f3af1588ad95a3d94061a6b",
-      "sandbox": "github-actions:50582409883:1:test",
+      "sandbox": "github-actions:52061760077:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T04:46:02.649Z",
+      "started_at": "2026-12-27T05:17:52.235Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "a6ded5e8143c29908f3af1588ad95a3d94061a6b",
-      "sandbox": "github-actions:50582409883:1:test",
+      "sandbox": "github-actions:52061760077:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T04:46:02.705Z",
+      "started_at": "2026-12-27T05:17:52.284Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
