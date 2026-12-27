@@ -1,8 +1,18 @@
 {
-  "at": "2026-12-26T11:43:20Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51942709259",
-  "files": 103,
+  "at": "2026-12-27T11:50:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52104054695",
+  "files": 105,
   "bad": [
+    {
+      "repo": "hivepunk-310",
+      "skill": "hivepunk-547--markdown-link-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-547--list-marker-space-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
     {
       "repo": "hivepunk-411",
       "skill": "hivepunk-667--hf-mcp-readiness-checker",
