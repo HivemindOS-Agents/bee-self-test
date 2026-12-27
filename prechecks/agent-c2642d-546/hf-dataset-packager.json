@@ -3,15 +3,15 @@
   "tool": "hf-dataset-packager",
   "result": "success",
   "file": "self_test.py",
-  "sha": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
-  "tree": "16a22b58ee14e5a6c7da34ca4e93a11cfcf67d92",
-  "check_sha256": "4241affb7d5c1b23f2c7353f85d63c565261e6dadff6f57a4654fc4814c702a0",
-  "at": "2026-12-27T14:34:05Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52123489869",
+  "sha": "044dbc708370cfcc79ca3baabe8c99711c332334",
+  "tree": "08510737106abef46074ede2fc24a6e55fed67e4",
+  "check_sha256": "2c25b37793b3fce938ea27640266a2a75284bb88740ee87f608a8d72a9c1dae8",
+  "at": "2026-12-27T18:55:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52155708541",
   "tail": "self-test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
+    "commit": "044dbc708370cfcc79ca3baabe8c99711c332334",
     "refused": false,
     "d1": [
       {
@@ -28,6 +28,11 @@
         "path": "tools/hf-dataset-packager/out/README.md",
         "namedIn": "tools/hf-dataset-packager/README.md",
         "refuses": false
+      },
+      {
+        "path": "tools/hf-dataset-packager/out/manifest.json",
+        "namedIn": "tools/hf-dataset-packager/README.md",
+        "refuses": false
       }
     ],
     "d5": [],
@@ -40,11 +45,11 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52123489869",
-    "tested_sha": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52155708541",
+    "tested_sha": "044dbc708370cfcc79ca3baabe8c99711c332334",
     "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": "4241affb7d5c1b23f2c7353f85d63c565261e6dadff6f57a4654fc4814c702a0",
+    "check_sha256": "2c25b37793b3fce938ea27640266a2a75284bb88740ee87f608a8d72a9c1dae8",
     "check_edited": null,
     "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
