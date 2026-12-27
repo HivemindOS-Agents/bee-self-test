@@ -8,8 +8,8 @@
   "scorerCommit": "6d300e638775ef8b533b4dbdf990456be4bac070",
   "peer": "632",
   "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
-  "at": "2026-12-20T04:37:58Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50581705981",
+  "at": "2026-12-27T05:00:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52059994496",
   "set_sha256": "98f5bef3880f093e9b2aa643c3a60914c129edd8345f9de1778754675fb9b1f7",
   "sealed_at": "2026-12-19T11:51:31Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 6d300e638775: tools/markdown-crlf-check/self_test.py (sha256 98f5bef3880f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-20T04:37:46.341Z",
+  "condition_at": "2026-12-27T05:00:43.767Z",
   "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
   "runs": [
     {
       "n": 1,
       "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
-      "sandbox": "github-actions:50581705981:1:test",
+      "sandbox": "github-actions:52059994496:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T04:37:46.623Z",
+      "started_at": "2026-12-27T05:00:44.084Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "6d300e638775ef8b533b4dbdf990456be4bac070",
-      "sandbox": "github-actions:50581705981:1:test",
+      "sandbox": "github-actions:52059994496:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T04:37:46.655Z",
+      "started_at": "2026-12-27T05:00:44.119Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
