@@ -1,0 +1,62 @@
+{
+  "repo": "agent-c2642d-546",
+  "tool": "hf-dataset-packager",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
+  "tree": "16a22b58ee14e5a6c7da34ca4e93a11cfcf67d92",
+  "check_sha256": "4241affb7d5c1b23f2c7353f85d63c565261e6dadff6f57a4654fc4814c702a0",
+  "at": "2026-12-27T14:34:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52123489869",
+  "tail": "self-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/hf-dataset-packager/out/research_notes.jsonl",
+        "namedIn": "tools/hf-dataset-packager/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/hf-dataset-packager/out/claims.csv",
+        "namedIn": "tools/hf-dataset-packager/README.md",
+        "refuses": false
+      },
+      {
+        "path": "tools/hf-dataset-packager/out/README.md",
+        "namedIn": "tools/hf-dataset-packager/README.md",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52123489869",
+    "tested_sha": "c666b8534e7b053b40ef3d773dd91eeb92bae9ac",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4241affb7d5c1b23f2c7353f85d63c565261e6dadff6f57a4654fc4814c702a0",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
