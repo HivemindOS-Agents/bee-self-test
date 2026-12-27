@@ -8,8 +8,8 @@
   "scorerCommit": "37fe033730921a19d90eba4d0d4f1d52c55b229d",
   "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-20T06:30:27Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50591354348",
+  "at": "2026-12-27T09:09:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52085933366",
   "set_sha256": "898dc37be55444a53786632eeef03c56174c6f9f0ac8097b4a2967169b74ee2e",
   "sealed_at": "2026-12-08T21:33:28Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 37fe03373092: tools/offline-phrase-search/self_test.py (sha256 898dc37be554) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-20T06:29:57.661Z",
+  "condition_at": "2026-12-27T09:09:15.155Z",
   "commit": "37fe033730921a19d90eba4d0d4f1d52c55b229d",
   "runs": [
     {
       "n": 1,
       "commit": "37fe033730921a19d90eba4d0d4f1d52c55b229d",
-      "sandbox": "github-actions:50591354348:1:test",
+      "sandbox": "github-actions:52085933366:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T06:29:58.284Z",
+      "started_at": "2026-12-27T09:09:15.755Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "37fe033730921a19d90eba4d0d4f1d52c55b229d",
-      "sandbox": "github-actions:50591354348:1:test",
+      "sandbox": "github-actions:52085933366:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-20T06:29:58.445Z",
+      "started_at": "2026-12-27T09:09:15.913Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
