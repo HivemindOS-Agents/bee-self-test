@@ -1,17 +1,27 @@
 {
-  "at": "2026-12-27T13:56:07Z",
-  "open": 80,
+  "at": "2026-12-28T17:12:48Z",
+  "open": 82,
   "problems": [
     {
       "check": "untriaged",
-      "issue": 262,
+      "issue": 265,
+      "why": "open 15 days with no triage label"
+    },
+    {
+      "check": "untriaged",
+      "issue": 264,
       "why": "open 15 days with no triage label"
     },
     {
       "check": "cap",
       "issue": null,
       "why": "None opened 2 on 2026-12-27 (#304, #302; at most 1)"
+    },
+    {
+      "check": "cap",
+      "issue": null,
+      "why": "None opened 3 on 2026-12-28 (#307, #306, #305; at most 1)"
     }
   ],
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52118873966"
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52344875266"
 }
