@@ -3,15 +3,15 @@
   "tool": "line-count-check",
   "result": "success",
   "file": "self_test.py",
-  "sha": "aa37017dd896f79d1ab939f0e4504b01895adc5b",
-  "tree": "28cfba5736da021c2e86e3e487bb4dbc9055b40a",
-  "check_sha256": "fd64a4843351a81531fc1e67be1df181f0f3a5c4c538ccd986cff1a7aa752160",
-  "at": "2026-12-20T01:00:54Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50562398806",
-  "tail": "PASS partial result: {'ok': True, 'lines': 3}\nPASS single-partial exit: 0\nPASS single-partial result: {'ok': True, 'lines': 1}\nPASS empty exit: 0\nPASS empty result: {'ok': True, 'lines': 0}\nPASS missing exit: 2\nPASS missing result: {'ok': False, 'lines': 0}\nALL PASS",
+  "sha": "6ee322f3dc8902ccf6b962da3f3995d2a72f2031",
+  "tree": "70ef5c0471b4afe917573dd264b1cede1d597b77",
+  "check_sha256": "b14baad0894b2571e2d4627df02576247e2d85d30917eedbd34236e093696ba3",
+  "at": "2026-12-28T05:23:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52231079094",
+  "tail": "PASS no-trailing-newline named message: 'MISSING_TRAILING_NEWLINE'\nPASS trailing-newline exit: 0\nPASS trailing-newline result: {'ok': True, 'lines': 2}\nPASS trailing-newline not flagged: ''\nPASS helper missing_trailing_newline: True\nPASS helper has_trailing_newline: False\nPASS helper empty: False\nALL PASS",
   "gates": {
     "v": 1,
-    "commit": "aa37017dd896f79d1ab939f0e4504b01895adc5b",
+    "commit": "6ee322f3dc8902ccf6b962da3f3995d2a72f2031",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -24,25 +24,22 @@
   },
   "verified_by": {
     "kind": "runner",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50562398806",
-    "tested_sha": "aa37017dd896f79d1ab939f0e4504b01895adc5b",
-    "check_from": "same-change",
-    "base_sha": null,
-    "check_sha256": "fd64a4843351a81531fc1e67be1df181f0f3a5c4c538ccd986cff1a7aa752160",
-    "check_edited": null,
-    "base_check": "unavailable-new-tool",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52231079094",
+    "tested_sha": "6ee322f3dc8902ccf6b962da3f3995d2a72f2031",
+    "check_from": "base",
+    "base_sha": "aa37017dd896f79d1ab939f0e4504b01895adc5b",
+    "check_sha256": "b14baad0894b2571e2d4627df02576247e2d85d30917eedbd34236e093696ba3",
+    "check_edited": true,
+    "base_check": "passed",
     "new_check_on_base": "not-run",
-    "signal": "new-check",
+    "signal": null,
     "would_block": false,
     "reasons": [
-      "no earlier passing run to take a check from"
+      "a check file changed, and the base check passes on the new code"
     ],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "passed",
-  "verdict_at": "2026-12-20T01:16:54Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
