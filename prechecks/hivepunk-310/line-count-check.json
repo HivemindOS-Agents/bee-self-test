@@ -1,0 +1,46 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "line-count-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "262abea1eae3367806fac675807fa4f4789d550d",
+  "tree": "70ef5c0471b4afe917573dd264b1cede1d597b77",
+  "check_sha256": "b14baad0894b2571e2d4627df02576247e2d85d30917eedbd34236e093696ba3",
+  "at": "2026-12-28T05:22:28Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52230964238",
+  "tail": "PASS no-trailing-newline named message: 'MISSING_TRAILING_NEWLINE'\nPASS trailing-newline exit: 0\nPASS trailing-newline result: {'ok': True, 'lines': 2}\nPASS trailing-newline not flagged: ''\nPASS helper missing_trailing_newline: True\nPASS helper has_trailing_newline: False\nPASS helper empty: False\nALL PASS",
+  "gates": {
+    "v": 1,
+    "commit": "262abea1eae3367806fac675807fa4f4789d550d",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52230964238",
+    "tested_sha": "262abea1eae3367806fac675807fa4f4789d550d",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "b14baad0894b2571e2d4627df02576247e2d85d30917eedbd34236e093696ba3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
