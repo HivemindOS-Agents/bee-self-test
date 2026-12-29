@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-note-indexer",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "e8fd2d32e1e33f299e001d360aa7ef0d4fe7226f",
+  "tree": "ab6cfe459ac669cbf81fcdb0f2f0e01ef012e82f",
+  "check_sha256": "b1c4ee30302cb753e5187c4f3797afdec00e75da463c89635e78c17352b91ffb",
+  "at": "2026-12-29T06:00:15Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52460709729",
+  "tail": "error: /home/runner/work/bee-self-test/bee-self-test/work/tools/framework-note-indexer/missing-dir\nframework,status,source_urls,source_file\r\nMicrosoft Agent Framework,current,https://example.com/maf,a-note.md\r\nSemantic Kernel,maintenance,https://example.com/sk,b-note.md\r\n| framework | status | source_urls | source_file |\n| --- | --- | --- | --- |\n| AutoGen | archived / maintenance | https://github.com/microsoft/autogen; https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview | fixtures.md |\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "e8fd2d32e1e33f299e001d360aa7ef0d4fe7226f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52460709729",
+    "tested_sha": "e8fd2d32e1e33f299e001d360aa7ef0d4fe7226f",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "b1c4ee30302cb753e5187c4f3797afdec00e75da463c89635e78c17352b91ffb",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
