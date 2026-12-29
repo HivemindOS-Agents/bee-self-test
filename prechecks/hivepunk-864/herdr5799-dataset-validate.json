@@ -1,0 +1,46 @@
+{
+  "repo": "hivepunk-864",
+  "tool": "herdr5799-dataset-validate",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "8eca68decc623bab9e5a4f85bd36b3d975477885",
+  "tree": "db24387536de9665be7a8add978964d51d3ba91e",
+  "check_sha256": "6cc82e97fba4303bdab85ab4825db64437c29fb26b2c923be444daf2fa8e1ddd",
+  "at": "2026-12-29T17:14:48Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52572415751",
+  "tail": "PASS bad label\nPASS bad url\nPASS empty readme\nPASS missing dir\nPASS no csv\nPASS missing column\nNOTE fixtures only; real herdr-5799-dataset not checked\n--- 0 failure(s) ---",
+  "gates": {
+    "v": 1,
+    "commit": "8eca68decc623bab9e5a4f85bd36b3d975477885",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52572415751",
+    "tested_sha": "8eca68decc623bab9e5a4f85bd36b3d975477885",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "6cc82e97fba4303bdab85ab4825db64437c29fb26b2c923be444daf2fa8e1ddd",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
