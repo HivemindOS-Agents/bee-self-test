@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "agent-framework-comparison-dataset",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "b9019e03968a2dddf43ec2370f9691891aefc17c",
+  "tree": "907d461d0155b67a015abf16de4c9d4aa197a52b",
+  "check_sha256": "ac15e03dd0147183b92ae3a480546f1a1a102b02b4daf26c617d9ee4ba4f238f",
+  "at": "2026-12-29T00:42:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52418948884",
+  "tail": "| framework | maintenance_status | successor | primary_use | source_note |\n| --- | --- | --- | --- | --- |\n| AutoGen | archived / maintenance | Microsoft Agent Framework | Multi-agent conversation patterns (historical) | Research note: Pavan0704/agent-frameworks-comparison via scout 2026-12-28 - AutoGen pa\n| Microsoft Agent Framework | current successor |  | New Microsoft agent framework work | Research note: Arize result via scout 2026-12-28 - direct successor to AutoGen and Semantic Kernel |\n| Semantic Kernel | maintenance mode | Microsoft Agent Framework | Semantic Kernel / agent skills (existing work) | Research note: Arize result via scout 2026-12-28 - Semantic Kernel now in maintenanc\n| LangGraph | current |  | Graph-based agent orchestration | Research note: LangGraph overview note - RE-VERIFY source note before relying on this row (fourth-framework identity not confirmed in earli\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "b9019e03968a2dddf43ec2370f9691891aefc17c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52418948884",
+    "tested_sha": "b9019e03968a2dddf43ec2370f9691891aefc17c",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "ac15e03dd0147183b92ae3a480546f1a1a102b02b4daf26c617d9ee4ba4f238f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
