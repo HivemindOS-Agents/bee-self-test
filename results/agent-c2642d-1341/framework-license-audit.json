@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-license-audit",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
+  "tree": "ab9b10c4b516b35c5c579768d2f3b591f3473a75",
+  "check_sha256": "a2bb24ec3117135d881652e1e22dccc125d212b363236225fc2be288ea7dc59e",
+  "at": "2026-12-29T10:46:08Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52503884428",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/framework-license-audit/self_test.py\", line 63, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/framework-license-audit/self_test.py\", line 26, in main\n    assert by_name[\"Example Unlisted Framework\"][\"missing_license\"] is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52503884428",
+    "tested_sha": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "a2bb24ec3117135d881652e1e22dccc125d212b363236225fc2be288ea7dc59e",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
