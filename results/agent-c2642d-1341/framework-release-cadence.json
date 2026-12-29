@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-release-cadence",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "8792c9cc2db143e3bab2b481bd57ee64b187bc7c",
+  "tree": "075599b765f534e2b9f208853107a867e6428d58",
+  "check_sha256": "956b83c3e7b48ae2b8bc1eed9d8b8c39428ec82a0d746adb16711e0e5ba3a7e6",
+  "at": "2026-12-29T13:24:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52530066578",
+  "tail": "\nOverall gaps: count=3 min=30 max=152 mean=70.67 median=30.0\n\n## CrewAI: gaps=none\n## LangChain: gaps=152\n## LangGraph: gaps=30, 30\n\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "8792c9cc2db143e3bab2b481bd57ee64b187bc7c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52530066578",
+    "tested_sha": "8792c9cc2db143e3bab2b481bd57ee64b187bc7c",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "956b83c3e7b48ae2b8bc1eed9d8b8c39428ec82a0d746adb16711e0e5ba3a7e6",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
