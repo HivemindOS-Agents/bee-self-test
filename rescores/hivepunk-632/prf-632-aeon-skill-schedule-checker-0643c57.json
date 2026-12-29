@@ -8,8 +8,8 @@
   "scorerCommit": "0643c576dfef859b4a9416789dea66423beb444e",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-15T08:31:51Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49498212467",
+  "at": "2026-12-29T00:30:50Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52417383329",
   "set_sha256": "4fae854e00313adcfb952e2a3a410f8abb0c872052c85481b06672a81904701e",
   "sealed_at": "2026-12-04T10:07:31Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at 0643c576dfef: tools/aeon-skill-schedule-checker/self_test.py (sha256 4fae854e0031) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-15T08:31:43.683Z",
+  "condition_at": "2026-12-29T00:30:35.351Z",
   "commit": "0643c576dfef859b4a9416789dea66423beb444e",
   "runs": [
     {
       "n": 1,
       "commit": "0643c576dfef859b4a9416789dea66423beb444e",
-      "sandbox": "github-actions:49498212467:1:test",
+      "sandbox": "github-actions:52417383329:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T08:31:43.976Z",
+      "started_at": "2026-12-29T00:30:36.020Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "0643c576dfef859b4a9416789dea66423beb444e",
-      "sandbox": "github-actions:49498212467:1:test",
+      "sandbox": "github-actions:52417383329:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-15T08:31:44.021Z",
+      "started_at": "2026-12-29T00:30:36.069Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
