@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-documentation-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "fd5667473c61f999ae6897df3e566dd942478f65",
+  "tree": "d17264471dee8abfc29a0c30b8c7dbea18c9575b",
+  "check_sha256": "4fb960dc1532c71e124dd86b5516eb0d6deabeb7122f0e2dd3ba80d38387ee88",
+  "at": "2026-12-29T16:28:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52563913855",
+  "tail": "|---|---|---|---|---|\n| LangChain | true | https://python.langchain.com/docs | false | none |\n| Django | true | https://docs.djangoproject.com | false | none |\n| Flask | false | - | true | has_docs is false; docs_url is missing |\n| OldLib | true | - | true | docs_url is missing |\n| FastAPI | true | https://fastapi.tiangolo.com | false | none |\n| QuirkLib | false | https://example.com/quirk-docs | true | has_docs is false; inconsistent: docs_url present but has_docs is false |\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "fd5667473c61f999ae6897df3e566dd942478f65",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52563913855",
+    "tested_sha": "fd5667473c61f999ae6897df3e566dd942478f65",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4fb960dc1532c71e124dd86b5516eb0d6deabeb7122f0e2dd3ba80d38387ee88",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
