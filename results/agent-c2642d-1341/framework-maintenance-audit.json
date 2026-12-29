@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-maintenance-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "17df38ded6e0342969ab051734388e701935e8f5",
+  "tree": "b6f1095868ac9f31703fc6799f56c934a43f922c",
+  "check_sha256": "070cfd32749f814bc3f579afb91c8282e8e0a4c9291f14448905c5e29ca4da00",
+  "at": "2026-12-29T12:21:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52519383193",
+  "tail": "Stale current frameworks: LangGraph\n| framework | status | last_release_date | age_days | stale | source_url |\n| --- | --- | --- | --- | --- | --- |\n| Fresh | current | 2025-11-30 | 32 | False | https://example.com |\n\nSummary: total=1, current=1, stale_current=0, maintenance=0, archived=0, deprecated=0\nStale current frameworks: none\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "17df38ded6e0342969ab051734388e701935e8f5",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52519383193",
+    "tested_sha": "17df38ded6e0342969ab051734388e701935e8f5",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "070cfd32749f814bc3f579afb91c8282e8e0a4c9291f14448905c5e29ca4da00",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
