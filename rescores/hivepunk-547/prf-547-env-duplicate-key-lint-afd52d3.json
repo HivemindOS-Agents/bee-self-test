@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-env-duplicate-key-lint-afd52d3",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "afd52d3cc6a24399eb92373c88cf1f6dc72f6217",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-29T22:33:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52628363814",
+  "set_sha256": "8c9cc8d83bfd4b9f5057ba05d39e3cf429c04ded32fc9ad548ac0ff8a65d57c4",
+  "sealed_at": "2026-12-29T17:46:24Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "8c9cc8d83bfd4b9f5057ba05d39e3cf429c04ded32fc9ad548ac0ff8a65d57c4",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at afd52d3cc6a2: tools/env-duplicate-key-lint/self_test.py (sha256 8c9cc8d83bfd) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-29T22:33:32.494Z",
+  "commit": "afd52d3cc6a24399eb92373c88cf1f6dc72f6217",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "afd52d3cc6a24399eb92373c88cf1f6dc72f6217",
+      "sandbox": "github-actions:52628363814:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-29T22:33:32.807Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "afd52d3cc6a24399eb92373c88cf1f6dc72f6217",
+      "sandbox": "github-actions:52628363814:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-29T22:33:32.844Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
