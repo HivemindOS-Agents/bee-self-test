@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-status-diff",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "0556ea56768c325660f28367c148771b5ace36f6",
+  "tree": "0b1df13016f5255bf3e8ee05fa3eb2542b2c4835",
+  "check_sha256": "6e0ac533605962e4b5f8c3330766630661bc5788cc8da45c3681e7f5679612ec",
+  "at": "2026-12-29T07:03:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52469425777",
+  "tail": "Summary: added=1, removed=1, changed=1, unchanged=1\n| framework | before | after | change |\n| --- | --- | --- | --- |\n| AutoGen | maintenance | archived | changed |\n| Microsoft Agent Framework |  | current | added |\n| Semantic Kernel | maintenance |  | removed |\n\nSummary: added=1, removed=1, changed=1, unchanged=1",
+  "gates": {
+    "v": 1,
+    "commit": "0556ea56768c325660f28367c148771b5ace36f6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52469425777",
+    "tested_sha": "0556ea56768c325660f28367c148771b5ace36f6",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "6e0ac533605962e4b5f8c3330766630661bc5788cc8da45c3681e7f5679612ec",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
