@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-language-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "51864ce6d3584dbfbb0974f403a9df17f94bfb7e",
+  "tree": "f7c5eb15561c8fe884987ff6a282eea202439dec",
+  "check_sha256": "cea22649b0bb6960965441604147b713cce7102759a45185e742bdcfc84cf69c",
+  "at": "2026-12-29T14:28:01Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52541306366",
+  "tail": "| NestJS | TypeScript | javascript-typescript | false | https://nestjs.com/ |\n| Spring | Java | jvm | false | https://spring.io/ |\n| Laravel | PHP | php | false | https://laravel.com/ |\n| Rails | Ruby | ruby | false | https://rubyonrails.org/ |\n| Flutter | Dart | dart | false | https://flutter.dev/ |\n| Gin | Go | go | false | https://gin-gonic.com/ |\n| Example Unlisted | (missing) | missing | true | https://example.com/unlisted-framework |\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "51864ce6d3584dbfbb0974f403a9df17f94bfb7e",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52541306366",
+    "tested_sha": "51864ce6d3584dbfbb0974f403a9df17f94bfb7e",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "cea22649b0bb6960965441604147b713cce7102759a45185e742bdcfc84cf69c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
