@@ -1,17 +1,17 @@
 {
   "repo": "agent-c2642d-1341",
   "tool": "framework-license-audit",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
-  "tree": "ab9b10c4b516b35c5c579768d2f3b591f3473a75",
+  "sha": "4e93ab3cec442feff5b0bce7290458bdf8ad0e5c",
+  "tree": "701cffce24d8cb9a8e330c41b49e47029966b943",
   "check_sha256": "a2bb24ec3117135d881652e1e22dccc125d212b363236225fc2be288ea7dc59e",
-  "at": "2026-12-29T10:46:08Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52503884428",
-  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/framework-license-audit/self_test.py\", line 63, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/framework-license-audit/self_test.py\", line 26, in main\n    assert by_name[\"Example Unlisted Framework\"][\"missing_license\"] is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "at": "2026-12-29T11:18:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52509226103",
+  "tail": "    \"permissive\": 4,\n    \"copyleft\": 2,\n    \"unknown\": 2,\n    \"missing_license\": 1,\n    \"total\": 8\n  }\n}\nself_test: all checks passed",
   "gates": {
     "v": 1,
-    "commit": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
+    "commit": "4e93ab3cec442feff5b0bce7290458bdf8ad0e5c",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52503884428",
-    "tested_sha": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52509226103",
+    "tested_sha": "4e93ab3cec442feff5b0bce7290458bdf8ad0e5c",
+    "check_from": "base",
+    "base_sha": "ee1140a02e40f92d1801fee6a91ad3e48804a16f",
     "check_sha256": "a2bb24ec3117135d881652e1e22dccc125d212b363236225fc2be288ea7dc59e",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-29T11:00:53Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
