@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-310",
+  "tool": "x402-status",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "6ec3a4647f6f50a08c6ae5c541e247e2ed72a49a",
+  "tree": "50ad4bf10ab658d73883c05ff45416c3a5fe5289",
+  "check_sha256": "84f14cafa901bd19f8db6a444b86abd668c362ddbe3870766e96f576daa46989",
+  "at": "2026-12-29T20:03:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52602660990",
+  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/x402-status/self_test.py\", line 66, in main\n    check(\"host data.jsonl >=10 distinct\", count4 >= 10)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/x402-status/self_test.py\", line 15, in check\n    raise AssertionError(name)\nAssertionError: host data.jsonl >=10 distinct",
+  "gates": {
+    "v": 1,
+    "commit": "6ec3a4647f6f50a08c6ae5c541e247e2ed72a49a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52602660990",
+    "tested_sha": "6ec3a4647f6f50a08c6ae5c541e247e2ed72a49a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "84f14cafa901bd19f8db6a444b86abd668c362ddbe3870766e96f576daa46989",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
