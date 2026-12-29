@@ -8,8 +8,8 @@
   "scorerCommit": "a1fbd2271c39ad3c4807e4cb02f6352746ce228e",
   "peer": "411",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-22T10:59:02Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51040081099",
+  "at": "2026-12-29T11:28:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52510823477",
   "set_sha256": "df1b76501c4240c5a658265be171ab0d39a38da923e4131ef5d1dc38b848efd2",
   "sealed_at": "2026-11-19T10:34:36Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at a1fbd2271c39: tools/run-record-lint-dataset-export/self_test.py (sha256 df1b76501c42) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-22T10:58:50.545Z",
+  "condition_at": "2026-12-29T11:28:20.399Z",
   "commit": "a1fbd2271c39ad3c4807e4cb02f6352746ce228e",
   "runs": [
     {
       "n": 1,
       "commit": "a1fbd2271c39ad3c4807e4cb02f6352746ce228e",
-      "sandbox": "github-actions:51040081099:1:test",
+      "sandbox": "github-actions:52510823477:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-22T10:58:51.105Z",
+      "started_at": "2026-12-29T11:28:21.205Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "a1fbd2271c39ad3c4807e4cb02f6352746ce228e",
-      "sandbox": "github-actions:51040081099:1:test",
+      "sandbox": "github-actions:52510823477:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-22T10:58:51.131Z",
+      "started_at": "2026-12-29T11:28:21.236Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
