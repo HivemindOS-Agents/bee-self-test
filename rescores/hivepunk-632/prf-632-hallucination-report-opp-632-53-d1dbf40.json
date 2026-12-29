@@ -8,8 +8,8 @@
   "scorerCommit": "d1dbf4009259966b3fdc43b2d9cc8651a261383e",
   "peer": "864",
   "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
-  "at": "2026-12-22T11:09:52Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/51042188370",
+  "at": "2026-12-29T11:43:59Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52513332403",
   "set_sha256": "4f5a5c4ef916152dc10e979596b1e0d5660b9357369b2e4bda735efbe4a68f53",
   "sealed_at": "2026-11-22T07:52:11Z",
   "grader": "exit code and count",
@@ -25,15 +25,15 @@
   "runtime_ran": "python-3.14",
   "runtime_verdict": "matches",
   "condition": "REPRODUCED at d1dbf4009259: tools/hallucination-report-opp-632-53/self_test.py (sha256 4f5a5c4ef916) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
-  "condition_at": "2026-12-22T11:09:38.950Z",
+  "condition_at": "2026-12-29T11:43:44.839Z",
   "commit": "d1dbf4009259966b3fdc43b2d9cc8651a261383e",
   "runs": [
     {
       "n": 1,
       "commit": "d1dbf4009259966b3fdc43b2d9cc8651a261383e",
-      "sandbox": "github-actions:51042188370:1:test",
+      "sandbox": "github-actions:52513332403:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-22T11:09:39.473Z",
+      "started_at": "2026-12-29T11:43:45.284Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
@@ -41,9 +41,9 @@
     {
       "n": 2,
       "commit": "d1dbf4009259966b3fdc43b2d9cc8651a261383e",
-      "sandbox": "github-actions:51042188370:1:test",
+      "sandbox": "github-actions:52513332403:1:test",
       "paid_by": "host",
-      "started_at": "2026-12-22T11:09:39.490Z",
+      "started_at": "2026-12-29T11:43:45.300Z",
       "result": "pass",
       "outcome": "REPRODUCED",
       "observed": "passed, no count line"
