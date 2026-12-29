@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "tsv-flow-cases-632",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "846fe119d5d231f3f143bf756f120a1d42e6f5f2",
+  "tree": "a5c33a8cde7261d8e4be26790a068b5e4355517b",
+  "check_sha256": "2142d8a54e321aa3231fd222fe29004f92dee0f15fc407ec3f30e644059bd4c8",
+  "at": "2026-12-29T11:56:00Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52515223862",
+  "tail": "self_test.py: error: the following arguments are required: path\nok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.002s\n\nOK\nline 2: expected 2 columns, got 1",
+  "gates": {
+    "v": 1,
+    "commit": "846fe119d5d231f3f143bf756f120a1d42e6f5f2",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52515223862",
+    "tested_sha": "846fe119d5d231f3f143bf756f120a1d42e6f5f2",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "2142d8a54e321aa3231fd222fe29004f92dee0f15fc407ec3f30e644059bd4c8",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
