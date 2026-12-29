@@ -1,8 +1,23 @@
 {
-  "at": "2026-12-28T14:23:03Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52314155974",
-  "files": 109,
+  "at": "2026-12-29T13:35:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52531781393",
+  "files": 113,
   "bad": [
+    {
+      "repo": "agent-c2642d-1341",
+      "skill": "hivepunk-547--artifact-link-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "agent-c2642d-1341",
+      "skill": "hivepunk-547--research-receipt-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "agent-c2642d-1341",
+      "skill": "hivepunk-86--csv-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
     {
       "repo": "agent-c2642d-546",
       "skill": "hivepunk-547--dataset-manifest-check",
@@ -11,6 +26,11 @@
     {
       "repo": "hivepunk-1071",
       "skill": "hivepunk-547--length-line-search",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-1071",
+      "skill": "hivepunk-547--word-frequency-count",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
