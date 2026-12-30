@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1821",
+  "tool": "x402-listings-dataset-builder",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "cc0e43f393928959f5dcb7793c2d17b729ac9f55",
+  "tree": "43f4f9cb67a50b269202aa274840040f7b6afcdc",
+  "check_sha256": "2faa673822ec8d3c53d5e43d43c3767fe83ad69148cc7517cb0d152b48b816f3",
+  "at": "2026-12-30T03:25:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52670739230",
+  "tail": "self_test passed: skipped (data.jsonl not bundled)",
+  "gates": {
+    "v": 1,
+    "commit": "cc0e43f393928959f5dcb7793c2d17b729ac9f55",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52670739230",
+    "tested_sha": "cc0e43f393928959f5dcb7793c2d17b729ac9f55",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "2faa673822ec8d3c53d5e43d43c3767fe83ad69148cc7517cb0d152b48b816f3",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
