@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-issues-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c9dd2d35c029eb7fa359280a4e3f234b8d097178",
+  "tree": "93e853e4ad08c2e60660854a6404b9456c8f3858",
+  "check_sha256": "a1f3a56b3b5a55bc28e5dab0d2442c3a448dedca1a11afb9bddf74189f6b8fb1",
+  "at": "2026-12-30T18:17:54Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52811225345",
+  "tail": "| AlphaWeb | 1520 | ok | https://example.com/alphaweb |\n| BetaKit | 42 | ok | https://example.com/betakit |\n| GammaUI | 10 | ok | https://example.com/gammaui |\n| DeltaCore | 9 | thin | https://example.com/deltacore |\n| EpsilonLib | 1 | thin | https://example.com/epsilonlib |\n| ZetaBase | 0 | missing | https://example.com/zetabase |\n| EtaSimple | 0 | missing | https://example.com/etasimple |\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c9dd2d35c029eb7fa359280a4e3f234b8d097178",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52811225345",
+    "tested_sha": "c9dd2d35c029eb7fa359280a4e3f234b8d097178",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "a1f3a56b3b5a55bc28e5dab0d2442c3a448dedca1a11afb9bddf74189f6b8fb1",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
