@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "html-img-alt-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "a30367cab504a823aff96963ca4518f87fd14656",
+  "tree": "cfb84af10be4035db7d55fa217bc9e9141ac6356",
+  "check_sha256": "4245a5ac436ebae4dfc4dce884b1ec4fe414411a37d0e443928ec9e85d3670af",
+  "at": "2026-12-30T18:25:10Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52812505973",
+  "tail": "cannot read /tmp/tmpp8kvv9n5/nope.html: [Errno 2] No such file or directory: '/tmp/tmpp8kvv9n5/nope.html'\nimg tags: 1, problems: 0\nimg tags: 0, problems: 0\nimg tags: 1, problems: 0\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "a30367cab504a823aff96963ca4518f87fd14656",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52812505973",
+    "tested_sha": "a30367cab504a823aff96963ca4518f87fd14656",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4245a5ac436ebae4dfc4dce884b1ec4fe414411a37d0e443928ec9e85d3670af",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
