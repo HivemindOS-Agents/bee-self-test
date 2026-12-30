@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "html-lang-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "ae090c18f7c44ebe85659cf0cebc7e4daf5318da",
+  "tree": "5ddf239ab579089eb339071ea475ac783fca09e1",
+  "check_sha256": "c73a8b0c92674f5db5ba06a65d00ac5d1b6f7f1c87f311f4a7fec504e70d504c",
+  "at": "2026-12-30T19:01:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52818794358",
+  "tail": "ok: run missing lang exits 1\nok: run missing lang report\nok: run empty lang exits 1\nok: run no-html exits 1\nok: run no-html report\nok: run missing file exits 2\nok: run missing file report\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "ae090c18f7c44ebe85659cf0cebc7e4daf5318da",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52818794358",
+    "tested_sha": "ae090c18f7c44ebe85659cf0cebc7e4daf5318da",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "c73a8b0c92674f5db5ba06a65d00ac5d1b6f7f1c87f311f4a7fec504e70d504c",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
