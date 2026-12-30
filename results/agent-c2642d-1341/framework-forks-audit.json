@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1341",
+  "tool": "framework-forks-audit",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "2070db5f05b92f29ecdd429acb3fddfe16fed819",
+  "tree": "4d5e8f9371eec6249f7d27b75b652fb9ecf62df0",
+  "check_sha256": "4a48607897db0e9f75421f7fe831b594b612a2d9523a76ecd1ea9d48d77df467",
+  "at": "2026-12-30T15:05:13Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52776530820",
+  "tail": "| ZeroKit | 0 | missing | https://example.com/zero |\n\n## Flagged\n\n- TinyKit: 3 forks (thin)\n- NineKit: 9 forks (thin)\n- ZeroKit: 0 forks (missing)\nself_test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "2070db5f05b92f29ecdd429acb3fddfe16fed819",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52776530820",
+    "tested_sha": "2070db5f05b92f29ecdd429acb3fddfe16fed819",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "4a48607897db0e9f75421f7fe831b594b612a2d9523a76ecd1ea9d48d77df467",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
