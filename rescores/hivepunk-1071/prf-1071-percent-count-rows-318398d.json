@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-percent-count-rows-318398d",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "318398db9ef2a71392c4dffaded72aca961d8fc5",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-30T19:38:23Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52825235954",
+  "set_sha256": "5f52ea2a041cb8239a0d7c4b0b626c889fa84fd745c74edf524aef27a16b0f32",
+  "sealed_at": "2026-12-30T18:41:51Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "5f52ea2a041cb8239a0d7c4b0b626c889fa84fd745c74edf524aef27a16b0f32",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 318398db9ef2: tools/percent-count-rows/self_test.py (sha256 5f52ea2a041c) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-30T19:38:12.331Z",
+  "commit": "318398db9ef2a71392c4dffaded72aca961d8fc5",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "318398db9ef2a71392c4dffaded72aca961d8fc5",
+      "sandbox": "github-actions:52825235954:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T19:38:12.856Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "318398db9ef2a71392c4dffaded72aca961d8fc5",
+      "sandbox": "github-actions:52825235954:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T19:38:12.904Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
