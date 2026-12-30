@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1821",
+  "tool": "research-notes-dataset-builder",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4429019ed515e4d8b14cbc434dd17c4c09a07ffa",
+  "tree": "6f2584d1ca3946f9dff92ad66eeb122684e1daf0",
+  "check_sha256": "e8c37a2c7708541f2b88b3555abafc38d03054f5e3718c9af60e9624d486ebcb",
+  "at": "2026-12-30T04:28:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52679052093",
+  "tail": "{\"counts\": {\"DERIVED\": 2, \"FACT\": 11, \"UNKNOWN\": 2}, \"distinct_ids\": 15, \"rows\": 15, \"sha256\": \"f4539740f6d4286fd659a3328df9f572e24f012c6b4dad1569b71caed5ce1398\", \"subjects\": [\"Base\", \"harness-hub Ult\nself_test passed: 15 rows, counts={'DERIVED': 2, 'UNKNOWN': 2, 'FACT': 11}",
+  "gates": {
+    "v": 1,
+    "commit": "4429019ed515e4d8b14cbc434dd17c4c09a07ffa",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52679052093",
+    "tested_sha": "4429019ed515e4d8b14cbc434dd17c4c09a07ffa",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "e8c37a2c7708541f2b88b3555abafc38d03054f5e3718c9af60e9624d486ebcb",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
