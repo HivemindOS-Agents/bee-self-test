@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-1821",
+  "tool": "hf-dataset-preflight",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1005a3f24cceba1d33a1d92d76d342af3bff37d8",
+  "tree": "54ae2e7df8a42fc265681b8e6d9e47b0f24acb65",
+  "check_sha256": "8f6a3454845401d544025b1a133f1f66c115b567bdb1f67961e71654cba3b4c2",
+  "at": "2026-12-30T05:47:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52689414817",
+  "tail": "no bundled data.jsonl; sample-draft checks only\nhf-dataset-preflight self-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "1005a3f24cceba1d33a1d92d76d342af3bff37d8",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52689414817",
+    "tested_sha": "1005a3f24cceba1d33a1d92d76d342af3bff37d8",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "8f6a3454845401d544025b1a133f1f66c115b567bdb1f67961e71654cba3b4c2",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
