@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-632",
+  "bundle": "prf-632-jsonl-flow-cases-632-d2fd368",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "d2fd368978acc04e3f547671f5d44e8393469011",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-30T12:48:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52753149227",
+  "set_sha256": "a884c05f52860507a277caffd99a55ac3a89627d7a0a1fa1a4002c5ad3fb0792",
+  "sealed_at": "2026-12-30T12:04:09Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "a884c05f52860507a277caffd99a55ac3a89627d7a0a1fa1a4002c5ad3fb0792",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at d2fd368978ac: tools/jsonl-flow-cases-632/self_test.py (sha256 a884c05f5286) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-30T12:48:00.599Z",
+  "commit": "d2fd368978acc04e3f547671f5d44e8393469011",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "d2fd368978acc04e3f547671f5d44e8393469011",
+      "sandbox": "github-actions:52753149227:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T12:48:01.207Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "d2fd368978acc04e3f547671f5d44e8393469011",
+      "sandbox": "github-actions:52753149227:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T12:48:01.257Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
