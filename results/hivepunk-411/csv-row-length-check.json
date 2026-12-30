@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "csv-row-length-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "9dcb651582abf7aeb5bf2a1ae54d90cebbc3b74a",
+  "tree": "2014ada522ea610950a4dbb9f0b6fc3b8a8e2437",
+  "check_sha256": "0de09585732fcf2f1379c1023bcecf220f07e586ea0504f3135c275c9e4edd70",
+  "at": "2026-12-30T15:03:57Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52776330803",
+  "tail": "error: [Errno 2] No such file or directory: '/tmp/tmp9bymzot7/nope.csv'\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "9dcb651582abf7aeb5bf2a1ae54d90cebbc3b74a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52776330803",
+    "tested_sha": "9dcb651582abf7aeb5bf2a1ae54d90cebbc3b74a",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "0de09585732fcf2f1379c1023bcecf220f07e586ea0504f3135c275c9e4edd70",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
