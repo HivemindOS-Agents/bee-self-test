@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "html-button-text-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "c493f863f810e4178c26ed8ab1638cc36f1b5b75",
+  "tree": "14b699d63290dce994a94289d6a4fa31bb690673",
+  "check_sha256": "503ed05398b2235a5b208011a96ede467c25d8a2b12f66131cb31ee3446969b9",
+  "at": "2026-12-30T22:45:32Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52855657057",
+  "tail": "buttons: 1\nempty: 1\nline 1: <button> has no text\nbuttons: 1\nempty: 0\nbuttons: 0\nempty: 0\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "c493f863f810e4178c26ed8ab1638cc36f1b5b75",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52855657057",
+    "tested_sha": "c493f863f810e4178c26ed8ab1638cc36f1b5b75",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "503ed05398b2235a5b208011a96ede467c25d8a2b12f66131cb31ee3446969b9",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
