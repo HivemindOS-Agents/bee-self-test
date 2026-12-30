@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "opp-411-151",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+  "tree": "c773b31b9d066d9cd3841ec4a1705d331006de79",
+  "check_sha256": "ef3e7626b86b818dc8146285aaf3f45ec5c1e1609569f1cb4183d6604397ec12",
+  "at": "2026-12-30T04:50:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52681933458",
+  "tail": "Traceback (most recent call last):\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-411-151/self_test.py\", line 74, in main\n    check(\"real data has >=10 distinct rows\", real_summary[\"distinct\"] >= 10)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opp-411-151/self_test.py\", line 17, in check\n    raise AssertionError(\"FAILED: \" + name)\nAssertionError: FAILED: real data has >=10 distinct rows",
+  "gates": {
+    "v": 1,
+    "commit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52681933458",
+    "tested_sha": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "ef3e7626b86b818dc8146285aaf3f45ec5c1e1609569f1cb4183d6604397ec12",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
