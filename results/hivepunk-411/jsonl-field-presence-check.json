@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "jsonl-field-presence-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "29e0e10166435bf1be94ed2b8ffd77172fcc7fd6",
+  "tree": "776fcec734f40f15d3192cf3c5f930bb539c30e4",
+  "check_sha256": "eea77e347e4c8cfcff4ad7ebed5cf697634805cca339fdb2b3e5b7b927b4ca20",
+  "at": "2026-12-30T15:15:56Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52778541747",
+  "tail": "line 1: missing: b\nchecked 2 lines, 1 problems\nerror: cannot read /tmp/tmpip9eugx5/nope.jsonl: [Errno 2] No such file or directory: '/tmp/tmpip9eugx5/nope.jsonl'\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "29e0e10166435bf1be94ed2b8ffd77172fcc7fd6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52778541747",
+    "tested_sha": "29e0e10166435bf1be94ed2b8ffd77172fcc7fd6",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "eea77e347e4c8cfcff4ad7ebed5cf697634805cca339fdb2b3e5b7b927b4ca20",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
