@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "html-anchor-href-check",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "a7a8875643c7a13448ce177fa3c8c580dbdd2ac8",
+  "tree": "6e176cfe8f4b13705354cad33a9d3c4e8580cf7f",
+  "check_sha256": "8544ee3a79b801d8dd1b7764e5258e9cb3a02aa2999ef3e8eeae0e11221f07f1",
+  "at": "2026-12-30T18:49:39Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52816790462",
+  "tail": "ok: non-anchor tags ignored\nok: CLI present href exits 0\nok: CLI present href report says OK\nok: CLI missing/empty href exits 1\nok: CLI report names both kinds\nok: CLI no-anchor exits 0\nok: CLI missing file exits 2\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "a7a8875643c7a13448ce177fa3c8c580dbdd2ac8",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52816790462",
+    "tested_sha": "a7a8875643c7a13448ce177fa3c8c580dbdd2ac8",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "8544ee3a79b801d8dd1b7764e5258e9cb3a02aa2999ef3e8eeae0e11221f07f1",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
