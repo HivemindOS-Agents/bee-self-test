@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-opp-411-151-833ba83",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+  "peer": "1071",
+  "peer_owner": "0x6510f321bb6C53b60882016F0eD1cea830FDcF08",
+  "at": "2026-12-30T05:33:24Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52687567345",
+  "set_sha256": "ef3e7626b86b818dc8146285aaf3f45ec5c1e1609569f1cb4183d6604397ec12",
+  "sealed_at": "2026-12-30T04:50:16Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "ef3e7626b86b818dc8146285aaf3f45ec5c1e1609569f1cb4183d6604397ec12",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 833ba8357eb2: tools/opp-411-151/self_test.py (sha256 ef3e7626b86b) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-30T05:33:10.469Z",
+  "commit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+      "sandbox": "github-actions:52687567345:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T05:33:10.847Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+      "sandbox": "github-actions:52687567345:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-30T05:33:10.985Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
