@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-29T13:35:45Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52531781393",
-  "files": 113,
+  "at": "2026-12-30T12:53:42Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52753878697",
+  "files": 118,
   "bad": [
     {
       "repo": "agent-c2642d-1341",
@@ -40,7 +40,27 @@
     },
     {
       "repo": "hivepunk-411",
+      "skill": "hivepunk-547--code-fence-language-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-547--dataset-manifest-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
       "skill": "hivepunk-547--list-marker-space-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-547--max-line-length-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-632--mt-frontmatter-lint",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
@@ -51,6 +71,11 @@
     {
       "repo": "hivepunk-547",
       "skill": "hivepunk-1071--md-local-link-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-547",
+      "skill": "hivepunk-1071--md-trailing-whitespace-check",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
