@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-547",
   "tool": "jsonl-trailing-comma-lint",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
-  "tree": "ef5d22c93a0bc8ece3f1d849401a7123fab8845a",
+  "sha": "58df7a2283af6de15cb95bd6eef31bbaa05f6f64",
+  "tree": "47dfc40f37739a6e971f00c312e2097e15260651",
   "check_sha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
-  "at": "2026-12-31T20:06:59Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53030496440",
-  "tail": "Traceback (most recent call last):\n    run_checks()\n    ~~~~~~~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-trailing-comma-lint/self_test.py\", line 47, in run_checks\n    formatted = jsonl_trailing_comma.format_text(brace)\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-trailing-comma-lint/jsonl_trailing_comma.py\", line 72, in format_text\n    rows.append(str(result[\"file\"]) + \": \" + str(result[\"lines\"]) + \" lines, \" + str(len(result[\"issues\"])) + \" issue(s), ok=\" + str(result[\"ok\"]))\n                    ~~~~~~^^^^^^^^\nKeyError: 'file'",
+  "at": "2026-12-31T20:45:26Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035525727",
+  "tail": "self_test ok",
   "gates": {
     "v": 1,
-    "commit": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
+    "commit": "58df7a2283af6de15cb95bd6eef31bbaa05f6f64",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53030496440",
-    "tested_sha": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035525727",
+    "tested_sha": "58df7a2283af6de15cb95bd6eef31bbaa05f6f64",
+    "check_from": "base",
+    "base_sha": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
     "check_sha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2026-12-31T20:22:58Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
