@@ -1,0 +1,46 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "jsonl-trailing-comma-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "c428ea2c4b771c013fac405c979fb9383abd1c6c",
+  "tree": "79784aa806429298e241b477215bc8ef4bf5f388",
+  "check_sha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
+  "at": "2026-12-31T20:43:31Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035323117",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-trailing-comma-lint/self_test.py\", line 57, in <module>\n    run_checks()\n    ~~~~~~~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/jsonl-trailing-comma-lint/self_test.py\", line 49, in run_checks\n    assert \"1 issue\" in formatted\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "c428ea2c4b771c013fac405c979fb9383abd1c6c",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53035323117",
+    "tested_sha": "c428ea2c4b771c013fac405c979fb9383abd1c6c",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
