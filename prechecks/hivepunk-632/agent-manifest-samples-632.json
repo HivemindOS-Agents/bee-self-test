@@ -1,0 +1,46 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "agent-manifest-samples-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "70e3fa22741354fda9a9cc762cb9829f5d9b4d2a",
+  "tree": "1c1f1f34826e1bf269f90bbc75e7af411fc7c9b5",
+  "check_sha256": "c974d23041ea5edbfc461db04e06dc3f2bc3bd83287751b6c8dc83bad83562c8",
+  "at": "2026-12-31T12:40:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52966239117",
+  "tail": "test_data_jsonl (__main__.TestManifestExtract.test_data_jsonl) ... FAIL\nFAIL: test_data_jsonl (__main__.TestManifestExtract.test_data_jsonl)\nTraceback (most recent call last):\n    self.assertTrue(data_path.is_file(), \"data.jsonl not present in tool folder\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : data.jsonl not present in tool folder\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=1)",
+  "gates": {
+    "v": 1,
+    "commit": "70e3fa22741354fda9a9cc762cb9829f5d9b4d2a",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52966239117",
+    "tested_sha": "70e3fa22741354fda9a9cc762cb9829f5d9b4d2a",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "c974d23041ea5edbfc461db04e06dc3f2bc3bd83287751b6c8dc83bad83562c8",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
