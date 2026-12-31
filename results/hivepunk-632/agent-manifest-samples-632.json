@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-632",
+  "tool": "agent-manifest-samples-632",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "5c13f31b483e1343307653f8617b1f2888d5e0d7",
+  "tree": "fa4709caf38a42a8fa193afcefa73576b9e926df",
+  "check_sha256": "79a131915edcceee580540ebc598fd673e42d27dc2ffe70c1f45f593533e7080",
+  "at": "2026-12-31T12:04:38Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52961257643",
+  "tail": "test_data_jsonl (__main__.TestManifestExtract.test_data_jsonl) ... FAIL\ntest_embedded_yaml (__main__.TestManifestExtract.test_embedded_yaml) ... FAIL\nFAIL: test_data_jsonl (__main__.TestManifestExtract.test_data_jsonl)\nTraceback (most recent call last):\n    self.assertEqual(rec[\"has_capabilities\"], True)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False != True\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=2)",
+  "gates": {
+    "v": 1,
+    "commit": "5c13f31b483e1343307653f8617b1f2888d5e0d7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52961257643",
+    "tested_sha": "5c13f31b483e1343307653f8617b1f2888d5e0d7",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "79a131915edcceee580540ebc598fd673e42d27dc2ffe70c1f45f593533e7080",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
