@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-jsonl-trailing-comma-lint-7ec3ec4",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
+  "peer": "228",
+  "peer_owner": "0x9e3Feb3Da27726b9862bCA7621145a03E5Dbc770",
+  "at": "2026-12-31T22:25:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53048213878",
+  "set_sha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
+  "sealed_at": "2026-12-31T20:06:59Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "bdb9bdc6aea932011f25a7481ad69f2957d3f3b4e08dc6f652a38d5a0a1458bf",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 7ec3ec465127: tools/jsonl-trailing-comma-lint/self_test.py (sha256 bdb9bdc6aea9) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-31T22:25:45.028Z",
+  "commit": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
+      "sandbox": "github-actions:53048213878:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-31T22:25:45.908Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "7ec3ec46512736c8ba776d69bc598948cd94c9ad",
+      "sandbox": "github-actions:53048213878:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-31T22:25:45.994Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
