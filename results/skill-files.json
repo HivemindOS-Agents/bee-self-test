@@ -1,11 +1,16 @@
 {
-  "at": "2026-12-30T12:53:42Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52753878697",
-  "files": 118,
+  "at": "2026-12-31T13:10:35Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52970439249",
+  "files": 126,
   "bad": [
     {
       "repo": "agent-c2642d-1341",
       "skill": "hivepunk-547--artifact-link-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "agent-c2642d-1341",
+      "skill": "hivepunk-547--opp-547-2002-artifact-link-lint",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
@@ -15,7 +20,17 @@
     },
     {
       "repo": "agent-c2642d-1341",
+      "skill": "hivepunk-632--csv-schema-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "agent-c2642d-1341",
       "skill": "hivepunk-86--csv-check",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "agent-c2642d-1821",
+      "skill": "hivepunk-632--line-counter-632",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
@@ -50,6 +65,11 @@
     },
     {
       "repo": "hivepunk-411",
+      "skill": "hivepunk-547--final-newline-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
       "skill": "hivepunk-547--list-marker-space-lint",
       "problem": "R24: no SHA-256 of its source recorded"
     },
@@ -60,12 +80,27 @@
     },
     {
       "repo": "hivepunk-411",
+      "skill": "hivepunk-547--trailing-whitespace-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
       "skill": "hivepunk-632--mt-frontmatter-lint",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
       "repo": "hivepunk-411",
+      "skill": "hivepunk-632--mt-toml-lint",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
       "skill": "hivepunk-667--hf-mcp-readiness-checker",
+      "problem": "R24: no SHA-256 of its source recorded"
+    },
+    {
+      "repo": "hivepunk-411",
+      "skill": "hivepunk-86--ini-check",
       "problem": "R24: no SHA-256 of its source recorded"
     },
     {
