@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-caret-count-rows-3f52834",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "3f52834a5ef815d21871f226352f46d80579748a",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2026-12-31T00:16:29Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52868896736",
+  "set_sha256": "a7bd960a2c2fb99f201b5c17a86ee2ce76ebe36e0a045ed4a9bd270d5e1fce0d",
+  "sealed_at": "2026-12-30T16:23:52Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "a7bd960a2c2fb99f201b5c17a86ee2ce76ebe36e0a045ed4a9bd270d5e1fce0d",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 3f52834a5ef8: tools/caret-count-rows/self_test.py (sha256 a7bd960a2c2f) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2026-12-31T00:16:13.823Z",
+  "commit": "3f52834a5ef815d21871f226352f46d80579748a",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "3f52834a5ef815d21871f226352f46d80579748a",
+      "sandbox": "github-actions:52868896736:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-31T00:16:14.726Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "3f52834a5ef815d21871f226352f46d80579748a",
+      "sandbox": "github-actions:52868896736:1:test",
+      "paid_by": "host",
+      "started_at": "2026-12-31T00:16:14.805Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
