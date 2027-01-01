@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-1071",
+  "bundle": "prf-1071-tilde-count-rows-e4ac4d6",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "e4ac4d600dcf5fd4413d3451949e0e65f5116466",
+  "peer": "411",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2027-01-01T03:59:51Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53085495516",
+  "set_sha256": "bee2febbc251ddf0b45b0dc386a853b8c4ffa26fb091805fbb44482eb5bc5291",
+  "sealed_at": "2026-12-31T23:00:23Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "bee2febbc251ddf0b45b0dc386a853b8c4ffa26fb091805fbb44482eb5bc5291",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at e4ac4d600dcf: tools/tilde-count-rows/self_test.py (sha256 bee2febbc251) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2027-01-01T03:59:44.555Z",
+  "commit": "e4ac4d600dcf5fd4413d3451949e0e65f5116466",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "e4ac4d600dcf5fd4413d3451949e0e65f5116466",
+      "sandbox": "github-actions:53085495516:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-01T03:59:45.264Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "e4ac4d600dcf5fd4413d3451949e0e65f5116466",
+      "sandbox": "github-actions:53085495516:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-01T03:59:45.311Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
