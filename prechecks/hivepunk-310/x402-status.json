@@ -1,17 +1,17 @@
 {
   "repo": "hivepunk-310",
   "tool": "x402-status",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "e7fa5630b77de547ac919a56846b1a0231dc0ba7",
-  "tree": "13d44fcc0c0a0270bc1d1c0d5878bd5da9eabc1a",
-  "check_sha256": "84f14cafa901bd19f8db6a444b86abd668c362ddbe3870766e96f576daa46989",
-  "at": "2027-01-01T00:06:28Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059651869",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/x402-status/self_test.py\", line 75, in main\n    check(\"host data.jsonl >=10 distinct rows\", len(distinct) >= 10)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/x402-status/self_test.py\", line 15, in check\n    raise AssertionError(name)\nAssertionError: host data.jsonl >=10 distinct rows",
+  "sha": "efb673407297c985d7e826e4efb12c4c6994db32",
+  "tree": "88a0ae629aa46252f835ea49114eaf8e384988df",
+  "check_sha256": "6c177879a26b33f7815712050d9b349f43f60a1ff244b70055a523517a28e22a",
+  "at": "2027-01-01T00:07:17Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059768979",
+  "tail": "ok - host row has source\nok - host row has source\nok - host row has source\nok - host row has source\nok - host row has source\nok - host row has source\nok - host data.jsonl >=10 distinct rows\nok - host data.jsonl sha256 matches readme",
   "gates": {
     "v": 1,
-    "commit": "e7fa5630b77de547ac919a56846b1a0231dc0ba7",
+    "commit": "efb673407297c985d7e826e4efb12c4c6994db32",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,19 +23,19 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059651869",
-    "tested_sha": "e7fa5630b77de547ac919a56846b1a0231dc0ba7",
-    "check_from": "none",
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53059768979",
+    "tested_sha": "efb673407297c985d7e826e4efb12c4c6994db32",
+    "check_from": "same-change",
     "base_sha": null,
-    "check_sha256": "84f14cafa901bd19f8db6a444b86abd668c362ddbe3870766e96f576daa46989",
+    "check_sha256": "6c177879a26b33f7815712050d9b349f43f60a1ff244b70055a523517a28e22a",
     "check_edited": null,
-    "base_check": "not-run",
+    "base_check": "unavailable-new-tool",
     "new_check_on_base": "not-run",
-    "signal": null,
+    "signal": "new-check",
     "would_block": false,
     "reasons": [
-      "the run did not pass"
+      "no earlier passing run to take a check from"
     ],
     "mode": "observe"
   },
