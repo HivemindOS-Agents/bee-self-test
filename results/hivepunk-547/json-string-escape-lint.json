@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "json-string-escape-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "4c2e1115e0ba26a0509ed7613566a1703397c6b7",
+  "tree": "7eab539ffaaab56131a73da7d9b078aa25eb2bb2",
+  "check_sha256": "81cd5d53c1a5d9912ea7b32428df5744cdd2db480038134677cfb2588ea9c018",
+  "at": "2027-01-01T01:38:09Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53070330157",
+  "tail": "  File \"./json_string_escape.py\", line 1\n    \"\"\"Validate JSON string escapes in text (stdlib only).\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 110-111: truncated \\uXXXX escape",
+  "gates": {
+    "v": 1,
+    "commit": "4c2e1115e0ba26a0509ed7613566a1703397c6b7",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53070330157",
+    "tested_sha": "4c2e1115e0ba26a0509ed7613566a1703397c6b7",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "81cd5d53c1a5d9912ea7b32428df5744cdd2db480038134677cfb2588ea9c018",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
