@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-ruff-pylint-compare-4e21b8d",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+  "peer": "65",
+  "peer_owner": "0xD9618c4aA2281160F3aE9787142707166d85f966",
+  "at": "2027-01-01T10:25:45Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53125379635",
+  "set_sha256": "1becf0446f1b834da913cf58fb7e4bfa51cbd8ab9c4622331b314b4a2e133136",
+  "sealed_at": "2027-01-01T06:37:12Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "1becf0446f1b834da913cf58fb7e4bfa51cbd8ab9c4622331b314b4a2e133136",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at 4e21b8d502b6: tools/ruff-pylint-compare/self_test.py (sha256 1becf0446f1b) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2027-01-01T10:25:36.240Z",
+  "commit": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+      "sandbox": "github-actions:53125379635:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-01T10:25:36.788Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+      "sandbox": "github-actions:53125379635:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-01T10:25:36.849Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
