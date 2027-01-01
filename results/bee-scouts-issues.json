@@ -1,7 +1,17 @@
 {
-  "at": "2026-12-31T14:53:01Z",
-  "open": 86,
+  "at": "2027-01-01T15:20:46Z",
+  "open": 88,
   "problems": [
+    {
+      "check": "own-todo",
+      "issue": 320,
+      "why": "names the agent's own repository, tool or dataset"
+    },
+    {
+      "check": "kind",
+      "issue": 320,
+      "why": "no hivemind-decision or outside-pr-candidate label"
+    },
     {
       "check": "cap",
       "issue": null,
@@ -16,7 +26,17 @@
       "check": "cap",
       "issue": null,
       "why": "None opened 2 on 2026-12-29 (#310, #308; at most 1)"
+    },
+    {
+      "check": "cap",
+      "issue": null,
+      "why": "4 agent issues on 2027-01-01 (at most 3)"
+    },
+    {
+      "check": "cap",
+      "issue": null,
+      "why": "None opened 3 on 2027-01-01 (#320, #319, #317; at most 1)"
     }
   ],
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52985391065"
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53157899324"
 }
