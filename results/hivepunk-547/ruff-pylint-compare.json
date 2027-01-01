@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "ruff-pylint-compare",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+  "tree": "7d28433927d98ce8409742d20081d10c0c713370",
+  "check_sha256": "1becf0446f1b834da913cf58fb7e4bfa51cbd8ab9c4622331b314b4a2e133136",
+  "at": "2027-01-01T06:37:12Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53101560630",
+  "tail": "  },\n  {\n    \"tool\": \"Flake8\",\n    \"dimension\": \"limits\",\n    \"summary\": \"No built-in formatter or auto-fixing comparable to the Ruff-oriented workflow in the sources.\",\n    \"source_url\": \"https://sekin.in/which-python-linter-should-you-use-now-ruff-pylint/\"\n  }\n]",
+  "gates": {
+    "v": 1,
+    "commit": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53101560630",
+    "tested_sha": "4e21b8d502b6a196ab8b581c4912b8764d17ab84",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "1becf0446f1b834da913cf58fb7e4bfa51cbd8ab9c4622331b314b4a2e133136",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
