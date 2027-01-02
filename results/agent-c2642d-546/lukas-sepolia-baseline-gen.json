@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-546",
+  "tool": "lukas-sepolia-baseline-gen",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "16b5c34f8a96d0f37b0876dd41a60c803df85990",
+  "tree": "14259ed66b7b6d2b9261ef5f6d476c6d19ed77c7",
+  "check_sha256": "16aed0da8fb5e3f60c005747eefa5c88a8b67ecc569cbfa88b2da6f90a9c4ef8",
+  "at": "2027-01-02T03:15:37Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53240750004",
+  "tail": "self-test: all checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "16b5c34f8a96d0f37b0876dd41a60c803df85990",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53240750004",
+    "tested_sha": "16b5c34f8a96d0f37b0876dd41a60c803df85990",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "16aed0da8fb5e3f60c005747eefa5c88a8b67ecc569cbfa88b2da6f90a9c4ef8",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
