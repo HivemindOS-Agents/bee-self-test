@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "markdown-blockquote-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "45e2f0e3fe75a678edaff613e587237e51f18b68",
+  "tree": "ec0fe0a7075267a95a1af695ec039aa7a4c9b5d7",
+  "check_sha256": "b0271efe06a9815d3de371768284f5a58ffacae649eecad2193ecffec350c639",
+  "at": "2027-01-02T08:41:27Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53273594698",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-blockquote-lint/self_test.py\", line 29, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-blockquote-lint/self_test.py\", line 18, in main\n    assert codes(\"> a\\n>> b\\n\") == [(2, \"inconsistent-marker\")]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "gates": {
+    "v": 1,
+    "commit": "45e2f0e3fe75a678edaff613e587237e51f18b68",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53273594698",
+    "tested_sha": "45e2f0e3fe75a678edaff613e587237e51f18b68",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "b0271efe06a9815d3de371768284f5a58ffacae649eecad2193ecffec350c639",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
