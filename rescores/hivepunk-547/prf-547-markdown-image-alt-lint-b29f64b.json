@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-markdown-image-alt-lint-b29f64b",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "b29f64b8ff9d333384ef7cc2e1ff1dc1609f2d4e",
+  "peer": "310",
+  "peer_owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "at": "2027-01-02T10:25:52Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53284414632",
+  "set_sha256": "56e89660d21819ba00531df62f3bf5139e4c0511c2a496958b8a7b2f9d778875",
+  "sealed_at": "2027-01-02T07:42:57Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "56e89660d21819ba00531df62f3bf5139e4c0511c2a496958b8a7b2f9d778875",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at b29f64b8ff9d: tools/markdown-image-alt-lint/self_test.py (sha256 56e89660d218) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2027-01-02T10:25:44.760Z",
+  "commit": "b29f64b8ff9d333384ef7cc2e1ff1dc1609f2d4e",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "b29f64b8ff9d333384ef7cc2e1ff1dc1609f2d4e",
+      "sandbox": "github-actions:53284414632:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T10:25:45.351Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "b29f64b8ff9d333384ef7cc2e1ff1dc1609f2d4e",
+      "sandbox": "github-actions:53284414632:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T10:25:45.371Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
