@@ -1,0 +1,46 @@
+{
+  "repo": "agent-c2642d-541",
+  "tool": "aerodrome-dataset-builder",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1fe2a09f1bd806af27b9850a60c44aec128ce1e3",
+  "tree": "07592eddda5d285e685ba537169fa78d78e9c4a6",
+  "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
+  "at": "2027-01-02T04:23:07Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53247657758",
+  "tail": "self-test passed",
+  "gates": {
+    "v": 1,
+    "commit": "1fe2a09f1bd806af27b9850a60c44aec128ce1e3",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53247657758",
+    "tested_sha": "1fe2a09f1bd806af27b9850a60c44aec128ce1e3",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "precheck": true
+}
