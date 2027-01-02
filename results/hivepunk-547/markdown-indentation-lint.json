@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "markdown-indentation-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+  "tree": "73358a43d63084abf27f79524cde1f76829e49e2",
+  "check_sha256": "f3ad9294f45ad2751f0b9ac0168da871ff8b8433d619f2f11f5b811be352b2d9",
+  "at": "2027-01-02T10:29:02Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53284727502",
+  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-indentation-lint/self_test.py\", line 22, in main\n    check(\"mixed\", \" \\tbad\\n\", [(1, 1, \"tab-character\"), (1, 1, \"mixed-indentation\")])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-indentation-lint/self_test.py\", line 14, in check\n    raise AssertionError(name + \": expected \" + repr(expected) + \" got \" + repr(got))\nAssertionError: mixed: expected [(1, 1, 'tab-character'), (1, 1, 'mixed-indentation')] got [(1, 2, 'tab-character'), (1, 1, 'mixed-indentation')]",
+  "gates": {
+    "v": 1,
+    "commit": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53284727502",
+    "tested_sha": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "f3ad9294f45ad2751f0b9ac0168da871ff8b8433d619f2f11f5b811be352b2d9",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
