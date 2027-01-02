@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-411",
+  "tool": "llms-txt-example-inventory",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+  "tree": "e32e45842802ef40ff6c55e655623edbe468c602",
+  "check_sha256": "c6f21938d6ef8e20982899e15f966296fec19e46c634ca22b6595af50ad2d127",
+  "at": "2027-01-02T07:42:20Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53267614234",
+  "tail": "error: [Errno 2] No such file or directory: '/tmp/tmprypijf5j/nope.jsonl'\nall checks passed",
+  "gates": {
+    "v": 1,
+    "commit": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53267614234",
+    "tested_sha": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "c6f21938d6ef8e20982899e15f966296fec19e46c634ca22b6595af50ad2d127",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
