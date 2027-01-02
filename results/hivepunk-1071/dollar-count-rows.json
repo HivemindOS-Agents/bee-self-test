@@ -1,0 +1,51 @@
+{
+  "repo": "hivepunk-1071",
+  "tool": "dollar-count-rows",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "1df0562abfb5f36eda90d3f0cd1243cd0f9496be",
+  "tree": "cc43b03fefe5e797b4b417bf078ff8c28177e86f",
+  "check_sha256": "ffa498e7da39b7a8c23b0f6eabb3ea7882dbdec6ad3a8621c584da0f535c7b5f",
+  "at": "2027-01-02T06:13:40Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53258671037",
+  "tail": "self_test ok: 4 fixture rows, 6 dollars total",
+  "gates": {
+    "v": 1,
+    "commit": "1df0562abfb5f36eda90d3f0cd1243cd0f9496be",
+    "refused": false,
+    "d1": [
+      {
+        "path": "tools/dollar-count-rows/fixtures/sample/sample.txt",
+        "namedIn": "tools/dollar-count-rows/self_test.py",
+        "refuses": false
+      }
+    ],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53258671037",
+    "tested_sha": "1df0562abfb5f36eda90d3f0cd1243cd0f9496be",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "ffa498e7da39b7a8c23b0f6eabb3ea7882dbdec6ad3a8621c584da0f535c7b5f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
