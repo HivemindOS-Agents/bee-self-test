@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-541",
+  "tool": "aerodrome-dataset-builder",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "1444e6c120ec8423e989b76ed14f7812e1677657",
+  "tree": "368760bba3f6ea33b139aebfb36fb65dbc64e47b",
+  "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
+  "at": "2027-01-02T03:50:43Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53244384381",
+  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/aerodrome-dataset-builder/self_test.py\", line 49, in main\n    check(len(rows_from_json(research, [], \"2027-01-02\")) == 12, \"rows_from_json direct\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/aerodrome-dataset-builder/self_test.py\", line 14, in check\n    raise AssertionError(message)\nAssertionError: rows_from_json direct",
+  "gates": {
+    "v": 1,
+    "commit": "1444e6c120ec8423e989b76ed14f7812e1677657",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53244384381",
+    "tested_sha": "1444e6c120ec8423e989b76ed14f7812e1677657",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
