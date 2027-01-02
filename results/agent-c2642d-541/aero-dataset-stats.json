@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-541",
+  "tool": "aero-dataset-stats",
+  "result": "success",
+  "file": "self_test.py",
+  "sha": "cabbf69388455400de25c7d9400030dda33e96af",
+  "tree": "16cb97bc91afb4a6211a74411cd1933ce089cbc7",
+  "check_sha256": "3ad04f8958da75f4cf11baea8829521c6f3dd9790d0ca52650f0789d91bde77f",
+  "at": "2027-01-02T09:21:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53277682771",
+  "tail": "Error: file not found: /tmp/tmp5iad1jhs/missing.jsonl\n\nSources:\n  (missing): 1\n  https://example.invalid/a: 2\n  https://example.invalid/b: 1\nok: cli main returns 0\nok: cli main returns 2 for missing file\nAll self-test checks passed.",
+  "gates": {
+    "v": 1,
+    "commit": "cabbf69388455400de25c7d9400030dda33e96af",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53277682771",
+    "tested_sha": "cabbf69388455400de25c7d9400030dda33e96af",
+    "check_from": "same-change",
+    "base_sha": null,
+    "check_sha256": "3ad04f8958da75f4cf11baea8829521c6f3dd9790d0ca52650f0789d91bde77f",
+    "check_edited": null,
+    "base_check": "unavailable-new-tool",
+    "new_check_on_base": "not-run",
+    "signal": "new-check",
+    "would_block": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
