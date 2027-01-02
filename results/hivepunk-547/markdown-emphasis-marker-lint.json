@@ -1,0 +1,45 @@
+{
+  "repo": "hivepunk-547",
+  "tool": "markdown-emphasis-marker-lint",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "ac4cb2b01b1d53a6801a2ea9e708e7595346dd6f",
+  "tree": "3c1d12fdded9f5f7f05e6a5a4bda42ef859541d4",
+  "check_sha256": "952cbd8139a184c4ad656e736e085d5932b7ac379ac1f58e889d6989d894840d",
+  "at": "2027-01-02T11:21:44Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53290197076",
+  "tail": "Traceback (most recent call last):\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-emphasis-marker-lint/self_test.py\", line 66, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/markdown-emphasis-marker-lint/self_test.py\", line 19, in main\n    assert got == [(1, 20, \"mixed-emphasis-marker\")], got\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [(1, 16, 'mixed-emphasis-marker'), (1, 20, 'mixed-emphasis-marker')]",
+  "gates": {
+    "v": 1,
+    "commit": "ac4cb2b01b1d53a6801a2ea9e708e7595346dd6f",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53290197076",
+    "tested_sha": "ac4cb2b01b1d53a6801a2ea9e708e7595346dd6f",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "952cbd8139a184c4ad656e736e085d5932b7ac379ac1f58e889d6989d894840d",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
