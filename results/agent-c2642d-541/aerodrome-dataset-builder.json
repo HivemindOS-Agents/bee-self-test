@@ -1,17 +1,17 @@
 {
   "repo": "agent-c2642d-541",
   "tool": "aerodrome-dataset-builder",
-  "result": "failure",
+  "result": "success",
   "file": "self_test.py",
-  "sha": "1444e6c120ec8423e989b76ed14f7812e1677657",
-  "tree": "368760bba3f6ea33b139aebfb36fb65dbc64e47b",
+  "sha": "d581ca3fb73c3fa9d6edac03ab829b0121702197",
+  "tree": "07592eddda5d285e685ba537169fa78d78e9c4a6",
   "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
-  "at": "2027-01-02T03:50:43Z",
-  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53244384381",
-  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/aerodrome-dataset-builder/self_test.py\", line 49, in main\n    check(len(rows_from_json(research, [], \"2027-01-02\")) == 12, \"rows_from_json direct\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/aerodrome-dataset-builder/self_test.py\", line 14, in check\n    raise AssertionError(message)\nAssertionError: rows_from_json direct",
+  "at": "2027-01-02T04:23:33Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53247714272",
+  "tail": "self-test passed",
   "gates": {
     "v": 1,
-    "commit": "1444e6c120ec8423e989b76ed14f7812e1677657",
+    "commit": "d581ca3fb73c3fa9d6edac03ab829b0121702197",
     "refused": false,
     "d1": [],
     "d5": [],
@@ -23,26 +23,21 @@
     "reasons": []
   },
   "verified_by": {
-    "kind": "none",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53244384381",
-    "tested_sha": "1444e6c120ec8423e989b76ed14f7812e1677657",
-    "check_from": "none",
-    "base_sha": null,
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53247714272",
+    "tested_sha": "d581ca3fb73c3fa9d6edac03ab829b0121702197",
+    "check_from": "base",
+    "base_sha": "1444e6c120ec8423e989b76ed14f7812e1677657",
     "check_sha256": "31a73181048be465a9ee61b2d84263b7ca559bf9e26fa1828c1ce2199b04c045",
-    "check_edited": null,
-    "base_check": "not-run",
+    "check_edited": false,
+    "base_check": "unchanged",
     "new_check_on_base": "not-run",
     "signal": null,
     "would_block": false,
-    "reasons": [
-      "the run did not pass"
-    ],
+    "reasons": [],
     "mode": "observe"
   },
   "runtime_required": "python-3",
   "runtime_ran": "python-3.14",
-  "runtime_verdict": "matches",
-  "verdict": "failed",
-  "verdict_at": "2027-01-02T04:06:09Z",
-  "verdict_by": "hivemindos"
+  "runtime_verdict": "matches"
 }
