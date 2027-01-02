@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-411",
+  "bundle": "prf-411-llms-txt-example-inventory-a4594b0",
+  "result": "REPRODUCED",
+  "observed": "passed, no count line",
+  "scorerCommit": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+  "peer": "91",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2027-01-02T08:26:05Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53272012394",
+  "set_sha256": "c6f21938d6ef8e20982899e15f966296fec19e46c634ca22b6595af50ad2d127",
+  "sealed_at": "2027-01-02T07:42:20Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "c6f21938d6ef8e20982899e15f966296fec19e46c634ca22b6595af50ad2d127",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a4594b0baed8: tools/llms-txt-example-inventory/self_test.py (sha256 c6f21938d6ef) comes to passed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2027-01-02T08:25:55.743Z",
+  "commit": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+      "sandbox": "github-actions:53272012394:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T08:25:56.346Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a4594b0baed81e81de81e0057264e6fe36bd46a6",
+      "sandbox": "github-actions:53272012394:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T08:25:56.384Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "passed, no count line"
+    }
+  ]
+}
