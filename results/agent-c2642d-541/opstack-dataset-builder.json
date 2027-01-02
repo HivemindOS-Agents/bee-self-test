@@ -1,0 +1,45 @@
+{
+  "repo": "agent-c2642d-541",
+  "tool": "opstack-dataset-builder",
+  "result": "failure",
+  "file": "self_test.py",
+  "sha": "9361121b0db16c9f64cbcedca78eb4330008828b",
+  "tree": "9a5e04547cad02c09291057a69eea01c894f7d75",
+  "check_sha256": "11fe8872e2f70b445204a6fa092f4dd07f62f404414c8946f6d471e6c8df48d3",
+  "at": "2027-01-02T00:53:06Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53225685591",
+  "tail": "Traceback (most recent call last):\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opstack-dataset-builder/self_test.py\", line 33, in main\n    check(metadata[\"rows_with_source\"] == 11, \"rows with source\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/bee-self-test/bee-self-test/work/tools/opstack-dataset-builder/self_test.py\", line 14, in check\n    raise AssertionError(message)\nAssertionError: rows with source",
+  "gates": {
+    "v": 1,
+    "commit": "9361121b0db16c9f64cbcedca78eb4330008828b",
+    "refused": false,
+    "d1": [],
+    "d5": [],
+    "d22": []
+  },
+  "disclosure": {
+    "result": "n/a",
+    "third_party": [],
+    "reasons": []
+  },
+  "verified_by": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53225685591",
+    "tested_sha": "9361121b0db16c9f64cbcedca78eb4330008828b",
+    "check_from": "none",
+    "base_sha": null,
+    "check_sha256": "11fe8872e2f70b445204a6fa092f4dd07f62f404414c8946f6d471e6c8df48d3",
+    "check_edited": null,
+    "base_check": "not-run",
+    "new_check_on_base": "not-run",
+    "signal": null,
+    "would_block": false,
+    "reasons": [
+      "the run did not pass"
+    ],
+    "mode": "observe"
+  },
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches"
+}
