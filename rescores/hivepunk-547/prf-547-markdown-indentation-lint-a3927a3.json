@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "kind": "claim-rescore",
+  "repo": "hivepunk-547",
+  "bundle": "prf-547-markdown-indentation-lint-a3927a3",
+  "result": "REPRODUCED",
+  "observed": "failed, no count line",
+  "scorerCommit": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+  "peer": "106",
+  "peer_owner": "0x4F9883C7331ba59A56360fFa3c332e0Bc09029Fc",
+  "at": "2027-01-02T11:26:16Z",
+  "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/53290678012",
+  "set_sha256": "f3ad9294f45ad2751f0b9ac0168da871ff8b8433d619f2f11f5b811be352b2d9",
+  "sealed_at": "2027-01-02T10:29:02Z",
+  "grader": "exit code and count",
+  "judge": "none",
+  "ran": true,
+  "spend": {
+    "usd": 0,
+    "basis": "no model or paid call: a public GitHub runner"
+  },
+  "scorerSha256": "f3ad9294f45ad2751f0b9ac0168da871ff8b8433d619f2f11f5b811be352b2d9",
+  "cleanEnv": true,
+  "runtime_required": "python-3",
+  "runtime_ran": "python-3.14",
+  "runtime_verdict": "matches",
+  "condition": "REPRODUCED at a3927a3d5348: tools/markdown-indentation-lint/self_test.py (sha256 f3ad9294f45a) comes to failed, the same on both of 2 runs in one sandbox, run by the host with no agent funds",
+  "condition_at": "2027-01-02T11:25:53.509Z",
+  "commit": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+  "runs": [
+    {
+      "n": 1,
+      "commit": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+      "sandbox": "github-actions:53290678012:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T11:25:54.157Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    },
+    {
+      "n": 2,
+      "commit": "a3927a3d53480f4e1d89968d97904d67c0c795c1",
+      "sandbox": "github-actions:53290678012:1:test",
+      "paid_by": "host",
+      "started_at": "2027-01-02T11:25:54.367Z",
+      "result": "pass",
+      "outcome": "REPRODUCED",
+      "observed": "failed, no count line"
+    }
+  ]
+}
